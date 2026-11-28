@@ -119,7 +119,8 @@ super short really brand facing"; for the product shot "go and find a screenshot
 can symbolise it"; "maybe blur the nos"; "its a spec piece". What that meant in the edit: the brand card ran under three
 seconds; the icon and one screenshot came from the brand's public App Store listing (a third exception to rule 4, at his
 request, and only the advertised brand's own art inside its own ad); the person who only said no had his face blurred;
-the end card reads "Spec ad by Stradvert" with stradvert.org.
+the end card reads "Spec ad by Stradvert" with stradvert.org. On the second cut he had the one directed line taken
+out ("take away the clip who says he uses it cuz its blurry"), so the finished ad carries no directed take.
 
 Claude's calls on that build, to repeat unless he says otherwise: another brand's shop sign behind an interview is
 painted out, a shop that is part of the joke stays, and numbers on the product screen that nobody says are hidden. If
