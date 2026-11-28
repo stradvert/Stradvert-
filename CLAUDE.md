@@ -27,6 +27,7 @@ Templates, each with a README:
 - `video/raw_review/` : tools for long raws (transcript with host and guest labels, b-roll finder, selects reel, clean-cut tools: loudness strip, word aligner, cut check).
 - `video/counter_reel/` : counter edit (a run of no's with X tiles, then the yes), halfway between minimal and trailer.
 - `video/brand_trip_reel/` : a client's street ad remade in the client's own colours and type, product highlight, honey drip "minutes later" and a trippy WebGL payoff (4:5).
+- `video/square_interview_reel/` : interview answer as a square inside a portrait canvas, one body with three hooks, graphics in the left column (halfway style).
 
 ## Video rules (every edit)
 
@@ -81,12 +82,24 @@ to go in. YouTube blocks downloads from the cloud server, so he screen recorded 
 window with a visualiser drawn from its sound, cut before the recording plugs a website (the only link is stradvert.org).
 That is a second exception to rule 4, made at his request. Ask before using anyone else's media in another edit.
 
+Interview clips (28 Nov 2026): Ryan sent a sit-down interview and asked for one edit with three hook variations to run
+as trials, then said "I want this to be brand facing stuff, not to attract people who wanna do UGC". Claude's reading:
+when an answer is advice to creators, cut it for buyers (what brands look at, what the platform rewards, a client result)
+and leave out the lines that coach creators. A line about what a client paid stays out (prices). If a spoken result is
+loose, the screen carries the checked wording from the proof vault and the reply says so.
+
+Time jumps (28 Nov 2026): on a client ad he said a "30 minutes later" card on its own was not enough, it "needs to show me
+getting number and looking for him, the approach". Show how the two moments connect, with fast-forward if needed.
+
 ## Delivery
 
 - Rendered MP4 into `video_out/` (git-ignored), named `<topic>_<style>_v<N>.mp4`, sent with the file tool.
 - Portrait 1080x1920 for reels. For LinkedIn and X he wants a square edit placed inside a 1080x1920 canvas
   (27 Nov 2026): headline above, link below, everything that matters inside the centre 4:5 so feed crops keep it.
 - If the location is the point of the video, show it off: sharp, bright, as little text over it as possible.
+- Every finished video stays in `video_out/` (he asked on 28 Nov 2026 that all of them are saved to the folder). Cloud
+  sessions are temporary and `video_out/` is not in git, so the copies that last are the files sent in chat. The Drive
+  connector can upload a local file by reference: offer a Drive copy and ask which folder.
 - Reply short. Say which Drive file each b-roll shot came from and what could not be verified.
 - Always true and worth saying: audio is checked by measurement and transcription, not by ear, so he should
   listen once before posting. Any music is synthesised in code. The logo in the templates is an SVG redraw of
@@ -103,6 +116,9 @@ That is a second exception to rule 4, made at his request. Ask before using anyo
 - Hosts the video work needs allowed in the environment: `drive.google.com`, `drive.usercontent.google.com`
   (Drive downloads) and `huggingface.co` with its CDN hosts (speech, matting and image models). GitHub release
   downloads work without changes.
+- Also allowed in the Stradvert environment since 28 Nov 2026: `stradvert.org` (his site's ad videos, proof images and
+  logo are usable assets). YouTube and some brand sites answer servers with a bot check: do not try to get round it,
+  ask him for the file or a screen recording.
 - Drive download: `curl -L "https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t" -o raw.mp4`.
   The file must be shared by link. If the result is an HTML page, it is not.
 - Python: `numpy scipy opencv-python-headless pillow onnxruntime faster-whisper` (plus `transformers` for the
