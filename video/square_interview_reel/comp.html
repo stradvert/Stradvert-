@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
 /* Square interview reel inside a portrait canvas (1080x1920). The picture is a 1080 square at y 480 to 1560 cut from landscape footage,
-   headline pill above, progress bar and link below, everything that matters inside the centre 4:5. Halfway style: captions, punch-ins,
+   headline pill above, everything that matters inside the centre 4:5. No logo, link or progress bar during the video: they arrive on an end card. Halfway style: captions, punch-ins,
    and graphics in the left column beside the speaker (stat card, strike pill, big word, metric panel, a wall of ad tiles, a tile stage).
    Driven by data.json; render(f) is deterministic. */
 @font-face{font-family:M;font-weight:600;src:url(fonts/montserrat-latin-600-normal.woff2)}
@@ -11,7 +11,8 @@
 html,body{width:1080px;height:1920px;overflow:hidden;background:#07080A;font-family:M;color:#fff}
 #bg{position:absolute;left:-1451px;top:-40px;width:3556px;height:2000px;filter:blur(14px) brightness(.46) saturate(1.25)}
 #bgshade{position:absolute;inset:0;background:linear-gradient(rgba(7,8,10,.74),rgba(7,8,10,.22) 24%,rgba(7,8,10,.22) 80%,rgba(7,8,10,.82))}
-#logo{position:absolute;left:380px;top:54px;width:320px;height:214px;background:url(assets/logo.jpg) center/560px 560px no-repeat;mix-blend-mode:screen}
+#logo{position:absolute;left:210px;top:760px;width:660px;height:440px;background:url(assets/logo.jpg) center/1160px 1160px no-repeat;mix-blend-mode:screen;opacity:0;z-index:31}
+#scrim{position:absolute;left:0;top:480px;width:1080px;height:1080px;background:#07080A;opacity:0;z-index:30}
 .pill{position:absolute;left:50%;top:296px;background:#fff;color:#111;border-radius:40px;padding:20px 42px 22px;font-weight:800;font-size:46px;line-height:1.18;letter-spacing:-.2px;text-align:center;white-space:nowrap;box-shadow:0 18px 50px rgba(0,0,0,.4);opacity:0;z-index:20}
 .hl{position:relative;display:inline-block;z-index:0}
 .hl i{position:absolute;left:-8px;right:-8px;top:4px;bottom:2px;background:#FCEF00;border-radius:9px;z-index:-1;transform-origin:left center}
@@ -46,11 +47,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#07080A;font-fam
 #cap{position:absolute;left:50%;top:1406px;border-radius:24px;padding:11px 14px;font-weight:800;font-size:58px;letter-spacing:.2px;white-space:nowrap;opacity:0;background:rgba(17,17,17,.9);box-shadow:0 16px 44px rgba(0,0,0,.4);z-index:25}
 #cap span{display:inline-block;padding:5px 12px;margin:0 1px;border-radius:13px}
 #cap span.on{background:#FCEF00;color:#111}
-#track{position:absolute;left:0;top:1560px;width:1080px;height:8px;background:rgba(255,255,255,.16)}
-#bar{position:absolute;left:0;top:1560px;height:8px;background:#FCEF00;box-shadow:0 0 14px rgba(252,239,0,.7)}
-#link{position:absolute;left:50%;top:1584px;transform:translateX(-50%);background:rgba(17,17,17,.92);border-radius:26px;padding:8px 28px 10px;font-weight:700;font-size:34px;white-space:nowrap}
+#link{position:absolute;left:50%;top:1226px;background:#fff;color:#111;border-radius:40px;padding:14px 44px 16px;font-weight:800;font-size:52px;white-space:nowrap;opacity:0;z-index:31;box-shadow:0 18px 50px rgba(0,0,0,.45)}
 </style></head><body>
-<canvas id="bg" width="192" height="108"></canvas><div id="bgshade"></div><div id="logo"></div>
+<canvas id="bg" width="192" height="108"></canvas><div id="bgshade"></div>
 <div class="pill" id="hl"></div><div id="hs"></div>
 <div id="sq"><img id="im"><div id="vig"></div><div id="lshade"></div>
  <div class="gtag" id="stag"></div><div id="num"></div><div id="chip"></div><div id="kcard"><img id="kimg"></div>
@@ -58,7 +57,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#07080A;font-fam
  <div id="dash"><div class="hd"><svg width="30" height="30" viewBox="0 0 24 24"><rect x="3" y="12" width="4" height="9" rx="1" fill="#FCEF00"/><rect x="10" y="7" width="4" height="14" rx="1" fill="#FCEF00"/><rect x="17" y="3" width="4" height="18" rx="1" fill="#FCEF00"/></svg><span id="dtitle"></span></div><div class="bars" id="dbars"></div><div id="drows"></div></div>
  <div id="tiles"></div><div id="xst"></div><div id="cnt"></div><div id="wtag"></div><div id="stks"></div><div id="flash"></div>
 </div>
-<div id="cap"></div><div id="track"></div><div id="bar"></div><div id="link"></div>
+<div id="cap"></div><div id="scrim"></div><div id="logo"></div><div id="link"></div>
 <script>
 const FPS=30,W=1080,SQ=1080,SW=1920,SH=1080;let D;
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
@@ -149,7 +148,11 @@ window.render=async function(f){const t=f/FPS;const im=$('im');
  if(!show)cap.style.opacity=0;else{const gg=D.caps[gi];if(cap.dataset.g!=gi){cap.dataset.g=gi;cap.innerHTML=gg.map(w=>`<span>${w[0]}</span>`).join('');cap.dataset.fit=Math.min(1,940/cap.offsetWidth);}
   let wi=0;gg.forEach((w,i)=>{if(t>=w[1]-.05)wi=i});[...cap.children].forEach((s,i)=>{s.className=i==wi?'on':'';s.style.transform=i==wi?`scale(${(1+.1*(1-eo((t-gg[i][1]+.05)/.12))).toFixed(4)})`:'none'});
   const q=eo((t-gg[0][1]+.05)/.14);cap.style.opacity=q;cap.style.transform=`translate(-50%,${((1-q)*14).toFixed(1)}px) scale(${((.94+.06*q)*(+cap.dataset.fit||1)).toFixed(4)})`;}
- $('bar').style.width=(W*cl((f+1)/D.total)).toFixed(1)+'px';
+ // ---- end card: nothing branded until here. The picture dims, the logo and the link come in ----
+ const O=D.outro,lg=$('logo'),lk=$('link');if(O&&t>=O.s){const k=eo((t-O.s)/.3);$('scrim').style.opacity=.8*k;cap.style.opacity=Math.min(+cap.style.opacity,1-k);
+  lg.style.opacity=cl((t-O.s-.05)/.12);lg.style.transform=`scale(${(.7+.3*back((t-O.s-.05)/.42)).toFixed(4)}) rotate(${(-4*(1-eo((t-O.s-.05)/.4))).toFixed(2)}deg)`;
+  const q=back((t-O.s-.32)/.3);lk.style.opacity=cl((t-O.s-.32)/.1);lk.style.transform=`translate(-50%,${((1-eo((t-O.s-.32)/.25))*18).toFixed(1)}px) scale(${(.86+.14*q).toFixed(4)})`}
+ else{$('scrim').style.opacity=0;lg.style.opacity=0;lk.style.opacity=0}
 };
 window.ready=(async()=>{D=await (await fetch('data.json')).json();
  $('hl').innerHTML=hl(D.headline.lines);$('hs').textContent=D.headline.sub||'';$('link').textContent=D.link;

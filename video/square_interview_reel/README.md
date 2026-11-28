@@ -5,13 +5,14 @@ to post as trials, "square within portrait" for Instagram, LinkedIn and X, in a 
 edit style but also not as drastic as the high production style". Then: "I want this to be brand facing stuff, not to
 attract people who wanna do UGC".
 
-Output is 1080x1920. The picture is a 1080 square at y 480 to 1560 cut from the 1920x1080 footage, the hook sits above
-it as a headline pill with a bracketed line under it, a progress bar and stradvert.org sit below. Everything that
-matters is inside the centre 4:5. The real logo sits above the headline, outside the safe area.
+Output is 1080x1920. The picture is a 1080 square at y 480 to 1560 cut from the 1920x1080 footage, and the hook sits
+above it as a headline pill with a bracketed line under it. Everything that matters is inside the centre 4:5. Nothing
+branded shows while the video plays: the logo and stradvert.org arrive on an end card over the dimmed picture (see
+"No branding until the end" below).
 
 No footage, frames, transcripts, edit lists or `data.json` live in this repo.
 
-## Shape that worked (29 s)
+## Shape that worked (29 s, plus a 1.6 s end card)
 
 - **One body, three hooks.** Each hook is a line lifted out of the body and moved to the front, so nothing is said
   twice. The versions share every other piece, which keeps the test fair: only the first seconds change.
@@ -51,6 +52,7 @@ No footage, frames, transcripts, edit lists or `data.json` live in this repo.
 | `dash` | `{s, e, title, bars, rows: [{label, s}]}` |
 | `tiles`, `walls`, `stages` | tile clips `{dir, n}` (15 fps frames in `tiles/<dir>/`), walls `{s, e, tiles, times}`, stages `{s, e, tiles, xAt, counts: [[t, n]], winAt}` |
 | `shade`, `flashes`, `whips`, `stickers` | left column shade windows, white flashes, zoom-blur cuts, emoji |
+| `outro` | `{s}`: when the end card starts (the picture dims, the logo and the link pop in). Add its length to `total` |
 
 ## Rules that came up
 
@@ -59,3 +61,7 @@ No footage, frames, transcripts, edit lists or `data.json` live in this repo.
 - **Prices stay out.** An answer about what a client paid is not used, however good the hook is.
 - **Tiles are his shoots and his clients' ads only**, each clip once. Say where each came from in the reply.
 - **A count-up shows numbers on the way to the spoken one.** Keep it under a second.
+- **No branding until the end.** The first cut had the logo on top, a yellow progress bar and the link under the
+  picture. Ryan: "take off my logo and the yellow bar", it "still needs to look like my video", "dont have website or
+  any brandy stuff til end". Now the logo and the link only appear on the end card. The yellow highlight inside the
+  headline stayed.

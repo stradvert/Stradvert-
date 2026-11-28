@@ -91,6 +91,27 @@ loose, the screen carries the checked wording from the proof vault and the reply
 Time jumps (28 Nov 2026): on a client ad he said a "30 minutes later" card on its own was not enough, it "needs to show me
 getting number and looking for him, the approach". Show how the two moments connect, with fast-forward if needed.
 
+Branding (28 Nov 2026): on the square interview reel he said "take off my logo and the yellow bar", it "still needs to
+look like my video" and "dont have website or any brandy stuff til end". The logo and stradvert.org now arrive on an end
+card only. Claude's reading: in a new style for his own feeds, ask before a logo, link or progress bar sits over the
+running video. The saved minimal style keeps its progress bar until he says otherwise.
+
+## Street interview ads (client or spec)
+
+Ryan's flow, in his words (28 Nov 2026). The hook is "a walk-up hook or a reaction hook, someone reacting to something, or
+like some sort of curiosity hook", or him talking to camera. Then a question, and "the question's usually a pain point".
+Then "a compilation of different people saying the same thing, different pain points, different customers' words", then
+"a follow-up, we dig into that". The brand comes "in the very late end of the video" as "the solution to their pain
+point". The ads on stradvert.org are the reference for the flow.
+
+Before building one he asked for "examples in text, like of the different hooks, saying this is how it's going to go.
+Just before I okay it", and to "keep asking me questions". So: send the hook options and the beat by beat flow in text
+with a recommendation, and wait for his OK before any build.
+
+Claude's additions: every hook option has to exist in the footage, word for word. Check the product's own page or store
+listing before a line about the product goes in, and tell him which spoken lines do not match it (a wrong number, a
+bigger claim than the listing makes). Use the take where it is said right.
+
 ## Delivery
 
 - Rendered MP4 into `video_out/` (git-ignored), named `<topic>_<style>_v<N>.mp4`, sent with the file tool.

@@ -1,6 +1,6 @@
-# Light beat and sound design for the square interview reel. Everything synthesised (no samples). usage: python3 score_i.py <variant dir>
-import json,sys,numpy as np,soundfile as sf
-sys.path.insert(0,'/home/user/Stradvert-/video/counter_reel')
+# Light beat and sound design for the square interview reel. Everything synthesised (no samples). usage: python3 score.py <version dir>
+import json,os,sys,numpy as np,soundfile as sf
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','counter_reel'))
 from synth import *
 V=sys.argv[1];D=json.load(open(f'{V}/data.json'));T=D['T'];TOT=D['total']/30.0;N=int(sr*(TOT+1.5))
 music=np.zeros((N,2));sfx=np.zeros((N,2));R=np.random.default_rng(5)
@@ -55,5 +55,6 @@ for g in D['stages']:
     for i,c in enumerate(g['counts']):pp(c[0],560+110*i,0.9);add(sfx,bell((84+4*i,),0.6),c[0],0.4)
     if g['winAt'] is not None:add(sfx,bell((91,98),1.0),g['winAt'],0.8);add(sfx,shimmer(0.9,1.5),g['winAt'],1);add(sfx,st(kick(1.0)),g['winAt'],0.5)
 for w in D['whips']:add(sfx,whoosh(0.3,0.9),w-0.28,0.8)
+if D.get('outro'):O=D['outro']['s'];add(sfx,whoosh(0.32,0.9),O-0.22,0.8);add(sfx,thump(0.8),O+0.08,0.6);add(sfx,bell((84,91,96),1.0),O+0.38,0.6)
 sf.write(f'{V}/music.wav',(music[:int(TOT*sr)]*0.7).astype(np.float32),sr,subtype='FLOAT');sf.write(f'{V}/sfx.wav',(sfx[:int(TOT*sr)]*0.6).astype(np.float32),sr,subtype='FLOAT')
 print(V,'music peak',round(float(np.abs(music).max()),3),'sfx peak',round(float(np.abs(sfx).max()),3))
