@@ -1,0 +1,151 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* Street ad reel (1080x1920): a street interview ad for a brand. Organic look first (captions, punch-ins, stickers). The brand
+   arrives late on a short full-frame brand card, a small brand bug stays up after it, and an end card closes.
+   Driven by data.json; render(f) is deterministic. */
+@font-face{font-family:M;font-weight:600;src:url(fonts/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:M;font-weight:700;src:url(fonts/montserrat-latin-700-normal.woff2)}
+@font-face{font-family:M;font-weight:800;src:url(fonts/montserrat-latin-800-normal.woff2)}
+@font-face{font-family:P;font-weight:600;src:url(fonts/poppins-latin-600-normal.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/poppins-latin-700-normal.woff2)}
+@font-face{font-family:P;font-weight:800;src:url(fonts/poppins-latin-800-normal.woff2)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family:M;color:#fff}
+body{--brand:#0066FF;--on:#FCEF00;--onfg:#111}
+#vid{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden}
+#im{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;display:block}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.32) 100%)}
+#topshade{position:absolute;left:0;right:0;top:0;height:520px;background:linear-gradient(rgba(0,0,0,.36),rgba(0,0,0,0))}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:60}
+.pill{position:absolute;left:50%;top:150px;background:#fff;color:#111;border-radius:44px;padding:22px 44px 24px;font-weight:800;font-size:50px;line-height:1.18;letter-spacing:-.2px;text-align:center;white-space:nowrap;box-shadow:0 18px 50px rgba(0,0,0,.35);opacity:0;z-index:20}
+.hl{position:relative;display:inline-block;z-index:0}
+.hl i{position:absolute;left:-8px;right:-8px;top:4px;bottom:2px;background:#FCEF00;border-radius:9px;z-index:-1;transform-origin:left center}
+.sub{position:absolute;left:50%;top:272px;background:rgba(17,17,17,.88);border-radius:30px;padding:12px 30px 14px;font-weight:600;font-size:38px;white-space:nowrap;box-shadow:0 12px 34px rgba(0,0,0,.3);opacity:0;z-index:20}
+#cap{position:absolute;left:50%;top:1250px;border-radius:26px;padding:12px 16px;font-weight:800;font-size:66px;letter-spacing:.2px;white-space:nowrap;opacity:0;background:rgba(17,17,17,.88);box-shadow:0 16px 44px rgba(0,0,0,.35);z-index:45}
+#cap span{display:inline-block;padding:6px 14px;margin:0 1px;border-radius:14px}
+#cap span.on{background:var(--on);color:var(--onfg)}
+.stk{position:absolute;font-family:'Noto Color Emoji';font-size:150px;line-height:1;opacity:0;z-index:24;filter:drop-shadow(0 12px 22px rgba(0,0,0,.45))}
+.chip{position:absolute;background:#fff;color:#111;border-radius:42px;padding:14px 38px 16px;font-weight:800;font-size:72px;white-space:nowrap;box-shadow:0 18px 46px rgba(0,0,0,.42);opacity:0;z-index:24}
+.chip em{font-family:'Noto Color Emoji';font-style:normal;font-size:60px;margin-right:16px;vertical-align:-3px}
+/* brand card and end card: the brand's colour, its mark and name, the product screen and the one spoken claim */
+.bc{position:absolute;inset:0;background:var(--brand);overflow:hidden;clip-path:circle(0px at 50% 52%);font-family:P}
+#bc{z-index:40}#ec{z-index:50}
+.star{position:absolute;background:rgba(255,255,255,.36);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.lock{position:absolute;left:50%;top:0;display:flex;align-items:center;gap:36px;white-space:nowrap;transform-origin:50% 50%}
+.lock img{width:190px;height:190px;display:block}
+.lock span{font-weight:700;font-size:150px;letter-spacing:-3px;color:#fff;line-height:190px}
+#bchead{position:absolute;left:0;right:0;top:330px;text-align:center;font-weight:800;font-size:104px;line-height:1.12;letter-spacing:-2px;color:#fff}
+#bchead div{opacity:0}
+#bcph{position:absolute;left:140px;top:800px;width:800px}
+#bcphone{width:800px;display:block;filter:drop-shadow(0 30px 60px rgba(0,20,90,.5))}
+#bcbadge{position:absolute;left:380px;top:102px;width:340px;height:340px;border-radius:50%;background:#fff;color:var(--brand);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 26px 60px rgba(0,20,90,.55)}
+#bcbadge .old{position:relative;font-weight:700;font-size:44px;color:#8b94a8;line-height:1;margin-bottom:6px}
+#bcbadge .old i{position:absolute;left:-8px;right:-8px;top:50%;height:6px;border-radius:3px;background:#FF4D6D;transform-origin:left center;transform:scaleX(0)}
+#bcbadge b{font-weight:800;font-size:150px;line-height:.95;letter-spacing:-4px;opacity:0}
+#bcbadge u{text-decoration:none;font-weight:700;font-size:58px;line-height:.95;opacity:0}
+#bug{position:absolute;left:50%;top:92px;display:flex;align-items:center;gap:16px;background:#fff;border-radius:46px;padding:10px 32px 10px 12px;font-family:P;font-weight:700;font-size:44px;color:#0b1b3f;white-space:nowrap;box-shadow:0 14px 40px rgba(0,0,0,.35);opacity:0;z-index:22}
+#bug img{width:66px;height:66px;display:block}
+#echead{position:absolute;left:0;right:0;top:770px;text-align:center;font-weight:800;font-size:92px;line-height:1.12;letter-spacing:-2px;color:#fff;opacity:0}
+#eccta{position:absolute;left:50%;top:1060px;background:#fff;color:var(--brand);border-radius:70px;padding:30px 64px 32px;font-weight:700;font-size:64px;white-space:nowrap;box-shadow:0 24px 60px rgba(0,20,90,.5);opacity:0}
+#ecfoot{position:absolute;left:0;right:0;top:1370px;text-align:center;color:#fff;opacity:0}
+#ecfoot div:first-child{font-weight:600;font-size:42px;opacity:.82}
+#ecfoot div:last-child{font-weight:700;font-size:50px;margin-top:8px}
+</style></head><body>
+<div id="vid"><img id="im"><div id="vig"></div><div id="topshade"></div></div>
+<div id="pills"></div><div id="stks"></div><div id="chips"></div>
+<div id="bug"><img><span></span></div>
+<div id="cap"></div>
+<div id="bc" class="bc"><div class="stars"></div><div class="lock" id="bclock"><img><span></span></div><div id="bchead"></div><div id="bcph"><img id="bcphone"><div id="bcbadge"><span class="old"></span><b></b><u></u></div></div></div>
+<div id="ec" class="bc"><div class="stars"></div><div class="lock" id="eclock"><img><span></span></div><div id="echead"></div><div id="eccta"></div><div id="ecfoot"><div></div><div></div></div></div>
+<div id="flash"></div>
+<script>
+const FPS=30,W=1080,H=1920;let D;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
+const eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=cl(x);const c1=1.9,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const prog=(t,s,d=0.4)=>eo((t-s)/d);
+const io=(t,s,e,d=0.35)=>Math.min(prog(t,s,d),1-prog(t,e-0.25,0.25));
+const $=id=>document.getElementById(id);
+const pad=(n,k=5)=>String(n).padStart(k,'0');
+const hl=s=>s.replace(/\*\*(.+?)\*\*/g,'<span class="hl"><i></i>$1</span>');
+const rnd=s=>{let x=Math.sin(s*12.9898)*43758.5453;return x-Math.floor(x)};
+async function setImg(el,src){if(el.dataset.s===src)return;el.dataset.s=src;await new Promise(r=>{el.onload=r;el.onerror=()=>{console.log('IMGERR '+src);r()};el.src=src});if(el.decode){try{await el.decode()}catch(e){}}}
+function stars(el,t){[...el.children].forEach((s,i)=>{const k=0.5+0.5*Math.sin(t*2.6+i*1.7);s.style.opacity=(0.35+0.65*k).toFixed(3);s.style.transform=`scale(${(0.75+0.25*k).toFixed(3)}) rotate(${(t*14+i*20).toFixed(1)}deg)`})}
+window.render=async function(f){
+ const t=f/FPS,im=$('im');
+ // ---- shot and framing: zoom from z0 to z1, the point fx,fy of the source sits at sx,sy on screen; steps reframe inside a shot ----
+ let sh=D.shots[0];for(const s of D.shots)if(t>=s.t0-1e-4)sh=s;
+ let fr={t0:sh.t0,z0:sh.z0,z1:sh.z1,fx:sh.fx,fy:sh.fy,sx:sh.sx,sy:sh.sy,pop:sh.pop},t1=sh.t1;
+ for(const s of (sh.steps||[]))if(t>=s.t-1e-4)fr={t0:s.t,z0:s.z0,z1:s.z1,fx:s.fx,fy:s.fy,sx:s.sx,sy:s.sy,pop:s.pop};
+ for(const s of (sh.steps||[]))if(s.t>fr.t0+1e-4){t1=s.t;break}
+ const p=cl((t-fr.t0)/Math.max(.001,t1-fr.t0));let z=fr.z0+(fr.z1-fr.z0)*p;
+ if(fr.pop)z*=1+0.06*(1-eo((t-fr.t0)/0.16));
+ let wb=0;for(const w of D.whips){const d=Math.abs(t-w);if(d<0.12)wb=Math.max(wb,1-d/0.12)}
+ z*=1+0.07*wb;
+ let tx=fr.sx*W-fr.fx*W*z,ty=fr.sy*H-fr.fy*H*z;tx=cl(tx,W-W*z,0);ty=cl(ty,H-H*z,0);
+ im.style.transform=`translate(${tx.toFixed(2)}px,${ty.toFixed(2)}px) scale(${z.toFixed(5)})`;
+ im.style.filter=wb>0.01?`blur(${(wb*9).toFixed(2)}px)`:'none';
+ await setImg(im,'frames/'+pad(Math.min(D.nf,f+1))+'.jpg');
+ let fl=0;for(const x of (D.flashes||[])){const d=t-x;if(d>=0&&d<0.16)fl=Math.max(fl,0.5*(1-d/0.16))}
+ $('flash').style.opacity=fl.toFixed(3);
+ // ---- hook headline ----
+ [...$('pills').children].forEach((el,i)=>{const P=D.pills[i];el.style.opacity=io(t,P.s,P.e);el.style.transform=`translate(-50%,${((1-prog(t,P.s))*(P.sub?18:26)).toFixed(2)}px) scale(${(0.96+0.04*prog(t,P.s,0.3)).toFixed(4)})`;
+  el.querySelectorAll('.hl i').forEach(x=>{x.style.transform=`scaleX(${prog(t,P.wipe===undefined?P.s+0.4:P.wipe,0.4)})`});});
+ // ---- stickers and chips ----
+ [...$('stks').children].forEach((el,i)=>{const s=D.stickers[i];const a=s.s,e=s.s+s.d;if(t<a-0.01||t>e+0.16){el.style.opacity=0;return}
+  const q=back((t-a)/0.24),out=1-eo((t-e)/0.15);const bob=Math.sin((t-a)*5)*4;el.style.opacity=cl((t-a)/0.05)*out;
+  el.style.transform=`translate(-50%,-50%) translateY(${bob.toFixed(1)}px) rotate(${((s.r||0)-16*(1-eo((t-a)/0.3))).toFixed(2)}deg) scale(${(q*out).toFixed(4)})`;});
+ [...$('chips').children].forEach((el,i)=>{const c=D.chips[i];if(t<c.s-0.01||t>=c.e){el.style.opacity=0;return}
+  const q=back((t-c.s)/0.26);el.style.opacity=cl((t-c.s)/0.05);el.style.transform=`translate(-50%,-50%) rotate(${((c.rot||0)-9*(1-eo((t-c.s)/0.3))).toFixed(2)}deg) scale(${Math.max(0.01,q).toFixed(4)})`;});
+ // ---- brand card: circle wipe in, mark pops, name wipes on its word, then the claim, the product screen and the number ----
+ const B=D.brand,bc=$('bc');
+ if(B&&t>=B.s&&t<B.e){bc.style.clipPath=`circle(${(1500*eo((t-B.s)/0.26)).toFixed(1)}px at 50% 52%)`;
+  // the big mark and name hold the centre, then swap to a small lockup at the top as the claim and the product come in
+  const top=t>=B.headAt+0.1,cy=top?190:860,sc=top?0.6:1+0.08*cl((t-B.headAt)/0.1),qn=eo((t-B.nameAt)/0.22);
+  const lk=$('bclock');lk.style.opacity=top?cl((t-B.headAt-0.1)/0.14):1-cl((t-B.headAt)/0.1);lk.style.transform=`translate(calc(-50% + ${((1-qn)*(D._nameW+36)/2*sc).toFixed(1)}px),${(cy-95).toFixed(1)}px) scale(${sc.toFixed(4)})`;
+  const qi=back((t-B.iconAt)/0.3);lk.children[0].style.opacity=cl((t-B.iconAt)/0.05);lk.children[0].style.transform=`scale(${Math.max(0.01,qi).toFixed(4)}) rotate(${(-14*(1-eo((t-B.iconAt)/0.3))).toFixed(2)}deg)`;
+  lk.children[1].style.opacity=cl((t-B.nameAt)/0.04);lk.children[1].style.clipPath=`inset(0 ${(100*(1-qn)).toFixed(2)}% 0 0)`;
+  [...$('bchead').children].forEach((el,i)=>{const q=eo((t-B.headAt-0.14-0.09*i)/0.3);el.style.opacity=q;el.style.transform=`translateY(${((1-q)*44).toFixed(1)}px)`});
+  const qp=eo((t-B.headAt-0.04)/0.45);$('bcph').style.transform=`translateY(${((1-qp)*1250).toFixed(1)}px)`;
+  // the badge rides in with the phone showing the old number, then flips to the new one on its word
+  const bd=$('bcbadge'),fb=eo((t-B.badgeAt)/0.22),pb=t>=B.badgeAt?1+0.14*(1-eo((t-B.badgeAt)/0.3)):1;bd.style.transform=`rotate(-9deg) scale(${pb.toFixed(4)})`;
+  const od=bd.querySelector('.old');od.style.transform=`translateY(${(100*(1-fb)).toFixed(1)}px) scale(${(1.75-0.75*fb).toFixed(4)})`;
+  od.style.color=`rgb(${Math.round(11+128*fb)},${Math.round(27+121*fb)},${Math.round(63+105*fb)})`;od.querySelector('i').style.transform=`scaleX(${eo((t-B.badgeAt-0.04)/0.18).toFixed(4)})`;
+  const bb=bd.querySelector('b'),bu=bd.querySelector('u');bb.style.opacity=cl((t-B.badgeAt)/0.05);bb.style.transform=`scale(${Math.max(0.01,back((t-B.badgeAt)/0.28)).toFixed(4)})`;
+  bu.style.opacity=cl((t-B.badgeAt-0.06)/0.05);bu.style.transform=`scale(${Math.max(0.01,back((t-B.badgeAt-0.06)/0.26)).toFixed(4)})`;
+  stars(bc.querySelector('.stars'),t);}
+ else bc.style.clipPath='circle(0px at 50% 52%)';
+ // ---- brand bug: small mark and name at the top after the reveal ----
+ const U=D.bug,bg=$('bug');if(U){bg.style.opacity=io(t,U.s,U.e,0.3);bg.style.transform=`translate(-50%,${((1-prog(t,U.s,0.3))*-40).toFixed(1)}px)`}
+ // ---- end card ----
+ const E=D.end,ec=$('ec');
+ if(E&&t>=E.s){const u=t-E.s;ec.style.clipPath=`circle(${(1500*eo(u/0.3)).toFixed(1)}px at 50% 50%)`;
+  const lk=$('eclock'),q=back((u-0.08)/0.34);lk.style.opacity=cl((u-0.08)/0.06);lk.style.transform=`translate(-50%,465px) scale(${(0.72*Math.max(0.01,q)).toFixed(4)})`;
+  const h=$('echead'),q2=eo((u-0.24)/0.3);h.style.opacity=q2;h.style.transform=`translateY(${((1-q2)*40).toFixed(1)}px)`;
+  const c=$('eccta'),q3=back((u-0.42)/0.32);c.style.opacity=cl((u-0.42)/0.06);c.style.transform=`translate(-50%,0) scale(${Math.max(0.01,q3).toFixed(4)})`;
+  $('ecfoot').style.opacity=eo((u-0.7)/0.3);stars(ec.querySelector('.stars'),t);}
+ else ec.style.clipPath='circle(0px at 50% 50%)';
+ // ---- captions: one word lit at a time. The lit colour switches to the brand colour once the brand is on screen ----
+ document.body.style.setProperty('--on',B&&t>=D.accentAt?B.color:'#FCEF00');document.body.style.setProperty('--onfg',B&&t>=D.accentAt?'#fff':'#111');
+ const cap=$('cap');let gi=-1;for(let i=0;i<D.caps.length;i++)if(t>=D.caps[i][0][1]-0.05)gi=i;
+ let show=gi>=0;if(show&&D.capEnd[gi]!==null&&t>D.capEnd[gi])show=false;
+ if(show&&D.capEnd[gi]===null&&gi<D.caps.length-1){const nx=D.caps[gi+1][0][1],lw=D.caps[gi][D.caps[gi].length-1][1];if(nx-lw>1.3&&t>lw+0.9)show=false;}
+ if(!show){cap.style.opacity=0;}else{const gg=D.caps[gi];if(cap.dataset.g!=gi){cap.dataset.g=gi;cap.innerHTML=gg.map(w=>`<span>${w[0]}</span>`).join('');cap.style.top=((D.capY&&D.capY[gi])||1250)+'px';cap.dataset.fit=Math.min(1,920/cap.offsetWidth);}
+  let wi=0;gg.forEach((w,i)=>{if(t>=w[1]-0.05)wi=i});[...cap.children].forEach((s,i)=>{s.className=i==wi?'on':'';s.style.transform=i==wi?`scale(${(1+0.1*(1-eo((t-gg[i][1]+0.05)/0.12))).toFixed(4)})`:'none'});
+  const q=prog(t,gg[0][1]-0.05,0.14);cap.style.opacity=q;cap.style.transform=`translate(-50%,${((1-q)*14).toFixed(2)}px) scale(${((0.94+0.06*q)*(+cap.dataset.fit||1)).toFixed(4)})`;}
+};
+window.ready=(async()=>{D=await (await fetch('data.json')).json();const B=D.brand;
+ document.body.style.setProperty('--brand',B.color);
+ $('pills').innerHTML=D.pills.map(p=>{const tp=p.top?` style="top:${p.top}px"`:'';return p.sub?`<div class="sub"${tp}>${p.text}</div>`:`<div class="pill"${tp}>${hl(p.text)}</div>`}).join('');
+ $('stks').innerHTML=D.stickers.map(s=>`<div class="stk" style="left:${s.x}px;top:${s.y}px${s.size?';font-size:'+s.size+'px':''}">${s.e}</div>`).join('');
+ $('chips').innerHTML=(D.chips||[]).map(c=>`<div class="chip" style="left:${c.x}px;top:${c.y}px">${c.emoji?'<em>'+c.emoji+'</em>':''}${c.text}</div>`).join('');
+ for(const id of['bclock','eclock']){$(id).children[0].src=B.mark;$(id).children[1].textContent=B.name}
+ $('bchead').innerHTML=B.head.map(x=>`<div>${x}</div>`).join('');$('bcphone').src=B.phone;
+ const bd=$('bcbadge');bd.querySelector('.old').innerHTML=B.old+'<i></i>';bd.querySelector('b').textContent=B.big;bd.querySelector('u').textContent=B.unit;
+ $('bug').children[0].src=B.icon;$('bug').children[1].textContent=B.name;
+ if(D.end){$('echead').innerHTML=D.end.head;$('eccta').textContent=D.end.cta;$('ecfoot').children[0].textContent=D.end.foot1;$('ecfoot').children[1].textContent=D.end.foot2}
+ document.querySelectorAll('.stars').forEach((el,j)=>{el.innerHTML=[...Array(16).keys()].map(i=>{const s=22+rnd(i*3.1+j)*46,x=30+rnd(i*7.7+j+1)*1000,y=70+rnd(i*5.3+j+2)*1760;return `<div class="star" style="left:${x.toFixed(0)}px;top:${y.toFixed(0)}px;width:${s.toFixed(0)}px;height:${s.toFixed(0)}px"></div>`}).join('')});
+ await Promise.all([...document.images].filter(i=>i.id!=='im'&&i.getAttribute('src')).map(i=>i.decode?i.decode().catch(()=>{}):null));
+ for(const f of['800 60px M','700 60px M','600 60px M','800 60px P','700 60px P','600 60px P','150px "Noto Color Emoji"'])await document.fonts.load(f,'\u{1F6F4}A');await document.fonts.ready;
+ D._nameW=$('bclock').children[1].offsetWidth;})();
+</script></body></html>

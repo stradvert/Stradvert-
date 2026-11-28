@@ -28,6 +28,7 @@ Templates, each with a README:
 - `video/counter_reel/` : counter edit (a run of no's with X tiles, then the yes), halfway between minimal and trailer.
 - `video/brand_trip_reel/` : a client's street ad remade in the client's own colours and type, product highlight, honey drip "minutes later" and a trippy WebGL payoff (4:5).
 - `video/square_interview_reel/` : interview answer as a square inside a portrait canvas, one body with three hooks, graphics in the left column (halfway style).
+- `video/street_ad_reel/` : street interview ad for a brand (client or spec): organic first half, a short full-frame brand card late, brand bug, end card, plus face blur and sign clean-up tools.
 
 ## Video rules (every edit)
 
@@ -53,6 +54,7 @@ brief and what he says on camera disagree, the edit says what the footage shows,
 Coached answers: raw footage can contain answers given after someone was asked to pretend or make something up.
 Those are never used as genuine, and any line on camera about faking stays out, because it undercuts the pitch that
 street ads are real. The honest answer a person gave first can still be used. Point these out to Ryan in the reply.
+Whether a directed take goes in at all is his call for each job: ask, and keep it short if he says yes (28 Nov 2026).
 
 Counter edits (Ryan's idea, 27 Nov 2026: "a bunch of no's and a counter til we get someone who does"): count only
 asks with an answer on camera, keep them in the real order, and the number on screen matches the asks shown. Template
@@ -112,6 +114,17 @@ Claude's additions: every hook option has to exist in the footage, word for word
 listing before a line about the product goes in, and tell him which spoken lines do not match it (a wrong number, a
 bigger claim than the listing makes). Use the take where it is said right.
 
+First build (28 Nov 2026, a spec ad for an app, template `video/street_ad_reel/`). His notes on the plan: "keep the reveal
+super short really brand facing"; for the product shot "go and find a screenshot or recording yourself" or "animations
+can symbolise it"; "maybe blur the nos"; "its a spec piece". What that meant in the edit: the brand card ran under three
+seconds; the icon and one screenshot came from the brand's public App Store listing (a third exception to rule 4, at his
+request, and only the advertised brand's own art inside its own ad); the person who only said no had his face blurred;
+the end card reads "Spec ad by Stradvert" with stradvert.org.
+
+Claude's calls on that build, to repeat unless he says otherwise: another brand's shop sign behind an interview is
+painted out, a shop that is part of the joke stays, and numbers on the product screen that nobody says are hidden. If
+two transcription passes disagree on a word, test it several ways, caption the majority and tell him.
+
 ## Delivery
 
 - Rendered MP4 into `video_out/` (git-ignored), named `<topic>_<style>_v<N>.mp4`, sent with the file tool.
@@ -131,6 +144,9 @@ bigger claim than the listing makes). Use the take where it is said right.
 - Copy a template into the session scratch folder and work there. Do not render inside the repo.
 - Look at stills of every scene before a full render. Check the finished file, not the working files.
 - Commit code only, to the session branch. No pull request unless asked.
+- Keep the task list current. The app shows the in-progress task's label while Claude works, so a stale label reads as
+  working on the wrong job. Claude's reading of 28 Nov 2026: he sent a bare "no" while the label named a clip he had not
+  asked for, then "sorry yes". A side job he did not ask for is offered in one line, not started.
 
 ## Environment notes (cloud sessions)
 
@@ -139,7 +155,10 @@ bigger claim than the listing makes). Use the take where it is said right.
   downloads work without changes.
 - Also allowed in the Stradvert environment since 28 Nov 2026: `stradvert.org` (his site's ad videos, proof images and
   logo are usable assets). YouTube and some brand sites answer servers with a bot check: do not try to get round it,
-  ask him for the file or a screen recording.
+  ask him for the file or a screen recording. Instagram is not reachable from the server either: ask for the file.
+- Also allowed since 28 Nov 2026: `itunes.apple.com` and `is1-ssl.mzstatic.com`, for a brand's public App Store listing.
+  `https://itunes.apple.com/lookup?id=<app id>&country=gb` lists the icon and screenshot URLs, and every image path
+  also works on the `is1-ssl` host.
 - Drive download: `curl -L "https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t" -o raw.mp4`.
   The file must be shared by link. If the result is an HTML page, it is not.
 - Python: `numpy scipy opencv-python-headless pillow onnxruntime faster-whisper` (plus `transformers` for the
