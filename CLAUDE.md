@@ -29,6 +29,7 @@ Templates, each with a README:
 - `video/brand_trip_reel/` : a client's street ad remade in the client's own colours and type, product highlight, honey drip "minutes later" and a trippy WebGL payoff (4:5).
 - `video/square_interview_reel/` : interview answer as a square inside a portrait canvas, one body with three hooks, graphics in the left column (halfway style).
 - `video/street_ad_reel/` : street interview ad for a brand (client or spec): organic first half, a short full-frame brand card late, brand bug, end card, plus face blur and sign clean-up tools.
+- `video/long_form_assembly/` : rough cut of a long form vlog from one long raw: the script order, sound pieces cut on word edges, voiceover placeholders as guide text, plus tools to compare two exports and settle lip sync (16:9, vertical footage in a 4:5 panel).
 
 ## Video rules (every edit)
 
@@ -126,9 +127,34 @@ Claude's calls on that build, to repeat unless he says otherwise: another brand'
 painted out, a shop that is part of the joke stays, and numbers on the product screen that nobody says are hidden. If
 two transcription passes disagree on a word, test it several ways, caption the majority and tell him.
 
+## Long form (a vlog from a trip raw)
+
+His brief for the first one (28 Nov 2026, a two hour raw of a filming trip): "Don't go straight into anything", "think
+of the idea", "how to title it, with hooks, the structure", "ask questions and the rest". So the order is a plan in
+text, then a script, with questions each round, and no build until he says so. His answers on that job: the audience is
+"brand", "maybe top of funnel"; "ill do voiceover"; "11 to 12" minutes "is good"; and for a brand he no longer wants to
+be linked with, "footage can be there just not the name" (never heard, shown or written, its lines run silent).
+
+On totals he said "im not 100% sure on most numbers" and "surely you can count". So every number in a script is
+counted from the footage with its timecodes listed, and a number the footage cannot show (videos delivered) is not said.
+A result that belongs to an earlier shoot is told as the reason for the trip, never as what the trip produced.
+
+When the new export was on its way he said to check Drive, "make it available for yourself if you can" and "start from
+there". Claude's reading: share that one file by link, download it, and build a first assembly with no effects
+(template `video/long_form_assembly/`): the script order, sound from the footage cut clean, and each voiceover line as
+guide text over its picture so he can record to it. The reply says the file is now shared by link.
+
+What that job taught, to repeat: check which stretches were shot wide before asking for a widescreen export (vertical
+footage comes back with black bars); compare two exports of one timeline before trusting either, and settle sync on
+the lips; a time said on camera can be body clock time; anything not in the proof file goes in only with the post
+itself on screen; transcribe the finished file and search it for what must not be heard, including under the
+voiceover placeholders.
+
 ## Delivery
 
 - Rendered MP4 into `video_out/` (git-ignored), named `<topic>_<style>_v<N>.mp4`, sent with the file tool.
+- A rough cut of a long edit goes in chat as a 720p review copy (a 121 MB file went through on 28 Nov 2026), with the
+  1080p file kept in `video_out/` and the script and cut list sent as files.
 - Portrait 1080x1920 for reels. For LinkedIn and X he wants a square edit placed inside a 1080x1920 canvas
   (27 Nov 2026): headline above, link below, everything that matters inside the centre 4:5 so feed crops keep it.
 - If the location is the point of the video, show it off: sharp, bright, as little text over it as possible.
@@ -166,7 +192,10 @@ two transcription passes disagree on a word, test it several ways, caption the m
   `https://itunes.apple.com/lookup?id=<app id>&country=gb` lists the icon and screenshot URLs, and every image path
   also works on the `is1-ssl` host.
 - Drive download: `curl -L "https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t" -o raw.mp4`.
-  The file must be shared by link. If the result is an HTML page, it is not.
+  The file must be shared by link. If the result is an HTML page, it is not. When he asks for a file to be made
+  available, the Drive connector's share call (anyone with the link, reader) does it: find the file in the recent
+  list, share that one file, and tell him it is shared.
+- Speech models: pass the audio as an array read with `soundfile`. Giving faster-whisper a file path fails here.
 - Python: `numpy scipy opencv-python-headless pillow onnxruntime faster-whisper` (plus `transformers` for the
   image generator's tokenizer). Node with Playwright is preinstalled.
 - Memory is about 16 GB shared by everything in the session. Do not run matting, image generation and a
