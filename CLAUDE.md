@@ -135,10 +135,11 @@ two transcription passes disagree on a word, test it several ways, caption the m
 - Every finished video stays in `video_out/` (he asked on 28 Nov 2026 that all of them are saved to the folder). Cloud
   sessions are temporary and `video_out/` is not in git, so the masters that last are the files sent in chat.
 - Drive: he named the folder "Stradvert finished videos Nov 2026" and said "add here all the videos as we go along
-  always" (28 Nov 2026). Find it by name with the Drive connector and add every final as it is delivered. The connector
-  refuses uploads over 10 MB, so what goes up is a compact copy made with `video/drive_copy.sh` (HEVC, sized under the
-  cap), named `<file>_compact.mp4`, checked against the master first. Say in the reply that the Drive file is the
-  compact copy and the master is the chat file. A new month may mean a new folder: ask.
+  always" (28 Nov 2026). The folder exists (find it by name with the Drive connector), but the connector cannot carry
+  a video from a cloud session: one call is capped at about 4 MB, about 3 MB of file. The first refusal mentions 10 MB,
+  which is not the real limit. Nothing was uploaded that day. Do not shrink videos to get under the cap. Until he picks
+  a route (dropping the chat files in himself, or a session that can reach the folder on his computer), say in every
+  delivery that the Drive copy was not made. A new month may mean a new folder: ask.
 - Reply short. Say which Drive file each b-roll shot came from and what could not be verified.
 - Always true and worth saying: audio is checked by measurement and transcription, not by ear, so he should
   listen once before posting. Any music is synthesised in code. The logo in the templates is an SVG redraw of
