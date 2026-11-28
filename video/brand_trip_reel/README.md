@@ -24,7 +24,8 @@ No footage, frames, transcripts, edit lists or `data.json` live in this repo.
 
 ## Files
 
-- `cut.py`: many raw files, 60 fps portrait, to 30 fps frames and a voice stem. Edit list in source seconds,
+- `cut.py`: many raw files, 60 fps portrait, to 30 fps frames and a voice stem. A piece with `speed` is a fast-forward
+  (frames blended for motion blur, no voice: lay a voiceover into `voice_raw.wav` afterwards). Edit list in source seconds,
   `ain`/`aout`/`aend` for tight joins (`aend` lets the picture run on under the end card with the audio stopped).
   Needs `<src>.48.wav` and `<src>.dn48.wav` (arnndn) per raw in the audio folder.
 - `comp.html`: the composition. Brand colours are the `:root` variables, titles use Anton (in `fonts/`), captions use
@@ -43,7 +44,16 @@ No footage, frames, transcripts, edit lists or `data.json` live in this repo.
 | `trip`, `pulse`, `kal` | trip envelope `{s, e, amt, in, out}`, short pulses `{t, d, amt}`, mirror flash windows `[t0, t1]` |
 | `title`, `stamps`, `stickers` | hook title lines, stamps `{text, s, e, x, y, rot, cls}`, emoji stickers |
 | `timer`, `honey`, `later` | the countdown dial (`label`), the drip `{s, full, out, e}`, the "minutes later" card (`n`, `w`) |
+| `ff` | fast-forward windows `[{s, e}]`: speed lines and a blinking chevron pair (no speed number on screen), ticking search bed in the score |
 | `bees`, `url`, `end`, `whips` | flying emoji, the URL bar, the end card (`url`, `jar` image, `tag`, `pill`), zoom-blur cuts |
+
+## The search beat (third cut, 28 Nov 2026)
+
+Ryan: "it just says 30 mins later but needs to show me getting number and looking for him, the approach". What went in
+between "30 minutes to kick in" and the reaction: the line where he asks for the number, the drip card, a fast-forward
+of the point-of-view search with his own line about the phone laid over it at normal speed, "found him", a short
+fast-forward walk-up, then the question. The edit grew from 31 s to 38 s. A time jump lands better when the viewer sees
+how the two moments connect.
 
 ## Checks that mattered
 

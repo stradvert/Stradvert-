@@ -14,6 +14,17 @@ def aud(src):
     return cache[src]
 fi=1;voice=[];segs=[];t0=0.0
 for e in E:
+    if 'speed' in e:                                   # fast-forward: picture sped up with frame blending, no voice (lay a voiceover on afterwards)
+        a,b=e['a'],e['b'];nf=int(round((b-a)/e['speed']*FPS))
+        if not AO:
+            tmp=f"tmp_{e['k']}";shutil.rmtree(tmp,ignore_errors=True);os.makedirs(tmp)
+            subprocess.run(['ffmpeg','-v','error','-y','-ss',f"{a:.4f}",'-t',f"{b-a+0.3:.4f}",'-i',f"{RAW}/{e['src']}.MOV",'-vf',f"tmix=frames=6:weights='1 1 1 1 1 1',setpts=PTS/{e['speed']},fps=30,unsharp=5:5:0.3,format=yuvj420p",'-frames:v',str(nf),'-q:v','2',f'{tmp}/%05d.jpg'],check=True)
+            got=sorted(os.listdir(tmp));assert len(got)>=nf-2,(e['k'],len(got),nf)
+            while len(got)<nf:shutil.copy(f'{tmp}/{got[-1]}',f'{tmp}/zz{len(got):04d}.jpg');got=sorted(os.listdir(tmp))
+            for g in got[:nf]:os.replace(f'{tmp}/{g}',f'frames/{fi:05d}.jpg');fi+=1
+            shutil.rmtree(tmp)
+        else:fi+=nf
+        voice.append(np.zeros(int(round(nf/FPS*SR))));segs.append({**e,'t0':t0,'t1':t0+nf/FPS,'f0':fi-nf});t0+=nf/FPS;continue
     a,b=e['a'],e['b'];nf=int(round((b-a)*FPS));assert abs((b-a)*FPS-nf)<0.02,(e['k'],'not whole frames',(b-a)*FPS)
     if not AO:
         tmp=f"tmp_{e['k']}";shutil.rmtree(tmp,ignore_errors=True);os.makedirs(tmp)

@@ -1,4 +1,4 @@
-# Score and sound design for a brand trip reel: lo-fi groove, tape stop into the drip, a half-time phased trip, the groove back for the call to action. Everything synthesised (no samples). Writes music.wav and sfx.wav (float, stereo).
+# Score and sound design for a brand trip reel: lo-fi groove, tape stop into the drip, a ticking search bed under a fast-forward, a half-time phased trip, the groove back for the call to action. Everything synthesised (no samples). Writes music.wav and sfx.wav (float, stereo).
 import json,sys,numpy as np,soundfile as sf
 sys.path.insert(0,'/home/user/Stradvert-/video/counter_reel')
 from synth import *
@@ -47,7 +47,7 @@ def tapestop(buf,t0,t1):
     pos=np.clip(pos,0,n-1);out=np.stack([np.interp(pos,np.arange(n),seg[:,c]) for c in(0,1)],1)*np.linspace(1,0,n)[:,None]**0.6
     buf[i0:i1]=out;buf[i1:]*=0
 # ---- music ----
-tA0=0.0;tA1=D['honey']['s'];tR=D['honey']['out'];tB1=T['bees'][1];tC0=T['jars'][0];END=D['end']['s']
+tA0=0.0;tA1=D['honey']['s'];tS=D['honey']['out'];FFS=D.get('ff');tR=(D['trip'][0]['s']-0.12) if FFS else D['honey']['out'];tB1=T['rhodo'][1] if 'rhodo' in T else T['bees'][1];tC0=T['jars'][0];END=D['end']['s']
 groove(tA0,tA1+0.6,1.0)
 add(music,crackle(TOT),0,0.8)
 m1=music.copy();music[:]=0
@@ -56,7 +56,16 @@ i_open=int(T['strong'][0]*sr);fcs=np.concatenate([np.full(i_open,650),np.linspac
 m1[:int(tA1*sr)+int(0.6*sr)]=tvlp2(m1[:int(tA1*sr)+int(0.6*sr)],fcs[:int(tA1*sr)+int(0.6*sr)],2)
 tapestop(m1,tA1,tA1+0.5);music+=m1
 # trip: sub swell, phaser pad, half-time drums, wobbly arpeggio
-add(music,sub(45,tR-tA1+0.5,0.8),tA1+0.1,0.9)
+add(music,sub(45,min(1.3,tR-tA1+0.5),0.8),tA1+0.1,0.9)
+if FFS:                                    # the search: quick ticking hats and a pulsing bass, a riser up to "found him", then a lighter bed into the trip
+    tF=T['found'][0];q=0;tb=tS
+    while tb<tR-0.05:
+        g=1.0 if tb<tF else 0.6
+        add(music,st(hat(0.8 if q%4==0 else 0.45,0.02),0.5*(-1)**q),tb,0.5*g)
+        if q%4==0:add(music,st(bass(45 if (q//8)%2==0 else 48,0.16,0.7)),tb,0.45*g)
+        if q%8==6:add(music,st(block(1700,0.5),0.3),tb,0.22*g)
+        tb+=0.105;q+=1
+    add(music,st(riser(max(0.4,tF-tS),1.0)),tS,0.55)
 add(music,pad([57,64,67,72],tB1-tR+0.6,1.4,0.55),tR-0.15,1.0)
 add(music,sub(45,tB1-tR,0.9),tR,0.8)
 for q in range(int((tB1-tR)/(B/2))+1):
@@ -109,6 +118,11 @@ h=D['honey'];add(sfx,goo(h['full']-h['s']+0.35),h['s'],1.0);add(sfx,st(kick(1.0)
 add(sfx,riser(0.45,1.2),h['out']-0.2,0.8);add(sfx,whoosh(0.4,1.0),h['out'],0.9)
 u=D['url'];L=len(u['text'])
 for i in range(L):add(sfx,st(block(2400+200*(i%3),0.35),0.2),u['s']+0.08+0.45*i/L,0.55)
+def ffwd(dur):
+    n=int(dur*sr);t=np.arange(n)/sr;y=R.standard_normal(n);fc=900+2600*(t/dur);y=tvlp(y,fc+900,2)-tvlp(y,fc*0.5,2);chop=0.55+0.45*np.sign(np.sin(2*np.pi*22*t))
+    return st(y*chop*np.clip(t/0.05,0,1)*np.clip((dur-t)/0.06,0,1)*0.10,0.2)
+for x in (FFS or []):add(sfx,ffwd(x['e']-x['s']),x['s'],0.8)
+if FFS:add(sfx,bell((91,98),0.9),T['found'][0]+0.05,0.7);add(sfx,whoosh(0.3,0.9),T['feel'][0]-0.28,0.8)
 add(sfx,whoosh(0.35,0.8),END-0.3,0.8);add(sfx,bell((88,95),1.0),END+0.05,0.8)
 sf.write('music.wav',(music[:int(TOT*sr)]*0.7).astype(np.float32),sr,subtype='FLOAT');sf.write('sfx.wav',(sfx[:int(TOT*sr)]*0.6).astype(np.float32),sr,subtype='FLOAT')
 print('music peak',round(float(np.abs(music).max()),3),'sfx peak',round(float(np.abs(sfx).max()),3))
