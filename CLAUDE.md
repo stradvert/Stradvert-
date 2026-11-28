@@ -133,8 +133,12 @@ two transcription passes disagree on a word, test it several ways, caption the m
   (27 Nov 2026): headline above, link below, everything that matters inside the centre 4:5 so feed crops keep it.
 - If the location is the point of the video, show it off: sharp, bright, as little text over it as possible.
 - Every finished video stays in `video_out/` (he asked on 28 Nov 2026 that all of them are saved to the folder). Cloud
-  sessions are temporary and `video_out/` is not in git, so the copies that last are the files sent in chat. The Drive
-  connector can upload a local file by reference: offer a Drive copy and ask which folder.
+  sessions are temporary and `video_out/` is not in git, so the masters that last are the files sent in chat.
+- Drive: he named the folder "Stradvert finished videos Nov 2026" and said "add here all the videos as we go along
+  always" (28 Nov 2026). Find it by name with the Drive connector and add every final as it is delivered. The connector
+  refuses uploads over 10 MB, so what goes up is a compact copy made with `video/drive_copy.sh` (HEVC, sized under the
+  cap), named `<file>_compact.mp4`, checked against the master first. Say in the reply that the Drive file is the
+  compact copy and the master is the chat file. A new month may mean a new folder: ask.
 - Reply short. Say which Drive file each b-roll shot came from and what could not be verified.
 - Always true and worth saying: audio is checked by measurement and transcription, not by ear, so he should
   listen once before posting. Any music is synthesised in code. The logo in the templates is an SVG redraw of
