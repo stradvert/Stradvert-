@@ -257,6 +257,13 @@ Claude's readings, to repeat:
   new screenshot from his Drive root, wrongly taking it for part of this job, and told him; the tool refused a second file. New
   files in his Drive are not automatically for the job in hand.
 - A finished client video shown as b-roll is muted and makes no claim: nothing on screen says how it performed.
+- After the final went out he came back to the music (29 Nov 2026): "we need curious and dramatic royalty free music", "so far its
+  been bad", "give me a buch of recommendations and ill download and upload in here for you to finish once decided". Claude asked to
+  add a music library's host to the environment so it could fetch tracks and cut audition clips. He declined. So: name tracks by
+  slot (hook, the curious stretches, the reveal), say which ones were checked to exist and which are from memory, tell him to judge
+  by ear because Claude cannot hear them, and wait for his files. Do not ask for a music host again unless he raises it. When the
+  files arrive, send short audition clips of the hook with each option before a full export. The picture does not change, so a
+  new score is a new mix and a remux, not a render.
 
 When he approved draft 5 ("Video is great", 29 Nov 2026) he asked for a "caption and prompt for ChatGPT thumbnail and any photos to use
 in there", whether a compilation of the funniest answers would make a better hook, and "email me the caption and I'll get it
