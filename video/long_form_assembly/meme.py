@@ -855,6 +855,8 @@ def picture(p, k, raw, TR, TL):
 
 def render_piece(i):
     p = TL.P[i]
+    for k_ in [k_ for k_ in fx._cache if k_[0] in ('cap', 'phrase', 'lw', 'toast', 'counter')]:      # per piece: these grow to gigabytes over a long cut
+        del fx._cache[k_]
     out = f'{B}/seg/{i:04d}.mp4'
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', '30', '-i', '-',
                             '-vf', 'scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p', '-c:v', 'libx264', '-preset', 'veryfast',
