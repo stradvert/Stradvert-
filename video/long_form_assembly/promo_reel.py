@@ -39,6 +39,7 @@ TITLE_LINES = ('THE TITLE', 'OF THE VIDEO')
 BRAND_WORD = 'BRAND'
 CTA = 'FULL VIDEO ON YOUTUBE'               # words only, never a platform's logo
 SITE = 'stradvert.org'
+CHANNEL = None                              # dict(name, handle, avatar, thumb, title=(line, line)): the end card shows his channel
 
 # ------------------------------------------------------------------------------------------------ the cut
 P, VO, CAPS = [], [], []
@@ -138,6 +139,8 @@ def hold_card():
 
 
 def end_card():
+    if CHANNEL:
+        return channel_card()
     """the last card: what the video is and where it is. No platform logo, the only link is the site"""
     bg = Image.new('RGB', (W, H), (8, 14, 9))
     glow = Image.new('RGB', (W, H), (0, 0, 0))
@@ -147,21 +150,21 @@ def end_card():
     parts = []
     icon = Image.new('RGBA', (300, 300), (0, 0, 0, 0))
     icon.alpha_composite(fx.brand_icon(240), (30, 30))
-    parts.append((fx.to_np(fx.shadowed(icon, 18, 0.5, 8)), 540, 470, 0.10))
+    parts.append((fx.to_np(fx.shadowed(icon, 18, 0.5, 8)), 540, 470, 0.10, True))
     f = fx.F('m8', 80)
     y = 690
     for k, text in enumerate(TITLE_LINES):
         lay = Image.new('RGBA', (1060, 130), (0, 0, 0, 0))
         d = ImageDraw.Draw(lay)
         d.text((530 - d.textlength(text, font=f) / 2, 14), text, font=f, fill=(255, 255, 255, 255))
-        parts.append((fx.to_np(fx.shadowed(lay, 10, 0.5, 5)), 540, y, 0.32 + 0.12 * k))
+        parts.append((fx.to_np(fx.shadowed(lay, 10, 0.5, 5)), 540, y, 0.32 + 0.12 * k, False))
         y += 104
     lay = Image.new('RGBA', (700, 160), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
     tw = d.textlength(BRAND_WORD, font=f)
     d.rounded_rectangle([350 - tw / 2 - 26, 16, 350 + tw / 2 + 26, 136], 18, fill=fx.LIME + (255,))
     d.text((350 - tw / 2, 28), BRAND_WORD, font=f, fill=fx.INK + (255,))
-    parts.append((fx.to_np(fx.shadowed(lay, 12, 0.5, 6)), 540, y + 12, 0.70))
+    parts.append((fx.to_np(fx.shadowed(lay, 12, 0.5, 6)), 540, y + 12, 0.70, False))
     f3 = fx.F('m8', 52)
     lay = Image.new('RGBA', (980, 190), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
@@ -171,12 +174,65 @@ def end_card():
     d.rounded_rectangle([x0 - 40, 30, x0 + tw + 74 + 40, 150], 60, fill=(255, 255, 255, 255))
     d.polygon([(x0, 62), (x0, 118), (x0 + 46, 90)], fill=fx.INK + (255,))
     d.text((x0 + 74, 58), text, font=f3, fill=fx.INK + (255,))
-    parts.append((fx.to_np(fx.shadowed(lay, 16, 0.55, 8)), 540, 1270, 1.05))
+    parts.append((fx.to_np(fx.shadowed(lay, 16, 0.55, 8)), 540, 1270, 1.05, True))
     f4 = fx.F('m6', 42)
     lay = Image.new('RGBA', (700, 90), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
     d.text((350 - d.textlength(SITE, font=f4) / 2, 18), SITE, font=f4, fill=(255, 255, 255, 215))
-    parts.append((fx.to_np(lay), 540, 1420, 1.45))
+    parts.append((fx.to_np(lay), 540, 1420, 1.45, False))
+    return base, parts
+
+
+def channel_card():
+    """the last card as his channel and the video itself, built from his own screenshot of the channel page: the avatar and the
+    thumbnail are cut from it, the words are set fresh. No platform logo, no view or subscriber counts, no other videos,
+    no owner buttons, no phone status bar. He asked for "that screen at end" once the video was up"""
+    bg = Image.new('RGB', (W, H), (15, 15, 15))
+    glow = Image.new('RGB', (W, H), (0, 0, 0))
+    ImageDraw.Draw(glow).ellipse([190, 40, 890, 640], fill=(44, 84, 14))
+    bg = Image.blend(bg, glow.filter(ImageFilter.GaussianBlur(200)), 0.55)
+    base = cv2.cvtColor(np.asarray(bg), cv2.COLOR_RGB2BGR)
+    parts = []
+    f3 = fx.F('m8', 52)
+    lay = Image.new('RGBA', (980, 190), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    tw = d.textlength(CTA, font=f3)
+    x0 = 490 - (tw + 74) / 2
+    d.rounded_rectangle([x0 - 40, 30, x0 + tw + 74 + 40, 150], 60, fill=(255, 255, 255, 255))
+    d.polygon([(x0, 62), (x0, 118), (x0 + 46, 90)], fill=fx.INK + (255,))
+    d.text((x0 + 74, 58), CTA, font=f3, fill=fx.INK + (255,))
+    parts.append((fx.to_np(fx.shadowed(lay, 16, 0.55, 8)), 540, 350, 0.10, True))
+    th = Image.open(B + '/' + CHANNEL['thumb']).convert('RGB')
+    tw_, th_ = 900, round(900 * th.height / th.width)
+    th = th.resize((tw_, th_), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=2, percent=70, threshold=2))
+    mask = Image.new('L', (tw_, th_), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, tw_ - 1, th_ - 1], 34, fill=255)
+    lay = Image.new('RGBA', (tw_ + 80, th_ + 80), (0, 0, 0, 0))
+    lay.paste(th, (40, 40), mask)
+    parts.append((fx.to_np(fx.shadowed(lay, 24, 0.6, 12)), 540, 730, 0.32, False))
+    f = fx.F('m7', 42)
+    y = 1040
+    for k, text in enumerate(CHANNEL['title']):
+        lay = Image.new('RGBA', (1060, 90), (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        d.text((530 - d.textlength(text, font=f) / 2, 14), text, font=f, fill=(255, 255, 255, 255))
+        parts.append((fx.to_np(lay), 540, y, 0.62 + 0.08 * k, False))
+        y += 62
+    lay = Image.new('RGBA', (980, 260), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    d.rounded_rectangle([10, 20, 970, 236], 54, fill=(36, 36, 36, 255))
+    av = Image.open(B + '/' + CHANNEL['avatar']).convert('RGB').resize((176, 176), Image.LANCZOS)
+    m = Image.new('L', (176, 176), 0)
+    ImageDraw.Draw(m).ellipse([5, 5, 170, 170], fill=255)
+    lay.paste(av, (40, 40), m)
+    d.text((250, 62), CHANNEL['name'], font=fx.F('m8', 68), fill=(255, 255, 255, 255))
+    d.text((252, 150), CHANNEL['handle'], font=fx.F('m6', 40), fill=(175, 175, 175, 255))
+    parts.append((fx.to_np(fx.shadowed(lay, 16, 0.5, 8)), 540, 1290, 0.95, True))
+    f4 = fx.F('m6', 40)
+    lay = Image.new('RGBA', (700, 90), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    d.text((350 - d.textlength(SITE, font=f4) / 2, 18), SITE, font=f4, fill=(255, 255, 255, 205))
+    parts.append((fx.to_np(lay), 540, 1462, 1.40, False))
     return base, parts
 
 
@@ -210,10 +266,10 @@ def frame(p, k, raw):
             _cards['end'] = end_card()
         base, parts = _cards['end']
         fr = base.copy()
-        for ov, cx, cy, at in parts:
+        for ov, cx, cy, at, pop in parts:
             a = (u - at) / 0.22
             if a > 0:
-                fx.blend_scaled(fr, ov, cx, cy + (1 - fx.ease(a)) * 26, max(0.3, fx.back(a)) if at in (0.10, 1.05) else 1.0, min(1.0, a * 1.4))
+                fx.blend_scaled(fr, ov, cx, cy + (1 - fx.ease(a)) * 26, max(0.3, fx.back(a)) if pop else 1.0, min(1.0, a * 1.4))
         return fr
     fr = push(raw.copy(), 1.0 + 0.05 * (k / max(1, p['n'] - 1)) if p['kind'] == 'shot' else 1.06 + 0.05 * fx.ease(u / 2.4))
     if p.get('mosaic'):

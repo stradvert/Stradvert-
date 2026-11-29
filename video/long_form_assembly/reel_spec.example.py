@@ -23,4 +23,8 @@ sync(402.00, 405.00, [('So', 402.10, 402.20), ('what', 402.30, 402.50), ('was', 
 HOLD = add(kind='freeze', mode='freeze', src='V', t0=404.97, n=72)        # the last frame before he answers
 vo_shots('VO-24', [('V', 500.0, {'dark': 0.5, 'counter': True})], cy=1330)
 vo_shots('VO-H4', [('B', 6.0, {'mosaic': True})], cy=1000, tail=0.25)
-CARD = add(kind='card', mode='card', src=None, t0=0, n=114)
+CARD = add(kind='card', mode='card', src=None, t0=0, n=135)                 # long enough to read the channel name
+# Once the video is up he sends a screenshot of his channel page. Cut the avatar and the video's thumbnail out of it and the
+# card shows where to go. Leave out counts, other videos, owner buttons and the phone's status bar.
+# CHANNEL = dict(name='His Name', handle='@handle', avatar='reel/yt/avatar_crop.png', thumb='reel/yt/thumb_crop.png',
+#                title=('First line of the title', 'Second line'))

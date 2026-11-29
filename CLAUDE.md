@@ -307,6 +307,12 @@ the long form was already approved):
   and on the right. The first frame is the cover, so it is a face, not a back.
 - It reuses the tracks he picked for the long form. Their credit line goes in the reel's caption.
 - Loudness about -14 LUFS, voice at the same level against the music as in the long form's mix (measure both, do not assume).
+- Once the video was up he sent a screenshot of his channel page, said the channel is under his own name and asked to "give
+  that screen at end". The end card became his channel: his avatar and the video's thumbnail cut from the screenshot, with his
+  name, handle and the title set fresh, under "Full video on YouTube". Privacy pass on that screenshot: view and subscriber
+  counts, his other videos (one showed a blocked status), the owner's buttons, a picture-in-picture clip and the phone's status
+  bar all stay off. Claude's reading: "that screen" means people must be able to find the channel and recognise the video, so
+  show those two things large and nothing else from the page.
 
 ## Delivery
 
