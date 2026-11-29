@@ -392,7 +392,9 @@ def when(P, EV, spec_):
 
 
 def main():
-    import music_plan
+    import importlib
+    music_plan = importlib.import_module(os.environ.get('MUSIC_PLAN', 'music_plan'))      # MUSIC_PLAN=music_plan_A: audition another plan
+    TAG = os.environ.get('MIX_TAG', '')                                                    # MIX_TAG=A: write mix_A.wav, leave mix.wav alone
     P = json.load(open(B + '/edl.json'))
     EV = json.load(open(B + '/events.json'))
     w = wave.open(B + '/speech.wav')
@@ -414,7 +416,9 @@ def main():
     k = int(0.25 * sr)
     c = np.cumsum(np.pad(level, (k // 2 + 1, k // 2), mode='edge'))          # moving average by running sum (a plain convolve takes hours here)
     level = ((c[k:] - c[:-k]) / k)[:n]
-    for cue, a_, b_, end in music_plan.REGIONS:
+    for reg in music_plan.REGIONS:
+        cue, a_, b_, end = reg[:4]
+        own_gain = reg[4] if len(reg) > 4 else None                                        # a region can carry its own level
         try:
             t0, t1 = when(P, EV, a_), when(P, EV, b_)
         except (KeyError, IndexError) as ex:
@@ -427,10 +431,14 @@ def main():
             r = subprocess.run(['ffmpeg', '-v', 'error', '-ss', off or '0', '-t', f'{t1 - t0 + 0.1:.3f}', '-i', f'{B}/music/{name}', '-ac', '2', '-ar', str(sr),
                                 '-f', 'f32le', '-'], capture_output=True)
             x = np.frombuffer(r.stdout, dtype=np.float32).astype(np.float64).reshape(-1, 2)
-            x = sy.bq(sy.bq(x, 'hp', 90), 'lp', 11000)
+            x = sy.bq(sy.bq(x, 'hp', 110), 'lp', 11000)
         else:
             x = sy.bq(sy.bq(CUES[cue](t1 - t0 + 0.1), 'hp', getattr(music_plan, 'HP', {}).get(cue, 240)), 'lp', 7000)
-        x /= (np.sqrt((x ** 2).mean()) + 1e-9) / 0.1
+        if cue.startswith('file:'):                          # a real track is levelled on what a small speaker plays (above 170 Hz):
+            ref = np.sqrt((sy.bq(x, 'hp', 170) ** 2).mean()) + 1e-9           # a track that is nearly all bass would otherwise sit silent on a phone
+            x *= min(0.1 / ref, 0.2 / (np.sqrt((x ** 2).mean()) + 1e-9))
+        else:
+            x /= (np.sqrt((x ** 2).mean()) + 1e-9) / 0.1
         m = len(x)
         env = np.ones(m)
         fi = int(0.05 * sr)
@@ -440,7 +448,7 @@ def main():
         env[-fo:] *= np.linspace(1, 0, fo)
         i0 = int(t0 * sr)
         m = min(m, n - i0)
-        mus[i0:i0 + m] += x[:m] * env[:m, None] * music_plan.CUE_GAIN.get(cue, 1.0)
+        mus[i0:i0 + m] += x[:m] * env[:m, None] * (own_gain if own_gain is not None else music_plan.CUE_GAIN.get(cue, 1.0))
         print(f'  music {cue:7s} {t0:7.2f} to {t1:7.2f}  ends {end}')
     mus *= level[:, None]
     # effects
@@ -462,8 +470,8 @@ def main():
     r = subprocess.run(['ffmpeg', '-nostats', '-i', B + '/premix.wav', '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
     I = float(re.findall(r'I:\s+(-?[0-9.]+) LUFS', r)[-1])
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', B + '/premix.wav', '-af', f'volume={-16.0 - I:.2f}dB,alimiter=limit=0.89:level=false:attack=3:release=60,aresample=48000',
-                    '-c:a', 'pcm_s16le', B + '/mix.wav'], check=True)
-    r2 = subprocess.run(['ffmpeg', '-nostats', '-i', B + '/mix.wav', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
+                    '-c:a', 'pcm_s16le', B + f"/mix{'_' + TAG if TAG else ''}.wav"], check=True)
+    r2 = subprocess.run(['ffmpeg', '-nostats', '-i', B + f"/mix{'_' + TAG if TAG else ''}.wav", '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
     print('final', re.findall(r'I:\s+(-?[0-9.]+) LUFS', r2)[-1], 'LUFS, peak', re.findall(r'Peak:\s+(-?[0-9.]+) dBFS', r2)[-1], 'dBFS,', round(total, 2), 's')
     for name in ('music', 'fx'):
         rr = subprocess.run(['ffmpeg', '-nostats', '-i', f'{B}/{name}.wav', '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr

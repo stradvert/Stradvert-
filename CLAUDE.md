@@ -29,7 +29,7 @@ Templates, each with a README:
 - `video/brand_trip_reel/` : a client's street ad remade in the client's own colours and type, product highlight, honey drip "minutes later" and a trippy WebGL payoff (4:5).
 - `video/square_interview_reel/` : interview answer as a square inside a portrait canvas, one body with three hooks, graphics in the left column (halfway style).
 - `video/street_ad_reel/` : street interview ad for a brand (client or spec): organic first half, a short full-frame brand card late, brand bug, end card, plus face blur and sign clean-up tools.
-- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5).
+- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from.
 
 ## Video rules (every edit)
 
@@ -259,11 +259,19 @@ Claude's readings, to repeat:
 - A finished client video shown as b-roll is muted and makes no claim: nothing on screen says how it performed.
 - After the final went out he came back to the music (29 Nov 2026): "we need curious and dramatic royalty free music", "so far its
   been bad", "give me a buch of recommendations and ill download and upload in here for you to finish once decided". Claude asked to
-  add a music library's host to the environment so it could fetch tracks and cut audition clips. He declined. So: name tracks by
-  slot (hook, the curious stretches, the reveal), say which ones were checked to exist and which are from memory, tell him to judge
-  by ear because Claude cannot hear them, and wait for his files. Do not ask for a music host again unless he raises it. When the
-  files arrive, send short audition clips of the hook with each option before a full export. The picture does not change, so a
-  new score is a new mix and a remux, not a render.
+  add a free music library's host to the environment so it could fetch tracks itself. He cancelled the prompt twice by accident
+  ("I clicked cancels by accident", "I did it again do again") and allowed it the third time: a decline can be a slip, and when he
+  says so, ask again. What worked (`library.py`, `audition.py`):
+  - Pick from the library's own catalogue (title, feel, description, tempo, length), never from memory. Half of Claude's
+    remembered descriptions were wrong (a set it recalled as trailer hits is a laid-back percussion suite).
+  - Measure each track. Many are nearly all below 150 Hz and would vanish on a phone. Prefer tracks with real mid-range under a
+    voice, and level a real track on what is above 170 Hz.
+  - Claude cannot hear music and has now missed twice by description alone. So he chooses by ear, in context: three audition
+    scores (a serious one, a build that lands on the title, a playful one), each as one short clip of the hook, a stretch of
+    the no's and the reveal, with a label saying what is playing. Then lay in what he picks.
+  - The picture does not change, so a new score is a new mix and a remux, not a render. Keep the approved mix as it is and
+    write each audition under its own name.
+  - Every track used needs its credit line in the description.
 
 When he approved draft 5 ("Video is great", 29 Nov 2026) he asked for a "caption and prompt for ChatGPT thumbnail and any photos to use
 in there", whether a compilation of the funniest answers would make a better hook, and "email me the caption and I'll get it
@@ -334,6 +342,9 @@ uploaded asap". What that meant:
   sent stays generic: no contact details. Stock sites (Pexels, Pixabay, Mixkit) are not allowed in the environment.
   On a busy day the same address is told to wait ten minutes (Retry-After 600), again and again: wait as told, do not loop, and
   have a fallback ready (on 29 Nov 2026 three music tracks never arrived and the cue was made in code instead).
+- Also allowed since 29 Nov 2026: `incompetech.com` (Kevin MacLeod's library, every track CC BY 4.0). The whole catalogue is one
+  JSON file, `/music/royalty-free/pieces.json`, and the audio sits under `/music/royalty-free/mp3-royaltyfree/<filename>`
+  (`video/long_form_assembly/library.py`). One request at a time with a pause between them.
 - Drive download: `curl -L "https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t" -o raw.mp4`.
   The file must be shared by link. If the result is an HTML page, it is not. When he asks for a file to be made
   available, the Drive connector's share call (anyone with the link, reader) does it: find the file in the recent

@@ -196,6 +196,22 @@ the hook needs tension, the voiceover "cuts weird", and the teaser answer in the
 - **A waiting label on one shot.** `note` in a shot's options labels that shot only (a slot that waits for a file from him).
 - **Finished client videos as b-roll.** Three verticals side by side fill a 16:9 frame with no bars (640 x 1080 each). Muted.
 
+## Real music: the library and audition scores (library.py, audition.py)
+
+He asked for "curious and dramatic royalty free music" after two synthesised scores missed.
+
+- `python3 library.py catalogue`, then `find <feel words>` and read each track's own description. `get "<title>" ...` downloads
+  into `music/`, measures each track (loudness every two seconds, and how its energy splits across four bands) and prints the
+  credit lines. Skip a track that is nearly all below 150 Hz for anything under a voice.
+- A music plan can name a real file as a cue: `('file:<name>@<seconds in>', from, to, how it ends, level)`. A real track is
+  levelled on what is above 170 Hz, so a bass-heavy one is not left silent on a phone.
+- Write one plan per audition score (`music_plan_A.py` ...), mix each with `MUSIC_PLAN=music_plan_A MIX_TAG=A python3 snd_meme.py`
+  (the approved `mix.wav` is left alone), then `python3 audition.py A B C` cuts the same stretches of the finished picture
+  under each mix with a label saying what is playing. He picks by ear. Only then make the new mix and remux: no render.
+- Where the music sat on the first long form: tension under the hook (dead at the pause), one hit on the title, a curious bed
+  under the story set-up, a curious track under each run of no's (cut by each yes), tension into the reveal. Music about
+  9 to 10 dB under his voice in the hook and the reveal, 13 to 14 dB under the interviews (measured above 170 Hz).
+
 ## Delivery
 
 A 720p copy for the chat (about 19 MB a minute in this look) and the 1080p file in `video_out/`. Send the cut list
