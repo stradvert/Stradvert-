@@ -272,6 +272,9 @@ Claude's readings, to repeat:
   - The picture does not change, so a new score is a new mix and a remux, not a render. Keep the approved mix as it is and
     write each audition under its own name.
   - Every track used needs its credit line in the description.
+  - What he picked from the three (one line: "The reveal I like for b score c for the run of nos and for the score a for hook"):
+    steady serious tension for the hook, sneaky pizzicato under the run of no's, a choir and percussion build for the reveal.
+    So playful is welcome under the no's and nowhere else. A stretch he did not name keeps what played beside his pick.
 
 When he approved draft 5 ("Video is great", 29 Nov 2026) he asked for a "caption and prompt for ChatGPT thumbnail and any photos to use
 in there", whether a compilation of the funniest answers would make a better hook, and "email me the caption and I'll get it
