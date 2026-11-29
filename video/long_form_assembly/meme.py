@@ -22,6 +22,7 @@ SRC.update(getattr(project, 'EXTRA_SRC', {}))          # {'C': a 4:3 clip for th
 ASRC = getattr(project, 'EXTRA_AUDIO', {})             # the sound of 'C' and 'B', 48 kHz mono wav
 A = lf.A
 LABEL = getattr(project, 'LABEL', 'DRAFT')
+FINAL = os.environ.get('FINAL') == '1'       # FINAL=1: the export he uploads. No draft label, no raw timecode, no waiting chips
 WALL_VO = b2.WALL_VO
 TITLE_SLAM = 0.35                                      # seconds into the title piece
 QUERY = getattr(project, 'QUERY', 'do you remember it?')              # what the old search box types
@@ -684,18 +685,19 @@ class Timeline:
                         else:
                             cy_ = {'old_places': 820, 'old_pick': 820}.get(o.get('scene'), 760 if o.get('scene') else 600)
                             fx.draw_phrase(fr, nx['text'], t - nx['s'], nx['e'] - nx['s'], cy=cy_, times=nx.get('times'))
-                    if nx.get('note'):
+                    if nx.get('note') and not FINAL:
                         nv = fx.pill_img(('note', nx['note']), nx['note'].upper(), 'm7', 28, fg=fx.INK, bg=fx.LIME, padx=24, pady=12, radius=26)
                         fx.blend(fr, nv, W / 2 - nv[0].shape[1] / 2, 300)
                     break
-            if not p.get('va'):                             # a line he has not recorded yet is tagged with its number
+            if not p.get('va') and not FINAL:               # a line he has not recorded yet is tagged with its number
                 lab_ = 'WAITING FOR YOUR FILE' if p.get('style') == 'slot' else 'YOUR LINE  ' + p['vo']
                 tag = fx.pill_img(('vo', lab_), lab_, 'm7', 22, fg=(255, 255, 255), bg=fx.INK, alpha=150, padx=16, pady=9, radius=20)
                 fx.blend(fr, tag, 4, H - tag[0].shape[0] + 14, 0.9)
         st = p['f0'] / FPS + u
-        lab = f'{LABEL}   raw {int(st // 60)}:{int(st % 60):02d}' if p['src'] in ('V', 'W') else LABEL
-        mk = fx.pill_img(('mk', lab), lab, 'm6', 20, fg=(255, 255, 255), bg=fx.INK, alpha=110, padx=14, pady=8, radius=18)
-        fx.blend(fr, mk, W - mk[0].shape[1] + 10, H - mk[0].shape[0] + 14, 0.8)
+        if not FINAL:
+            lab = f'{LABEL}   raw {int(st // 60)}:{int(st % 60):02d}' if p['src'] in ('V', 'W') else LABEL
+            mk = fx.pill_img(('mk', lab), lab, 'm6', 20, fg=(255, 255, 255), bg=fx.INK, alpha=110, padx=14, pady=8, radius=18)
+            fx.blend(fr, mk, W - mk[0].shape[1] + 10, H - mk[0].shape[0] + 14, 0.8)
 
 
 # ================================================================================================= pictures
@@ -936,7 +938,7 @@ def render(ids):
 
 
 def mux():
-    out = B + '/draft_1080.mp4'
+    out = B + ('/final_1080.mp4' if FINAL else '/draft_1080.mp4')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', B + '/video.mp4', '-i', B + '/mix.wav', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
                     '-movflags', '+faststart', '-shortest', out], check=True)
     print(out, round(os.path.getsize(out) / 1e6, 1), 'MB')

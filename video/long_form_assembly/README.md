@@ -200,3 +200,7 @@ the hook needs tension, the voiceover "cuts weird", and the teaser answer in the
 
 A 720p copy for the chat (about 19 MB a minute in this look) and the 1080p file in `video_out/`. Send the cut list
 as a file too: it lets a later session change the cut without redoing the analysis.
+
+When he approves a draft, export it clean before he uploads: `FINAL=1 python3 meme.py render` then `FINAL=1 python3 meme.py mux`
+(writes `final_1080.mp4`). `FINAL=1` drops the draft label, the raw timecode and the waiting chips. They are on every frame,
+so every piece renders again. Look at a still for all three before sending.

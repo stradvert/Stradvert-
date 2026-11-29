@@ -258,11 +258,29 @@ Claude's readings, to repeat:
   files in his Drive are not automatically for the job in hand.
 - A finished client video shown as b-roll is muted and makes no claim: nothing on screen says how it performed.
 
+When he approved draft 5 ("Video is great", 29 Nov 2026) he asked for a "caption and prompt for ChatGPT thumbnail and any photos to use
+in there", whether a compilation of the funniest answers would make a better hook, and "email me the caption and I'll get it
+uploaded asap". What that meant:
+
+- "Run it" means a clean export first. Every draft carries a draft label, raw timecodes and waiting chips: render again with
+  `FINAL=1` (every piece, the label is on every frame) and check a still for all three before sending.
+- The caption for a long form is a title (plus two spares for YouTube's test), a description whose first lines are the hook and
+  the proof page link, chapters taken from the cut list, and the credit lines for anything under a free licence (a CC BY credit
+  carries its licence link). Nothing in it gives away a reveal the video holds back, and no figure goes in that is not said on screen.
+- The thumbnail prompt comes with the files to attach: stills of him pulled from the raw (pick the sharp ones), and the graphic the
+  video is built on, exported at size. The text on it is a number said in the video. Tell him not to put a stranger's face through
+  an image model, because it redraws faces.
+- Claude's call on the hook: keep the one that sets the story and its two open loops. A cold open of the funniest answers spends the
+  payoffs, breaks the hold he had just asked for on the teaser answer, and reads as a clips channel to a brand owner.
+- "Email me" goes to the address of the connected mail account, as plain text he can copy on a phone. Say in the reply which inbox.
+
 ## Delivery
 
 - Rendered MP4 into `video_out/` (git-ignored), named `<topic>_<style>_v<N>.mp4`, sent with the file tool.
 - A draft of a long edit goes in chat as a 720p review copy (a 160 MB file went through on 29 Nov 2026), with the
   1080p file kept in `video_out/` and the script and cut list sent as files.
+- The chat takes a file up to 500 MiB. A final over that (a ten minute 1080p master was 702 MiB) goes as a two-pass 1080p copy
+  just under the limit, same audio, and the reply says the larger master stays in `video_out/`.
 - Portrait 1080x1920 for reels. For LinkedIn and X he wants a square edit placed inside a 1080x1920 canvas
   (27 Nov 2026): headline above, link below, everything that matters inside the centre 4:5 so feed crops keep it.
 - If the location is the point of the video, show it off: sharp, bright, as little text over it as possible.
