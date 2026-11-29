@@ -43,7 +43,7 @@ No footage, frames, transcripts, cut lists, `project.py` or `spec.py` live in th
 ## Files
 
 - `draft.py`: `plan`, `audio`, `caps`, `track`, `tiles`, `stills [ids]`, `render [ids]`, `mux`.
-- `meme.py`, `retro.py`, `snd_meme.py`, `music_plan.example.py`: the meme layer (below). `laughs.py`, `commons.py`, `fetch_slice.py`.
+- `meme.py`, `retro.py`, `snd_meme.py`, `ring.py`, `music_plan.example.py`: the meme layer (below). `vo_tools.py`, `vomap.example.py`: his voiceover into the cut. `laughs.py`, `commons.py`, `fetch_slice.py`.
 - `reframe.py`: the face rule for the 16:9 window.
 - `build.py`: finds each line in the transcript, aligns it, trims pauses (`draft.py` imports it).
 - `qc.py`: transcribes every sound piece of the assembled mix so each cut can be read against the plan.
@@ -135,6 +135,39 @@ What it taught:
   make it 30 frames a second with motion interpolation, and use it once or twice. It needs its credit line.
 - **Nothing that could pass as his trip.** A stock airliner in another airline's colours stayed out.
 - The render of ten minutes took about half an hour on four cores with the sound pass running beside it.
+
+## Draft 4: a score like a phone, the reveal, and his voice (ring.py, vo_tools.py)
+
+His notes on the meme draft: the intro music "is cheesy it should be dramatic to build up then funny in the right moments and
+maybe polyphonic ringtone can be the music"; after the teaser answer "it needs to pause and say coming up"; the story must not
+read as if he flew to every city ("this is just where I go" to one); windows "always in same corners" looked basic. Then he sent
+the winning video, a screenshot of its post, and a ten minute voiceover recording.
+
+- **`ring.py`**: every cue in two-operator FM voices (lead, bell, pluck, bass) with thin drums, and the music bus through a
+  phone-band filter (240 Hz to 7 kHz). `build` rises under the hook and ends on the first beat of `hold`, a suspense cue.
+  The tune (`theme`) arrives with the title. Check a build by measuring its level every two seconds: it should climb.
+- **The reveal.** The hook shows the winner pixelated in a tall player window (`('B', t, None, {'mystery': True})`). No line
+  before the end names it. At the end a list of the candidates runs a highlight down and lands on it (`old_pick`), the posted
+  video plays with its own sound, and strips cut from his own screenshot of the post sit beside it (`{'post': True}`): the real
+  pixels, never a redrawn interface. The numbers he says are the ones readable on that screenshot.
+- **COMING UP.** `freeze(id, 'V', None, 1.5, look='coming')` holds the last frame of the piece before it under a card.
+- **Windows that move.** `meme.py sides` looks for faces under each piece of a counter and gives it the clear top corner. The
+  counter opens in the middle and docks. Pop-ups cascade from the other side.
+- **His voice (`vo_tools.py`, `vomap.py`).** `cut` cleans the recording (rnnoise, a little compression), finds each line by its
+  first and last words, trims pauses longer than half a second, levels it like the speech in the cut and writes one file per
+  line. `qc` reads every line back. `align` gives the time of each word of the big type. `meme.py plan` then makes every line's
+  pictures as long as he takes to say it, the mix lays the lines in, and the type shows his words as he says them.
+
+What it taught:
+
+- **A voiceover recording is a raw.** Ten minutes held four and a half of lines: retakes, a false start inside a line, asides
+  he waved off himself. Take the last complete take, not the last attempt.
+- **Word times from the transcript drift by seconds around retakes and pauses.** Five lines came out with a stray word or the
+  tail of the take before. Align the words of the whole stretch, set those cuts by hand, read the line back.
+- **Some of what he says cannot go in, and that is his call to reverse:** a view count he "thinks" it reached (no screenshot),
+  a claim about a client's product that could not be checked, an aside that some reactions are not organic, a remark about
+  walking up to a pretty girl. Leave them out, list them in the reply.
+- **Do not let a plain convolve near thirty million samples.** A moving average by running sum takes a second.
 
 ## Delivery
 

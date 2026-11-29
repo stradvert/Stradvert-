@@ -200,6 +200,33 @@ link painted out. A real aircraft or a real place that is not his trip stays out
 out even when the laughter scan ranks them high. If three transcription passes split on a phrase, caption the majority and
 tell him which line.
 
+His notes on that draft (29 Nov 2026), which he asked to be saved first ("Just incase you ruin the next draft save this draft as
+it is still quite good"): the intro music "is cheesy it should be dramatic to build up then funny in the right moments and maybe
+polyphonic ringtone can be the music like off Nokias"; after the teaser answer in the hook "it needs to pause and say coming up
+like a retention thing"; "it frames it as if I fly to all of them in the video but this is just where I go to New York", "this is
+a year after I tested them all", "frame it best way for retention but also value and conversion"; "give me all the voiceover
+stuff to record in a copy and paste box and tell me the remaining assets you need"; and the windows "in the same corners looks a
+little off", "a little basic how it's always in same corners". He sent the winning video as a file and a screenshot of its post.
+
+What that became in draft 4 (`ring.py` and the later parts of `meme.py`): the score in two-operator FM voices through a phone-band
+filter, with a build under the hook, one hit, a suspense hold, and the tune arriving with the title; a freeze with a COMING UP card
+after the teaser; the story told as one trip that was one test of several, a year on; the winner hidden in the hook (pixelated in a
+player window) and shown at the end as the posted video, beside strips cut from his own screenshot of the post; the counter opening
+in the middle and docking in whichever top corner is clear of faces, and pop-ups cascading from the other side.
+
+Claude's readings, to repeat: when a hook promises a reveal, no earlier line may give it away (an older line named the winner in
+chapter two and came out). Say only what the footage is: one trip, with the other shoots named as context. A result goes on screen
+as the post itself, and the numbers he says are the ones readable on his screenshot: a view count needs a screenshot that shows it.
+A figure he gives "for another video" stays out. Voiceover lines go in the reply as one block he can copy, and as a file. Links to
+Instagram or TikTok cannot be opened from the server: work from the file he uploads and say so.
+
+His voiceover arrived the same day as a ten minute recording on Drive ("heres voiceover"): retakes, a false start inside a
+line, and asides he waved off himself ("but I'm rambling"). Claude's reading: a voiceover recording is cut like a raw. Use the last
+complete take of each line, trim his pauses, make each line's pictures as long as he takes to say it, and let the big type show
+his own words as he says them (`vo_tools.py`). Lines that cannot stand come out and are listed for him, because putting them
+back is his call: a view count he only thinks it reached, a claim about a client's product that could not be checked against
+its listing, an aside that not every reaction is organic, and a remark about approaching a pretty girl.
+
 ## Delivery
 
 - Rendered MP4 into `video_out/` (git-ignored), named `<topic>_<style>_v<N>.mp4`, sent with the file tool.

@@ -1,5 +1,6 @@
 # snd_meme.py: music and sound effects for the meme layer, all synthesised here (no samples), then the final mix.
 # Run in the project folder after meme.py audio and cues. music_plan.py there says which cue plays where.
+# The score in use is ring.py (two-operator FM, the sound of a polyphonic ringtone). The first set of cues stays below.
 #   python3 snd_meme.py            -> mix.wav from speech.wav + music + effects
 #   python3 snd_meme.py demo       -> music_demo.wav, a few seconds of each cue
 import sys, os, json, wave, re, subprocess
@@ -8,6 +9,7 @@ from scipy.signal import square, sawtooth
 
 B = os.getcwd()
 sys.path.insert(0, B)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'counter_reel'))
 import synth as sy            # pizz, tuba, marimba, bass, whistle, kick, clap, shaker, block, bell, whoosh, scratch, trombone ...
 
@@ -194,7 +196,8 @@ def chill(dur):
     return out[:int(dur * sr)]
 
 
-CUES = {'keygen': keygen, 'sneaky': sneaky, 'bounce': bounce, 'chill': chill}
+import ring
+CUES = dict(ring.CUES)                 # the score in polyphonic ringtone voices (draft 4). the draft 3 cues stay above for reference
 
 
 # ------------------------------------------------------------------------------------------------ effects
@@ -313,9 +316,13 @@ def fail():
 def effect(e):
     k = e['k']
     if k == 'ask_no':
-        return blip_no(), 0.55
+        return ring.no_blip(), 0.7
     if k == 'ask_yes':
-        return sy.bell((79, 84, 88, 91), 1.0), 1.0
+        return ring.yes_jingle(), 1.0
+    if k == 'tapestop':
+        return ring.tapestop(), 1.0
+    if k == 'riser':
+        return ring.riser(e['d']), 0.9
     if k == 'ask_name':
         return sy.pop(1.0, 420), 1.0
     if k == 'tick':
@@ -390,6 +397,8 @@ def main():
     for p in P:                                              # how loud the music may be under each kind of piece
         a, b = p['at'] * 1600, (p['at'] + p['n']) * 1600
         g = kind_gain.get(p['kind'], 0.3)
+        if p['kind'] == 'vo' and p.get('va'):
+            g = kind_gain.get('voice', kind_gain['sync'])
         if p['kind'] == 'sync' and p['src'] == 'C':
             g = 0.0
         level[a:b] = g
@@ -404,13 +413,13 @@ def main():
             continue
         if t1 - t0 < 0.8:
             continue
-        x = sy.bq(CUES[cue](t1 - t0 + 0.1), 'hp', 70)
+        x = sy.bq(sy.bq(CUES[cue](t1 - t0 + 0.1), 'hp', 240), 'lp', 7000)
         x /= (np.sqrt((x ** 2).mean()) + 1e-9) / 0.1
         m = len(x)
         env = np.ones(m)
         fi = int(0.05 * sr)
         env[:fi] = np.linspace(0, 1, fi)
-        fo = int({'cut': 0.04, 'fade': 0.9, 'slow': 2.0}[end] * sr)
+        fo = int({'cut': 0.04, 'fade': 0.9, 'slow': 2.0, 'hit': 0.02}[end] * sr)
         fo = min(fo, m - fi)
         env[-fo:] *= np.linspace(1, 0, fo)
         i0 = int(t0 * sr)
@@ -447,8 +456,8 @@ def main():
 
 def demo():
     out = []
-    for name in ('keygen', 'sneaky', 'bounce', 'chill'):
-        x = sy.bq(CUES[name](14.0), 'hp', 70)
+    for name in ('build', 'hold', 'theme', 'sneak', 'happy', 'soft'):
+        x = sy.bq(sy.bq(CUES[name](10.0), 'hp', 240), 'lp', 7000)
         x /= (np.sqrt((x ** 2).mean()) + 1e-9) / 0.1
         out.append(x)
         print(name, 'peak', round(float(np.abs(x).max()), 2))

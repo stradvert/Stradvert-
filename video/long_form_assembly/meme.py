@@ -1,7 +1,7 @@
 # The meme layer on top of draft.py: the same cut in an old-software look. A window counter with stamps, download pop-ups for
-# the answers, big type for the voiceover lines, an outside clip in a player window, a black and white freeze, punch-ins and
-# soft transitions. First used 29 Nov 2026 (draft 3 of the first long vlog). Run in the project folder, like draft.py:
-#   python3 meme.py plan | audio | caps | track | tiles | cues | stills [ids] | render [ids] | mux      then snd_meme.py for the mix
+# the answers, big type for the voiceover lines, outside clips in player windows, freezes, punch-ins and soft transitions.
+# First used 29 Nov 2026 (drafts 3 and 4 of the first long vlog). Run in the project folder, like draft.py:
+#   python3 meme.py plan | audio | caps | track | tiles | sides | cues | stills [ids] | render [ids] | mux      then snd_meme.py
 import sys, os, re, json, subprocess, wave, math
 import numpy as np
 import cv2
@@ -18,12 +18,32 @@ b2.YEL = fx.LIME
 FPS, SR, SPF = 30, 48000, 1600
 W, H, WIN = 1920, 1080, 608
 SRC = dict(lf.SRC)
-SRC.update(getattr(project, 'EXTRA_SRC', {}))          # {'C': a clip that plays in the player window, 'X': outside b-roll, graded}
-ASRC = getattr(project, 'EXTRA_AUDIO', {})             # {'C': the clip's sound, 48 kHz mono wav}
+SRC.update(getattr(project, 'EXTRA_SRC', {}))          # {'C': a 4:3 clip for the player window, 'B': a vertical post for the tall player, 'X': outside b-roll}
+ASRC = getattr(project, 'EXTRA_AUDIO', {})             # the sound of 'C' and 'B', 48 kHz mono wav
 A = lf.A
 LABEL = getattr(project, 'LABEL', 'DRAFT')
 WALL_VO = b2.WALL_VO
 TITLE_SLAM = 0.35                                      # seconds into the title piece
+QUERY = getattr(project, 'QUERY', 'do you remember it?')              # what the old search box types
+STATUS = getattr(project, 'STATUS', 'Searching...')
+CLIP_FILE = getattr(project, 'CLIP_FILE', 'the_file_you_wanted.mp3')      # the joke file name on the player window
+SLOT_FILE = getattr(project, 'SLOT_FILE', 'the_winning_video.mp4')        # a slot waiting for a file from him
+WIN_FILE = getattr(project, 'WIN_FILE', 'the_one_that_won.mp4')           # title of the tall player
+PLACES = getattr(project, 'PLACES', ['one.mp4', 'two.mp4', 'three.mp4', 'four.mp4'])   # the list the pick runs down
+PICK = getattr(project, 'PICK', 0)                                     # which of them wins
+
+
+VO_LEAD, VO_TAIL = 0.14, 0.24          # air before and after a voiceover line inside its pictures
+
+
+def vo_data():
+    """his recorded lines (vo_tools.py cut): id -> seconds, the type in his own words, and word times once aligned"""
+    L = json.load(open(B + '/vo_lines.json')) if os.path.exists(B + '/vo_lines.json') else {}
+    Wd = json.load(open(B + '/vo_words.json')) if os.path.exists(B + '/vo_words.json') else {}
+    M = {}
+    if L:
+        from vomap import VOMAP as M
+    return L, M, Wd
 
 
 def edl():
@@ -33,6 +53,7 @@ def edl():
 # ================================================================================================= plan
 def plan():
     import spec
+    VOL, VOM, _ = vo_data()
     words = lf.load_words()
     items, miss = {}, []
     for it in spec.SEQ:
@@ -54,6 +75,10 @@ def plan():
         add = []
         if k == 'vo':
             n = round((it.get('dur') or lf.vo_dur(it['text'])) * FPS)
+            va = it['id'] in VOL
+            if va:                                              # the line is recorded: its pictures last as long as he takes to say it
+                n = round((VOL[it['id']]['dur'] + VO_LEAD + VO_TAIL) * FPS)
+                it = dict(it, ty=[x.strip() for x in VOM[it['id']]['ty'].split(' / ')])
             sh = it['shots']
             wts = [((s[3] or {}).get('w', 1) if len(s) > 3 else 1) for s in sh]
             per = [int(n * w_ / sum(wts)) for w_ in wts]
@@ -64,7 +89,7 @@ def plan():
                     o['scene'] = s[1]
                 add.append(dict(id=f"{it['id']}.{q + 1}" if len(sh) > 1 else it['id'], kind='vo', vo=it['id'], text=it['text'], ty=it.get('ty'),
                                 src=s[0], f0=0 if s[0] == 'G' else round(s[1] * FPS), n=per[q], cy=(s[2] if len(s) > 2 else None), opts=o or None,
-                                gain=it['nat'], note=it.get('note'), style=it.get('style')))
+                                gain=it['nat'], note=it.get('note'), style=it.get('style'), va=va))
         elif k == 'sync':
             ext = it['src'] not in ('V', 'W')
             if it.get('t'):
@@ -96,8 +121,9 @@ def plan():
             add.append(dict(id=it['id'], kind=k, text=it['text'], src=it['src'], f0=0 if it['src'] == 'G' else round(it['t0'] * FPS),
                             n=round(it['dur'] * FPS), cy=it['cy'], opts=o or None, gain=(it['gain'] if k == 'nat' else 0.05), sub=it.get('sub')))
         elif k == 'freeze':
-            add.append(dict(id=it['id'], kind='freeze', text='', src=it['src'], f0=round(it['t'] * FPS), n=round(it['dur'] * FPS), cy=None,
-                            opts=dict(face=it['face'], z=it['z']), gain=0.0))
+            f0 = round(it['t'] * FPS) if it['t'] is not None else P[-1]['f0'] + P[-1]['n'] - 1
+            add.append(dict(id=it['id'], kind='freeze', text='', src=it['src'], f0=f0, n=round(it['dur'] * FPS), cy=None,
+                            opts=dict(face=it['face'], z=it['z'], look=it.get('look', 'bw')), gain=0.0))
         for a in add:
             a.update(dict(ch=chap, chl=label))
             a['chfirst'] = newch
@@ -113,10 +139,11 @@ def plan():
         if p.get('chfirst') and i > 0:
             p['trin'] = 'zoom'
             P[i - 1]['trout'] = 'zoom'
-        if p['src'] in ('G', 'C'):
-            if i > 0 and P[i - 1]['src'] != p['src']:
+        desk = ('G', 'C', 'B')                          # the drawn desktop and its player windows: one tear going in, one coming out
+        if p['src'] in desk:
+            if i > 0 and P[i - 1]['src'] not in desk:
                 p['trin'] = 'glitch'
-            if i + 1 < len(P) and P[i + 1]['src'] != p['src']:
+            if i + 1 < len(P) and P[i + 1]['src'] not in desk:
                 p['trout'] = 'glitch'
     json.dump(P, open(B + '/edl.json', 'w'), indent=1)
     cur, c0 = None, 0
@@ -156,7 +183,7 @@ def audio():
     for p in P:
         a = p['f0'] * SPF
         n = p['n'] * SPF
-        if p['kind'] == 'freeze' or p['src'] == 'G':
+        if p['kind'] == 'freeze' or p['src'] == 'G' or (p['src'] == 'B' and p['kind'] != 'sync'):
             continue
         if p['src'] == 'X':                                   # an outside picture has no sound of its own: city air under it
             f = int(0.06 * SR)
@@ -208,6 +235,18 @@ def audio():
                 idx = (np.arange(n) + o) % len(bed)
                 y = y + bed[idx] * g
             out[p['at'] * SPF:p['at'] * SPF + n] = y
+    VOL, _, _ = vo_data()
+    first = {}
+    for p in P:
+        if p['kind'] == 'vo' and p.get('va'):
+            first.setdefault(p['vo'], p['at'])
+    for vid, at in first.items():
+        wv = wave.open(B + f'/vo/lines/{vid}.wav')
+        y = np.frombuffer(wv.readframes(wv.getnframes()), dtype=np.int16).astype(np.float32)
+        i0 = at * SPF + int(VO_LEAD * SR)
+        m_ = min(len(y), total - i0)
+        out[i0:i0 + m_] += y[:m_]
+    print('voiceover lines laid in:', len(first))
     w = wave.open(B + '/mix_raw.wav', 'wb')
     w.setnchannels(1)
     w.setsampwidth(2)
@@ -335,11 +374,28 @@ class Timeline:
                 seen.setdefault(p['vo'], [p['at'], p['at'] + p['n'], p])
                 seen[p['vo']][1] = p['at'] + p['n']
         self.vo = {}
+        _, _, VW = vo_data()
         for vid, (a, b, p) in seen.items():
             ph = p.get('ty') or auto_phrases(p['text'])
             wts = [len(x.replace('*', '').split()) + 1.2 for x in ph]
             t = a / FPS
             self.vo[vid] = (a / FPS, b / FPS)
+            if p.get('va') and vid in VW and len(VW[vid]) == sum(len(x.replace('*', '').replace('!', '').split()) for x in ph):
+                wt = VW[vid]                                    # word times of his read, from the start of the line's sound
+                t0 = a / FPS + VO_LEAD
+                k = 0
+                starts = []
+                for x in ph:
+                    n_ = len(x.replace('*', '').replace('!', '').split())
+                    starts.append((k, n_))
+                    k += n_
+                for j, (x, (k0, n_)) in enumerate(zip(ph, starts)):
+                    s_ = max(a / FPS, t0 + wt[k0][1] - 0.10)
+                    e_ = (t0 + wt[starts[j + 1][0]][1] - 0.10) if j + 1 < len(ph) else b / FPS
+                    e_ = max(e_, s_ + 0.25)
+                    self.nar.append(dict(s=s_, e=e_, text=x.lstrip('!'), show=not x.startswith('!'), vo=vid, style=p.get('style'), note=p.get('note'),
+                                         times=[t0 + wt[k0 + q][1] - s_ for q in range(n_)]))
+                continue
             for x, w_ in zip(ph, wts):
                 d = (b - a) / FPS * w_ / sum(wts)
                 self.nar.append(dict(s=t, e=t + d, text=x.lstrip('!'), show=not x.startswith('!'), vo=vid, style=p.get('style'), note=p.get('note')))
@@ -376,7 +432,7 @@ class Timeline:
                 h_end = self.gt[base][1]
         self.hasks.sort(key=lambda a: a['t'])
         if self.hasks:
-            self.counters.append(dict(a=self.hasks[0]['t'] - 0.85, b=(h_end or self.hasks[-1]['t'] + 1.5) + 0.2, asks=self.hasks))
+            self.counters.append(dict(a=self.hasks[0]['t'] - 0.6, b=(h_end or self.hasks[-1]['t'] + 1.25) + 0.2, asks=self.hasks))
         self.tiles = json.load(open(B + '/tiles/meta.json')) if os.path.exists(B + '/tiles/meta.json') else []
         # pop-ups, punch-ins, booms and other cues tied to a spoken word
         self.toasts, self.punch, self.booms, self.sfx = [], {}, [], []
@@ -403,9 +459,22 @@ class Timeline:
                     tw = self.word_time(base, word, end=word.endswith('$')) if word else t1
                     self.sfx.append(dict(t=tw if tw is not None else t1, k=kind))
         self.scene_t = {}
+        sd = json.load(open(B + '/sides.json')) if os.path.exists(B + '/sides.json') else {}
+        self.side = {}                                        # which top corner the counter takes on each piece (clear of faces)
+        prev = 'L'
+        for p in P:
+            cur = sd.get(p.get('base') or p['id'], sd.get(p['id'], prev if p['kind'] != 'sync' else 'L'))
+            self.side[p['id']] = (cur, prev)
+            prev = cur
+        for j, ts in enumerate(self.toasts):                  # pop-ups cascade like stacked windows, on the side the counter is not using
+            pc = next((q for q in P if q['at'] / FPS <= ts['t'] < (q['at'] + q['n']) / FPS), None)
+            under = any(C['a'] <= ts['t'] < C['b'] for C in self.counters)
+            side = ('R' if self.side[pc['id']][0] == 'L' else 'L') if (under and pc) else ('R', 'L')[j % 2]
+            ts['x'] = (W - 756 if side == 'R' else -4) + (-1 if side == 'R' else 1) * (j % 3) * 34
+            ts['y'] = (j % 3) * 30
         for nx in self.nar:                                   # the error box of the old desktop scene lands on its phrase
             if not nx['show']:
-                self.scene_t[nx['vo']] = (nx['s'], nx['e'], nx['text'])
+                self.scene_t.setdefault(nx['vo'], []).append((nx['s'], nx['e'], nx['text']))
 
     def word_time(self, base, key, end=False):
         if not key:
@@ -461,12 +530,22 @@ class Timeline:
                 ev.append(dict(t=at - 0.03, k='glitch'))
             if p.get('trout') == 'glitch':
                 ev.append(dict(t=at + p['n'] / FPS - 0.1, k='glitch'))
-            if p['kind'] == 'freeze':
+            if p['kind'] == 'freeze' and (p.get('opts') or {}).get('look') == 'coming':
+                ev.append(dict(t=at, k='tapestop'))
+                ev.append(dict(t=at + 0.25, k='riser', d=p['n'] / FPS - 0.25))
+            elif p['kind'] == 'freeze':
                 ev.append(dict(t=at, k='scratch'))
                 ev.append(dict(t=at + 0.2, k='crickets', d=p['n'] / FPS - 0.3))
             sc = (p.get('opts') or {}).get('scene')
+            if sc == 'old_places':
+                for (s_, e_, _t) in self.scene_t.get(p.get('vo'), []):
+                    ev.append(dict(t=s_ + 0.05, k='tick'))
+            if sc == 'old_pick':
+                for j in range(9):
+                    ev.append(dict(t=at + 0.5 + j * 0.2, k='tick'))
+                ev.append(dict(t=at + 0.5 + 9 * 0.2, k='done'))
             if sc == 'old_search':
-                ty0 = self.scene_t[p['vo']][0]
+                ty0 = self.scene_t[p['vo']][0][0]
                 ev.append(dict(t=at + 0.05, k='modem', d=1.6))
                 ev.append(dict(t=ty0, k='keys', d=1.0, n=25))
                 ev.append(dict(t=ty0 + 1.2, k='click'))
@@ -476,7 +555,7 @@ class Timeline:
                 ev.append(dict(t=at + 0.1, k='done'))
         for p in self.P:
             if (p.get('opts') or {}).get('scene') == 'old_error' and p.get('vo') in self.scene_t:
-                ev.append(dict(t=self.scene_t[p['vo']][0] + 0.05, k='error'))
+                ev.append(dict(t=self.scene_t[p['vo']][0][0] + 0.05, k='error'))
         if WALL_VO in self.vo:
             for i in range(len(self.tiles)):
                 ev.append(dict(t=self.vo[WALL_VO][0] + 0.30 + i * 0.105, k='tile', i=i))
@@ -503,11 +582,15 @@ class Timeline:
                     s = 1.12 - 0.12 * fx.ease((u - sl) / 0.18)
                     fx.blend_scaled(fr, ov, W / 2, H / 2, s, a)
         if p.get('vo') in self.scene_t and o.get('scene') == 'old_error':          # the error box on the old desktop
-            s, e, text = self.scene_t[p['vo']]
+            s, e, text = self.scene_t[p['vo']][0]
             if t >= s:
                 ov = fx.dialog_img(getattr(project, 'BRAND', 'Error'), [text])
                 sc = fx.back((t - s) / 0.22)
                 fx.blend_scaled(fr, ov, W / 2, 470, max(0.05, sc), min(1.0, (t - s) / 0.08))
+        if p['kind'] == 'freeze' and o.get('look') == 'coming':
+            fr[:] = (fr.astype(np.float32) * (1 - 0.45 * fx.ease(u / 0.15))).astype(np.uint8)
+            ov = fx.coming_img()
+            fx.blend_scaled(fr, ov, W / 2, H / 2 - 20, max(0.3, fx.back((u - 0.05) / 0.22)), min(1.0, max(0.0, (u - 0.05) / 0.08)))
         # the wall: every ask as a tile
         wall = p.get('vo') == WALL_VO and self.tiles
         if wall:
@@ -536,9 +619,19 @@ class Timeline:
             done = [a for a in C['asks'] if a['t'] <= t]
             fly = done[-1] if done and t - done[-1]['t'] < 0.78 else None
             shown = [a['kind'] for a in (done[:-1] if fly else done)]
-            a_in = fx.ease((t - C['a']) / 0.35) * (1 - fx.ease((t - (C['b'] - 0.25)) / 0.25))
-            x0, y0 = 4 + (a_in - 1) * 90, 0
-            fx.blend(fr, fx.counter_img(shown), x0, y0, a_in)
+            a_out = 1 - fx.ease((t - (C['b'] - 0.25)) / 0.25)
+            side, prev = self.side.get(p['id'], ('L', 'L'))
+            xs = {'L': 4.0, 'R': float(W - (fx.CW + 60) - 4)}
+            mv = fx.ease(u / 0.3) if side != prev else 1.0                 # it slides across when a face needs the corner
+            x0, y0 = xs[prev] + (xs[side] - xs[prev]) * mv, 0.0
+            ov = fx.counter_img(shown)
+            dt_in = t - C['a']
+            if dt_in < 0.62:                                               # it opens in the middle, then docks in its corner
+                e = fx.ease((dt_in - 0.26) / 0.36)
+                cx_, cy_ = W / 2 + (x0 + ov[0].shape[1] / 2 - W / 2) * e, 400 + (y0 + ov[0].shape[0] / 2 - 400) * e
+                fx.blend_scaled(fr, ov, cx_, cy_, (1.25 + (1 - 1.25) * e) * max(0.3, fx.back(dt_in / 0.18)), min(1.0, dt_in / 0.08))
+            else:
+                fx.blend(fr, ov, x0, y0, a_out)
             if done and not fly and t - done[-1]['t'] < 1.0:           # the new block lands: a small flash on it
                 bx, by = fx.chip_pos(len(shown) - 1, x0, y0)
                 r = 1 - fx.ease((t - done[-1]['t'] - 0.78) / 0.22)
@@ -546,7 +639,7 @@ class Timeline:
                     cv2.circle(fr, (int(bx), int(by)), int(20 + 26 * (1 - r)), (255, 255, 255), max(1, int(5 * r)), cv2.LINE_AA)
             if fly:
                 dt = t - fly['t']
-                cx0, cy0 = 960, 290
+                cx0, cy0 = 960 + (-170, 0, 170)[len(shown) % 3], 300
                 tx, ty = fx.chip_pos(len(shown), x0, y0)
                 st = fx.stamp_img(fly['kind'])
                 if dt < 0.42:
@@ -561,7 +654,10 @@ class Timeline:
                 a_in, a_out = fx.ease(dt / 0.25), fx.ease((dt - 2.3) / 0.3)
                 pct = min(100.0, 100.0 * (dt - 0.2) / 1.0) if dt > 0.2 else 0.0
                 ov = fx.toast_img(ts['name'], int(pct / 5) * 5)
-                fx.blend(fr, ov, W - 756 + (1 - a_in) * 800 + a_out * 800, 0)
+                if dt < 0.25:
+                    fx.blend_scaled(fr, ov, ts['x'] + ov[0].shape[1] / 2, ts['y'] + ov[0].shape[0] / 2, max(0.3, fx.back(dt / 0.22)), min(1.0, dt / 0.08))
+                else:
+                    fx.blend(fr, ov, ts['x'], ts['y'] - a_out * 30, 1 - a_out)
         # captions on the real sound, or the voiceover line as big type
         done = False
         for gi, c in enumerate(self.caps):
@@ -582,14 +678,19 @@ class Timeline:
                         ov = fx.pill_img(('nar', nx['text']), nx['text'].replace('*', ''), 'm7', 44, fg=(255, 255, 255), bg=fx.INK, alpha=225, padx=34, pady=18, radius=36)
                         fx.blend(fr, ov, W / 2 - ov[0].shape[1] / 2, 880, fx.ease((t - nx['s']) / 0.14))
                     elif nx['show']:
-                        fx.draw_phrase(fr, nx['text'], t - nx['s'], nx['e'] - nx['s'], cy=600 if not o.get('scene') else 760)
+                        if p['src'] == 'B':
+                            fx.draw_phrase(fr, nx['text'], t - nx['s'], nx['e'] - nx['s'], cy=700 if o.get('post') else 560, size=92, cx=1290, maxw=1060, times=nx.get('times'))
+                        else:
+                            cy_ = {'old_places': 820, 'old_pick': 820}.get(o.get('scene'), 760 if o.get('scene') else 600)
+                            fx.draw_phrase(fr, nx['text'], t - nx['s'], nx['e'] - nx['s'], cy=cy_, times=nx.get('times'))
                     if nx.get('note'):
                         nv = fx.pill_img(('note', nx['note']), nx['note'].upper(), 'm7', 28, fg=fx.INK, bg=fx.LIME, padx=24, pady=12, radius=26)
                         fx.blend(fr, nv, W / 2 - nv[0].shape[1] / 2, 300)
                     break
-            lab_ = 'WAITING FOR YOUR FILE' if p.get('style') == 'slot' else 'YOUR LINE  ' + p['vo']
-            tag = fx.pill_img(('vo', lab_), lab_, 'm7', 22, fg=(255, 255, 255), bg=fx.INK, alpha=150, padx=16, pady=9, radius=20)
-            fx.blend(fr, tag, 4, H - tag[0].shape[0] + 14, 0.9)
+            if not p.get('va'):                             # a line he has not recorded yet is tagged with its number
+                lab_ = 'WAITING FOR YOUR FILE' if p.get('style') == 'slot' else 'YOUR LINE  ' + p['vo']
+                tag = fx.pill_img(('vo', lab_), lab_, 'm7', 22, fg=(255, 255, 255), bg=fx.INK, alpha=150, padx=16, pady=9, radius=20)
+                fx.blend(fr, tag, 4, H - tag[0].shape[0] + 14, 0.9)
         st = p['f0'] / FPS + u
         lab = f'{LABEL}   raw {int(st // 60)}:{int(st % 60):02d}' if p['src'] in ('V', 'W') else LABEL
         mk = fx.pill_img(('mk', lab), lab, 'm6', 20, fg=(255, 255, 255), bg=fx.INK, alpha=110, padx=14, pady=8, radius=18)
@@ -631,6 +732,8 @@ def reader(p, start=None, count=None):
         vf, size = 'scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=bgr24', (1080, 1920)
     elif p['src'] == 'C':
         vf, size = 'scale=960:720:in_range=tv:out_range=pc,format=bgr24', (960, 720)
+    elif p['src'] == 'B':
+        vf, size = 'scale=540:960:flags=lanczos:in_range=tv:out_range=pc,format=bgr24', (540, 960)
     else:
         vf, size = 'scale=1920:1080:flags=bicubic:in_color_matrix=bt709:in_range=tv:out_range=pc,format=bgr24', (1920, 1080)
     pr = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{t:.4f}', '-i', SRC[p['src']], '-frames:v', str(n), '-vf', vf, '-f', 'rawvideo', '-'],
@@ -639,10 +742,6 @@ def reader(p, start=None, count=None):
 
 
 _bg = {}
-QUERY = getattr(project, 'QUERY', 'do you remember it?')              # what the old search box types
-STATUS = getattr(project, 'STATUS', 'Searching...')
-CLIP_FILE = getattr(project, 'CLIP_FILE', 'the_file_you_wanted.mp3')      # the joke file name on the player window
-SLOT_FILE = getattr(project, 'SLOT_FILE', 'the_winning_video.mp4')        # a slot waiting for a file from him
 
 
 def scene(p, k, TL):
@@ -652,7 +751,7 @@ def scene(p, k, TL):
     v = u / max(1e-6, p['n'] / FPS)
     full = QUERY
     if name == 'old_search':                                  # the whole window, then into the search box as the question is typed
-        t0 = TL.scene_t[p['vo']][0] - p['at'] / FPS
+        t0 = TL.scene_t[p['vo']][0][0] - p['at'] / FPS
         nch = int(np.clip((u - t0) / 1.0, 0, 1) * len(full))
         done = u > t0 + 1.2
         arr = fx.win_frame(typed=full[:nch] + ('|' if not done and int(u * 4) % 2 == 0 else ''), status=STATUS if done else '', searching=done)
@@ -664,10 +763,27 @@ def scene(p, k, TL):
     if name == 'old_error':
         arr = fx.win_frame(typed=QUERY.split()[-1].strip('?'), status='')
         return fx.win_camera(arr, 510, 380, 0.70 + 0.06 * v)
+    if name in ('old_places', 'old_pick'):
+        names = [(n_, 'video', '') for n_ in PLACES]
+        if name == 'old_places':                                # each place arrives as it is said
+            ts = [a_ - p['at'] / FPS for a_, b_, _ in TL.scene_t.get(p['vo'], [])]
+            nrow = sum(1 for x in ts if u >= x) + (1 if ts and u >= ts[-1] + (ts[-1] - ts[-2] if len(ts) > 1 else 0.6) else 0)
+            arr = fx.win_frame(typed=full, rows=names[:min(len(names), nrow)], status='Searching...' if nrow < len(names) else '')
+        else:                                                  # the highlight runs down the list and lands on the winner
+            j = int((u - 0.5) / 0.2) if u >= 0.5 else None
+            rsel = None if j is None else (j % len(names) if j < 9 else PICK)
+            arr = fx.win_frame(typed=full, rows=names, rsel=rsel)
+        return fx.win_camera(arr, 545, 168, 2.15 + 0.08 * v)
     if name == 'old_slot':
         arr = fx.win_frame(typed='', downloads=[(SLOT_FILE, 'Waiting for the file', 0)])
         return fx.win_camera(arr, 520, 590, 1.45 + 0.05 * v)
     raise ValueError(name)
+
+
+def desk_bg():
+    if 'desk' not in _bg:
+        _bg['desk'] = (fx.win_camera(fx.win_frame(typed=QUERY), 510, 380, 0.72).astype(np.float32) * 0.5).astype(np.uint8)
+    return _bg['desk']
 
 
 def player_bg():
@@ -689,6 +805,23 @@ def picture(p, k, raw, TR, TL):
         x0, y0 = W / 2 - ch[0].shape[1] / 2, -18
         fx.blend(fr, ch, x0, y0)
         fr[int(y0 + py):int(y0 + py) + 720, int(x0 + px):int(x0 + px) + 960] = raw
+    elif p['src'] == 'B':                                  # the posted video in a tall player, with strips from his screenshot of the post
+        fr = desk_bg().copy()
+        pic = fx.mosaic(raw, 34) if o.get('mystery') else raw
+        (ch, (px, py)) = fx.vplayer_chrome('?????.mp4' if o.get('mystery') else o.get('title', WIN_FILE), min(1.0, 0.05 + 0.9 * k / max(1, p['n'] - 1)))
+        x0, y0 = 96, -22
+        fx.blend(fr, ch, x0, y0)
+        fr[int(y0 + py):int(y0 + py) + 960, int(x0 + px):int(x0 + px) + 540] = pic
+        if o.get('post'):
+            a_ = fx.ease(k / 9.0)
+            fx.blend(fr, fx.post_strip('head', 940), 730, 60 + (1 - a_) * 20, a_)
+            ct = fx.post_strip('counts', 1080)
+            if o.get('counts'):
+                fx.blend_scaled(fr, ct, 730 + ct[0].shape[1] / 2, 262 + ct[0].shape[0] / 2, 1.0 + 0.03 * fx.ease(k / 12.0), a_)
+            else:
+                fx.blend(fr, ct, 730, 262 + (1 - a_) * 20, a_)
+    elif p['kind'] == 'freeze' and o.get('look') == 'coming':
+        fr = view_v(raw, TR[p['id']][0], 1.0 + 0.07 * fx.ease(k / max(1, p['n'] - 1)))
     elif p['kind'] == 'freeze':
         z0, z1 = o['z']
         uu = k / max(1, p['n'] - 1)
@@ -702,6 +835,8 @@ def picture(p, k, raw, TR, TL):
         fr = view_v(raw, tr[min(k, len(tr) - 1)], TL.zoom_at(p, t))
     else:
         fr = view_w(raw, TL.zoom_at(p, t))
+    if o.get('bwat') is not None and k / FPS >= o['bwat']:
+        fr = fx.bw_grain(fr, fx.ease((k / FPS - o['bwat']) / 0.07), p['i'] * 1000 + k, grain=0)
     if o.get('hit') is not None and k / FPS >= o['hit']:
         fr = fx.bw_grain(fr, fx.ease((k / FPS - o['hit']) / 0.07), p['i'] * 1000 + k, grain=0)
     if p['kind'] in ('vo', 'title') and p['src'] in ('V', 'W', 'X'):        # the narrated pictures get a gentle film look
@@ -804,6 +939,34 @@ def mux():
     print(out, round(os.path.getsize(out) / 1e6, 1), 'MB')
 
 
+def sides():
+    """for each piece under a counter: left or right top corner, whichever keeps clear of faces"""
+    import reframe
+    det = cv2.FaceDetectorYN.create(project.FACE_MODEL, '', (640, 360), 0.6, 0.3, 50)
+    sc = {}
+    for C in TL.counters:
+        for p in TL.P:
+            t0, t1 = p['at'] / FPS, (p['at'] + p['n']) / FPS
+            if t1 <= C['a'] or t0 >= C['b'] or p['src'] not in ('V', 'W', 'X') or p['kind'] == 'freeze':
+                continue
+            key = p.get('base') or p['id']
+            v = sc.setdefault(key, {'L': 0.0, 'R': 0.0})
+            for frac in (0.25, 0.6, 0.9):
+                k = int(p['n'] * frac)
+                pr, size = reader(p, p['f0'] + k, 1)
+                raw = np.frombuffer(pr.stdout.read(size[0] * size[1] * 3), dtype=np.uint8).reshape(size[1], size[0], 3)
+                pr.wait()
+                fr = picture(dict(p, trin=None, trout=None), k, raw, TR, TL)
+                _, out = det.detect(cv2.resize(fr, (640, 360), interpolation=cv2.INTER_AREA))
+                for o_ in (out if out is not None else []):
+                    x, y, w, h = [float(c) * 3 for c in o_[:4]]
+                    for side, (b0, b1) in (('L', (0, 770)), ('R', (1150, 1920))):
+                        v[side] += max(0.0, min(x + w, b1) - max(x, b0)) * max(0.0, min(y + h, 300) - max(y, 0))
+    out = {k_: ('R' if v['L'] > v['R'] * 1.2 + 3000 else 'L') for k_, v in sc.items()}
+    json.dump(out, open(B + '/sides.json', 'w'))
+    print('sides', len(out), 'on the right:', sorted(k_ for k_, s_ in out.items() if s_ == 'R'))
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     ids = set(sys.argv[2:]) or None
@@ -829,6 +992,8 @@ if __name__ == '__main__':
             json.dump(ev, open(B + '/events.json', 'w'), indent=0)
             from collections import Counter
             print('cues', len(ev), dict(Counter(e['k'] for e in ev)))
+        elif cmd == 'sides':
+            sides()
         elif cmd == 'stills':
             stills(ids)
         elif cmd == 'stills2':

@@ -16,6 +16,8 @@ ASSETS = getattr(project, 'RETRO_ASSETS', B + '/web')  # the brand's old icon an
 TITLE = getattr(project, 'COUNTER_TITLE', 'Search')    # title bar of the counter window
 QUERY = getattr(project, 'QUERY', 'do you remember it?')
 LABELS = getattr(project, 'COUNTER_LABELS', ('ASKED', 'REMEMBERED'))
+POST_IMAGE = getattr(project, 'POST_IMAGE', B + '/ext/post.png')     # his own screenshot of the post that won
+POST_CROPS = getattr(project, 'POST_CROPS', {'head': (0.122, 0.178, 0.60), 'counts': (0.918, 0.968, 0.80)})   # top, bottom, right edge as fractions
 W, H = 1920, 1080
 LIME = (190, 240, 0)          # the yellow-green of the lime in the old logo
 GREEN = (0, 147, 75)
@@ -319,9 +321,9 @@ def parse_phrase(s):
     return out
 
 
-def phrase_layout(s, size=108, maxw=1560):
+def phrase_layout(s, size=108, maxw=1560, cx=W / 2):
     """words of one phrase laid out on one or two centred lines. returns [(overlay, x, y)] in frame coordinates, block centred on (W/2, 0)"""
-    k = ('phrase', s, size)
+    k = ('phrase', s, size, maxw, cx)
     if k in _cache:
         return _cache[k]
     toks = parse_phrase(s)
@@ -354,7 +356,7 @@ def phrase_layout(s, size=108, maxw=1560):
     y0 = -lh * len(lines) / 2
     for li, ln in enumerate(lines):
         lw = sum(x[3] for x in ln) + sp * (len(ln) - 1)
-        x = W / 2 - lw / 2
+        x = cx - lw / 2
         base = y0 + li * lh + asc_s * 0.98
         for txt, f, acc, tw in ln:
             asc = f.getmetrics()[0]
@@ -383,15 +385,15 @@ def type_band(fr, cy, amount):
     fr[:] = (fr.astype(np.float32) * (1 - st * amount * _band[k])).astype(np.uint8)
 
 
-def draw_phrase(fr, s, u, dur, cy=560, size=108, pace=0.30):
+def draw_phrase(fr, s, u, dur, cy=560, size=108, pace=0.30, cx=W / 2, maxw=1560, times=None):
     """u seconds into a phrase that lasts dur. words come in one by one at reading pace, the phrase leaves together"""
-    lay = phrase_layout(s, size)
+    lay = phrase_layout(s, size, maxw, cx)
     n = len(lay)
     step = min(pace, max(0.07, (dur - 0.55) / max(1, n)))
     out_u = ease((u - (dur - 0.14)) / 0.14)
     type_band(fr, cy, ease(u / 0.2) * (1 - out_u))
     for i, (ov, x, y) in enumerate(lay):
-        a = (u - i * step) / 0.16
+        a = ((u - (times[i] - 0.05)) / 0.14) if (times and i < len(times)) else (u - i * step) / 0.16
         if a <= 0:
             continue
         e = ease(a)
@@ -404,8 +406,7 @@ SHOT = None
 
 
 def win_base():
-    """a free-licence screenshot of the old program (1020 x 759 here), with its promo, status line pitch and third party button
-    painted out. the boxes below fit that one screenshot: measure again for another"""
+    """the free-licence screenshot of the old program, with the promo, the status line and the third party button painted out"""
     global SHOT
     if SHOT is None:
         im = Image.open(f'{ASSETS}/window.png').convert('RGB')
@@ -419,9 +420,9 @@ def win_base():
     return SHOT
 
 
-def win_frame(typed='', rows=(), downloads=(), status='', dialog=None, searching=False):
+def win_frame(typed='', rows=(), downloads=(), status='', dialog=None, searching=False, sel=None, rsel=None):
     """the old window at twice its size (2040 x 1518), with our text in its own pixel type"""
-    k = ('lw', typed, tuple(rows), tuple(downloads), status, dialog, searching)
+    k = ('lw', typed, tuple(rows), tuple(downloads), status, dialog, searching, sel, rsel)
     if k in _cache:
         return _cache[k]
     im = win_base().copy()
@@ -432,17 +433,25 @@ def win_frame(typed='', rows=(), downloads=(), status='', dialog=None, searching
         d.text((15, 251), typed, font=f, fill=(0, 0, 0))
     for i, (name, typ, size) in enumerate(rows):
         y = 118 + i * 17
-        if i % 2 == 1:
+        ink = (0, 0, 0)
+        if i == rsel:
+            d.rectangle([200, y, 1005, y + 16], fill=(49, 106, 197))
+            ink = (255, 255, 255)
+        elif i % 2 == 1:
             d.rectangle([200, y, 1005, y + 16], fill=(244, 246, 250))
         for sx in range(4):
             d.rectangle([212 + sx * 9, y + 4, 218 + sx * 9, y + 11], fill=(246, 196, 0))
-        d.text((374, y + 2), name, font=f, fill=(0, 0, 0))
-        d.text((650, y + 2), typ, font=f, fill=(0, 0, 0))
-        d.text((712, y + 2), size, font=f, fill=(0, 0, 0))
+        d.text((374, y + 2), name, font=f, fill=ink)
+        d.text((650, y + 2), typ, font=f, fill=ink)
+        d.text((712, y + 2), size, font=f, fill=ink)
     for i, (name, stat, pct) in enumerate(downloads):
         y = 613 + i * 17
-        d.text((204, y + 2), name, font=f, fill=(0, 0, 0))
-        d.text((540, y + 2), stat, font=f, fill=(0, 0, 0))
+        ink = (0, 0, 0)
+        if i == sel:                                            # the selected row, the way a 2000s list shows it
+            d.rectangle([200, y, 1005, y + 16], fill=(49, 106, 197))
+            ink = (255, 255, 255)
+        d.text((204, y + 2), name, font=f, fill=ink)
+        d.text((540, y + 2), stat, font=f, fill=ink)
         d.rectangle([724, y + 2, 822, y + 14], outline=(127, 157, 185), fill=(255, 255, 255))
         for b_ in range(int(round(12 * pct / 100.0))):
             d.rectangle([726 + b_ * 8, y + 4, 731 + b_ * 8, y + 12], fill=(46, 184, 64))
@@ -498,6 +507,72 @@ def player_chrome(title, pos):
     d.rounded_rectangle([hx - 7, cy - 13, hx + 7, cy + 13], 4, fill=(250, 250, 244, 255), outline=(113, 111, 100, 255), width=2)
     _cache[k] = (to_np(shadowed(_pad(im, 30), 16, 0.55, 10)), (30 + bx0, 30 + by0))
     return _cache[k]
+
+
+PICV = (540, 960)
+
+
+def vplayer_chrome(title, pos):
+    """window around a 540 x 960 vertical picture. returns (overlay, (x, y) of the picture inside the overlay)"""
+    k = ('vplayer', title, int(pos * 200))
+    if k in _cache:
+        return _cache[k]
+    bar, ctl = 40, 50
+    w, h = PICV[0] + 7, 3 + bar + PICV[1] + ctl + 4
+    im, (bx0, by0, bx1, by1) = window(w, h, title, body=(12, 12, 12), bar=bar, tfont=19)
+    d = ImageDraw.Draw(im)
+    cy = by1 - ctl // 2
+    d.rectangle([bx0, by1 - ctl, bx1, by1], fill=BEIGE + (255,))
+    x = bx0 + 12
+    d.rounded_rectangle([x, cy - 15, x + 32, cy + 15], 5, fill=(250, 250, 244, 255), outline=(113, 111, 100, 255), width=2)
+    d.polygon([x + 11, cy - 8, x + 11, cy + 8, x + 24, cy], fill=(40, 150, 60, 255))
+    sx0, sx1 = bx0 + 58, bx1 - 16
+    inset(d, [sx0, cy - 6, sx1, cy + 6], fill=(255, 255, 255))
+    d.rectangle([sx0 + 2, cy - 4, sx0 + 2 + (sx1 - sx0 - 4) * pos, cy + 4], fill=(46, 184, 64, 255))
+    _cache[k] = (to_np(shadowed(_pad(im, 30), 16, 0.55, 10)), (30 + bx0, 30 + by0))
+    return _cache[k]
+
+
+def post_strip(kind, width=1100):
+    """a strip cut from his own screenshot of the post (the real pixels, never redrawn): 'head' = the account line, 'counts' = likes, comments, shares"""
+    k = ('strip', kind, width)
+    if k in _cache:
+        return _cache[k]
+    im = Image.open(POST_IMAGE).convert('RGB')
+    w, h = im.size
+    y0, y1, x1 = POST_CROPS[kind]
+    c = im.crop((0, int(y0 * h), int(x1 * w), int(y1 * h)))
+    c = c.resize((width, int(c.size[1] * width / c.size[0])), Image.LANCZOS)
+    lay = Image.new('RGBA', (c.size[0] + 60, c.size[1] + 60), (0, 0, 0, 0))
+    mask = Image.new('L', c.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, c.size[0], c.size[1]], 22, fill=255)
+    lay.paste(c, (30, 30), mask)
+    _cache[k] = to_np(shadowed(lay, 14, 0.55, 8))
+    return _cache[k]
+
+
+def coming_img():
+    k = ('coming',)
+    if k in _cache:
+        return _cache[k]
+    f = F('m8', 150)
+    d0 = ImageDraw.Draw(Image.new('RGBA', (8, 8)))
+    tw = d0.textlength('COMING UP', font=f)
+    lay = Image.new('RGBA', (int(tw) + 120, 420), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    cx = lay.size[0] // 2
+    d.ellipse([cx - 62, 20, cx + 62, 144], fill=LIME + (255,))
+    d.rounded_rectangle([cx - 30, 52, cx - 10, 112], 5, fill=INK + (255,))
+    d.rounded_rectangle([cx + 10, 52, cx + 30, 112], 5, fill=INK + (255,))
+    d.text((cx - tw / 2, 170), 'COMING UP', font=f, fill=(255, 255, 255, 255))
+    _cache[k] = to_np(shadowed(lay, 16, 0.6, 8))
+    return _cache[k]
+
+
+def mosaic(img, block=30):
+    h, w = img.shape[:2]
+    sm = cv2.resize(img, (max(1, w // block), max(1, h // block)), interpolation=cv2.INTER_AREA)
+    return cv2.resize(sm, (w, h), interpolation=cv2.INTER_NEAREST)
 
 
 def dialog_img(title, lines, kind='error'):
