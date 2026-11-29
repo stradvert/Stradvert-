@@ -29,7 +29,7 @@ Templates, each with a README:
 - `video/brand_trip_reel/` : a client's street ad remade in the client's own colours and type, product highlight, honey drip "minutes later" and a trippy WebGL payoff (4:5).
 - `video/square_interview_reel/` : interview answer as a square inside a portrait canvas, one body with three hooks, graphics in the left column (halfway style).
 - `video/street_ad_reel/` : street interview ad for a brand (client or spec): organic first half, a short full-frame brand card late, brand bug, end card, plus face blur and sign clean-up tools.
-- `video/long_form_assembly/` : rough cut of a long form vlog from one long raw: the script order, sound pieces cut on word edges, voiceover placeholders as guide text, plus tools to compare two exports and settle lip sync (16:9, vertical footage in a 4:5 panel).
+- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync.
 
 ## Video rules (every edit)
 
@@ -140,9 +140,22 @@ counted from the footage with its timecodes listed, and a number the footage can
 A result that belongs to an earlier shoot is told as the reason for the trip, never as what the trip produced.
 
 When the new export was on its way he said to check Drive, "make it available for yourself if you can" and "start from
-there". Claude's reading: share that one file by link, download it, and build a first assembly with no effects
-(template `video/long_form_assembly/`): the script order, sound from the footage cut clean, and each voiceover line as
-guide text over its picture so he can record to it. The reply says the file is now shared by link.
+there". Claude's reading: share that one file by link, download it, and build the first cut (template
+`video/long_form_assembly/`). The reply says the file is now shared by link.
+
+A draft has to look like the video. The first cut went out as a storyboard: the footage in a bordered panel with a
+column of guide text beside it. He said (29 Nov 2026) "visually, this looks really shit", "The borders with the
+portraits don't really look good at all" and "I can't picture the video. I can't imagine it". The second draft was the
+same cut full frame and he could judge it. So: never send a guide layout. Vertical footage in a wide video is cropped
+to fill the screen on the faces, never set in a panel with bars or a blurred copy at the sides. Captions in his style
+go on from the first draft, a voiceover line that is not recorded yet shows as a subtitle with a small chip, and the
+graphics the idea needs (a counter, a wall of tiles) are in. The weakest looking footage comes out of the draft.
+
+On that draft he also said "don't worry about blurring people's face. It doesn't really matter too much". Claude's
+reading: on his own channel faces stay as they are unless he asks, and the blur on the spec ad was that job's note.
+He offered to film "a sit down video" and to "do a voiceover whenever it's needed". When the footage is all vertical,
+propose the sit-down early: shot wide, it is the spine of a long video, and it replaces most of the voiceover. Send
+him how to film it and the lines.
 
 What that job taught, to repeat: check which stretches were shot wide before asking for a widescreen export (vertical
 footage comes back with black bars); compare two exports of one timeline before trusting either, and settle sync on
@@ -153,7 +166,7 @@ voiceover placeholders.
 ## Delivery
 
 - Rendered MP4 into `video_out/` (git-ignored), named `<topic>_<style>_v<N>.mp4`, sent with the file tool.
-- A rough cut of a long edit goes in chat as a 720p review copy (a 121 MB file went through on 28 Nov 2026), with the
+- A draft of a long edit goes in chat as a 720p review copy (a 160 MB file went through on 29 Nov 2026), with the
   1080p file kept in `video_out/` and the script and cut list sent as files.
 - Portrait 1080x1920 for reels. For LinkedIn and X he wants a square edit placed inside a 1080x1920 canvas
   (27 Nov 2026): headline above, link below, everything that matters inside the centre 4:5 so feed crops keep it.

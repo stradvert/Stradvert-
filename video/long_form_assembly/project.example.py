@@ -9,5 +9,12 @@ WORDS = [
     # ('/path/to/redo.json', (350.3, 775.0)),   # a second pass that replaces the words inside a time range
 ]
 ALIGN_MODEL = '/path/to/w2v'               # wav2vec2 CTC model folder for ../raw_review/align.py
-LABEL = 'ROUGH ASSEMBLY v1, not for posting'
+LABEL = 'DRAFT 1'                          # small mark bottom right, next to the raw timecode
 WPS = 2.75                                 # reading pace used to size the voiceover placeholders
+
+# draft.py only
+FACE_MODEL = '/path/to/face_detection_yunet_2023mar.onnx'
+FONTS = '/path/to/project/fonts'           # montserrat-latin-{600,700,800}-normal.ttf
+BEDS = {'park': (2520, 4360), 'city': (5150, 5340)}     # stretches of the raw to search for clean air (the last is the default)
+COUNTER = {'after': 'S9i', 'until_vo': 'VO-24', 'labels': ('ASKED', 'REMEMBERED')}
+WALL_VO = 'VO-24'                          # the voiceover line that plays over the wall of tiles
