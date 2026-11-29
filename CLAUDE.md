@@ -29,7 +29,7 @@ Templates, each with a README:
 - `video/brand_trip_reel/` : a client's street ad remade in the client's own colours and type, product highlight, honey drip "minutes later" and a trippy WebGL payoff (4:5).
 - `video/square_interview_reel/` : interview answer as a square inside a portrait canvas, one body with three hooks, graphics in the left column (halfway style).
 - `video/street_ad_reel/` : street interview ad for a brand (client or spec): organic first half, a short full-frame brand card late, brand bug, end card, plus face blur and sign clean-up tools.
-- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from.
+- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video.
 
 ## Video rules (every edit)
 
@@ -292,6 +292,21 @@ uploaded asap". What that meant:
 - Claude's call on the hook: keep the one that sets the story and its two open loops. A cold open of the funniest answers spends the
   payoffs, breaks the hold he had just asked for on the teaser answer, and reads as a clips channel to a brand owner.
 - "Email me" goes to the address of the connected mail account, as plain text he can copy on a phone. Say in the reply which inbox.
+
+Then he asked for a reel to promote it (29 Nov 2026): "put all of this into 1 minute video reel", "to hope people go and watch
+full video on youtube". What that became (`promo_reel.py`, 57 seconds, vertical, built the same day without a plan round because
+the long form was already approved):
+
+- It is a trailer for one video, so it wears that video's look (its captions, type, X stamps and counter), not the minimal
+  template. Claude's call: say so in the reply, and he can ask for the minimal look instead.
+- It teases and resolves nothing. A real ask with its sound opens it (his face and the premise inside three seconds, then the X),
+  then his first line over more asks, who he is, one yes, the question with the answer bleeped on a held frame ("His answer is
+  in the full video"), the count he says, the winner pixelated, and a card that says where the full video is.
+- The card names the platform in words only, never its logo. The site is still the only link.
+- The vertical raw runs full frame. Captions and type stay in the middle of the frame, clear of the apps' buttons at the bottom
+  and on the right. The first frame is the cover, so it is a face, not a back.
+- It reuses the tracks he picked for the long form. Their credit line goes in the reel's caption.
+- Loudness about -14 LUFS, voice at the same level against the music as in the long form's mix (measure both, do not assume).
 
 ## Delivery
 

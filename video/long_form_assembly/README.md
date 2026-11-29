@@ -212,6 +212,21 @@ He asked for "curious and dramatic royalty free music" after two synthesised sco
   under the story set-up, a curious track under each run of no's (cut by each yes), tension into the reveal. Music about
   9 to 10 dB under his voice in the hook and the reveal, 13 to 14 dB under the interviews (measured above 170 Hz).
 
+## A promo reel for the finished video (promo_reel.py)
+
+He asked for a one minute reel to send people to the full video. `promo_reel.py` cuts it from the vertical raw, full frame, in
+the long form's look, from a short cut list (`reel_spec.py`, see `reel_spec.example.py`): stretches with their own sound
+(`sync`, with word times and the caption lines), recorded lines over silent pictures (`vo_shots`, the pictures last as long as
+he takes to say the line), a held frame and the end card.
+
+- Order that worked: a real ask as a cold open, his first line over three more asks that each get an X, one more ask with its
+  sound, who he is, one yes, the question with the answer held behind a censor tone, the count, the winner pixelated, the card.
+- Word times for the captions come from the long form's caption file: a word at time t in a piece that starts at `at` and reads
+  the source from `f0` sits at `f0 / 30 + (t - at / 30)` on the raw.
+- `stills` first and look at the sheet, then `audio` (it prints speech and music levels: match the long form's balance), then
+  `render`. Check the finished file: frames across it, a transcription against the captions, loudness, and that the held-back
+  answer is nowhere in the sound.
+
 ## Delivery
 
 A 720p copy for the chat (about 19 MB a minute in this look) and the 1080p file in `video_out/`. Send the cut list
