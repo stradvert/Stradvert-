@@ -29,7 +29,7 @@ Templates, each with a README:
 - `video/brand_trip_reel/` : a client's street ad remade in the client's own colours and type, product highlight, honey drip "minutes later" and a trippy WebGL payoff (4:5).
 - `video/square_interview_reel/` : interview answer as a square inside a portrait canvas, one body with three hooks, graphics in the left column (halfway style).
 - `video/street_ad_reel/` : street interview ad for a brand (client or spec): organic first half, a short full-frame brand card late, brand bug, end card, plus face blur and sign clean-up tools.
-- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync.
+- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan.
 
 ## Video rules (every edit)
 
@@ -69,7 +69,8 @@ that covers where he is staying too, so the start of a route and the name of the
 
 Music: on the first day in the life (27 Nov 2026) Ryan asked for the music to be taken out. That is one video so
 far. Claude's reading: day in the life and vlog style edits go out with voice, natural sound and light effects,
-and it is worth asking before adding a score to any edit.
+and it is worth asking before adding a score to any edit. He did ask for "funny music" on the meme pass of the long form
+(29 Nov 2026): that request covers that style of video.
 
 Meme cutaways (28 Nov 2026): Ryan asked for a funny photo after a "dodgy downloads" punchline and sent a mix of memes.
 Claude used the one with no real person in it (a cat with human hands). Claude's reading: a cutaway gag never uses a
@@ -163,6 +164,42 @@ the lips; a time said on camera can be body clock time; anything not in the proo
 itself on screen; transcribe the finished file and search it for what must not be heard, including under the
 voiceover placeholders.
 
+### The meme pass on a long form (draft 3, 29 Nov 2026)
+
+His notes on the full-frame draft, which he called "very good": "some brolls are shit so just use the internet to get better
+brolls use my brolls if theyre good", "match the quality so they dont look like they stand out", "even some of the brolls are
+good you just took a bad section"; "im doing the hook to the camera and a girl walks behind me", "include that" interaction
+"instead of cutting away and going back to her"; when a guest quotes a famous clip, "use clip in there"; use the internet to get the client's old
+assets, "nostaliga things.. people will cliick this becayse they know it", "maybe even copying the branding toally.. make it
+more of a meme style edit with funny music"; "editing can be a bit more advanced with some
+subtle transtions"; on the royalties question "my face go black and white and maybe a cricket sound"; "save edit this last
+one as reference in case u mess up next"; the counter "needs to be better too its kinda hidden in the corner"; "try look for
+parts with laughing to get more key moments", "retention is key"; and for his lines "some typography going over the broll to
+make it super cinematic".
+
+What that became (template `video/long_form_assembly/meme.py`, `retro.py`, `snd_meme.py`): the previous draft kept untouched
+as the reference; the counter as a big window in the client's old look, each result popping as a stamp and flying into it;
+each real answer shown as a file finishing in a small Downloads window; his lines as big type, key words in a serif italic;
+a slow push on narrated pictures, punch-ins on punchlines, a zoom blur into each chapter; music and effects synthesised in
+code, cut dead before each yes; a laughter model run over the whole raw to find beats (`laughs.py`). A take that continues is
+shown as one take.
+
+Then on the hook he asked for "a voice over while a montage of people saying no being synbolised with an x", "or going black
+and white", whatever is most 2000s in the client's old style, and gave the frame for the story: the campaign was organic, he changed
+"every variable" (question, number of people, edit, location), the best video was the one filmed at home "because of the
+question and the hook", shown at the end, and "this is a good segway cta" from organic to the paid results. Audience: "mianly
+tof content but aimed at brand owners". Claude's reading: open on the old search window, a run of no's that each get an X and
+drop to black and white under his line, one yes as a teaser, an open loop about the winner, and the winner's own video at
+the end. A slot that waits for a file from him is labelled as waiting, never filled with something else.
+
+Exceptions to rule 4 on that job, all at his request, and only these: (4) one outside b-roll clip where his own was dark, from
+Wikimedia Commons under a free licence, graded and given grain to sit next to phone footage, with the credit line a CC BY
+licence needs handed to him for the description; (5) the public domain clip a guest quotes, in a player window; (6) the
+client's own old icon and a free-licence screenshot of its old window, with the old promo, a sales line and a third party
+link painted out. A real aircraft or a real place that is not his trip stays out: it would pass as his. Coached answers stay
+out even when the laughter scan ranks them high. If three transcription passes split on a phrase, caption the majority and
+tell him which line.
+
 ## Delivery
 
 - Rendered MP4 into `video_out/` (git-ignored), named `<topic>_<style>_v<N>.mp4`, sent with the file tool.
@@ -180,6 +217,7 @@ voiceover placeholders.
   a route (dropping the chat files in himself, or a session that can reach the folder on his computer), say in every
   delivery that the Drive copy was not made. A new month may mean a new folder: ask.
 - Reply short. Say which Drive file each b-roll shot came from and what could not be verified.
+- A free-licence clip that needs credit: give him the exact credit line for the description in the reply.
 - Always true and worth saying: audio is checked by measurement and transcription, not by ear, so he should
   listen once before posting. Any music is synthesised in code. The logo in the templates is an SVG redraw of
   his logo, swap in the real file if he uploads it.
@@ -204,6 +242,11 @@ voiceover placeholders.
 - Also allowed since 28 Nov 2026: `itunes.apple.com` and `is1-ssl.mzstatic.com`, for a brand's public App Store listing.
   `https://itunes.apple.com/lookup?id=<app id>&country=gb` lists the icon and screenshot URLs, and every image path
   also works on the `is1-ssl` host.
+- Also allowed since 29 Nov 2026: `commons.wikimedia.org` and `upload.wikimedia.org` (free-licence media). The shared address is
+  rate limited there: a 429 comes with a Retry-After of about ten seconds. One request at a time, wait as told, then try
+  again (`video/long_form_assembly/commons.py`). Ask the API for the file's real address and its smaller versions before
+  downloading, and take only the first part of a 1080p version with a ranged request (`fetch_slice.py`). The client name
+  sent stays generic: no contact details. Stock sites (Pexels, Pixabay, Mixkit) are not allowed in the environment.
 - Drive download: `curl -L "https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t" -o raw.mp4`.
   The file must be shared by link. If the result is an HTML page, it is not. When he asks for a file to be made
   available, the Drive connector's share call (anyone with the link, reader) does it: find the file in the recent

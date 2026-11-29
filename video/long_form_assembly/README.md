@@ -43,6 +43,7 @@ No footage, frames, transcripts, cut lists, `project.py` or `spec.py` live in th
 ## Files
 
 - `draft.py`: `plan`, `audio`, `caps`, `track`, `tiles`, `stills [ids]`, `render [ids]`, `mux`.
+- `meme.py`, `retro.py`, `snd_meme.py`, `music_plan.example.py`: the meme layer (below). `laughs.py`, `commons.py`, `fetch_slice.py`.
 - `reframe.py`: the face rule for the 16:9 window.
 - `build.py`: finds each line in the transcript, aligns it, trims pauses (`draft.py` imports it).
 - `qc.py`: transcribes every sound piece of the assembled mix so each cut can be read against the plan.
@@ -78,6 +79,62 @@ gets wrong is placed by hand with `t=[(a, b), ...]`. `bleep='word'` puts a tone 
 - **A time said on camera may be body clock time.** Check before a caption or a script line repeats it.
 - **Numbers come from the footage,** with their timecodes listed in the script. A result that is not in the proof
   file goes in only with the post itself on screen.
+
+## The meme layer (meme.py, retro.py, snd_meme.py)
+
+Added 29 Nov 2026 for the third draft of the same vlog. Ryan called the full-frame draft "very good" and asked for more:
+better b-roll (his good sections first, outside clips where his were dark, "match the quality"), a take shown as one take
+instead of cut up, the clip a guest quotes, the client's old look ("people will cliick this becayse they know it", "a meme
+style edit with funny music"), "subtle transtions", a black and white freeze with crickets on a question he does not answer,
+a counter that is not "hidden in the corner", more funny moments ("try look for parts with laughing", "retention is key"),
+and "typography going over the broll" for his lines. Then a new hook: his voiceover over a run of no's, each marked with an X.
+
+**Keep the last draft untouched** in its own folder and build the next one beside it. He asked for that.
+
+What the layer draws, all from the cut list:
+
+- **Counter window** top left in a 2000s window with the brand's old icon: the search box holds the question, big numbers,
+  one block per ask. Each result pops as a stamp in the middle and flies into its block. `ask=` on a sound piece, `hit='word'`
+  for the word the answer lands on. The hook has its own short counter (`{'hit': seconds, 'hk': 'no'}` on a shot, `hask=` on
+  a sound piece): the picture drops to black and white when the X lands.
+- **Download pop-ups** top right: a real answer as a file name finishing in a Downloads window (`toast=('name.exe', 'word')`).
+- **Big type for his lines**: `ty='phrase / phrase with *accent words* / !phrase the scene draws itself'`. Sans capitals with
+  the accent words in a serif italic, word by word at reading pace, a soft dark band behind that gets stronger on a bright
+  picture. A small YOUR LINE tag with the line number sits bottom left so he can find it when he records.
+- **Punch-ins**: jump cuts inside one answer alternate 1.00 and 1.07, `punch={'word': 1.12}` snaps in on a punchline,
+  `boom='word'` adds the low hit. Narrated pictures push in slowly and get a gentle curve and vignette.
+- **Transitions**: a five frame zoom blur either side of a chapter, a short tear around the drawn scenes. Cuts inside a run
+  of answers stay hard cuts.
+- **Scenes** (`('G', 'old_search')` and so on): a free-licence screenshot of the old program, doubled with hard pixels, with a
+  camera that moves over it. Its promo, sales line and third party link are painted out, and text goes in with its own small
+  pixel type. `old_slot` is a slot that waits for a file from him, and says so.
+- **Outside clip in a player window** (source `C`), **freeze** (`freeze(id, 'V', t, dur, face=(x, y))`: black and white, a
+  push towards the face, grain, and the sound pass adds crickets).
+- **Sound** (`snd_meme.py`, `music_plan.py`): four cues synthesised in code (a fast chip tune, a tiptoe cue, a happy bounce,
+  a slower one), levels by kind of piece, each cue cut dead where the plan says (before a yes, at the freeze), plus effects
+  from `meme.py cues`: stamps, chimes, a dial-up handshake, typing, a sad trombone, booms.
+
+Tools: `laughs.py` (laughter probability for a long recording, using an open-licence ONNX model as data), `commons.py` and
+`fetch_slice.py` (free-licence clips, paced). New settings in `project.py`: `EXTRA_SRC`, `EXTRA_AUDIO`, `RETRO_ASSETS`
+(`icon.png`, `window.png`), `QUERY`, `STATUS`, `COUNTER_TITLE`, `BRAND`, `CLIP_FILE`, `SLOT_FILE`.
+
+What it taught:
+
+- **A laugh is a pointer, not a pick.** The scan found six new beats in two hours of raw. Several of the loudest laughs sat
+  inside coached takes and stayed out. Read the transcript around each one.
+- **Forced alignment fits your text into the window you give it.** With the window a second early, the words were squeezed
+  into the wrong sound and the piece cut off its own punchline. Transcribe a wider window with word times first, then align,
+  then read the piece back from the assembled mix.
+- **Three passes can split on a phrase.** Run three models and more than one window, caption the majority, tell him.
+- **Synthesised music measured as RMS can be all bass.** Check the share of energy under 120 Hz (it was 60 percent) and bring
+  it under a third, or it vanishes on a phone and booms on speakers.
+- **Free media is rate limited, not blocked.** The server answers 429 with a Retry-After: wait that long and ask again, one
+  request at a time. Ask the API for the file's address instead of guessing it. A ranged request for the first 40 MB of a
+  1080p version was enough for two shots.
+- **An outside clip has to sit next to phone footage.** Pull its grade towards neutral, add a little sharpening and grain,
+  make it 30 frames a second with motion interpolation, and use it once or twice. It needs its credit line.
+- **Nothing that could pass as his trip.** A stock airliner in another airline's colours stayed out.
+- The render of ten minutes took about half an hour on four cores with the sound pass running beside it.
 
 ## Delivery
 
