@@ -197,7 +197,9 @@ def chill(dur):
 
 
 import ring
+import tension
 CUES = dict(ring.CUES)                 # the score in polyphonic ringtone voices (draft 4). the draft 3 cues stay above for reference
+CUES.update(tension.CUES)          # draft 5: no tune. tension, impact, suspense (tension.py)
 
 
 # ------------------------------------------------------------------------------------------------ effects
@@ -321,6 +323,13 @@ def effect(e):
         return ring.yes_jingle(), 1.0
     if k == 'tapestop':
         return ring.tapestop(), 1.0
+    if k == 'bleep':                                         # a censor tone on its own (a held-back answer in a hook)
+        m = int(e.get('d', 0.6) * sr)
+        x = np.sin(2 * np.pi * 1000 * np.arange(m) / sr)
+        r = int(0.006 * sr)
+        x[:r] *= np.linspace(0, 1, r)
+        x[-r:] *= np.linspace(1, 0, r)
+        return np.stack([x, x], axis=1) * 0.11, 1.0
     if k == 'riser':
         return ring.riser(e['d']), 0.9
     if k == 'ask_name':
@@ -413,13 +422,20 @@ def main():
             continue
         if t1 - t0 < 0.8:
             continue
-        x = sy.bq(sy.bq(CUES[cue](t1 - t0 + 0.1), 'hp', 240), 'lp', 7000)
+        if cue.startswith('file:'):                          # a real track: 'file:<name in music/>@<seconds into it>'
+            name, _, off = cue[5:].partition('@')
+            r = subprocess.run(['ffmpeg', '-v', 'error', '-ss', off or '0', '-t', f'{t1 - t0 + 0.1:.3f}', '-i', f'{B}/music/{name}', '-ac', '2', '-ar', str(sr),
+                                '-f', 'f32le', '-'], capture_output=True)
+            x = np.frombuffer(r.stdout, dtype=np.float32).astype(np.float64).reshape(-1, 2)
+            x = sy.bq(sy.bq(x, 'hp', 90), 'lp', 11000)
+        else:
+            x = sy.bq(sy.bq(CUES[cue](t1 - t0 + 0.1), 'hp', getattr(music_plan, 'HP', {}).get(cue, 240)), 'lp', 7000)
         x /= (np.sqrt((x ** 2).mean()) + 1e-9) / 0.1
         m = len(x)
         env = np.ones(m)
         fi = int(0.05 * sr)
         env[:fi] = np.linspace(0, 1, fi)
-        fo = int({'cut': 0.04, 'fade': 0.9, 'slow': 2.0, 'hit': 0.02}[end] * sr)
+        fo = int({'cut': 0.04, 'fade': 0.9, 'slow': 2.0, 'hit': 0.02, 'ring': 0.3}[end] * sr)
         fo = min(fo, m - fi)
         env[-fo:] *= np.linspace(1, 0, fo)
         i0 = int(t0 * sr)

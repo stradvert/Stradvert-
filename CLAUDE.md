@@ -29,7 +29,7 @@ Templates, each with a README:
 - `video/brand_trip_reel/` : a client's street ad remade in the client's own colours and type, product highlight, honey drip "minutes later" and a trippy WebGL payoff (4:5).
 - `video/square_interview_reel/` : interview answer as a square inside a portrait canvas, one body with three hooks, graphics in the left column (halfway style).
 - `video/street_ad_reel/` : street interview ad for a brand (client or spec): organic first half, a short full-frame brand card late, brand bug, end card, plus face blur and sign clean-up tools.
-- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan.
+- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5).
 
 ## Video rules (every edit)
 
@@ -227,6 +227,37 @@ his own words as he says them (`vo_tools.py`). Lines that cannot stand come out 
 back is his call: a view count he only thinks it reached, a claim about a client's product that could not be checked against
 its listing, an aside that not every reaction is organic, and a remark about approaching a pretty girl.
 
+His notes on draft 4 (29 Nov 2026): "the music is terrible the xylophone", "sounds are good but music makes it cheesy and feel like
+it kills it", "recommending different royalty free music would make more sesnse or downloading"; under the run of no's "it suits it
+there for sure", but the start "wasnt serious enough and it wasnt adding tension i needed this in the hook"; the voiceover "cuts
+weird", "you can here the end of a sentence", "analyse as a double check"; "you keep captioning excuse you mate when its excuse me
+mate"; the teaser answer in the hook "should beep and pause and should synbolise we will hear the asnwer later"; and he had given
+"a bunch of finished" videos for the second client "to put in there where is it".
+
+What that became in draft 5 (`tension.py`, the cutter in `vo_tools.py`): no tune anywhere. A tension build under the hook that stops
+dead at the pause, one hit on the title, the hunt cue he liked under each run of no's, a suspense bed into the reveal, and voice,
+natural sound and effects for the rest. The hook plays the question only, freezes on the stranger, bleeps, and a card reads "His
+answer is coming up": the answer is first heard in its own chapter. Every voiceover line was cut again from an alignment of every
+word of the recording, with each cut placed on the sound. Three of the second client's finished videos, already on his Drive, run
+side by side and muted where he talks about that client's ads.
+
+Claude's readings, to repeat:
+
+- Music: the default on his long form is now no tune. Tension where the cut needs it, effects everywhere. A bell or ringtone melody
+  is out unless he asks again. Offer real royalty free tracks by name with their credit lines so he or an editor can lay one in
+  (the mixer takes a file as a cue: `file:<name>@<seconds>` in the music plan).
+- What went wrong with the voiceover: the cuts trusted the transcript's word times, which were up to a second and a half out around
+  retakes, and phrases he said in one breath were split into two lines. Now the words only say where to look, the cut sits in the
+  silence either side, and a line he runs into the next stays one line with all its shots. Before a render: read the printed edge
+  of every cut, read back a transcription of every line, and check the timecodes he flagged.
+- A caption of his own stock line follows what he says, not the transcription: he opens with "Excuse me". When a transcript gives
+  an odd phrase for a line he repeats all day, caption the sensible one and say so.
+- When he says he sent something and it is not in the chat uploads, search his Drive by name before answering. Files already
+  shared by link can be downloaded as they are. Do not change sharing on a file he has not asked about: that day Claude shared a
+  new screenshot from his Drive root, wrongly taking it for part of this job, and told him; the tool refused a second file. New
+  files in his Drive are not automatically for the job in hand.
+- A finished client video shown as b-roll is muted and makes no claim: nothing on screen says how it performed.
+
 ## Delivery
 
 - Rendered MP4 into `video_out/` (git-ignored), named `<topic>_<style>_v<N>.mp4`, sent with the file tool.
@@ -265,7 +296,7 @@ its listing, an aside that not every reaction is organic, and a remark about app
   downloads work without changes.
 - Also allowed in the Stradvert environment since 28 Nov 2026: `stradvert.org` (his site's ad videos, proof images and
   logo are usable assets). YouTube and some brand sites answer servers with a bot check: do not try to get round it,
-  ask him for the file or a screen recording. Instagram is not reachable from the server either: ask for the file.
+  ask him for the file or a screen recording. Instagram and TikTok are not reachable from the server either: ask for the file.
 - Also allowed since 28 Nov 2026: `itunes.apple.com` and `is1-ssl.mzstatic.com`, for a brand's public App Store listing.
   `https://itunes.apple.com/lookup?id=<app id>&country=gb` lists the icon and screenshot URLs, and every image path
   also works on the `is1-ssl` host.
@@ -274,6 +305,8 @@ its listing, an aside that not every reaction is organic, and a remark about app
   again (`video/long_form_assembly/commons.py`). Ask the API for the file's real address and its smaller versions before
   downloading, and take only the first part of a 1080p version with a ranged request (`fetch_slice.py`). The client name
   sent stays generic: no contact details. Stock sites (Pexels, Pixabay, Mixkit) are not allowed in the environment.
+  On a busy day the same address is told to wait ten minutes (Retry-After 600), again and again: wait as told, do not loop, and
+  have a fallback ready (on 29 Nov 2026 three music tracks never arrived and the cue was made in code instead).
 - Drive download: `curl -L "https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t" -o raw.mp4`.
   The file must be shared by link. If the result is an HTML page, it is not. When he asks for a file to be made
   available, the Drive connector's share call (anyone with the link, reader) does it: find the file in the recent

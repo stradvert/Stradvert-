@@ -551,20 +551,24 @@ def post_strip(kind, width=1100):
     return _cache[k]
 
 
-def coming_img():
-    k = ('coming',)
+def coming_img(above='THE ANSWER IS'):
+    """the pause card of a hook: something is held back, and it is coming up"""
+    k = ('coming', above)
     if k in _cache:
         return _cache[k]
     f = F('m8', 150)
+    f2 = F('m7', 56)
     d0 = ImageDraw.Draw(Image.new('RGBA', (8, 8)))
     tw = d0.textlength('COMING UP', font=f)
-    lay = Image.new('RGBA', (int(tw) + 120, 420), (0, 0, 0, 0))
+    t2 = d0.textlength(above, font=f2)
+    lay = Image.new('RGBA', (int(max(tw, t2)) + 120, 500), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
     cx = lay.size[0] // 2
     d.ellipse([cx - 62, 20, cx + 62, 144], fill=LIME + (255,))
     d.rounded_rectangle([cx - 30, 52, cx - 10, 112], 5, fill=INK + (255,))
     d.rounded_rectangle([cx + 10, 52, cx + 30, 112], 5, fill=INK + (255,))
-    d.text((cx - tw / 2, 170), 'COMING UP', font=f, fill=(255, 255, 255, 255))
+    d.text((cx - t2 / 2, 172), above, font=f2, fill=LIME + (255,))
+    d.text((cx - tw / 2, 236), 'COMING UP', font=f, fill=(255, 255, 255, 255))
     _cache[k] = to_np(shadowed(lay, 16, 0.6, 8))
     return _cache[k]
 

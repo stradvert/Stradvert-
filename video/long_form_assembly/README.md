@@ -169,6 +169,33 @@ What it taught:
   walking up to a pretty girl. Leave them out, list them in the reply.
 - **Do not let a plain convolve near thirty million samples.** A moving average by running sum takes a second.
 
+## Draft 5: no tune, cuts on the sound, a held-back answer (tension.py, vo_tools.py)
+
+His notes on draft 4: the ringtone score was cheesy and "kills it", the effects are good, the cue under the run of no's suits it,
+the hook needs tension, the voiceover "cuts weird", and the teaser answer in the hook should beep and pause.
+
+- **Music.** `tension.py` has three cues with no melody: `tension` (a low string drone, a pulse and short low notes that get
+  busier, stops dead), `impact` (one hit that rings out, for the title) and `suspense` (a held bed with a heartbeat that closes
+  in, for a reveal). The music plan now has six regions: tension under the hook, impact on the title, the hunt cue under each
+  run of no's, suspense into the reveal. `HP` in the plan lets a cue keep its low end. A real track can replace any cue: put the
+  file in `music/` and name the cue `file:<name>@<seconds into it>`. Measure the bands: the first version had three quarters of
+  its energy under 120 Hz and would have been silent on a phone.
+- **Voiceover.** `python3 vo_tools.py words` aligns every word of the recording (`vo_align.json`). `vomap.py` then gives each line
+  as (start of first word, end of last word). `cut` places each cut on the sound: it walks back from the first word to the
+  silence before it (a pause is 50 ms of silence at a tenth of the line's level) and starts up to 120 ms ahead of the word,
+  walks on from the last word to the silence after it and keeps up to 200 ms of tail, and shortens any silence over 0.6 s inside
+  a line to 0.38 s. A silence inside the neighbouring word (the stop of a "k" or "t") is not a pause. A short sound just before
+  the first word stays with it (a soft "f" or "th"). Where he runs on with no pause the cut sits in the dip between the two
+  words and the line prints as TIGHT. `cut` prints 0.2 s either side of every edge (`#` speech, `+` quiet sound, `.` silence):
+  read it. Then `qc` (a transcription of every cut line) and `align` (word times for the big type).
+- **One breath, one line.** If he runs a line straight into the next, make them one entry in `vomap.py` and one item in the spec
+  with all the shots, weighted by how long he takes over each part (`{'w': seconds}`).
+- **The hook.** The question plays, the picture freezes on the last frame before the answer (`freeze(..., look='coming')`), a
+  censor tone sounds (`bleep` in the cues) and the card says the answer is coming up. Nothing in the hook gives the answer:
+  no caption, no pop-up.
+- **A waiting label on one shot.** `note` in a shot's options labels that shot only (a slot that waits for a file from him).
+- **Finished client videos as b-roll.** Three verticals side by side fill a 16:9 frame with no bars (640 x 1080 each). Muted.
+
 ## Delivery
 
 A 720p copy for the chat (about 19 MB a minute in this look) and the 1080p file in `video_out/`. Send the cut list

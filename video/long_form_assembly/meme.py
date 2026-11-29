@@ -83,13 +83,14 @@ def plan():
             wts = [((s[3] or {}).get('w', 1) if len(s) > 3 else 1) for s in sh]
             per = [int(n * w_ / sum(wts)) for w_ in wts]
             per[-1] += n - sum(per)
+            own = any(len(s) > 3 and s[3] and 'note' in s[3] for s in sh)      # a waiting label can belong to one shot of a line
             for q, s in enumerate(sh):
                 o = dict(s[3]) if len(s) > 3 and s[3] else {}
                 if s[0] == 'G':
                     o['scene'] = s[1]
                 add.append(dict(id=f"{it['id']}.{q + 1}" if len(sh) > 1 else it['id'], kind='vo', vo=it['id'], text=it['text'], ty=it.get('ty'),
                                 src=s[0], f0=0 if s[0] == 'G' else round(s[1] * FPS), n=per[q], cy=(s[2] if len(s) > 2 else None), opts=o or None,
-                                gain=it['nat'], note=it.get('note'), style=it.get('style'), va=va))
+                                gain=it['nat'], note=(o.get('note') if own else it.get('note')), style=it.get('style'), va=va))
         elif k == 'sync':
             ext = it['src'] not in ('V', 'W')
             if it.get('t'):
@@ -531,7 +532,7 @@ class Timeline:
             if p.get('trout') == 'glitch':
                 ev.append(dict(t=at + p['n'] / FPS - 0.1, k='glitch'))
             if p['kind'] == 'freeze' and (p.get('opts') or {}).get('look') == 'coming':
-                ev.append(dict(t=at, k='tapestop'))
+                ev.append(dict(t=at, k='bleep', d=0.62))          # the answer is bleeped on the frozen frame
                 ev.append(dict(t=at + 0.25, k='riser', d=p['n'] / FPS - 0.25))
             elif p['kind'] == 'freeze':
                 ev.append(dict(t=at, k='scratch'))
