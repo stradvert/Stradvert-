@@ -29,7 +29,7 @@ Templates, each with a README:
 - `video/brand_trip_reel/` : a client's street ad remade in the client's own colours and type, product highlight, honey drip "minutes later" and a trippy WebGL payoff (4:5).
 - `video/square_interview_reel/` : interview answer as a square inside a portrait canvas, one body with three hooks, graphics in the left column (halfway style).
 - `video/street_ad_reel/` : street interview ad for a brand (client or spec): organic first half, a short full-frame brand card late, brand bug, end card, plus face blur and sign clean-up tools.
-- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks).
+- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. And `trip/` for a long form cut from a trip in many clips (one timeline, a clean look, a counter for each run of asks). Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks).
 
 ## Video rules (every edit)
 
@@ -376,6 +376,36 @@ Claude's readings, to repeat:
   buyers' name is for the rate).
 - Claude's call, to repeat unless he says otherwise: a behind the scenes clip about another company's shoot (their brand named,
   a guess that their ad was staged, a joke about it) stays out, and the reply says why in one line.
+
+### The first draft from many clips (30 Nov 2026)
+
+Offered a sit-down or a draft with his lines as subtitles, he said "I wanna do the same as last limewire video there wasn't much
+widescreen footage there either so it'll be fine". Claude's reading: voiceover, no sit-down, and build the draft now the way the
+first long form was built. Tools: `video/long_form_assembly/trip/` (one timeline from many clips, a clean look, counters).
+
+What he said while it rendered, and what it meant:
+
+- A client's result "was in Manchester btw it wasn't this one just make it known obviously". A result from another shoot carries
+  a label on screen for as long as it is up, his line says it, and none of this trip's footage plays under it.
+- "I can't send raws for Manchster finished as is on my website". The finished ad on his own site is the picture for that shoot:
+  muted, in a player beside the account screenshot, labelled as one of the ads.
+- "New footage is on drive". Search the folder by created time. It was one wide export with vertical clips inside it: usable, a
+  third as sharp, so ask for the originals of anything that matters.
+- He confirmed a take Claude had counted as a stranger was one of the crew, and still wanted the stunt from it. Claude's reading:
+  a take with a crew member as the passer-by is acted. It leaves the count (say which number moved and which line changes), and
+  the moment he likes goes in as the crew member, never as a stranger.
+
+Claude's readings, to repeat:
+
+- Before counting asks, read his own words on camera for who was "done" that day, and look for the same person with the crew
+  in other clips. Never decide who someone is from a face: ask him, and cut on the safe side until he answers.
+- Stills of every piece before the render. Crew-shot phone footage drifts (the camera on the pavement, a face too close): those
+  pieces come out or get a window by hand, and the reply says what was lost and why.
+- Natural sound under car and plane shots is muted (a radio, an announcement).
+- A counter that covers asks shown out of order still fills in the order they happened.
+- When he steers during a render, answer in one line, keep rendering, and fold the change in after: keep the rendered pieces
+  that did not change (`reseg.py`).
+- The review copy went through at 209 MiB for nine and a half minutes at 720p.
 
 ## Delivery
 
