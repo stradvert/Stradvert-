@@ -1,9 +1,10 @@
 # mk_engine.py : run in the project folder. Writes la.py (the long form engine for a trip that arrives as many clips) and skin.py (a clean look,
 # no old-software skin) there, made from ../meme.py and ../retro.py. Every change is a named replacement that fails loudly if the source moved,
 # so the single-raw engine stays untouched. Then: python3 la.py plan | audio | caps | track | sides | cues | stills | render | mux
-import os, re
+import os, re, sys
 B = os.getcwd()                                                   # the project folder (project.py and spec.py live there)
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
 R = os.path.dirname(HERE)                                         # video/long_form_assembly
 
 
@@ -188,6 +189,8 @@ t = patch(t, '''            for (b0, b1) in p.get('bleeps') or []:''',
                     w_[-r_:] = np.linspace(1, 0, r_)
                     x[j0:j1] = x[j0:j1] * (1 + (lg - 1) * w_)
             for (b0, b1) in p.get('bleeps') or []:''', name='lift')
+import vlog_cut                                                   # the vlog cut: beat grid, bars, flashes, speed, place titles, raw voice lines
+t = vlog_cut.apply(t, patch)
 open(B + '/la.py', 'w').write(t)
 
 # ===================================================================================================== skin.py
@@ -197,5 +200,6 @@ a = s.index('CW, CH = 716, 250')
 b = s.index('def stamp_img(kind, size=200):')
 s = s[:a] + open(HERE + '/skin_counter.py').read() + '\n\n' + s[b:]
 s += '\n\n' + open(HERE + '/skin_scenes.py').read()
+s += vlog_cut.SKIN
 open(B + '/skin.py', 'w').write(s)
 print('la.py', len(t.split('\n')), 'lines; skin.py', len(s.split('\n')), 'lines')

@@ -29,7 +29,7 @@ Templates, each with a README:
 - `video/brand_trip_reel/` : a client's street ad remade in the client's own colours and type, product highlight, honey drip "minutes later" and a trippy WebGL payoff (4:5).
 - `video/square_interview_reel/` : interview answer as a square inside a portrait canvas, one body with three hooks, graphics in the left column (halfway style).
 - `video/street_ad_reel/` : street interview ad for a brand (client or spec): organic first half, a short full-frame brand card late, brand bug, end card, plus face blur and sign clean-up tools.
-- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. And `trip/` for a long form cut from a trip in many clips (one timeline, a clean look, a counter for each run of asks). Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks).
+- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. And `trip/` for a long form cut from a trip in many clips (one timeline, a clean look, a counter for each run of asks). Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks). And `trip/vlog_cut.py`: the vlog cut for a long form (a trailer open cut on the beat, his own voice from the raw over b-roll, place titles, plain subtitles).
 
 ## Video rules (every edit)
 
@@ -406,6 +406,44 @@ Claude's readings, to repeat:
 - When he steers during a render, answer in one line, keep rendering, and fold the change in after: keep the rendered pieces
   that did not change (`reseg.py`).
 - The review copy went through at 209 MiB for nine and a half minutes at 720p.
+
+### The vlog cut: draft 2 from many clips (30 Nov 2026)
+
+His note on draft 1, in full: "I'm not super impressed with edit this could be edited into a more creative vlog style edit minimal
+but well cut with trailer hook fast cuts and dramatic music etc or just do a bit better so far I'm not a massive fan it needs
+improving". In the same message he put right two people Claude had got wrong.
+
+What that became (`video/long_form_assembly/trip/vlog_cut.py`, 8:56 against 9:25, draft 1 kept untouched beside it):
+
+- A trailer open. His walk-up plays cold, then the hook track he picked comes in on its loud section and 23 seconds are cut on
+  its beat: where he flew, the no's with an X each, the yeses with a tick each, five moments with their own sound. The music
+  stops dead for the promise line and the title lands. Letterbox bars for the trailer only.
+- His own voice for the set-up. A to-camera piece filmed before the trip sat at the end of a b-roll export. It carries the
+  chapter, running on over b-roll in two places, and three lines came off his recording list.
+- Travel and a ride cut on the beat, fast forward and slow motion, place titles across a run of shots in place of chapter tabs,
+  the crew named on screen, the asks a quarter shorter, music under more of it.
+- Less on screen: a line he has not recorded is a plain subtitle. Big type stays for the trailer and a few key lines.
+
+Claude's readings, to repeat:
+
+- "Needs improving" about a draft whose script he approved is about the cut: rhythm, music, his own voice, less text. Keep the
+  script and the last draft, and send the first two minutes as soon as they are rendered so he can judge the style while the
+  rest renders.
+- Before writing lines for him to record, read every clip for him talking to the camera. His own words beat a line he has to
+  record.
+- Who is who: a cap, a bag or a T-shirt is something to put to him, never a reason to name someone. Claude had put a name on a
+  man from his cap, and it was him. Once he says a take is one of the crew, clothes and props can find which take, and the
+  reply says what it went by.
+- A crew take stays where it happened, with the name on screen, no tick, and a line saying it does not count. The counts, the
+  scoreboard and his lines change together, and the changed lines go in a table above the block he copies.
+- Fit the beat to the stretch of the track in use, put the cuts on it, and check the finished music against the cut times
+  (`beatgrid.py`). Claude cannot hear: say so, and offer audition versions of the open on other tracks.
+- Type goes in the lower third when the shots are people. Frame what carries the offer (it was on his T-shirt).
+- Natural sound under b-roll is speech too. A swear sat under one shot until the whole finished file was transcribed
+  (`final_check.py`, with the private word list in the project folder, never here).
+- Capture times settle the order of a day. File numbers and the order inside an export pointed the wrong way.
+- A trailer shows moments that play again later, and the reply says so. Nothing else repeats.
+- The review copy went through at 190 MiB for nine minutes at 720p.
 
 ## Delivery
 

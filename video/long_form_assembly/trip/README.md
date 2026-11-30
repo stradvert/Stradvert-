@@ -24,7 +24,9 @@ python3 /path/to/trip/mk_engine.py
 `../meme.py` and `../retro.py` by named replacements, and stops if either source has moved.
 
 4. `spec.py`: the cut list. A time is `T('clip name', seconds inside it)`.
-5. `python3 la.py plan`, `audio`, `caps`, `track`, `sides`, `cues`, then `python3 ../snd_meme.py`, `la.py stills`, `la.py render`, `la.py mux`.
+5. `python3 la.py plan`, `audio`, `caps`, `track`, `sides`, `cues`, then the mix, `la.py stills`, `la.py render`, `la.py mux`.
+   The mix is `python3 ../snd_meme.py`, or for the vlog cut `python3 /path/to/trip/mk_snd.py` once and then `python3 snd.py`.
+6. `python3 /path/to/trip/final_check.py <the file being sent>`.
 
 ## What the cut list can say here
 
@@ -57,3 +59,46 @@ python3 /path/to/trip/mk_engine.py
 - **`render` takes piece ids** (`VO-09.1`), `stills` takes line ids (`VO-09`). A line id given to `render` renders nothing and
   the join stops at the gap: check for missing pieces before the mux.
 - `qc2.py <ids>` is a second listen with the large model when the quick read-back of a piece looks wrong.
+
+## The vlog cut
+
+The first draft in the plain look came back as flat: "could be edited into a more creative vlog style edit, minimal but well cut,
+with trailer hook, fast cuts and dramatic music". The script did not change. How it was cut did. `vlog_cut.py` adds what that
+needed, and `mk_engine.py` applies it. `spec_helpers.example.py` is the top of such a cut list.
+
+What the cut list can say:
+
+- `grid(beat, 2)` ... `grid(None)`: every cut that is not speech lands on the half beat from here. A speech piece keeps its
+  length and the next picture takes up the slack. Get `beat` and a bar line from `beatgrid.py`, and start the music region on
+  that bar line (`'file:<name>@<seconds>'` from the first piece of the grid).
+- `st(bars=True)` ... `st(bars=None)`: letterbox bars for a trailer open. They land with the first piece and open on a title.
+  Captions and type move clear of them. `st(mg=1.0)` sets the music level for a stretch, `opts={'mg': 0.28}` for one piece.
+- `vo(..., snd=(a, b))`: the line's sound is his own voice from the raw, laid over other pictures, with word by word captions.
+  A to-camera piece he filmed before the trip sat in a b-roll export: it carried the whole set-up and took three lines off his
+  recording list.
+- `vo(..., style='sub')`: a line he has not recorded shows as a plain subtitle. Big type is for the trailer and a few key lines.
+- `ty='4|first phrase / 4|second'`: each phrase of big type holds for that many beats, so it changes on a cut.
+- `opts`: `flash` and `kick` (a cut that lands), `speed` (fast forward, or slow motion on 60 fps clips), `cine` (the film look on
+  b-roll with no line), `over=(id, small, big)` (a place title across every shot that carries the same id), `tag` (a name, lower
+  left), `focus2` (the close-up follows something coming down), `cue=[(kind, seconds)]`.
+- `mont(prefix, [(src, time, beats, opts), ...])`: a run of silent shots, one a beat.
+- `ch(..., hard=True)`: a chapter that starts on a hard cut, for a montage that starts on a hit.
+
+Tools: `sheet.py` (full frames from the timeline, tagged with clip and second), `words.py` (the words in a stretch of a clip, with
+times), `beatgrid.py`, `final_check.py`.
+
+What that draft taught:
+
+- **Send the first two minutes as soon as they are rendered**, while the rest renders. He judges the style early.
+- **Read every clip for him talking to camera before writing lines for him to record.**
+- **Fit the beat to the stretch of the track in use.** The tempo over the whole file was out by 1.5 percent in the loud section.
+  After the mix, fit the music bus again and compare it with the cut times: the cuts sat 14 ms off on average.
+- **Type goes in the lower third when the shots are people.** Centred type covered every face in the trailer.
+- **Frame what carries the offer.** The offer was on his T-shirt, so the shot under "I offered" is the T-shirt, not his face.
+- **Natural sound under a picture is speech too.** A swear sat under a b-roll shot. Mute b-roll that has talking in it, and let
+  `final_check.py` read the whole finished file.
+- **Capture times settle the order of a day.** File numbers and the order inside an export pointed the wrong way once.
+- **A crew take stays where it happened**, with a name on it, no tick, and a line that says it does not count. The counts on
+  screen, the scoreboard and his lines change together, and the changed lines go to him in a table.
+- **A trailer may show moments that play again later.** Nothing else repeats.
+- **A stranger's quick line over trailer music** wants the music about 10 dB under the speech. Measure it.
