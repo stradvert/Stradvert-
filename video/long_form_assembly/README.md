@@ -219,13 +219,38 @@ the long form's look, from a short cut list (`reel_spec.py`, see `reel_spec.exam
 (`sync`, with word times and the caption lines), recorded lines over silent pictures (`vo_shots`, the pictures last as long as
 he takes to say the line), a held frame and the end card.
 
-- Order that worked: a real ask as a cold open, his first line over three more asks that each get an X, one more ask with its
-  sound, who he is, one yes, the question with the answer held behind a censor tone, the count, the winner pixelated, the card.
+- Order that worked at a minute: a real ask as a cold open, his first line over three more asks that each get an X, one more
+  ask with its sound, who he is, one yes, the question with the answer held behind a censor tone, the count, the winner
+  pixelated, the card.
 - Word times for the captions come from the long form's caption file: a word at time t in a piece that starts at `at` and reads
   the source from `f0` sits at `f0 / 30 + (t - at / 30)` on the raw.
 - `stills` first and look at the sheet, then `audio` (it prints speech and music levels: match the long form's balance), then
   `render`. Check the finished file: frames across it, a transcription against the captions, loudness, and that the held-back
   answer is nowhere in the sound.
+
+### The thirty second version, and the hook
+
+He found the minute's hook weak and asked for thirty seconds, shorter cuts, "fast paced and almost chaotic", with variations of
+the hook. Then he said what a street interview hook is: both people in shot, him walking up to a stranger. And that one version
+could be his question cut across different walk-ups.
+
+- Find the walk-ups first. For every ask in the raw, pull a strip of frames from two seconds before to four after, and keep the
+  ones where the stranger is in frame. Most asks are called out from a distance, so the pair is clearest at the answer.
+- Three openings on one body (`VARIANT=A|B|C`): his question heard once while the picture jumps across walk-ups, cut on his
+  words (`subs`); one walk-up from start to finish; the walk-up that goes well, with its gag.
+- `subs` puts other pictures under one stretch of sound. Use approaches where he is seen from behind, so nothing is out of
+  sync, and say in the reply that the question is one take over several approaches. The answers stay in sync with their own
+  picture.
+- `crop` holds the pair: people are small in a wide walk-up. Every no in the cut has the stranger in the picture and the X sits
+  above the heads (`STAMP_AT`, or `stamp=` on one piece).
+- `lift` raises a stranger's quiet line next to his loud one. Each stretch is levelled on its louder half, so a reply can sit
+  under the music: measure the speech stem for each line against the music stem before the render.
+- `CHAOS = True`: a punch on every cut, a tear or a flash on some, a shake when an X lands. Most shots under a second. One
+  track through the whole cut, stopping dead for the held answer.
+- A caption ends with its own picture. Transcribe each walk-up on its own few seconds for tight word times, and read the level
+  either side of each cut.
+- The card: his channel and the video, cut from his own screenshot of the channel page, and a comment word if he has chosen one
+  (`COMMENT_WORD`). The limiter leaves room so the encoded file stays under -1 dBFS true peak.
 
 ## Delivery
 

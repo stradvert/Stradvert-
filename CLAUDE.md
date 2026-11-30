@@ -29,7 +29,7 @@ Templates, each with a README:
 - `video/brand_trip_reel/` : a client's street ad remade in the client's own colours and type, product highlight, honey drip "minutes later" and a trippy WebGL payoff (4:5).
 - `video/square_interview_reel/` : interview answer as a square inside a portrait canvas, one body with three hooks, graphics in the left column (halfway style).
 - `video/street_ad_reel/` : street interview ad for a brand (client or spec): organic first half, a short full-frame brand card late, brand bug, end card, plus face blur and sign clean-up tools.
-- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video.
+- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks).
 
 ## Video rules (every edit)
 
@@ -313,6 +313,32 @@ the long form was already approved):
   counts, his other videos (one showed a blocked status), the owner's buttons, a picture-in-picture clip and the phone's status
   bar all stay off. Claude's reading: "that screen" means people must be able to find the channel and recognise the video, so
   show those two things large and nothing else from the page.
+
+Then the reel came back (30 Nov 2026): "I think the hook is kinda weak give me variations", and "make the trailer 30 seconds and
+shorter cuts make it more entertaining and fast paced and almost chaotic". For the card he floated "screenshot of thumbnail on it
+or comment" and, asked which, picked the comment word LINK. Claude's first three hooks were built and not sent, because before
+they went he said what a hook is: "Best street interview hooks are both people in short just walking up to stranger" (in shot),
+and "one book variation can be me asking the questions but cut it to different walk ups to people something creative and engaging
+that's gonna majorly grab attention" (book: hook). Those three had opened on his back, on a call-out with no stranger, and on a question cut
+against other people's answers. What it became (`promo_reel.py` with `CHAOS`, `subs`, `crop`, `lift`):
+
+- Every version opens on a walk-up with him and the stranger both in frame from the first frame. A wide walk-up is cropped in
+  on the pair. Every no in the cut has the stranger in the picture, and the X sits above the heads so both faces stay clear.
+- One thirty second body, three first-four-seconds: his question heard once while the picture jumps across five walk-ups, cut
+  on his words; one walk-up from start to finish with the brush-off; the walk-up where he gets under two strangers' umbrella.
+- The question over several walk-ups is one take of sound over other approaches where he is seen from behind, so nothing is
+  out of sync. Every answer is in sync with its own picture. Say so in the reply.
+- Pace: most shots under a second, a punch on every cut, a tear or a flash on some, a shake when an X lands, the card built in
+  under a second. One track (the one he picked for the no's) through the whole cut, stopping dead for the held answer.
+- To find the walk-ups: a strip of frames for every ask in the raw, two seconds before to four after. He calls most asks out
+  from a distance, so the pair is clearest at the answer.
+- Claude's readings: for a street interview promo, check the first frame of every hook for both people before building. A shot
+  of him asking one person is followed by that person's answer, or the question runs over several approaches so it reads as
+  a montage. When he steers while a build is running, stop and rebuild rather than send what was in progress.
+- Two faults the checks caught on that build, to look for again: a stranger's line sat 18 dB under his in the same stretch and
+  under the music (each stretch is levelled on its louder half, so lift the quiet reply and measure it against the music);
+  and a caption ran on over the next picture (it now ends with its own).
+- The card carries his channel, the thumbnail and COMMENT "LINK". Ask which word before putting one on: he answers every comment.
 
 ## Delivery
 
