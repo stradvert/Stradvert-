@@ -81,3 +81,8 @@ without shifting it first, or consonants smear. Its own `mix=` setting already l
   (`voxceleb_resnet34_LM.onnx`). Not stored in this repo.
 - Alignment: wav2vec2-base-960h (Apache 2.0), the ONNX export in `Xenova/wav2vec2-base-960h` on Hugging Face
   (`onnx/model.onnx` and `vocab.json` into `models/w2v/`). Not stored in this repo.
+
+## A trip in many files
+
+When the footage is dozens of clips across several Drive folders, start in `many_clips/` (its own README): fetch, transcribe,
+frame strips, then an index in shooting order.

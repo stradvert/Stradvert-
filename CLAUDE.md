@@ -24,7 +24,7 @@ Templates, each with a README:
 - `video/day_in_the_life/` : story edit with no voiceover (day in the life), built on the minimal template.
 - `video/square_trailer_edit/` : trailer style as a square inside a 1080x1920 canvas (daylight footage).
 - `video/sales_call_montage/` : trailer style at 1920x1080 (dark call footage).
-- `video/raw_review/` : tools for long raws (transcript with host and guest labels, b-roll finder, selects reel, clean-cut tools: loudness strip, word aligner, cut check).
+- `video/raw_review/` : tools for long raws (transcript with host and guest labels, b-roll finder, selects reel, clean-cut tools: loudness strip, word aligner, cut check) And `many_clips/` for a trip that arrives as dozens of files across Drive folders (fetch, transcripts, frame strips, an index).
 - `video/counter_reel/` : counter edit (a run of no's with X tiles, then the yes), halfway between minimal and trailer.
 - `video/brand_trip_reel/` : a client's street ad remade in the client's own colours and type, product highlight, honey drip "minutes later" and a trippy WebGL payoff (4:5).
 - `video/square_interview_reel/` : interview answer as a square inside a portrait canvas, one body with three hooks, graphics in the left column (halfway style).
@@ -339,6 +339,27 @@ against other people's answers. What it became (`promo_reel.py` with `CHAOS`, `s
   under the music (each stretch is levelled on its louder half, so lift the quiet reply and measure it against the music);
   and a caption ran on over the next picture (it now ends with its own).
 - The card carries his channel, the thumbnail and COMMENT "LINK". Ask which word before putting one on: he answers every comment.
+
+### A second long form: a trip in many files (30 Nov 2026)
+
+He asked for another long form, this time about a filming trip whose footage sits in several Drive folders, and said "for now you need
+to analyse transcribe etc and get prepared when i send you final files". Tools: `video/raw_review/many_clips/`.
+
+Claude's readings, to repeat:
+
+- "Get prepared" is the plan round with the footage read first: find the files, fetch, transcribe, an index in shooting order, then
+  idea, titles, hooks, structure and questions as files. No build.
+- Search Drive by the dates of the trip as well as by name. Check a folder's visibility before sharing: his were already open by
+  link, so nothing was changed. Say so in the reply.
+- Read the raws for what he says to the camera, to the people in a take and to the editor. Mark every clip in the index as a genuine
+  ask, fed lines or acted, and take anything that changes what the video can claim to him as a decision before the script. The index
+  and the plan stay in `video_out/`, never here.
+- Before a real person's name goes in a title, check the proof file's rules on names and ask him. Never work out who someone is from
+  a face.
+- File times are evidence for counts and durations. An ad's own claim is not repeated as a fact of the trip.
+- A result on the proof page belongs to its own shoot.
+- A recording in the folder made for another audience is flagged and left out.
+- Disk: clear the server's copies of finished jobs that are still on Drive before a large fetch, and keep only originals under 400 MB.
 
 ## Delivery
 
