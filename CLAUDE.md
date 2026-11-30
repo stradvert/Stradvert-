@@ -366,6 +366,14 @@ Claude's readings, to repeat:
 - Date a clip by the capture tag inside it. A trim made on the phone, an export and a clip from camera glasses carry the export
   time as their creation time. `ingest.py` reads the capture tag first. Phone files carry location tags: never print them, and
   strip metadata from every export.
+- When he approves a direction ("direction change is fine", 30 Nov 2026), the next file is the script with every line's pictures:
+  file and timecode for each quote (`find.py`), the asks in their real order with their results, and any line changes in a
+  table at the top so he sees them before he records. Still no build until he says so.
+- Before he records, check each line against the footage one more time. That day two lines were wrong: a summary of what he
+  "offered" did not match his first words in most of the asks (the offer was on his T-shirt), and a quip was only true of
+  half the cases it covered. Fix the line, and tell him what the footage says.
+- A metric he says on camera is checked against a source before it goes in the copy block (the platform reports a count, the
+  buyers' name is for the rate).
 - Claude's call, to repeat unless he says otherwise: a behind the scenes clip about another company's shoot (their brand named,
   a guess that their ad was staged, a joke about it) stays out, and the reply says why in one line.
 

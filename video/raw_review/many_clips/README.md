@@ -39,6 +39,13 @@ python3 strip.py <key> 24 300 0 81
 A closer grid of one clip (frames, tile size, from, to), each frame with its time. For a clip the sheet made look interesting
 or risky: a screen, a receipt, a sign, who is in shot.
 
+```bash
+python3 find.py <key> "you just broke the scale" "how much is it"
+```
+
+Where each phrase is said in one transcript, to the hundredth of a second, from the word times. For a shot list: every quote
+in a script gets its file and timecode before it goes to him.
+
 ## When more files arrive
 
 - Add them to `manifest.py`, delete `INGEST_DONE` and `TRANSCRIBE_DONE`, and run the pair again. Finished clips are skipped.
@@ -63,6 +70,9 @@ or risky: a screen, a receipt, a sign, who is in shot.
   "minutes later" in an ad is what the clock says.
 - **A clip about someone else's shoot stays out.** Footage of another crew or another company's set-up, with a guess about
   how their ad was made, is a claim about a real business that the clip cannot back up. Flag it and recommend leaving it out.
+- **His first words in each ask.** A script line that sums up what he "offered" has to match what he says first on camera.
+  Read every ask again, count how many open each way, and put his real opening lines on screen with their counts. If the
+  offer is only on a T-shirt or a sign, say so to him before he records.
 - **Screens and paper in travel footage.** A seat screen shows a flight number, a receipt shows a branch and a phone number.
   Give the usable range in the index.
 - **A file can be in the folder and not be for this video.** An intro recorded for another audience, with prices or income
