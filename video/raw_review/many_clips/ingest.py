@@ -20,6 +20,20 @@ def probe(path):
     return json.loads(r.stdout or '{}')
 
 
+def shot(p):
+    """When the clip was filmed, in UTC. A trimmed or exported phone clip, and a clip from camera glasses, carries the export time as
+    its creation_time: the capture time is in the QuickTime creationdate tag. Location tags are never read or kept."""
+    d = (p.get('format', {}).get('tags') or {}).get('com.apple.quicktime.creationdate')
+    if not d:
+        return None
+    try:
+        from datetime import datetime, timezone
+        x = datetime.fromisoformat(d.replace('Z', '+00:00') if d.endswith('Z') else d[:-5] + d[-5:-2] + ':' + d[-2:] if re.search(r'[+-]\d{4}$', d) else d)
+        return x.astimezone(timezone.utc).strftime('%Y-%m-%dT%H:%M:%S.000000Z')
+    except Exception:
+        return None
+
+
 def fetch(fid, path, size):
     for attempt in range(4):
         subprocess.run(['curl', '-s', '-L', '--max-time', '3000', '-A', 'Mozilla/5.0', f'https://drive.usercontent.google.com/download?id={fid}&export=download&confirm=t', '-o', path])
@@ -53,7 +67,7 @@ def work(group, title, path, size, k):
         w, h = h, w
     num, den = (v.get('avg_frame_rate') or '30/1').split('/')
     info.update(kind='video', dur=float(p['format'].get('duration', 0)), w=w, h=h, fps=round(float(num) / max(1.0, float(den)), 2), vcodec=v.get('codec_name'),
-                made=(p['format'].get('tags') or {}).get('creation_time') or (v.get('tags') or {}).get('creation_time'), audio=bool(a),
+                made=shot(p) or (p['format'].get('tags') or {}).get('creation_time') or (v.get('tags') or {}).get('creation_time'), audio=bool(a),
                 pix=v.get('pix_fmt'), trc=v.get('color_transfer'))
     if a:
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', path, '-vn', '-ac', '1', '-ar', '16000', '-c:a', 'pcm_s16le', f'{S}/wav/{k}.wav.part.wav'])

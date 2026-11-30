@@ -32,6 +32,24 @@ python3 show.py <key> [<key> ...]
 
 A transcript in lines of about fifteen seconds with timecodes.
 
+```bash
+python3 strip.py <key> 24 300 0 81
+```
+
+A closer grid of one clip (frames, tile size, from, to), each frame with its time. For a clip the sheet made look interesting
+or risky: a screen, a receipt, a sign, who is in shot.
+
+## When more files arrive
+
+- Add them to `manifest.py`, delete `INGEST_DONE` and `TRANSCRIBE_DONE`, and run the pair again. Finished clips are skipped.
+- Find the new ones by comparing file ids, and name plus size, with the manifest. Drive's modified time is no help: after he
+  moved a batch into the folder, every file in it carried that afternoon's time. Same name and size is a second copy.
+- **Date a clip by its capture tag.** A clip he trimmed on the phone, an export, and a clip from camera glasses all carry the
+  export time as their creation time (one sunset looked two months late, three clips looked like they were shot after the
+  trip). `ingest.py` now reads the capture tag first. Check it before a clip is placed on a day or a time is said.
+- Phone files carry location tags. Do not print them, and strip metadata from anything exported (`-map_metadata -1`).
+- Say what the batch changes before anything else: new asks change the counts in a script, b-roll does not.
+
 ## What to look for
 
 - **The Drive side first.** Check a folder's `visibility` before sharing anything: a folder he sent as a link is usually already
@@ -43,6 +61,10 @@ A transcript in lines of about fifteen seconds with timecodes.
 - **Never work out who someone is from a face.** Use what he says, and ask him to confirm.
 - **File times give the numbers.** How many minutes a shoot took, how many people said no in that window, and whether a
   "minutes later" in an ad is what the clock says.
+- **A clip about someone else's shoot stays out.** Footage of another crew or another company's set-up, with a guess about
+  how their ad was made, is a claim about a real business that the clip cannot back up. Flag it and recommend leaving it out.
+- **Screens and paper in travel footage.** A seat screen shows a flight number, a receipt shows a branch and a phone number.
+  Give the usable range in the index.
 - **A file can be in the folder and not be for this video.** An intro recorded for another audience, with prices or income
   in it, is flagged and left out.
 - **Check his proof file before a title.** It holds the figures that can be said, how to say them, and names that are never said.

@@ -24,7 +24,7 @@ Templates, each with a README:
 - `video/day_in_the_life/` : story edit with no voiceover (day in the life), built on the minimal template.
 - `video/square_trailer_edit/` : trailer style as a square inside a 1080x1920 canvas (daylight footage).
 - `video/sales_call_montage/` : trailer style at 1920x1080 (dark call footage).
-- `video/raw_review/` : tools for long raws (transcript with host and guest labels, b-roll finder, selects reel, clean-cut tools: loudness strip, word aligner, cut check) And `many_clips/` for a trip that arrives as dozens of files across Drive folders (fetch, transcripts, frame strips, an index).
+- `video/raw_review/` : tools for long raws (transcript with host and guest labels, b-roll finder, selects reel, clean-cut tools: loudness strip, word aligner, cut check) And `many_clips/` for a trip that arrives as dozens of files across Drive folders (fetch, transcripts, frame strips, a closer grid of one clip, an index).
 - `video/counter_reel/` : counter edit (a run of no's with X tiles, then the yes), halfway between minimal and trailer.
 - `video/brand_trip_reel/` : a client's street ad remade in the client's own colours and type, product highlight, honey drip "minutes later" and a trippy WebGL payoff (4:5).
 - `video/square_interview_reel/` : interview answer as a square inside a portrait canvas, one body with three hooks, graphics in the left column (halfway style).
@@ -360,6 +360,14 @@ Claude's readings, to repeat:
 - A result on the proof page belongs to its own shoot.
 - A recording in the folder made for another audience is flagged and left out.
 - Disk: clear the server's copies of finished jobs that are still on Drive before a large fetch, and keep only originals under 400 MB.
+- When he adds more files ("some duplicates but i think they all available", 30 Nov 2026): compare ids, and name plus size, with
+  the manifest to find the new ones (Drive's modified time showed the same afternoon on every file), fetch only those, and open
+  the reply with what the batch changes. That time nothing was a walk-up, so no count moved, and the reply said so.
+- Date a clip by the capture tag inside it. A trim made on the phone, an export and a clip from camera glasses carry the export
+  time as their creation time. `ingest.py` reads the capture tag first. Phone files carry location tags: never print them, and
+  strip metadata from every export.
+- Claude's call, to repeat unless he says otherwise: a behind the scenes clip about another company's shoot (their brand named,
+  a guess that their ad was staged, a joke about it) stays out, and the reply says why in one line.
 
 ## Delivery
 
