@@ -530,6 +530,21 @@ Claude's readings, to repeat:
 - In the shell, `a && b && c &` puts the whole chain in the background, not only the last command: output and files arrive later.
 - The review copy went through at 248 MiB for ten minutes at 720p.
 
+His two notes on that draft, minutes apart (1 Dec 2026): "Music still is weak I want it similar to last YouTube video", and "Where is the
+hook options this one is bad filming so definitely not a good idea it will kill engagement". What that became in draft 5:
+
+- "Similar to the last video" means that video's final mix, mirrored: read its music plan file and use the same tracks in the same
+  places at the same levels (one track under the hook with a dead stop and a hit on the title, one under his story lines, the joke
+  one under the no's, one building into the reveal, natural sound elsewhere). An earlier draft had used the same four tracks in
+  other places and he asked for the music to change: where a track sits matters as much as which track it is.
+- The hook Claude built opened on the back of his shoulder. Before any hook is built, render the first frame of every option and
+  keep only the ones with him and the stranger sharp and both in frame. Send those frames as one sheet with the options.
+- Hook options go in the chat reply itself, numbered, a line each. He did not find them in a notes file.
+- A badly filmed walk-up comes out of the whole video, not only out of the open.
+- The whole-file check can write a swear where there is only breathing (pull-ups, effort). Listen again with the larger model on
+  the raw and on the finished file before changing the cut, and say what it was.
+- When the disk is nearly full, the raw of a finished and published job that is still on his Drive goes first.
+
 ## Delivery
 
 - Rendered MP4 into `video_out/` (git-ignored), named `<topic>_<style>_v<N>.mp4`, sent with the file tool.
