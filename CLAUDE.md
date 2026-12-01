@@ -663,6 +663,18 @@ reply (he has to pick the Brand Account, shown with the channel name, on the sig
 graph, reach and engagement as the fallback, say plainly which numbers were and were not seen, and build meanwhile on what was
 measured (the last video read second by second, his best Shorts). When the data arrives, read retention against the cut list.
 
+What the first build in that look taught (draft 7, the same day):
+
+- Send stills of a new look before the long render. A ten minute cut took about half an hour to render again with four workers.
+- Restyling a shared graphic changes pieces whose entries in the cut list did not change. Render again every piece that carries
+  it (the counter runs, the tags, the chapter starts), then check each piece against its length in the cut list.
+- When the hook track has its own beat, the body stays on its own. Set the beat for the opening's montage only, and choose the
+  title's length so the montage after the story starts on a beat of the hook track.
+- A badly filmed half second (a camera swing into a stranger) came out of the trailer, good line or not.
+- After encoding, look at the finished file's sound for samples near full scale. One encode put a single click over full scale
+  where the mix was 11 dB under it. Encode the sound once, check it, and copy that stream into both files.
+- Nothing came of the YouTube connect link during the build, so the reply carried it again with what would be read from it.
+
 ## Delivery
 
 - Rendered MP4 into `video_out/` (git-ignored), named `<topic>_<style>_v<N>.mp4`, sent with the file tool.
