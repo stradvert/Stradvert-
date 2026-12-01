@@ -545,6 +545,20 @@ hook options this one is bad filming so definitely not a good idea it will kill 
   the raw and on the finished file before changing the cut, and say what it was.
 - When the disk is nearly full, the raw of a finished and published job that is still on his Drive goes first.
 
+Then (1 Dec 2026): "I think you should get Los Angeles brolls from the internet to make this way better because there's some brolls
+that could be better for sure", "I still need you to give me some hook options show me video and I'll select", "rest seems good".
+
+- Hook options as video: five openings joined into one file, each with a label in the corner, each running into the same first
+  story line, and a number to reply with. Each option was built in its own folder beside the main build, reusing every piece
+  already rendered, so the main cut was not touched. The recommendation goes in the reply, one line.
+- A seventh exception to rule 4, at his request: outside footage of the places he filmed in, from Wikimedia Commons, as
+  establishing shots under titles only (the city at night, the skyline, the pier, the sign), each used once, muted, graded with the
+  rest (`trip/add_outside.py` puts them on the timeline). Licences: CC0, public domain or CC BY. Share-alike stays out. The reply says
+  which shots are not his, a short preview of them in place goes first, and a credits file carries the line for the description.
+- A title must not sit on a sign in the picture. The engine's zoom does not move wide clips, so the source file was cropped to
+  put the sign under the title.
+- A 4K original with no 1080p version sat behind the rate limit for half an hour. Carry on without it and say so.
+
 ## Delivery
 
 - Rendered MP4 into `video_out/` (git-ignored), named `<topic>_<style>_v<N>.mp4`, sent with the file tool.
