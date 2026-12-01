@@ -172,3 +172,22 @@ What that draft taught:
   music stem piece by piece (it has to climb), under the line (silent) and on the title (the loudest moment).
 - Options are built in fresh folders and never shuffled in place, each piece is checked against its length in the cut list, and
   the finished file is looked at as a one-frame-a-second sheet before it is sent.
+
+## Reading the platform's numbers into a cut (draft 8 of the second long form)
+
+- `retention_read.py curve.txt cutlist.json [views]`: a retention curve read against the cut it belongs to. For every stretch between
+  two points of the curve: the share of the people still watching who left, how fast, and what was on screen (said on camera,
+  narration, a title card). Then the stretches that cost the most, where the curve first holds, and what the cut was made of
+  before that point. Give it the view count: late in a small video one point of the curve is one or two people.
+- What the first curve said: people left through narration over pictures and stayed from the first second someone was talking on
+  camera. A held answer followed by a title card was the worst stretch of all. The interviews lost nobody.
+- So, in an open: count the seconds from the end of the title to the next ask and keep it near half a minute. No narration block in
+  that stretch. A line that only bridges goes. The promise sits straight after the first pay-off, never before anything has
+  happened. The job is explained inside the first ask, over the first stranger.
+- Print what the first ninety seconds are made of, before and after (on camera, his own voice over pictures, narration to record,
+  pictures and titles), and put the two side by side in the notes.
+- `check_join.py`: the joined picture against the cut list, piece by piece (frame count, and the middle frame of each piece).
+  A first-frame check fails on good pieces: a seek lands a frame late and first frames carry flashes.
+- A change to the open is a small render: the cut list is edited by a script that asserts every replacement, `reseg.py` keeps the
+  pieces that did not change, and only the new ones are rendered (eleven of 210 that time).
+- The numbers themselves, and anything written about them, stay out of this repo.

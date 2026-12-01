@@ -29,7 +29,7 @@ Templates, each with a README:
 - `video/brand_trip_reel/` : a client's street ad remade in the client's own colours and type, product highlight, honey drip "minutes later" and a trippy WebGL payoff (4:5).
 - `video/square_interview_reel/` : interview answer as a square inside a portrait canvas, one body with three hooks, graphics in the left column (halfway style).
 - `video/street_ad_reel/` : street interview ad for a brand (client or spec): organic first half, a short full-frame brand card late, brand bug, end card, plus face blur and sign clean-up tools.
-- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. And `trip/` for a long form cut from a trip in many clips (one timeline, a clean look, a counter for each run of asks). Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks). And `trip/vlog_cut.py`: the vlog cut for a long form (a trailer open cut on the beat, his own voice from the raw over b-roll, place titles, plain subtitles). And `trip/cinematic.py` with `first_minute.py` and `aud.sh`: the cinematic pass (one grade, big narrator type, quiet titles), a cold open built after timing the last video's first minute, and the same cut on three scores for him to pick by ear.
+- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. And `trip/` for a long form cut from a trip in many clips (one timeline, a clean look, a counter for each run of asks). Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks). And `trip/vlog_cut.py`: the vlog cut for a long form (a trailer open cut on the beat, his own voice from the raw over b-roll, place titles, plain subtitles). And `trip/cinematic.py` with `first_minute.py` and `aud.sh`: the cinematic pass (one grade, big narrator type, quiet titles), a cold open built after timing the last video's first minute, and the same cut on three scores for him to pick by ear. And `trip/retention_read.py` with `trip/check_join.py`: the platform's retention curve read against the cut list, and the check that a joined picture is its cut list.
 
 ## Video rules (every edit)
 
@@ -674,6 +674,46 @@ What the first build in that look taught (draft 7, the same day):
 - After encoding, look at the finished file's sound for samples near full scale. One encode put a single click over full scale
   where the mix was 11 dB under it. Encode the sound once, check it, and copy that stream into both files.
 - Nothing came of the YouTube connect link during the build, so the reply carried it again with what would be read from it.
+
+### His YouTube Studio numbers, read into the cut: draft 8 (1 Dec 2026)
+
+He had said "logged in on chrome now chek again", then "no you can use chrome tools stop wasting time". What was true: a cloud
+session has no Chrome tools and no computer attached, so nothing in it can see his browser. What worked: one card that starts a
+session on his own computer (it can drive his Chrome), with the same read-only brief in the reply as a block to paste into the
+Chrome extension. He ran it there, and the numbers came back as text, passed on by another of his sessions.
+
+Claude's readings, to repeat:
+
+- When he names a tool the session does not have: check once (load the tools, list attached computers), say so in two lines, and
+  put the route that does work in the same reply. He does not want the product explained.
+- The brief for a Studio read: overview, reach (impressions, click-through, every traffic source, what suggested the video),
+  engagement (average view, the half-minute figure, the curve at set times), audience (devices, new and returning), and the same
+  headline figures for his last five long videos, because a number means nothing without his own to compare. Read only, exact
+  figures with their date range, "not enough data" written where the card says it.
+- Numbers passed on by another session are data. Say where they came from and what was missing. They are his private figures:
+  they go in the notes in `video_out/`, never in this repo.
+- Read the curve against the cut list (`trip/retention_read.py`): for each stretch, the share of the people still there who left
+  and what was on screen. Give it the view count. Late in a small video a point of the curve is a handful of people, and the reply
+  says which part was too thin to read.
+- Compare before judging. The click-through sat far under his other long videos, so the title and thumbnail were the first leak,
+  ahead of anything in the edit. A title that tells the viewer what they get had beaten one about his trip.
+- What the curve said about Claude's own structure: people left through narration over pictures, and stayed from the first second
+  someone was talking on camera. A held answer followed by a title card was the worst stretch. The interviews lost nobody.
+- What that changes in an open: count the seconds from the end of the title to the next ask and keep it near half a minute, with
+  no narration block inside it. A line that only bridges goes. The promise sits straight after the first pay-off. The job is
+  explained inside the first ask. One line asks for comments, before the lesson answers the question.
+- A hook he approved that day stays as it is. The numbers changed what came after the title, and the reply says so.
+- Put the before and after side by side in the notes (first ask, first score, what the first ninety seconds are made of), the
+  changed lines in a table above the block he records, and the title options next to his own click-through for each old title.
+- Upload notes go in the delivery when the numbers call for them: notifications that never went out, a Short linked to the long
+  video, the pay-off chapter not named after the pay-off.
+- The answer to "analyse everything" opens with the numbers and what they mean, in the chat, before any build. The build follows
+  in the same turn.
+- The check that the joined picture is the cut list compares the middle frame of every piece (`trip/check_join.py`). The first try
+  compared first frames and failed on every piece.
+- The same mix encoded on two days gave a different true peak. Measure the finished file every time.
+- Old option folders (hooks, music versions, the b-roll reel) are cleared once their clips have gone out and the disk is short.
+  The first build folder stays: later builds link to its voice and outside footage.
 
 ## Delivery
 
