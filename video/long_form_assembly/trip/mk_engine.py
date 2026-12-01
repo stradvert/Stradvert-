@@ -193,6 +193,8 @@ import vlog_cut                                                   # the vlog cut
 t = vlog_cut.apply(t, patch)
 import cinematic                                                  # the cinematic pass: one grade, big type, quiet titles, bars that ease
 t = cinematic.apply(t, patch)
+import retention
+t = retention.captions(retention.apply(t, patch))
 open(B + '/la.py', 'w').write(t)
 
 # ===================================================================================================== skin.py

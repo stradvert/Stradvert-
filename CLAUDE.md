@@ -559,6 +559,50 @@ that could be better for sure", "I still need you to give me some hook options s
   put the sign under the title.
 - A 4K original with no 1080p version sat behind the rate limit for half an hour. Carry on without it and say so.
 
+### The drop on the line, options as clips, and beats that keep people watching: draft 6 (1 Dec 2026)
+
+His notes, in order. On the hook clips: one stranger's line "is a big line we need to keep and the drop needs to hit there", "a great
+ending to a hook", then "or if its stronger as a starting hook do that", "i just need this part nailed as its most important so we
+must make sure theres viewer retention hooks and payoff to keep people watching all throughout". On how to show him: "just give me a
+bunch of hooks etc and brolls to confirm so to see they fit i cant really accept until you give the clickable video link". After the
+clips: "okay liking it more now just give me different music options" and "something should be blurred in trailer as a retention
+trick or hook i think".
+
+What that became (tools in `video/long_form_assembly/trip/`: `retention.py`, `drops.py`, `audition_open.example.py`, `pull.py`):
+
+- Six hook clips, each its own file with a letter in the corner. In every one the title lands on the track's hard entry, on the cut
+  after the line. Two open on the line, four end on it. Claude's pick was to open on it: his best videos open on a question to a
+  stranger in the first second, and the drop then lands inside seven seconds.
+- A b-roll reel: every outside shot between two of his own from the same place, numbered, a red tag on the shots that are not his,
+  the ones already in the cut first and then the options.
+- A blurred beat in the trailer: the offer printed on his T-shirt in big pixels, the word bleeped, an X on each no, a tag reading
+  "Coming up" with a count he says later. It also keeps that offer out of the first minute.
+- The same opening on four tracks, the name of each in the corner.
+- Beats through the whole cut: the payoff first, the drop, a trailer, the blurred offer, one promise in his voice, a two second
+  "coming up" flash at the end of the first chapter, a "before you go" line that lists what is left, and a callback to the opening
+  line at the proof. The new lines went in a table above the block he records.
+
+Claude's readings, to repeat:
+
+- "The drop needs to hit there": find the track's hard entry to a hundredth of a second (`drops.py`, then the level in 40 ms steps),
+  put it on the cut after the line, cut what follows on that track's own beat, and measure the entry on the music stem. On the
+  full mix the voice hides it.
+- "Clickable video link" means the file cards in the chat. Short clips, one option each, sent as soon as they are checked, with the
+  pick in the caption. An option he has not seen is not an option to him.
+- Send each set when it is ready and keep building. He steered twice while the full draft was in progress and both notes went in.
+- Something blurred has to be real: shown and said later in the same video. Transcribe the clip and search for the bleeped word.
+- A tag or caption in a tease carries only numbers that are spoken later in the video.
+- Outside aerials come with a heavy sunset grade and stood out next to his daylight footage. Pull the cast on the file itself (red
+  down, green up, less saturation) and look at a still beside his own footage before it goes in.
+- First frames again: a passer-by crossed the lens in the first third of a second of one option. Start the shot on the next word.
+- A travel shot can carry a number plate, or a road sign near where he stayed. Crop it at full size and look before using it.
+- Build each option in its own folder beside the main build, with links to the engine and pieces reused by what they show, so the
+  main cut is never touched and his pick is not rendered twice.
+- After a script edits a helper file, import it once before running the pipeline. A broken helper made the plan step fail without
+  a word, and the old pieces were looked at as if they were new.
+- A caption showed for one frame on the title card that carried the drop. Check the first frames of the piece after any big cut.
+- The free music host answered again that afternoon: when a fetch failed in the morning, try once more later before giving up.
+
 ## Delivery
 
 - Rendered MP4 into `video_out/` (git-ignored), named `<topic>_<style>_v<N>.mp4`, sent with the file tool.

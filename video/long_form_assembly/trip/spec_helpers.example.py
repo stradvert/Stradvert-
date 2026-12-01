@@ -4,6 +4,7 @@
 # New in this draft: grid() puts every cut that is not speech on the music's beat, st() sets a state for the pieces after it
 # (letterbox bars, the music level), vo(..., snd=(a, b)) plays his own voice from the raw over other pictures,
 # opts: flash, kick, speed, over (a place title across shots), tag (a name), cine (the film look), mg (music level), cue.
+# Also hide=[(part, x, y, w, h), ...]: big pixels over something shown later (retention.py), with bleept on the word and a tag.
 from project import at as T
 SEQ = []
 BEAT = 0.6381                      # from beatgrid.py, for the stretch of the track the fast cuts sit on

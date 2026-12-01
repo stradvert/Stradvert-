@@ -153,3 +153,15 @@ What that draft taught:
   every ask is still shown so the count stays true.
 - **A line three passes split on is trimmed to the sentence they agree on.**
 - **Grain costs bitrate.** The 1080p draft went from 741 MB to 1.15 GB. The 720p review copy is two-pass at a set size.
+
+## Keeping people watching (draft 6 of the second long form)
+
+- `retention.py`: `hide` (big pixels over something the video shows later, moving between keys) and a caption fix (a caption no longer
+  shows for one frame of the next picture). `mk_engine.py` applies both.
+- `drops.py`: where a track steps up, and how much of it a phone can play. A hook that ends on a line needs the track's hard entry on
+  the cut after it: find the entry to a hundredth of a second, set the music offset so it lands on the title, and measure it on the
+  music stem (`music.wav`), not on the mix, where the voice hides it.
+- `audition_open.example.py`: the same opening on several tracks, each cut on its own beat, each with its entry on the title.
+- `pull.py`: after `reseg.py`, fill missing pieces from the option folders beside the build, so a hook he picks is not rendered twice.
+- Hook options, music options and b-roll options go to him as separate short clips with a letter or number burned in the corner.
+  Each option is built in its own folder beside the main build with links to the engine, so the main cut is never touched.
