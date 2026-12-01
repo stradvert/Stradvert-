@@ -488,6 +488,48 @@ Claude's readings, to repeat:
   `video_out/` stay.
 - The review copy went through at 248 MiB for 9:43 at 720p. Grain raised the 1080p draft to 1.15 GB.
 
+### The organic hook, value through the cut, less music: draft 4 (1 Dec 2026)
+
+His notes came one message at a time while he watched draft 3, the first with "don't do anything yet I'm still watching": a line where
+he says he does not know what the product costs "needs to go 100%"; "leave more of the interview" with one stranger who "was very
+funny"; the music in one chapter is "very cheesy", "we need subtle and cool music that fits my style minimal lofi ambient", "just not
+cheesy ever", "the only cheesy songs I like is like the joke songs when getting rejections"; the music after another moment "is
+awful"; "there's more funny moments in there too you may have missed and general street interview stuff aside from the work to get
+more TOF"; "the hook looks a bit scammy and like an ad maybe it's better having the hook more organic looking or like a mini trailer
+symbolising me getting a client who wants me to go USA... me asking the team and then flying out", "give different hook options";
+"I like how it seems very TOF until the end maybe sprinkle more bits of value in there". Then: "It just needs to convert either get
+me a bunch of views or convert well do whatever you can to make this happen I need this now".
+
+What that became (10:01, drafts 1 to 3 untouched, tools `trip/used.py` and `trip/pad.py`):
+
+- An organic open. Two street moments with their own sound play cold, then his own to-camera piece tells the story (the client
+  said yes, who is coming, two days), the flight, five flashes of what is coming, the title. The offer that read as a scam is not
+  seen or said in the first minute, and it is off the title card.
+- The lesson's lines moved to where each thing happens, one after each run of asks, so the end is shorter.
+- Four more funny exchanges from inside asks already in the cut, so no count moved. The stranger he liked went from 16 seconds
+  to 36, with his own reaction after.
+- Music: natural sound under the asks, one laid back beat for the story and the montages, a plain pad made in code under his
+  lines, the joke track under the rejection runs only.
+- Hook options went in the notes in text, with the built one first and the risk of each of the others in a line.
+
+Claude's readings, to repeat:
+
+- While he is still watching: answer each note in a few lines, keep one numbered list running in every reply, look things up
+  without touching the cut, and build when he says go. "I need this now" is go, and it replaces the wait for an OK on hook options:
+  build the recommended one and give the others in text.
+- A line where he does not know a fact about a client's product never goes in. Claude had added it as a story beat.
+- An offer that can read as a scam (free money, crypto) stays out of the first minute, off the title card and out of any graphic
+  up top, even when it is the story of the video. Open on people and a laugh.
+- His taste in music, in his words: minimal, lofi, ambient; drill and grime; joke tracks only under rejections. Library tracks
+  picked from descriptions have now missed three times. Use less music, keep asks on natural sound, and ask him for tracks he
+  already uses: a new score is a new mix, not a render.
+- "More of him" has limits: a line he fed the stranger on camera stays out, and a line that repeats an app's offer waits for his word.
+- To find what was missed, print each raw's transcript with the parts already in the cut marked (`used.py`), and read the rest.
+- A remark about how young someone looks, and a stranger's family details, stay out however funny the take is.
+- The free music host reset every connection that day. Have a fallback on disk before promising new tracks.
+- In the shell, `a && b && c &` puts the whole chain in the background, not only the last command: output and files arrive later.
+- The review copy went through at 248 MiB for ten minutes at 720p.
+
 ## Delivery
 
 - Rendered MP4 into `video_out/` (git-ignored), named `<topic>_<style>_v<N>.mp4`, sent with the file tool.
