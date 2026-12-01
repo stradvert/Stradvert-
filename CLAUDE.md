@@ -638,6 +638,31 @@ Claude's readings, to repeat:
 - Two free libraries were rate limited at once and one answered again within the hour. A check-in scheduled for ten minutes later
   fetched the tracks: schedule the retry and send what is on disk meanwhile.
 
+### His look: clean glass, calm motion (1 Dec 2026)
+
+He approved the trailer that builds ("okay cool finish it") and asked for more: "i feel like you can do more stuff to make it more
+engaging with animations or brolls or something i need watch time to improve"; "get more creative with transitions too if you can
+here and there maybe make them interactive or very creative and arty but subtle and tasteful not cringe and over done"; and
+"apple ui is big inspiration here in the style remember this apple ui style clean and professional".
+
+Remember this for his long form and anything new on his own channel (`video/long_form_assembly/trip/glass.py`):
+
+- Graphics sit on frosted glass: the picture behind a panel blurred and dimmed, rounded corners, a hairline of light at the edge,
+  white type. His yellow stays as an accent (captions, a filled value), never as a bar or a plate. No heavy boxes.
+- Motion is calm, with a little spring when something lands. One idea a graphic.
+- Transitions are used at chapter starts only: a new chapter arrives through frosted glass, a day title opens from a rounded card.
+  Everything else is a cut.
+- A graphic can play with what is said: each score a stranger gives runs a slider up to that number, and the one score that is
+  off the scale sends the knob out of the panel. The number is always one said on camera (rule 3).
+- The style is borrowed, never the screens: no real company's logo or interface (rule 5 stands).
+
+He also asked to "analyuse absolutely everything on youtube studio about the last edit you did for me and take the results as a way
+to improve now". What was true that day: YouTube was not connected to the analytics connector (only the two ad accounts were), the
+video research tool reads Shorts only, and the server cannot open his Studio. Claude's readings: give him the connect link in the
+reply (he has to pick the Brand Account, shown with the channel name, on the sign-in screen), ask for screenshots of the retention
+graph, reach and engagement as the fallback, say plainly which numbers were and were not seen, and build meanwhile on what was
+measured (the last video read second by second, his best Shorts). When the data arrives, read retention against the cut list.
+
 ## Delivery
 
 - Rendered MP4 into `video_out/` (git-ignored), named `<topic>_<style>_v<N>.mp4`, sent with the file tool.

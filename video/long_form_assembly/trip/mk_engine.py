@@ -195,6 +195,8 @@ import cinematic                                                  # the cinemati
 t = cinematic.apply(t, patch)
 import retention
 t = retention.captions(retention.apply(t, patch))
+import glass
+t = glass.apply(t, patch)
 open(B + '/la.py', 'w').write(t)
 
 # ===================================================================================================== skin.py
@@ -206,5 +208,6 @@ s = s[:a] + open(HERE + '/skin_counter.py').read() + '\n\n' + s[b:]
 s += '\n\n' + open(HERE + '/skin_scenes.py').read()
 s += vlog_cut.SKIN
 s += cinematic.SKIN
+s = glass.skin(s)
 open(B + '/skin.py', 'w').write(s)
 print('la.py', len(t.split('\n')), 'lines; skin.py', len(s.split('\n')), 'lines')
