@@ -51,13 +51,24 @@ for X in (sys.argv[1:] or list(OPT)):
         if r.returncode:
             print(X, step, 'FAILED', r.stderr[-700:]); sys.exit(1)
     P = json.load(open(d + '/edl.json'))
+    # Pieces go into a fresh folder, never shuffled in place. A rebuild that moved every piece along by one copied each piece over
+    # the next before it had been read, and four clips went out with one shot repeated from ten seconds in.
+    def frames(f_):
+        r_ = subprocess.run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', f_],
+                            capture_output=True, text=True).stdout.strip()
+        return int(r_) if r_.isdigit() else -1
+    new = d + '/seg_new'
+    shutil.rmtree(new, ignore_errors=True)
+    os.makedirs(new)
     todo = []
     for p in P:
         f = have.get(key(p))
-        if f and os.path.exists(f):
-            shutil.copy2(f, f"{d}/seg/{p['i']:04d}.mp4")
+        if f and os.path.exists(f) and frames(f) == p['n']:
+            shutil.copy2(f, f"{new}/{p['i']:04d}.mp4")
         else:
             todo.append(p['id'])
+    shutil.rmtree(d + '/seg', ignore_errors=True)
+    os.rename(new, d + '/seg')
     tt = [p for p in P if p['id'] == 'TITLE'][0]['at'] / 30
     first, last = P[0], P[-1]
     open(d + '/music_plan.py', 'w').write(f'''from mp_common import *
@@ -73,6 +84,9 @@ def extra(P_, EV, when):
     else:
         open(d + '/concat.txt', 'w').write(''.join(f"file 'seg/{p['i']:04d}.mp4'\n" for p in P))
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', 'concat.txt', '-c', 'copy', 'video.mp4'], cwd=d, check=True)
+    bad = [(p['id'], p['n'], frames(f"{d}/seg/{p['i']:04d}.mp4")) for p in P if frames(f"{d}/seg/{p['i']:04d}.mp4") != p['n']]
+    if bad:
+        print(X, 'PIECES OF THE WRONG LENGTH', bad); sys.exit(1)
     r2 = run('python3', 'snd.py')
     fin = [l for l in (r2.stdout + r2.stderr).split('\n') if 'final' in l]
     if not fin:
@@ -103,4 +117,6 @@ def extra(P_, EV, when):
     cuts = [round((p['at'] / 30 - tt) / beat, 2) for p in P if p['id'].startswith('TR') or p['id'] == 'F1' or p['id'] == 'F2']
     dur = sum(p['n'] for p in P) / 30
     print(f"{X} {title:24s} {dur:5.1f} s; rendered {len(todo)}; title at {tt:.2f}; level {20 * np.log10(b4):.1f} -> {20 * np.log10(af):.1f} dB, step {step:+.0f} ms; cuts in beats {cuts}; {fin[0].strip()}; {os.path.getsize(out) / 1e6:.1f} MB", flush=True)
+    pr = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type,duration', '-of', 'csv=p=0', out], capture_output=True, text=True).stdout.split()
+    print('   finished file:', pr, 'cut list', round(sum(p['n'] for p in P) / 30, 2), '(look at the sheet before sending)', flush=True)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out, '-vf', "select='eq(n,0)+gte(t-prev_selected_t,1.6)',scale=384:216,tile=7x3", '-frames:v', '1', '-q:v', '3', f'{S}/au_sheet_{X}.jpg'], check=True)

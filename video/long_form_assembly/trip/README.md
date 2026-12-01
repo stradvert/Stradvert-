@@ -165,3 +165,10 @@ What that draft taught:
 - `pull.py`: after `reseg.py`, fill missing pieces from the option folders beside the build, so a hook he picks is not rendered twice.
 - Hook options, music options and b-roll options go to him as separate short clips with a letter or number burned in the corner.
   Each option is built in its own folder beside the main build with links to the engine, so the main cut is never touched.
+- `listen.example.py`: listen-only clips of music candidates (a still card with a number and a name over 33 seconds around the
+  track's big entry). He asked for "just audio" to choose from after the picture versions piled up.
+- A trailer that has to build: `st(duck=0)` on its pieces lets the music sit close to the voices, `st(mg=...)` then raises it shot
+  by shot, a region ending in 'cut' stops it dead before the big line, and the track's hard entry goes on the title. Measure the
+  music stem piece by piece (it has to climb), under the line (silent) and on the title (the loudest moment).
+- Options are built in fresh folders and never shuffled in place, each piece is checked against its length in the cut list, and
+  the finished file is looked at as a one-frame-a-second sheet before it is sent.

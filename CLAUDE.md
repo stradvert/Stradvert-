@@ -603,6 +603,41 @@ Claude's readings, to repeat:
 - A caption showed for one frame on the title card that carried the drop. Check the first frames of the piece after any big cut.
 - The free music host answered again that afternoon: when a fetch failed in the morning, try once more later before giving up.
 
+### A trailer that builds, audio to choose from, and a broken preview (1 Dec 2026, after draft 6)
+
+His notes, in order. On four music versions of the opening: "all these are cringy", one "was closest", "it needs to be more netflix
+documetary style music very intense violins". On two string versions of the same opening: "this is not the violins trailer i
+envisioned doesnt build suspense not strong enough hook this is important fix now". Then: "where are they to pick from just give
+audio now and ill choose ones i like", and "in the last previews it was fglitched and mesed up".
+
+What that became (`trip/listen.example.py`, the duck option in `trip/mk_snd.py`, the safer builder in `trip/audition_open.example.py`):
+
+- The hook rebuilt as a trailer that builds: rejection after rejection with the offer hidden, his and the crew's own lines from the
+  day about struggling, shots getting shorter, the music climbing shot by shot, a dead stop, the big line with no music at all, and
+  the track's hard entry on the title.
+- Twelve listen-only clips: a still card with a number and a name over 33 seconds around each track's big entry.
+- One fixed trailer clip, after four had gone out with one shot repeated from ten seconds in.
+
+Claude's readings, to repeat:
+
+- "Doesn't build suspense" is about the cut before it is about the track. A hook that drops at seven seconds has nothing to build
+  with. Stack the tension first, stop the music, play the line dry, hit the title. When a new track did not fix it, the complaint
+  was never the track.
+- Music picked from catalogue descriptions missed again. When he asks for audio, send the tracks themselves: short, numbered,
+  nothing else on screen, and let him name the ones he likes before anything is built on them.
+- Every clip that goes out is looked at as a sheet of one frame a second, and its picture and sound lengths are compared, after the
+  last rebuild. Stills of the pieces that changed are not the finished file. That check was skipped and he found the fault.
+- Rendered pieces are never shuffled in place. A rebuild that moved each piece along by one copied every piece over the next
+  before it had been read. Fresh folder, check each piece against its length in the cut list, then swap.
+- Say plainly when a preview was broken and that it was Claude's fault, then send one fixed clip, not four.
+- After many cards in a row he could not find the ones to pick from. Send fewer, name the files to look for in the reply, and put
+  the one that matters at the bottom again.
+- A build has to be heard under talking: the usual 12 dB duck hid it. On trailer pieces the duck comes off and the level is set
+  shot by shot, then measured: it climbs at every piece, voices stay a few dB clear, the line is silent, the title is loudest.
+- A swell placed under the last words of the key line sat level with the voice. The line plays with nothing under it.
+- Two free libraries were rate limited at once and one answered again within the hour. A check-in scheduled for ten minutes later
+  fetched the tracks: schedule the retry and send what is on disk meanwhile.
+
 ## Delivery
 
 - Rendered MP4 into `video_out/` (git-ignored), named `<topic>_<style>_v<N>.mp4`, sent with the file tool.

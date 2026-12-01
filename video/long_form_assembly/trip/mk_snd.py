@@ -67,7 +67,8 @@ t = patch(t, "    mus *= level[:, None]\n", """    # speech first: in every spok
                         r_.append(s_ / max(rms_(mub[i:i + w_]), 1e-6))
             if len(r_) < 2:
                 continue
-            g_ = min(float(np.median(r_)) / 10 ** (DUCK / 20), float(np.quantile(r_, 0.25)) / 10 ** ((DUCK - 5) / 20))
+            dk_ = min([q_['duck'] for q_ in ps if q_.get('duck') is not None] or [DUCK])      # a stretch can ask for less (a trailer: st(duck=0), then mg sets the level)
+            g_ = min(float(np.median(r_)) / 10 ** (dk_ / 20), float(np.quantile(r_, 0.25)) / 10 ** ((dk_ - 5) / 20))
             for p in ps:
                 a, b = p['at'] * 1600, min(n, (p['at'] + p['n']) * 1600)
                 g0 = float(level_raw[a]) if a < n else 0.0
