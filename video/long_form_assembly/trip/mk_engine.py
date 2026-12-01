@@ -191,6 +191,8 @@ t = patch(t, '''            for (b0, b1) in p.get('bleeps') or []:''',
             for (b0, b1) in p.get('bleeps') or []:''', name='lift')
 import vlog_cut                                                   # the vlog cut: beat grid, bars, flashes, speed, place titles, raw voice lines
 t = vlog_cut.apply(t, patch)
+import cinematic                                                  # the cinematic pass: one grade, big type, quiet titles, bars that ease
+t = cinematic.apply(t, patch)
 open(B + '/la.py', 'w').write(t)
 
 # ===================================================================================================== skin.py
@@ -201,5 +203,6 @@ b = s.index('def stamp_img(kind, size=200):')
 s = s[:a] + open(HERE + '/skin_counter.py').read() + '\n\n' + s[b:]
 s += '\n\n' + open(HERE + '/skin_scenes.py').read()
 s += vlog_cut.SKIN
+s += cinematic.SKIN
 open(B + '/skin.py', 'w').write(s)
 print('la.py', len(t.split('\n')), 'lines; skin.py', len(s.split('\n')), 'lines')

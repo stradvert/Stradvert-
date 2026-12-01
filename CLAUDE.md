@@ -29,7 +29,7 @@ Templates, each with a README:
 - `video/brand_trip_reel/` : a client's street ad remade in the client's own colours and type, product highlight, honey drip "minutes later" and a trippy WebGL payoff (4:5).
 - `video/square_interview_reel/` : interview answer as a square inside a portrait canvas, one body with three hooks, graphics in the left column (halfway style).
 - `video/street_ad_reel/` : street interview ad for a brand (client or spec): organic first half, a short full-frame brand card late, brand bug, end card, plus face blur and sign clean-up tools.
-- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. And `trip/` for a long form cut from a trip in many clips (one timeline, a clean look, a counter for each run of asks). Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks). And `trip/vlog_cut.py`: the vlog cut for a long form (a trailer open cut on the beat, his own voice from the raw over b-roll, place titles, plain subtitles).
+- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. And `trip/` for a long form cut from a trip in many clips (one timeline, a clean look, a counter for each run of asks). Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks). And `trip/vlog_cut.py`: the vlog cut for a long form (a trailer open cut on the beat, his own voice from the raw over b-roll, place titles, plain subtitles). And `trip/cinematic.py` with `first_minute.py` and `aud.sh`: the cinematic pass (one grade, big narrator type, quiet titles), a cold open built after timing the last video's first minute, and the same cut on three scores for him to pick by ear.
 
 ## Video rules (every edit)
 
@@ -444,6 +444,49 @@ Claude's readings, to repeat:
 - Capture times settle the order of a day. File numbers and the order inside an export pointed the wrong way.
 - A trailer shows moments that play again later, and the reply says so. Nothing else repeats.
 - The review copy went through at 190 MiB for nine minutes at 720p.
+
+### The first minute and the cinematic pass: draft 3 from many clips (1 Dec 2026)
+
+His notes on draft 2, across three messages: "Music needs changing", "the narrator text shouldn't be so small at bottom should have more
+focus", "needs more footage of random stuff in between almost like a vlog with random clips", "this isn't cinematic and clean enough",
+"it needs to be really well done and very expensive" in feel; "music is weird in place need other options"; "Seems a bit boring it's
+just rejections and voiceover I'm sure there's more story telling stuff to include and more random clips to make it more engaging and
+funny"; and "use tools to check the last video and see the problem with the last one why it didn't perform", "most people clicked off
+under a minute so this minute is so important that it holds viewers it's more important than anything".
+
+What that became (`video/long_form_assembly/trip/cinematic.py`, `first_minute.py`, `aud.sh`, `mux_aud.py`, `snr.py`, `readback.py`):
+
+- The last long form read second by second, and his channel through a connected analytics tool. Its first stranger answered at
+  1:55, nine seconds opened with no person on screen, three "wait for it" moments came before one payoff, and 85 seconds of
+  voiceover context followed the title. His best short videos open on the question to a stranger in the first second. The
+  structure was Claude's, and the write-up said so.
+- A new first minute: a stranger answers at 0:04, ten real exchanges with their own sound before the title, the twist inside
+  thirty seconds, one promise, no context block. His own to-camera piece carries the set-up, and the crew are named as they appear.
+- Three audition files of that minute, the same cut on three scores, a label on screen with the track playing, sent while the
+  rest was built on the one that measured best.
+- The look: one film grade on every shot, his lines as big type in the middle of the frame, quiet place titles, bars that ease.
+- More of the trip between the asks, each with its own sound: arriving, where they stayed, a mic check, a missed recording, the
+  ride, crew jokes, a job nobody wanted, lunch, the sunset. Three voiceover lines came out. Asks seen in the cold open come back short.
+- One theme for the hook and every montage cut on the beat, a bed under each run of asks, and a duck that holds the music 12 dB
+  under a voice.
+
+Claude's readings, to repeat:
+
+- Before building a first minute, time the last video's: first person on screen, first stranger's answer, teases before a payoff.
+  The platform's retention graph cannot be reached from the server: ask for a screenshot, and say what was and was not checked.
+- "Just rejections and voiceover" is about ratio and order. Cut lines his own words can carry, never run two blocks of no's without a
+  crew moment between, and keep every ask on screen so the count stays true.
+- "Weird in places" about music under unrecorded lines: Claude's guess was the music swelling under every subtitle (the level under
+  a silent line was twice the level under a voice). It now sits close to the voice level. It is a guess until he says.
+- Big type sits mid-frame by default, then each shot is checked: off faces, off a T-shirt print, off a sign.
+- A shot showing a client's product being turned down goes in only with the brand unnamed and no claim, and is put to him as his call.
+- When one build is switched between scores, record which cut the rendered pieces belong to. A version carried another's montage
+  shots and ran a second out of sync until the lengths were compared.
+- Stills after a switch can show the last plan's captions: run the whole pipeline for the cut being checked.
+- A lunch clip sat before the asks it followed until capture times were read. Check the order of every new clip the same way.
+- Working files of older drafts that are byte-identical to a file in `video_out/` can be deleted when the disk is short. Drafts in
+  `video_out/` stay.
+- The review copy went through at 248 MiB for 9:43 at 720p. Grain raised the 1080p draft to 1.15 GB.
 
 ## Delivery
 

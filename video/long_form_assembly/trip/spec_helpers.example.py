@@ -7,6 +7,10 @@
 from project import at as T
 SEQ = []
 BEAT = 0.6381                      # from beatgrid.py, for the stretch of the track the fast cuts sit on
+# Auditioning several scores on one cut (aud.sh): let the environment pick the beat, so each version's montages follow its own track.
+# import os
+# SCORE = os.environ.get('SCORE', 'B')
+# BEAT = {'A': 0.4895, 'B': 0.4689, 'C': 0.5602}[SCORE]
 
 
 def ch(title, label=None, hard=False):
@@ -78,3 +82,17 @@ FK = {'kick': 0.09, 'flash': 0.8}              # a flash and a kick: the first s
 # vo('L-04', 'the promise', [...])                the music stops dead a beat before this
 # title('TITLE', 'LINE ONE|LINE TWO', src, t, 3.4)                                                          the bars open on the title
 # st(bars=None)
+
+# ---------------------------------------------------------------- the cinematic pass (cinematic.py) adds to a shot's opts
+# 'ty': (y, size)                 where this shot's big type sits. Default is the middle of the frame: move it off faces, and off any
+#                                 print or sign in the picture. (y, size, 'big', x, width) puts it to one side.
+# 'open': 0.15                    lifts a dark shot (an interior at night) before the grade
+# ty='!4|Place title words / !4|more of them / 2|First words shown'     a hidden phrase ('!') holds its beats while a place title is up
+
+# ---------------------------------------------------------------- how a cold open that holds is written
+# sync('H1', None, None, None, 'the question, and the first answer', t=[(a, b)], hask='no', hit='No?')     a stranger answers inside five seconds
+# sync('N1', ...) to sync('N4', ...)              three or four more asks, each a few seconds, with their own sound and an X each
+# vo('L-02', 'what was offered, and the count', [...], ty=...)                                              two short lines of his, big
+# sync('Y1', ...) to sync('Y5', ...)              the other offer landing, a tick each
+# vo('L-04', 'one promise', [('G', 'score:hook'), ...])                                                    then the title
+# Who the crew are, and how the trip came about, come after the title, in his own voice where he said it to camera, and in pieces.

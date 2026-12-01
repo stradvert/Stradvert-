@@ -4,7 +4,7 @@ import json, os, sys, shutil
 B = os.getcwd()
 old = json.load(open(sys.argv[1]))
 new = json.load(open(B + '/edl.json'))
-key = lambda p: json.dumps({k: p.get(k) for k in ('id', 'kind', 'src', 'f0', 'n', 'cy', 'opts', 'text', 'cap', 'ask', 'ty', 'note', 'style', 'va', 'punch', 'hit', 'hask', 'z', 'ctr', 'pos', 'trin', 'trout', 'chfirst', 'chl', 'sub')}, sort_keys=True)
+key = lambda p: json.dumps({k: p.get(k) for k in ('id', 'kind', 'src', 'f0', 'n', 'cy', 'opts', 'text', 'cap', 'ask', 'ty', 'note', 'style', 'va', 'punch', 'hit', 'hask', 'z', 'ctr', 'pos', 'trin', 'trout', 'chfirst', 'chl', 'sub', 'bars', 'mg', 'snd', 'tag')}, sort_keys=True)
 have = {}
 for p in old:
     f = f"{B}/seg/{p['i']:04d}.mp4"

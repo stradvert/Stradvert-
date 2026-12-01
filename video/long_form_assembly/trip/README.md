@@ -102,3 +102,54 @@ What that draft taught:
   screen, the scoreboard and his lines change together, and the changed lines go to him in a table.
 - **A trailer may show moments that play again later.** Nothing else repeats.
 - **A stranger's quick line over trailer music** wants the music about 10 dB under the speech. Measure it.
+
+## The cinematic pass and the first minute
+
+The vlog cut came back (1 Dec 2026) as "isn't cinematic and clean enough", "the narrator text shouldn't be so small at bottom,
+should have more focus", "needs more footage of random stuff in between, almost like a vlog", "music is weird in place, need other
+options", "it's just rejections and voiceover", and: "most people clicked off under a minute so this minute is so important that it
+holds viewers, it's more important than anything". `cinematic.py` is applied by `mk_engine.py` after `vlog_cut.py`.
+
+What the cut list can say now:
+
+- `opts={'ty': (y, size)}`: where one shot's big type sits. The default is the middle of the frame. `(y, size, 'big', x, width)`
+  puts it to one side. `opts={'open': 0.15}` lifts a dark shot before the grade.
+- Every live picture gets one film grade. Place titles are quiet (a serif line, a hairline, wide capitals). Bars ease in on the
+  first shot of a run and out on the piece after it. A waiting chip sits at the top.
+- In `ty`, `'!4|hidden phrase'` holds its beats while a place title is up, so the line's type starts after the title clears.
+
+Order for a first minute:
+
+1. `first_minute.py last_video.mp4`: time the last video's opening. When is a person first on screen, when does a stranger first
+   answer, how many teases come before a payoff. The platform's own retention graph is not reachable from a server: ask for a
+   screenshot.
+2. Write the cold open (the pattern is at the bottom of `spec_helpers.example.py`): a stranger answers inside five seconds, real
+   exchanges with their own sound before the title, the twist inside thirty seconds, one promise, no context block.
+3. `aud.sh A`, `aud.sh B`, `aud.sh C`, then `mux_aud.py <score> out.mp4` for each: the same cut on three scores, each montage on
+   its own track's beat, a label on screen saying what is playing. He picks by ear.
+4. Build the rest on the score that measured best, and say it is a default.
+
+Sound (`mk_snd.py`, `mp_common.py`, `music_plan_theme.example.py`):
+
+- `DUCK = 12`: in every spoken piece the music sits 12 dB under the voice, measured in the band a phone plays, one level for each
+  exchange so nothing pumps between words. `snr.py <tag>` prints every piece's margin after the mix.
+- `GAIN['vo']`: the level under a line with no voice yet. It was 0.66 and the music swelled under every subtitle. It is 0.46.
+- `RAMP`: seconds the music takes to move between levels.
+- One theme for the hook and for every montage cut on the beat (`off_for` starts it so a beat lands on the first cut), beds under
+  the asks, natural sound only for a few moments.
+- The limiter works on an oversampled copy and leaves room for the AAC encode: a bright track went over 0 dB between samples.
+- `readback.py`: every spoken piece of the final mix, transcribed and read against its caption, weakest first. `qc2.py` for a
+  second listen. `st2.py out.jpg id:frac[:key=value]`: trial stills of chosen pieces at chosen moments, with trial options.
+
+What that draft taught:
+
+- **Know which cut the rendered pieces belong to.** Switching one build between three scores, a version picked up another's
+  montage shots and ran a second long. `aud.sh` records the cut in `seg_edl.json` and `reseg.py` compares against that, never
+  against the last plan on disk. Compare the picture's length with the mix's before muxing.
+- **Captions and tracks on disk belong to the last plan.** Stills made after switching the cut showed captions one piece late.
+- **Look at every still for:** heads cut off by a crop that suited another moment of the same shot, type over a T-shirt print or
+  a sign, a chip on top of the type, a counter still up after its last ask, the camera pointing at the floor.
+- **Fewer no's in a row.** Asks already seen in the cold open come back short, a crew moment sits between two runs of no's, and
+  every ask is still shown so the count stays true.
+- **A line three passes split on is trimmed to the sentence they agree on.**
+- **Grain costs bitrate.** The 1080p draft went from 741 MB to 1.15 GB. The 720p review copy is two-pass at a set size.

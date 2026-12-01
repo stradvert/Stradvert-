@@ -202,14 +202,14 @@ def type_at(name):
     """where his line sits over a drawn scene: (y, size, 'big' | 'pill' | 'none')"""
     kind = name.partition(':')[0]
     if kind == 'score':
-        return (952, 40, 'pill')
+        return (868, 78, 'big')            # his line as big type under the board (it was a small pill)
     if kind == 'card':
         c_ = project.CARDS[name.partition(':')[2]]
         if c_.get('video'):
             return (c_.get('type_y', 700), 74, 'big', 1245, 1120)
         return (c_.get('type_y', 900), 78, 'big')
     if kind in ('steps', 'formula'):
-        return (952, 40, 'pill')
+        return (905, 58, 'big')
     if kind == 'link':
         return (760, 70, 'big')
     return (600, 108, 'big')
