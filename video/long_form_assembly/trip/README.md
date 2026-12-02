@@ -191,3 +191,27 @@ What that draft taught:
 - A change to the open is a small render: the cut list is edited by a script that asserts every replacement, `reseg.py` keeps the
   pieces that did not change, and only the new ones are rendered (eleven of 210 that time).
 - The numbers themselves, and anything written about them, stay out of this repo.
+
+## Graphics that move in place of an asset (draft 9 of the second long form)
+
+Asked for screenshots of messages, a list of ads and a screen recording of an ad account, he said "Just animate them... doesn't need actual
+screenshots" and "I can't do that do a nice animation for me". `moves.py` (applied by `mk_engine.py` after `glass.py`, same look):
+
+- **Messages.** `opts={'chat': CHAT}` on every shot of the line, with
+  `CHAT = dict(base='<line id>', x, y, w, out, items=[(seconds into the line, 'me' | 'them', text[, seconds of typing dots])])`.
+  Each message lands as he says it. The words are only the ones he says, the label is "Me" and a role, and a small chip reads "recreated".
+  Take the times from the word times of his own line, and put the block where both shots of the line leave room (stills of each).
+- **A row of ads.** `CARDS[name]['tiles']` draws one small card for each ad under an account strip: all arrive on the line that counts
+  them, some go dark, the rest light up and lift. The count is the picture, so no number is added to the screen.
+- **Steps.** The `('G', 'steps')` scene is a plain table of ads (bars, never figures, nobody's real screen) that sorts by spend, lights its
+  top three and opens them with the sound off while a ring runs three seconds. `project.STEP_AT` holds where each step is said.
+- **`('G', 'plain')`** is a shot with nothing drawn: the line's own big type on the dark ground. Use it for one sentence that has to land.
+- Sound comes with them (`la.py cues`): a pop for each message, a tick as a step lights, air when things move.
+
+What it taught:
+
+- Restyling a drawn scene does not change its entry in the cut list, so `reseg.py` keeps the old piece. Name those pieces in the render.
+- Timings are set to reading pace until his voiceover exists. Note which numbers to move onto his words (`tiles` lead, die, live, `STEP_AT`).
+- A longer line can run a shot past the end of a short clip. Check the clip's length before a line grows, or split the line over more shots.
+- Wrap text so no line is left with one short word (`_wrap` evens the lines out).
+- Look at a sheet of frames from the joined picture for each animation, four a second, before the encode.

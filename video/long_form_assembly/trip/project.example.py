@@ -26,10 +26,14 @@ BEDS = {'pier': (at('pier', 0), at('pier', 60))} if SLOTS else {}        # where
 # one counter card per run of asks: ctr='offer_a' on the sync pieces, pos= when the cut shows them out of the order they happened
 COUNTERS = {'offer_a': dict(title='Offer A', total=9, until='VO-13'), 'offer_b': dict(title='Offer B', total=12, until='VO-16')}
 SCORE = [('Offer B', '"His first words"', 2, 12), ('Offer A', '"His first words"', 8, 9)]      # the scoreboard: name, what he said first, yes, asked
-CARDS = {'proof': dict(strips=[(B + '/ext/account.jpg', (0, 0, 1061, 255), 1120)], y=250, type_y=700, label='A different shoot: the place',
-                       video=(B + '/ext/finished_ad.mp4', 1.0), vlabel='One of the ads from that shoot')}
+CARDS = {'proof': dict(strips=[(B + '/ext/account.jpg', (0, 0, 1061, 255), 1120)], y=210, type_y=778, label='A different shoot: the place',
+                       video=(B + '/ext/finished_ad.mp4', 1.0), vlabel='One of the ads from that shoot',
+                       # a row of cards under the strip, one for each ad he counts in the line named by 'at' (moves.py): they arrive 'lead' seconds
+                       # before that line, the ones in 'dead' go dark 'die' seconds after they arrive, the rest light up at 'live'
+                       tiles=dict(at='VO-27', n=12, dead=[0, 2, 3, 6, 8, 9, 11], lead=0.9, die=1.05, live=1.95, dy=34))}
 PHOTOS = {}
 STEPS = ['Step one', 'Step two', 'Step three']
+STEP_AT = (0.16, 0.32, 0.44, 0.64)          # where in the steps line each thing is said, as parts of its length: open, sort, top three, watch (moves.py)
 FORMULA = ('one thing ÷ another', 'what it is called')
 PIPS = {}
 LINK = 'stradvert.org/proof'

@@ -80,5 +80,9 @@ t = patch(t, "    mus *= level[:, None]\n", """    # speech first: in every spok
     level = ((c[k:] - c[:-k]) / k)[:n]
     mus *= level[:, None]
 """, 'duck')
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import moves                                                      # the sounds of the moving graphics (a pop for each message)
+t = moves.snd(t, patch)
 open(B + '/snd.py', 'w').write(t)
 print('snd.py', len(t.split('\n')), 'lines')

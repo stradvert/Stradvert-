@@ -29,7 +29,7 @@ Templates, each with a README:
 - `video/brand_trip_reel/` : a client's street ad remade in the client's own colours and type, product highlight, honey drip "minutes later" and a trippy WebGL payoff (4:5).
 - `video/square_interview_reel/` : interview answer as a square inside a portrait canvas, one body with three hooks, graphics in the left column (halfway style).
 - `video/street_ad_reel/` : street interview ad for a brand (client or spec): organic first half, a short full-frame brand card late, brand bug, end card, plus face blur and sign clean-up tools.
-- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. And `trip/` for a long form cut from a trip in many clips (one timeline, a clean look, a counter for each run of asks). Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks). And `trip/vlog_cut.py`: the vlog cut for a long form (a trailer open cut on the beat, his own voice from the raw over b-roll, place titles, plain subtitles). And `trip/cinematic.py` with `first_minute.py` and `aud.sh`: the cinematic pass (one grade, big narrator type, quiet titles), a cold open built after timing the last video's first minute, and the same cut on three scores for him to pick by ear. And `trip/retention_read.py` with `trip/check_join.py`: the platform's retention curve read against the cut list, and the check that a joined picture is its cut list.
+- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. And `trip/` for a long form cut from a trip in many clips (one timeline, a clean look, a counter for each run of asks). Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks). And `trip/vlog_cut.py`: the vlog cut for a long form (a trailer open cut on the beat, his own voice from the raw over b-roll, place titles, plain subtitles). And `trip/cinematic.py` with `first_minute.py` and `aud.sh`: the cinematic pass (one grade, big narrator type, quiet titles), a cold open built after timing the last video's first minute, and the same cut on three scores for him to pick by ear. And `trip/retention_read.py` with `trip/check_join.py`: the platform's retention curve read against the cut list, and the check that a joined picture is its cut list. And `trip/moves.py`: graphics that move in place of an asset he does not have (messages, a row of ads, the steps of a task).
 
 ## Video rules (every edit)
 
@@ -744,6 +744,38 @@ Claude's readings, to repeat:
   corner. Fix small things in place (a prop sitting under the badge was painted out), export 1280 x 720 JPGs, send them with the
   pick last, and say in a line each what an image model got wrong about him or the product so he can decide on a rerun.
 
+### Graphics that move in place of an asset: draft 9 (2 Dec 2026)
+
+Asked what else the video needed, Claude sent a list of assets with the time each would sit at: screenshots of the messages in the story, the
+list of ads from another shoot, a screen recording of an ad account sorted by spend, the finished ad from this shoot, a clip of him with a
+guest. His answers, one line each: "Just animate them... doesn't need actual screenshots", "I can't do that do a nice animation for me", "Don't
+think I have any", and for the finished ad, "you'd have to check" the client's "ad library lol".
+
+What that became (`video/long_form_assembly/trip/moves.py`, in the glass look):
+
+- The messages land as he says them, on frosted glass, with a "recreated" chip. Only the words he says, "Me" and a role for labels, no app.
+- The ads he counts are a row of small cards: all arrive, some go dark, the rest light up. No number is added to the screen.
+- The steps are a plain table of ads (bars, never figures) that sorts, lights its top three and opens them with the sound off.
+- The chip waiting for a clip he does not have came out, and a sentence added to a line got its own dark card with big type.
+
+Claude's readings, to repeat:
+
+- When he has no asset, draw it in his look, label it recreated, and carry only what is said in the video. Do not ask for it a second time.
+- He answers a list in its own order, a line each, with numbers for the questions. Keep the same numbered list in the reply and the notes.
+- A bare "yes" to "does this stay?" was read as stays. Say how it was read.
+- A public ad library is a slow way to find one ad: hundreds of ads, a tool that shows ten at a time, and nothing in the ad text says where it
+  was filmed. Two ads uploaded in the month of the shoot were downloaded and looked at before anything was said, and they were not his. A date
+  is not proof: look at frames before calling an ad his, then ask for the ad's own link.
+- Drive can answer "quota exceeded" for more than an hour on a file shared by link, after days of large downloads from one account. Try a few
+  times across the hour, then ask him to drop the file in the chat. Do not look for another way in.
+- A screenshot he sends as proof can be the strip already on screen: say so. A preview that carries a client's link, or comment and share
+  counts nobody says, stays off.
+- Write a channel's name the way its own page does (his screenshot of the page showed two words where Claude had one).
+- Restyling a drawn scene leaves its cut list entry as it was, so the piece is kept unless it is named in the render.
+- A line that grows can run its shot past the end of a short clip. Check the clip's length, or give the line another shot.
+- Stills of every new graphic first, then a sheet of frames from the joined picture, four a second, before the encode.
+- The timings are at reading pace until his recording exists. Write down which numbers move onto his words.
+
 ## Delivery
 
 - Rendered MP4 into `video_out/` (git-ignored), named `<topic>_<style>_v<N>.mp4`, sent with the file tool.
@@ -799,6 +831,9 @@ Claude's readings, to repeat:
 - Also allowed since 29 Nov 2026: `incompetech.com` (Kevin MacLeod's library, every track CC BY 4.0). The whole catalogue is one
   JSON file, `/music/royalty-free/pieces.json`, and the audio sits under `/music/royalty-free/mp3-royaltyfree/<filename>`
   (`video/long_form_assembly/library.py`). One request at a time with a pause between them.
+- Also allowed since 2 Dec 2026, at Claude's request for the ad library check: `video-sjc6-1.xx.fbcdn.net` and `video-sjc3-1.xx.fbcdn.net`
+  (the video files of public ads in Meta's Ad Library). The library itself is read through the connected research tool, one ad by its id.
+  They stay until he says otherwise: tell him they are there.
 - Drive download: `curl -L "https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t" -o raw.mp4`.
   The file must be shared by link. If the result is an HTML page, it is not. When he asks for a file to be made
   available, the Drive connector's share call (anyone with the link, reader) does it: find the file in the recent
