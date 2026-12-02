@@ -1,0 +1,20 @@
+# The repo is public: footage, frames, transcripts, word times, models, screenshots and renders stay out.
+*.json
+*.wav
+*.mp4
+*.mov
+*.png
+*.jpg
+*.jpeg
+*.onnx
+comp/fonts/
+comp/node_modules/
+comp/pixelfx
+src/
+parts/
+layer*/
+manim/
+media*/
+look/
+stills*/
+models/

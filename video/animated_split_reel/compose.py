@@ -8,8 +8,8 @@ import numpy as np, cv2
 PH, W, H, FPS = 900, 1080, 1920, 30
 SEGS = json.load(open("segs.json"))
 NF = SEGS["nf"]
-# real street interviews from 1130.mp4 (Drive), vertical phone clips inside a 1920x1080 frame
-BROLL = [("src/d1130.mp4", 230.0), ("src/d1130.mp4", 232.0)]
+# real footage for phone screens: vertical phone clips inside a 1920x1080 frame
+BROLL = []  # (source file, start second) per phone screen, when a beat shows real footage
 
 
 def read_layout(d):
