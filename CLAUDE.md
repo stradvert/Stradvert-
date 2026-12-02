@@ -29,7 +29,7 @@ Templates, each with a README:
 - `video/brand_trip_reel/` : a client's street ad remade in the client's own colours and type, product highlight, honey drip "minutes later" and a trippy WebGL payoff (4:5).
 - `video/square_interview_reel/` : interview answer as a square inside a portrait canvas, one body with three hooks, graphics in the left column (halfway style).
 - `video/street_ad_reel/` : street interview ad for a brand (client or spec): organic first half, a short full-frame brand card late, brand bug, end card, plus face blur and sign clean-up tools.
-- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. And `trip/` for a long form cut from a trip in many clips (one timeline, a clean look, a counter for each run of asks). Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks). And `trip/vlog_cut.py`: the vlog cut for a long form (a trailer open cut on the beat, his own voice from the raw over b-roll, place titles, plain subtitles). And `trip/cinematic.py` with `first_minute.py` and `aud.sh`: the cinematic pass (one grade, big narrator type, quiet titles), a cold open built after timing the last video's first minute, and the same cut on three scores for him to pick by ear. And `trip/retention_read.py` with `trip/check_join.py`: the platform's retention curve read against the cut list, and the check that a joined picture is its cut list. And `trip/moves.py`: graphics that move in place of an asset he does not have (messages, a row of ads, the steps of a task).
+- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. And `trip/` for a long form cut from a trip in many clips (one timeline, a clean look, a counter for each run of asks). Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks). And `trip/vlog_cut.py`: the vlog cut for a long form (a trailer open cut on the beat, his own voice from the raw over b-roll, place titles, plain subtitles). And `trip/cinematic.py` with `first_minute.py` and `aud.sh`: the cinematic pass (one grade, big narrator type, quiet titles), a cold open built after timing the last video's first minute, and the same cut on three scores for him to pick by ear. And `trip/retention_read.py` with `trip/check_join.py`: the platform's retention curve read against the cut list, and the check that a joined picture is its cut list. And `trip/moves.py`: graphics that move in place of an asset he does not have (messages, a row of ads, the steps of a task), a muted player and a phone feed for his own finished ads. And `trip/vo_match.py`: a first draft of which take of his recording is which line.
 
 ## Video rules (every edit)
 
@@ -775,6 +775,42 @@ Claude's readings, to repeat:
 - A line that grows can run its shot past the end of a short clip. Check the clip's length, or give the line another shot.
 - Stills of every new graphic first, then a sheet of frames from the joined picture, four a second, before the encode.
 - The timings are at reading pace until his recording exists. Write down which numbers move onto his words.
+
+### His own ad beside the picture, a phone feed, and a recording Drive would not hand over (2 Dec 2026, after draft 9)
+
+His reply to draft 9 was a bare Drive link and three lines: the ad a new team member had answered was one he named by its opening gag, "in my q4 ad set you
+have it somewhere"; on the finished ad from the shoot, "i asked client if she has but we will see just leave it without for now and if she
+gives it add it in.. not that important"; "having the ad that did well makes more sense".
+
+What was true, and what Claude did:
+
+- The link was a mic recording made that day: his voiceover. He did not say so. Read a bare link's metadata (name, type, size, time) before
+  guessing what it is, and say in the reply what it was taken for. It sat in a new folder beside footage for another job: that footage was
+  left alone.
+- "You have it somewhere" was right. The ad was on the server from a job of the week before. Search the working folders and his Drive by
+  the words he uses (a title search found the file and its folder) before asking him for anything.
+- The ad opens on a crude gag. It plays muted in a tall player beside her (`trip/moves.py`, opts `play`), from one second in, after the
+  gag, and stops before its phone graphic, another company's app logo and a film clip. Claude's call, said in the reply: his words named the
+  ad, they did not ask for the gag. He can ask for it.
+- Watch the whole of an ad and read its transcript before any of it goes on screen, muted or not: its captions are burned in. Lines that
+  claim a result or a price, a link and another company's logo stay off.
+- The phone feed promised for a later pass was built while waiting (opts `feed`): another of his street ads, a stretch with no captions and
+  no brand, arrives in a plain phone, gets a three second ring and is flicked away. An ad already used elsewhere in the cut is not used again.
+- A change of a few seconds went out as a short clip of that stretch, cut on piece edges with the mix, not as a whole new draft. The next
+  full file is the one with his voice.
+
+The recording could not be fetched for hours. Claude's readings, to repeat:
+
+- Every link download from his account answered "quota exceeded", new files included, while a file owned by someone else came down at once.
+  So the limit is on the owner's account, used up by the large downloads of that week. One ranged request to another owner's file is enough
+  to tell an account limit from a block on the server's address.
+- Tell him plainly that the earlier downloads caused it, and give the ways round that are his to take: the same file from another Google
+  account, or the file dropped into the chat. Schedule a retry (thirty to forty five minutes apart) and carry on with everything that does
+  not need the file.
+- Fetch less. Take only the clips a job uses, at the size it uses them, and keep a copy of anything that will be wanted again. A week of
+  whole folders is what spent the allowance.
+- While blocked, get the tools ready: `trip/vo_match.py` drafts which take of the recording is which line (tested on a made-up recording),
+  so the cut starts the minute the file lands.
 
 ## Delivery
 

@@ -34,6 +34,7 @@ CARDS = {'proof': dict(strips=[(B + '/ext/account.jpg', (0, 0, 1061, 255), 1120)
 PHOTOS = {}
 STEPS = ['Step one', 'Step two', 'Step three']
 STEP_AT = (0.16, 0.32, 0.44, 0.64)          # where in the steps line each thing is said, as parts of its length: open, sort, top three, watch (moves.py)
+ADS = {'street': B + '/ext/one_of_his_ads.mp4'}          # finished ads of his own for opts 'play' (a player beside the picture) and 'feed' (a phone with a feed): moves.py
 FORMULA = ('one thing ÷ another', 'what it is called')
 PIPS = {}
 LINK = 'stradvert.org/proof'

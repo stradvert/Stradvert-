@@ -206,6 +206,13 @@ screenshots" and "I can't do that do a nice animation for me". `moves.py` (appli
 - **Steps.** The `('G', 'steps')` scene is a plain table of ads (bars, never figures, nobody's real screen) that sorts by spend, lights its
   top three and opens them with the sound off while a ring runs three seconds. `project.STEP_AT` holds where each step is said.
 - **`('G', 'plain')`** is a shot with nothing drawn: the line's own big type on the dark ground. Use it for one sentence that has to land.
+- **A player beside the picture.** `opts={'play': dict(base='<line id>', src='<name in project.ADS>', t0, at, out, x, y, h, label)}` on every
+  shot of the line: a finished ad of his own plays muted in a tall player with a small label, from `at` to `out` seconds into the line.
+  Watch the whole ad first and use only a stretch whose burned-in captions carry no claim, number, link or other company's logo.
+- **A phone with a feed.** `opts={'feed': dict(base, src, t0, x, y, h, marks=(phone in, ad arrives, flick))}`: plain cards scroll, one
+  finished ad of his arrives and plays muted, a ring runs three seconds and ends as a thumb flicks the ad away. No app, no icons.
+  For a line that likens an ad in a feed to a walk-up. The marks are parts of the line's length.
+- A shot's big type can sit beside these: `'ty': (y, size, 'big', centre x, widest line)`.
 - Sound comes with them (`la.py cues`): a pop for each message, a tick as a step lights, air when things move.
 
 What it taught:
@@ -215,3 +222,12 @@ What it taught:
 - A longer line can run a shot past the end of a short clip. Check the clip's length before a line grows, or split the line over more shots.
 - Wrap text so no line is left with one short word (`_wrap` evens the lines out).
 - Look at a sheet of frames from the joined picture for each animation, four a second, before the encode.
+- A finished ad shown inside the video counts as b-roll: never one already used elsewhere in the cut, muted, no claim beside it.
+- Send a change of a few seconds as a short clip of that stretch (cut on piece edges, with the mix), not as a whole new draft.
+
+## His recording into the cut: a first draft of the take map
+
+`vo_match.py [words.json]` reads the lines he was given from the cut list and finds every take of each in the recording's words
+(`vo_align.json` from `../vo_tools.py words`, or a transcript). It keeps the last complete take, prints what he said against what was
+written for any line that differs, and writes `vomap_draft.py`. Read it against the recording, fix it by hand, save it as `vomap.py`,
+then `../vo_tools.py cut`, `qc` and `align` as before. A line he reworded gets its type in his own words.
