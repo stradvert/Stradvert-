@@ -231,3 +231,25 @@ What it taught:
 (`vo_align.json` from `../vo_tools.py words`, or a transcript). It keeps the last complete take, prints what he said against what was
 written for any line that differs, and writes `vomap_draft.py`. Read it against the recording, fix it by hand, save it as `vomap.py`,
 then `../vo_tools.py cut`, `qc` and `align` as before. A line he reworded gets its type in his own words.
+
+## The final with his voice
+
+When the recording lands, the cut list keeps its shape and every line takes the length he gives it.
+
+1. `../vo_tools.py words` aligns every word of the recording. Build `vomap.py` by hand from that: for each line, the seconds of the take
+   to use (`parts`, more than one when a take is joined from two passes) and the type in his own words (`ty`). He rewords lines, says
+   a sentence twice in one breath and adds new ones, so map by meaning. `force_start` (`{part number: seconds}`) starts a part past an
+   "um" the edge finder would keep.
+2. `../vo_tools.py cut`, `qc`, `align`. The end of a line now keeps a stop or a hiss that closes the last word after a short closure
+   (the t of "stopped", the ch of "catch"): without it a second model read the cut lines back with their last sound missing.
+   Read every line back with two models, and compare words per second across the lines: a slow one hides a repeat.
+3. Plan again. `srcmap.py [clip ...]` prints which seconds of each clip the cut now uses and flags a piece that runs past the end of
+   its clip: longer lines push shots into footage another shot already shows.
+4. `prefinal.py` renders, with the clean switch on and in its own folder, every piece that does not wait for his voice. Run it while
+   the recording is still on its way. Afterwards `reseg.py` keeps those pieces and only the voice pieces render (`FINAL=1 la.py render <ids>`).
+   Never mix draft and clean pieces in one folder.
+5. Mix, then `lvl_check.py`: for every spoken stretch the voice and the music in the band a phone plays, and the gap between them.
+   His mic voice should sit level with his on-camera voice, and the music well under both.
+6. Encode the sound once and copy that stream into the master and the upload copy. `check_join.py` on the joined picture,
+   `fsheet.py file.mp4 out_prefix` for sheets of the finished picture at one frame a second, an SSIM pass of the upload copy against
+   the master, `final_check.py` on the file that goes out.

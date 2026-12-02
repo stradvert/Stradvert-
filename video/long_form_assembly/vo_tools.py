@@ -102,6 +102,20 @@ def end_edge(e, q, fe, fnext, need=5):
     s = p
     while s < n and q[s]:
         s += 1
+    for _ in range(2):                              # a stop or a hiss that closes the word after a short closure (the t of 'stopped',
+        if s - p > 14 or s >= n:                    # the ch of 'catch', the s of 'us') belongs to the word: end after it
+            break
+        if fnext is not None and s >= fnext - 4:    # the next word starts here
+            break
+        b1 = s
+        while b1 < n and not q[b1] and b1 - s < 24:
+            b1 += 1
+        if b1 - s >= 24 or q[b1:b1 + need + 1].sum() < need:       # a long sound is the next word or a breath (one blip in the silence after is allowed)
+            break
+        p = b1
+        s = p
+        while s < n and q[s]:
+            s += 1
     return p + min(20, max(2, (s - p) - 3)), 'pause'
 
 
@@ -186,6 +200,9 @@ def cut():
             lv = float(np.percentile(e[fr(S_[i]):fr(E_[j]) + 1], 75))
             q = e < 0.10 * lv
             a, ka = start_edge(e, q, fr(S_[i]), fr(E_[i - 1]) if i else None)
+            fs_ = (m.get('force_start') or {}).get(len(segs))       # {part number: seconds}: start this part here (past an 'um' the edge finder kept)
+            if fs_ is not None:
+                a, ka = fr(fs_), 'tight'
             b, kb = end_edge(e, q, fr(E_[j]), fr(S_[j + 1]) if j + 1 < len(A) else None)
             cuts = long_pauses(q, a, b)
             keep = [[a, None]]

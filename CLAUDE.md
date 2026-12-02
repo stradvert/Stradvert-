@@ -29,7 +29,7 @@ Templates, each with a README:
 - `video/brand_trip_reel/` : a client's street ad remade in the client's own colours and type, product highlight, honey drip "minutes later" and a trippy WebGL payoff (4:5).
 - `video/square_interview_reel/` : interview answer as a square inside a portrait canvas, one body with three hooks, graphics in the left column (halfway style).
 - `video/street_ad_reel/` : street interview ad for a brand (client or spec): organic first half, a short full-frame brand card late, brand bug, end card, plus face blur and sign clean-up tools.
-- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. And `trip/` for a long form cut from a trip in many clips (one timeline, a clean look, a counter for each run of asks). Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks). And `trip/vlog_cut.py`: the vlog cut for a long form (a trailer open cut on the beat, his own voice from the raw over b-roll, place titles, plain subtitles). And `trip/cinematic.py` with `first_minute.py` and `aud.sh`: the cinematic pass (one grade, big narrator type, quiet titles), a cold open built after timing the last video's first minute, and the same cut on three scores for him to pick by ear. And `trip/retention_read.py` with `trip/check_join.py`: the platform's retention curve read against the cut list, and the check that a joined picture is its cut list. And `trip/moves.py`: graphics that move in place of an asset he does not have (messages, a row of ads, the steps of a task), a muted player and a phone feed for his own finished ads. And `trip/vo_match.py`: a first draft of which take of his recording is which line.
+- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. And `trip/` for a long form cut from a trip in many clips (one timeline, a clean look, a counter for each run of asks). Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks). And `trip/vlog_cut.py`: the vlog cut for a long form (a trailer open cut on the beat, his own voice from the raw over b-roll, place titles, plain subtitles). And `trip/cinematic.py` with `first_minute.py` and `aud.sh`: the cinematic pass (one grade, big narrator type, quiet titles), a cold open built after timing the last video's first minute, and the same cut on three scores for him to pick by ear. And `trip/retention_read.py` with `trip/check_join.py`: the platform's retention curve read against the cut list, and the check that a joined picture is its cut list. And `trip/moves.py`: graphics that move in place of an asset he does not have (messages, a row of ads, the steps of a task), a muted player and a phone feed for his own finished ads. And `trip/vo_match.py`: a first draft of which take of his recording is which line. And `trip/prefinal.py`, `srcmap.py`, `lvl_check.py` and `fsheet.py`: the final with his voice (clean pieces rendered ahead of the recording, which seconds of each clip the cut uses, voice against music, the finished picture as sheets).
 
 ## Video rules (every edit)
 
@@ -811,6 +811,50 @@ The recording could not be fetched for hours. Claude's readings, to repeat:
   whole folders is what spent the allowance.
 - While blocked, get the tools ready: `trip/vo_match.py` drafts which take of the recording is which line (tested on a made-up recording),
   so the cut starts the minute the file lands.
+
+### His voice into the cut: the final (2 Dec 2026)
+
+After hours of Drive refusing the recording he asked why the video "isn't done", sent the same link again, and then dropped a small
+copy of the recording into the chat with one word: "here". It was thirteen and a half minutes for forty lines: retakes, reworded
+lines, new riffs and asides. The clean final went out about two hours after the file landed.
+
+What that became (`video/long_form_assembly/vo_tools.py`, and in `trip/`: `prefinal.py`, `srcmap.py`, `lvl_check.py`, `fsheet.py`):
+
+- Every line cut from his words, not the script's. He reworded most of them, so the sheet only says roughly where to look. The best
+  clean take of each, the type on screen rebuilt from what he says, and each picture as long as he takes to say it.
+- One new line of his own (why one offer worked and the other did not) went over the scoreboard: it explains the video better
+  than the script did.
+- Everything that did not wait for his voice had been rendered clean, in its own folder, while the file was stuck. Only the voice
+  pieces rendered once it arrived (75 of 215).
+- The delivery: the 1080p copy he uploads, a text file with the title, two test titles, the description, chapters, credits, a
+  pinned comment and the upload list, and notes with what was left out of his recording.
+
+Claude's readings, to repeat:
+
+- When Drive refuses a file, ask for a small copy in the chat straight away (a voice recording as m4a is a few MB). He had not
+  taken in that the download was blocked: open with one sentence on what is stuck and one thing he can do about it.
+- Map takes by meaning. A script line can come back as two sentences, in another order, or twice in one breath.
+- A sentence said twice inside one take can be merged into one by a transcription model. Read every cut line back with two models
+  and compare words per second across the lines: a slow one hides a repeat.
+- The cutter ended some words inside the closure of their last consonant ("catch" read back as "cat", "stopped" as "stop"). A
+  short closure followed by a short burst belongs to the word. An "um" before a line is skipped with a forced start.
+- What he adds while recording goes in when the footage supports it. It comes out, and is listed for him, when it is a claim about
+  a client's product that cannot be checked, a guess at how a result has grown since, a brand that is not on the proof page, a riff
+  that coaches approach lines or remarks on someone's looks, or a line that gives away what the video is holding back.
+- When his words change a fact from the script (who kept a prop, where they went next), look at the picture under the line: it
+  has to agree.
+- A longer line can run its shot past the end of the clip, or into seconds another shot already uses. Map which seconds of each
+  clip the cut uses after every change of length.
+- If he calls a client's offer something unflattering in passing, with the client unnamed and no claim made, it stays in and is
+  put to him as one decision, with what it would cost to take out.
+- His mic voice is levelled to his on-camera voice, and the music sits under a recorded line by the same rule as under any voice.
+  Measure both.
+- The whole-file transcript can loop on one word through a run of short answers over music. Transcribe that stretch again in
+  short windows before deciding anything. A banned word found inside an ordinary word is a false hit: read the line.
+- The upload copy is compared with the master frame by frame, and its sound stream is checked to be the one that was transcribed.
+  The finished picture is looked at as sheets of one frame a second, and a few frames at full size for the corners.
+- The estimate given was ninety minutes and it took about two hours. Mapping reworded takes by hand was the slow part. Give the
+  estimate after reading the recording, not before.
 
 ## Delivery
 
