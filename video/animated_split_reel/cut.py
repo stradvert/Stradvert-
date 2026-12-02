@@ -1,0 +1,88 @@
+# Cut list -> portrait parts (1080x1920, 30 fps) cropped from the 4K source around his face, cleaned voice,
+# base.mov, segs.json (where each piece lands on the new timeline) and words_cut.json (word times on the new timeline).
+import json, os, subprocess, wave
+import numpy as np, cv2
+
+SRC = "src/raw.mp4"
+FPS = 30
+W = json.load(open("words.json"))
+# (beat, raw start, raw end): best take of each line, joined on word edges
+CUTS = [
+    ("hook", 44.20, 52.10),
+    ("dies", 94.32, 97.10), ("dies", 102.24, 106.12),
+    ("fix", 113.60, 116.26), ("fix", 117.10, 119.42),
+    ("street", 124.28, 128.32),
+    ("faces", 177.08, 180.95),
+    ("roam", 202.98, 206.32), ("roam", 206.68, 210.14),
+    ("origin", 243.52, 246.14), ("origin", 246.32, 254.34),
+    ("proof", 302.96, 307.16), ("proof", 312.84, 317.34), ("proof", 321.28, 325.52), ("proof", 327.08, 328.06),
+    ("offer", 338.16, 342.62), ("offer", 349.66, 352.42), ("offer", 394.70, 396.64),
+    ("cta", 409.24, 413.12), ("cta", 413.12, 416.88),
+]
+os.makedirs("parts", exist_ok=True)
+run = lambda *a: subprocess.run(list(a), check=True)
+
+# head position: Robust Video Matting alpha on a few frames of each piece (960x540), centroid of the top 45 % of the matte
+import onnxruntime as ort
+_so = ort.SessionOptions(); _so.intra_op_num_threads = 4
+RVM = ort.InferenceSession("models/rvm_resnet50_fp32.onnx", _so, providers=["CPUExecutionProvider"])
+
+
+def face_x(a, b):
+    xs = []
+    for t in np.linspace(a + 0.2, b - 0.2, 5):
+        r = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.2f}", "-i", SRC, "-frames:v", "1", "-vf", "scale=960:540",
+                            "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True)
+        im = np.frombuffer(r.stdout, np.uint8).reshape(540, 960, 3).astype(np.float32) / 255
+        src = im.transpose(2, 0, 1)[None]
+        rec = [np.zeros([1, 1, 1, 1], np.float32)] * 4
+        for _ in range(3):
+            fgr, pha, *rec = RVM.run(None, {"src": src, "r1i": rec[0], "r2i": rec[1], "r3i": rec[2], "r4i": rec[3],
+                                            "downsample_ratio": np.array([0.5], np.float32)})
+        al = pha[0, 0][: int(540 * 0.45)]
+        if al.sum() > 50:
+            xs.append(float((al.sum(0) * np.arange(960)).sum() / al.sum()) / 960)
+    return float(np.median(xs)) if xs else 0.5
+
+
+AF = ("aresample=48000,pan=mono|c0=0.5*c0+0.5*c1,highpass=f=80,afftdn=nr=10:nf=-40,"
+      "equalizer=f=250:t=q:w=1.0:g=-1.5,equalizer=f=4500:t=q:w=1.2:g=2,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=150")
+CW = 1215                                   # 9:16 window in the 3840x2160 source
+segs, files, t0 = [], [], 0.0
+for i, (beat, a, b) in enumerate(CUTS):
+    fx = face_x(a, b)
+    x0 = int(np.clip(fx * 3840 - CW / 2, 0, 3840 - CW)) // 2 * 2
+    d = b - a
+    mov, wav = f"parts/{i:02d}.mp4", f"parts/{i:02d}.wav"
+    run("ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{d:.3f}", "-i", SRC, "-map", "0:v:0", "-an",
+        "-vf", f"crop={CW}:2160:{x0}:0,scale=1080:1920:flags=lanczos,fps={FPS},format=yuv420p",
+        "-c:v", "libx264", "-crf", "12", "-preset", "fast", mov)
+    run("ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{d:.3f}", "-i", SRC, "-map", "0:a:0", "-af", AF, "-c:a", "pcm_s16le", wav)
+    n = int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_frames", "-show_entries", "stream=nb_read_frames",
+                            "-of", "csv=p=0", mov], capture_output=True, text=True).stdout.strip())
+    segs.append({"i": i, "beat": beat, "a": a, "b": b, "t0": round(t0, 4), "t1": round(t0 + n / FPS, 4), "f0": int(round(t0 * FPS)), "n": n, "x0": x0})
+    files.append((mov, wav, n))
+    print(f"{i:02d} {beat:7s} {a:7.2f}-{b:7.2f} face {fx:.2f} x0 {x0} frames {n}", flush=True)
+    t0 += n / FPS
+
+# join: picture plus voice, 12 ms fades at every cut so nothing clicks
+ins, fc = [], []
+for i, (mov, wav, n) in enumerate(files):
+    ins += ["-i", mov, "-i", wav]
+    L = n / FPS
+    fc.append(f"[{2*i}:v]setpts=PTS-STARTPTS[v{i}];[{2*i+1}:a]afade=t=in:d=0.012,afade=t=out:st={max(0, L-0.02):.3f}:d=0.018,"
+              f"apad=whole_dur={L:.5f},atrim=0:{L:.5f},asetpts=PTS-STARTPTS[a{i}]")
+fc.append("".join(f"[v{i}][a{i}]" for i in range(len(files))) + f"concat=n={len(files)}:v=1:a=1[v][a]")
+run(*(["ffmpeg", "-v", "error", "-y"] + ins + ["-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]",
+       "-c:v", "libx264", "-crf", "12", "-preset", "fast", "-pix_fmt", "yuv420p", "-c:a", "pcm_s16le", "base.mov"]))
+run("ffmpeg", "-v", "error", "-y", "-i", "base.mov", "-vn", "-af", "loudnorm=I=-15:TP=-2:LRA=9", "-ar", "48000", "-ac", "1", "voice.wav")
+
+# word times on the new timeline
+wc = []
+for s in segs:
+    for x in W:
+        if s["a"] - 0.05 <= x["s"] < s["b"] - 0.05:
+            wc.append({"w": x["w"], "s": round(s["t0"] + max(0, x["s"] - s["a"]), 3), "e": round(s["t0"] + min(x["e"], s["b"]) - s["a"], 3), "beat": s["beat"]})
+json.dump({"segs": segs, "nf": int(round(t0 * FPS)), "dur": round(t0, 3)}, open("segs.json", "w"), indent=1)
+json.dump(wc, open("words_cut.json", "w"), indent=0)
+print("total", round(t0, 2), "s,", int(round(t0 * FPS)), "frames,", len(wc), "words")
