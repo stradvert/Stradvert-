@@ -1,0 +1,8 @@
+# This repo is public. Working data never goes in: footage, frames, mattes, transcripts, models, renders.
+*
+!.gitignore
+!README.md
+!*.py
+!*.sh
+!tools/
+!tools/*.py
