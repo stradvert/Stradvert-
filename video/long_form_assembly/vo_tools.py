@@ -204,6 +204,9 @@ def cut():
             if fs_ is not None:
                 a, ka = fr(fs_), 'tight'
             b, kb = end_edge(e, q, fr(E_[j]), fr(S_[j + 1]) if j + 1 < len(A) else None)
+            fe_ = (m.get('force_end') or {}).get(len(segs))         # {part number: seconds}: end this part here (the next word runs on with no silence, or starts on a hiss the edge finder cannot see)
+            if fe_ is not None:
+                b, kb = fr(fe_), 'pause'
             cuts = long_pauses(q, a, b)
             keep = [[a, None]]
             for (c0, c1) in cuts:

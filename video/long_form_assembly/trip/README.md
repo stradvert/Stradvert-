@@ -253,3 +253,21 @@ When the recording lands, the cut list keeps its shape and every line takes the 
 6. Encode the sound once and copy that stream into the master and the upload copy. `check_join.py` on the joined picture,
    `fsheet.py file.mp4 out_prefix` for sheets of the finished picture at one frame a second, an SSIM pass of the upload copy against
    the master, `final_check.py` on the file that goes out.
+
+## After he has seen the final
+
+His notes on a final are small in footage and large in checks. What the second export of the second long form used:
+
+- `force_end` in the take map (`{part number: seconds}`, beside `force_start`): when a name is cut out of the middle of a sentence the
+  next word runs straight on. Read the level in 10 ms steps, full band and above 3.5 kHz, and end the part in the dip.
+- A number in the big type goes in one phrase with the words after it, or it flashes as the last word of its phrase.
+- A cut between two shots inside one line sits where the type changes phrase (the word's time plus 0.04 s), given as frame counts
+  in the shots' `w`.
+- `{'move': True}` on a shot follows his face even when it drifts only a little, and `'dy'` then frames lower by that many pixels
+  (a handheld shot that moves in on him). `{'noctr': True}` hides the counter on a shot inside a run of asks that is not about them.
+- A plug for another video of his: `('G', 'plain')` with `'play': dict(..., src=<name in project.ADS>, ar=16 / 9.0, label=...)` and a
+  `'ty'` that puts the line's type under the player.
+- `reseg.py <the cut list the clean pieces belong to>` keeps every clean piece that did not change. Keep a copy of that cut list
+  beside the pieces each time they are rendered.
+- If only a few pieces changed and the frame count is the same, the second encode pass can run again on the first pass's statistics.
+  Compare the copy with the master (SSIM over every frame) as usual.

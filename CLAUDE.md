@@ -856,6 +856,43 @@ Claude's readings, to repeat:
 - The estimate given was ninety minutes and it took about two hours. Mapping reworded takes by hand was the slow part. Give the
   estimate after reading the recording, not before.
 
+### His notes on the final: what he says stays in (2 Dec 2026, final v2)
+
+Two messages on final v1. On the Bitcoin job: "I say it looks dodgy but don't say you get free bitcoin up to 10'dollars for playing so
+nothing crazy just to be transparent with everyone... it's a hook.... have this in captions while I'm talking about it giving
+transparency". Then: he does not care about naming the burger place, "it's not an ad ofcourse I can say where i go" for food "and I have a
+clip for it too"; "Why can't I mention last video my sign off was at end idk fix what you can"; and "So far pretty good tho".
+
+What that became (11:48 against 11:08, v1 kept untouched): his own recorded sentence about what the app gives, back in with its caption
+held on screen; lunch and the next location in his words, around the lunch clip already in the cut; the mention of his last long form
+with a small muted player of that video on a dark card; his sign-off over the last take and a sunset, before the site card.
+
+Claude's readings, to repeat:
+
+- Claude had cut too much, and the list of what was left out read to him as things he "can't" say. Cut a line of his only for a hard
+  rule (a name on the private list, a claim that cannot stand, coaching, a remark about someone's looks, a spoiler of a held reveal) or
+  because the take is broken. A plug for his own last video, a sign-off, a thank you, where he ate: that is his channel's voice. It stays.
+- A restaurant or a shop he visits is not a client or a prospect. The proof page rule covers brands he works with or pitches.
+- When he explains a client's offer himself and asks for it on screen, his recorded words go back in and the caption shows them. The
+  reply says the figure could not be checked against a public listing and is there on his word.
+- A number in a caption has to be readable. The big type shows a phrase word by word and swaps it when the next phrase starts, so a
+  number said last can flash for a fifth of a second. Put the number and the words after it in one phrase.
+- Check the picture against his words before a name goes in. He named one burger chain, and the receipt and the cups in his own clip
+  were another's. The name came out ("got some food"), and he was told at once, before the build, with what to send to have it his way.
+- Cutting a name out of the middle of a sentence leaves edges with no silence. Read the level in 10 ms steps, in the full band and above
+  3.5 kHz: the cutter had kept a dangling "at" after one word and the "s" of the next word after another. A forced end (`force_end` in
+  the take map) puts the cut in the dip.
+- A line of his own can carry a name from the private list, said in passing. Use the sentences around it.
+- A handheld b-roll shot that moves in on him: a fixed crop drifts off the subject, and a face crop can pull a theatre's screen with a
+  web address into the frame. Follow the face and offset the window (`move` with `dy`), then look at stills at five points of the shot.
+- A cut between two shots inside one line goes where the type changes phrase. Otherwise two frames of the old phrase fade on the new shot.
+- Inside a run of asks, a shot that is not about them (lunch, the walk to the next place) hides the counter (`noctr`).
+- A small change after the upload copy is encoded: render the changed pieces, join, and run the second pass again on the first pass's
+  statistics. The frame count had not changed, and the copy still matched the master frame for frame.
+- He steered while the first fix was half built. Each message got a short answer first, and everything went into one new export.
+- A mention of another video of his needs its link in the description and an end screen element. Claude does not have the link: leave a
+  marked place for it and say so in the upload list.
+
 ## Delivery
 
 - Rendered MP4 into `video_out/` (git-ignored), named `<topic>_<style>_v<N>.mp4`, sent with the file tool.
