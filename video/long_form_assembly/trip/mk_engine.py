@@ -199,6 +199,8 @@ import glass
 t = glass.apply(t, patch)
 import moves                                                      # graphics that move in place of an asset he does not have
 t = moves.apply(t, patch)
+import stab                                                       # steady b-roll (held still, or one even move) and a bleep in a raw-voice line
+t = stab.apply(t, patch)
 open(B + '/la.py', 'w').write(t)
 
 # ===================================================================================================== skin.py

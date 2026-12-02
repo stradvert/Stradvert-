@@ -29,7 +29,7 @@ Templates, each with a README:
 - `video/brand_trip_reel/` : a client's street ad remade in the client's own colours and type, product highlight, honey drip "minutes later" and a trippy WebGL payoff (4:5).
 - `video/square_interview_reel/` : interview answer as a square inside a portrait canvas, one body with three hooks, graphics in the left column (halfway style).
 - `video/street_ad_reel/` : street interview ad for a brand (client or spec): organic first half, a short full-frame brand card late, brand bug, end card, plus face blur and sign clean-up tools.
-- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. And `trip/` for a long form cut from a trip in many clips (one timeline, a clean look, a counter for each run of asks). Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks). And `trip/vlog_cut.py`: the vlog cut for a long form (a trailer open cut on the beat, his own voice from the raw over b-roll, place titles, plain subtitles). And `trip/cinematic.py` with `first_minute.py` and `aud.sh`: the cinematic pass (one grade, big narrator type, quiet titles), a cold open built after timing the last video's first minute, and the same cut on three scores for him to pick by ear. And `trip/retention_read.py` with `trip/check_join.py`: the platform's retention curve read against the cut list, and the check that a joined picture is its cut list. And `trip/moves.py`: graphics that move in place of an asset he does not have (messages, a row of ads, the steps of a task), a muted player and a phone feed for his own finished ads. And `trip/vo_match.py`: a first draft of which take of his recording is which line. And `trip/prefinal.py`, `srcmap.py`, `lvl_check.py` and `fsheet.py`: the final with his voice (clean pieces rendered ahead of the recording, which seconds of each clip the cut uses, voice against music, the finished picture as sheets).
+- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. And `trip/` for a long form cut from a trip in many clips (one timeline, a clean look, a counter for each run of asks). Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks). And `trip/vlog_cut.py`: the vlog cut for a long form (a trailer open cut on the beat, his own voice from the raw over b-roll, place titles, plain subtitles). And `trip/cinematic.py` with `first_minute.py` and `aud.sh`: the cinematic pass (one grade, big narrator type, quiet titles), a cold open built after timing the last video's first minute, and the same cut on three scores for him to pick by ear. And `trip/retention_read.py` with `trip/check_join.py`: the platform's retention curve read against the cut list, and the check that a joined picture is its cut list. And `trip/moves.py`: graphics that move in place of an asset he does not have (messages, a row of ads, the steps of a task), a muted player and a phone feed for his own finished ads. And `trip/vo_match.py`: a first draft of which take of his recording is which line. And `trip/prefinal.py`, `srcmap.py`, `lvl_check.py` and `fsheet.py`: the final with his voice (clean pieces rendered ahead of the recording, which seconds of each clip the cut uses, voice against music, the finished picture as sheets). And `trip/stab.py` with `steady.py`, `repick.py`, `stab_check.py` and `add_clip.py`: steady b-roll (a shot held still or made one even move), calm stretches found by measure, and a clip added to a finished timeline.
 
 ## Video rules (every edit)
 
@@ -892,6 +892,53 @@ Claude's readings, to repeat:
 - He steered while the first fix was half built. Each message got a short answer first, and everything went into one new export.
 - A mention of another video of his needs its link in the description and an end screen element. Claude does not have the link: leave a
   marked place for it and say so in the upload list.
+
+### His notes on final v2: the people who stopped, clean b-roll, and length (2 Dec 2026, final v3)
+
+Two messages on final v2, then a third while the build was running. On the first job of day two he wanted "the girl who tries it shes
+a stranger and any other people who stop and speak to me"; on the second job "there was a girl who stopped i dont think you shown it";
+"i say we are flying after a bunch of rejections we need to show at least one before this then move to the next"; a b-roll of the hot
+tub at night after the filming; "the boxing footage of me on the heavy bag somewhere". Then: "some of the brolls arent too clean make
+sure its always good footage well framed not stopping ans starting always smooth sweeps or nothing", "you have a lot to choose from
+lets do better here". Then: "Do you think 12 mins is too long! I'm having problem with retention so make video length appropriate".
+
+What that became (10:39 against 11:48, v1 and v2 untouched; tools `trip/stab.py`, `steady.py`, `repick.py`, `stab_check.py`, `add_clip.py`):
+both people are in, the asks are ordered so a yes sits straight before his line, the dusk shot of the hot tub opens the sunset shots,
+57 of 83 b-roll shots are steadied by the edit and about 25 were swapped for calm stretches, and the cut lost narration and repeats.
+
+Claude's readings, to repeat:
+
+- "There was someone who stopped, I don't think you showed it": read every clip of that job again, the ones marked as directed or as
+  another ad too. The person he meant was in a clip filmed minutes later for the next ad. Their own first answers go in. The lines he
+  fed them later, the product's name and the pitch stay out.
+- Someone who stops for another question after a count is outside the count. Put them after the recap, behind his own words that mark
+  the change, so the totals he recorded still stand. Say so in the notes.
+- A line of his that celebrates follows a yes. Order the asks so one sits before it. An ask shown out of order keeps its own box in the
+  counter (`pos`).
+- A remark of his can sit before the moment it sets up even if he said it after. Say so in the notes.
+- Words he says while the camera points at the ground run as his raw voice over the person listening. He is off camera, so nothing is
+  out of sync. Say so.
+- A person who says on camera that they should not be in a video stays out, whatever he asks for.
+- Footage he asks for that does not exist: say so in the first line of the reply and ask for the file. A clip of a crew member is never
+  passed off as him.
+- A night clip that reads as black in a wide frame is not "good footage". Use the dusk shot of the same place and say why.
+- B-roll is either still or one even move. Measure it on the picture before the overlays (big type reads as a still frame), let the
+  engine steady what it can, and replace the rest from a measured list of calm stretches, looking at every candidate. Footage filmed
+  while walking has no calm stretch: the calm footage is where he stands with people who stopped.
+- Check that the steadying worked by measuring the corrected picture, not by trusting the offsets.
+- Slow motion is half speed from a 60 frames a second clip, or nothing.
+- After a shot is swapped, look at its type again (off a face, off a T-shirt print, off a place title) and at any graphic beside it
+  (people on the side the graphic does not cover).
+- "Is it too long?" gets a yes or no with his own numbers in the chat at once, a target, and the cut in the same build. His average
+  view on a long video is one to two and a half minutes. Cut narration over pictures, repeats and crew asides. Never a stranger, and
+  never something he asked for by name. List what came out with its seconds, and name the next cuts if he wants it shorter.
+- A question that arrives during a long build is answered first, in a few lines, and folded into the export that is already under way.
+- Scanning whole clips for camera movement takes minutes a clip. Scan only the clips that need a replacement, several at once.
+- The audio encode put one sample near full scale on a hit where the mix was 2 dB under it. Measure the encoded stream before it is
+  copied into the files, and encode again with another setting if it overshoots.
+- A rendered piece that did not change can still be wrong when the piece before it did (the counter docks from where the last piece
+  left it). Render again every kept piece whose predecessor is a different piece.
+- The upload copy went through at 378 MiB for 10:39 at 1080p.
 
 ## Delivery
 

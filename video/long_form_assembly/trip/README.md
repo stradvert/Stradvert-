@@ -271,3 +271,47 @@ His notes on a final are small in footage and large in checks. What the second e
   beside the pieces each time they are rendered.
 - If only a few pieces changed and the frame count is the same, the second encode pass can run again on the first pass's statistics.
   Compare the copy with the master (SSIM over every frame) as usual.
+
+## Clean b-roll, people who stopped, and length (the third export of the second long form)
+
+His notes on the second export: show the people who stopped and spoke (one was in a clip the cut had never used), a line of his
+has to follow a yes, and "some of the brolls arent too clean make sure its always good footage well framed not stopping ans starting
+always smooth sweeps or nothing". While it was building: "Do you think 12 mins is too long! I'm having problem with retention so make
+video length appropriate".
+
+**A clip the first timeline left out.** `add_clip.py <name> <key> <kind> [...]` puts it on the end of the timeline: a slot, its sound
+appended to the three sound masters in place, its words into `tr.json`. Nothing already there moves, so every track, caption and
+rendered piece stays valid.
+
+**Steady b-roll.** `la.py stab` (after `track`) measures every b-roll shot on the picture as it will be shown and moves the crop window
+with the shake (`stab.py` has the engine edits and the details):
+
+- `lock` holds a handheld shot still, `even` makes a move one even move, `smooth` takes the shake out of a move. The default picks.
+- It keeps a result only when the picture is steadier with it. The report prints `no gain` and `too rough` for the rest.
+- `stab_check.py <id> [...]` renders a shot's picture with and without the offsets, measures what shake is left and writes a side by
+  side clip. On the first run the locked shots lost 60 to 95 per cent of their shake.
+- `stab_changed.json` lists the shots whose offsets changed. `reseg.py` cannot see those (their cut list entry is the same): name them
+  in the render.
+
+**A calmer stretch for the shots it cannot save.** `steady.py scan <clip> [...]` measures how the camera moves through whole clips
+(slow on long ones: a few minutes each), `steady.py best <clip> <seconds> [speed] [a b]` lists the calmest starts (a still stretch,
+or one even sweep), `steady.py win <clip> <a> <b> [x0.5]` judges one stretch, and `repick.py <out> <id>[:clip][:a-b] [...]` draws
+the shot as it is above its candidates. Look at every candidate: the measure knows nothing about framing or what is in the shot.
+
+What that pass taught:
+
+- A measure taken on rendered pieces reads big type as a still picture. Measure before the overlays.
+- Footage filmed while walking has no calm stretch. The calm footage is where he stands with the people who stopped: use that under
+  narration, and it shows what the line is about.
+- Slow motion is half speed from a 60 frames a second clip, or nothing. Other speeds repeat frames unevenly, and a 30 frames a second
+  clip stutters at any slower speed.
+- Under a graphic that sits on one side (a phone, a player), pick shots whose people are on the other side.
+- A place title and the line's big type can land on the same shot: give that shot a `'ty'` that keeps them apart.
+- After swapping a shot, look at where its type sits: off a face, off a T-shirt print.
+
+**Length.** Read the last video's curve first (`retention_read.py`). His said people left during narration over pictures and stayed
+while someone talked on camera, so the cuts were narration, repeats and crew asides, never a stranger, and never something he had
+asked for by name. List what came out with its seconds so he can put any of it back.
+
+**Neighbours.** A piece kept by `reseg.py` can still be wrong if the piece before it changed (the counter docks from where the last
+piece left it). Render again every kept piece whose predecessor is a different piece than before.
