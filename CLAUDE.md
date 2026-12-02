@@ -739,6 +739,10 @@ Claude's readings, to repeat:
   was better aimed at buyers than Claude's own pick of an hour before, Claude took it and said so.
 - A guest's name stays out of the title unless the video is about them: it promises their video to their audience. Check how
   their channel writes its name before it goes on screen.
+- When he sends the generated thumbnails back with no words, he wants a verdict and files he can upload. Look at each at full
+  size (hands, the words, signs in the background, anyone's face) and at phone size with the video length badge drawn in its
+  corner. Fix small things in place (a prop sitting under the badge was painted out), export 1280 x 720 JPGs, send them with the
+  pick last, and say in a line each what an image model got wrong about him or the product so he can decide on a rerun.
 
 ## Delivery
 
