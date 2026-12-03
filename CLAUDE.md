@@ -1083,6 +1083,15 @@ Claude's readings, to repeat:
 - The new first frame is looked at once at full size, even when the shot has been in every version: it is now what people see first.
 - The stranger's reply in the new first shot is quieter than his question, as in every version he approved. It was left as it was and put
   to him in one line as the thing to listen for.
+- A piece that only changes its place in the list still renders to other bytes (the grain is seeded by the piece's number). Byte for byte
+  is the test for a piece that kept its number, and frames looked at are the test for one that moved.
+- The cheap exact check on the master: a checksum of every picture packet, against the last master. From the first kept piece to the end
+  they were the same.
+- The whole-file transcript came out different all the way down, with whole sentences missing, although the sound was the same to the sample
+  after the first minute and a half. The model's windows shift when the start changes. A changed transcript is not changed sound: compare
+  the sound, and count the word search of the last version for the stretches the model dropped this time.
+- A reply read back one way under the hook music and another way where the same take plays clean later in the video. The clean one settles
+  the caption.
 
 ## Delivery
 
