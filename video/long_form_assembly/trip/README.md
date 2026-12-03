@@ -315,3 +315,23 @@ asked for by name. List what came out with its seconds so he can put any of it b
 
 **Neighbours.** A piece kept by `reseg.py` can still be wrong if the piece before it changed (the counter docks from where the last
 piece left it). Render again every kept piece whose predecessor is a different piece than before.
+
+## A walk-up montage, and the promo reel (2 to 3 Dec 2026)
+
+His one note on the final was that the line about an ad walking up to strangers should play over "a compilation of me walking up to
+a bunch of strangers", "a lot of clips in a fast pace montage".
+
+**Finding walk-ups.** `wu.py contact out.jpg clip[:a-b] ...` lays out one small frame every two seconds of each clip, labelled with
+the clip and the second. `wu.py strip out.jpg clip:t ...` gives a row of frames around a time. `crops.py out.jpg clip:t:fy:n ...`
+shows the 16:9 window of a vertical clip at the first and last frame of a shot: what the viewer sees.
+
+What that pass taught:
+
+- Cut the montage on the beat of the track under it, and take the graphic beside the picture off so the montage has the whole frame.
+- Order: he arrives, the people he reached, then the ones who walk past.
+- Check who is in every shot, not only that two people are in frame. A take with one of the crew as the passer-by is never a walk-up
+  to a stranger. Two went out, he was told at once, and the next version swapped them with only the changed pieces rendered.
+
+**The promo reel.** `reel/` holds the engine for a vertical reel in the long form's look, with its own README: two cuts to test, an
+offer held back with a tone, big pixels and stars, a scan of every shot for a web address on a sign, and the checks on the finished
+file.

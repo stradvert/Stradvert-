@@ -29,7 +29,7 @@ Templates, each with a README:
 - `video/brand_trip_reel/` : a client's street ad remade in the client's own colours and type, product highlight, honey drip "minutes later" and a trippy WebGL payoff (4:5).
 - `video/square_interview_reel/` : interview answer as a square inside a portrait canvas, one body with three hooks, graphics in the left column (halfway style).
 - `video/street_ad_reel/` : street interview ad for a brand (client or spec): organic first half, a short full-frame brand card late, brand bug, end card, plus face blur and sign clean-up tools.
-- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. And `trip/` for a long form cut from a trip in many clips (one timeline, a clean look, a counter for each run of asks). Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks). And `trip/vlog_cut.py`: the vlog cut for a long form (a trailer open cut on the beat, his own voice from the raw over b-roll, place titles, plain subtitles). And `trip/cinematic.py` with `first_minute.py` and `aud.sh`: the cinematic pass (one grade, big narrator type, quiet titles), a cold open built after timing the last video's first minute, and the same cut on three scores for him to pick by ear. And `trip/retention_read.py` with `trip/check_join.py`: the platform's retention curve read against the cut list, and the check that a joined picture is its cut list. And `trip/moves.py`: graphics that move in place of an asset he does not have (messages, a row of ads, the steps of a task), a muted player and a phone feed for his own finished ads. And `trip/vo_match.py`: a first draft of which take of his recording is which line. And `trip/prefinal.py`, `srcmap.py`, `lvl_check.py` and `fsheet.py`: the final with his voice (clean pieces rendered ahead of the recording, which seconds of each clip the cut uses, voice against music, the finished picture as sheets). And `trip/stab.py` with `steady.py`, `repick.py`, `stab_check.py` and `add_clip.py`: steady b-roll (a shot held still or made one even move), calm stretches found by measure, and a clip added to a finished timeline.
+- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. And `trip/` for a long form cut from a trip in many clips (one timeline, a clean look, a counter for each run of asks). Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks). And `trip/vlog_cut.py`: the vlog cut for a long form (a trailer open cut on the beat, his own voice from the raw over b-roll, place titles, plain subtitles). And `trip/cinematic.py` with `first_minute.py` and `aud.sh`: the cinematic pass (one grade, big narrator type, quiet titles), a cold open built after timing the last video's first minute, and the same cut on three scores for him to pick by ear. And `trip/retention_read.py` with `trip/check_join.py`: the platform's retention curve read against the cut list, and the check that a joined picture is its cut list. And `trip/moves.py`: graphics that move in place of an asset he does not have (messages, a row of ads, the steps of a task), a muted player and a phone feed for his own finished ads. And `trip/vo_match.py`: a first draft of which take of his recording is which line. And `trip/prefinal.py`, `srcmap.py`, `lvl_check.py` and `fsheet.py`: the final with his voice (clean pieces rendered ahead of the recording, which seconds of each clip the cut uses, voice against music, the finished picture as sheets). And `trip/stab.py` with `steady.py`, `repick.py`, `stab_check.py` and `add_clip.py`: steady b-roll (a shot held still or made one even move), calm stretches found by measure, and a clip added to a finished timeline. And `trip/wu.py` with `crops.py`: every walk-up in the raws found on frame strips, for a montage. And `trip/reel/`: a vertical promo reel for a trip long form in two cuts to test (an offer held back with a tone, big pixels and stars, a scan of every shot for a web address on a sign, checks on the finished file).
 
 ## Video rules (every edit)
 
@@ -939,6 +939,70 @@ Claude's readings, to repeat:
 - A rendered piece that did not change can still be wrong when the piece before it did (the counter docks from where the last piece
   left it). Render again every kept piece whose predecessor is a different piece.
 - The upload copy went through at 378 MiB for 10:39 at 1080p.
+
+### A walk-up montage, and a fault found after sending (2 to 3 Dec 2026, final v4 and v5)
+
+His one note on final v3: "only thing is when i say about your ad is walking up to strangers at the end it should be a compilation of me
+walking up to a bunch of strangers like use all the raws you have like a lot of clips in a fast pace montage as many as you can that makes
+it look good other than that all good finish it up".
+
+What that became (`video/long_form_assembly/trip/wu.py`, `crops.py`): 21 walk-ups in about nine seconds under that line, from every raw of
+the trip, cut on the beat. The graphic that sat beside the picture came off so the montage has the whole frame. Order: he arrives, the
+people he reached, then the ones who walk past.
+
+Claude's readings, to repeat:
+
+- A line that says what he does gets pictures of him doing it, many and fast. "As many as you can that makes it look good" still means
+  every shot is looked at for framing.
+- "Other than that all good finish it up" is the final with this one change. No plan round.
+- Check who is in every shot of a montage, not only that two people are in frame. Two shots from a take with one of the crew as the
+  passer-by went out as walk-ups to strangers. A clip with the crew in it is never a stranger walk-up.
+- A fault found after sending is told at once, in the first line ("hold the upload"), and fixed as a new version with only the changed
+  pieces rendered.
+- Read back every caption of an opening piece against what is heard. One had gone out wrong and was fixed in the same pass.
+
+### The promo reel for a trip long form: two cuts to test, the offer hidden (3 Dec 2026)
+
+His ask, with the long form approved: "also make a one minute video for this same as you did for" the last long form "or 30 seconds
+whichver is most viral worthy maybe 2 cuts to test".
+
+What that became (`video/long_form_assembly/trip/reel/`, built without a plan round):
+
+- Under thirty seconds, fast: his question over several walk-ups, a run of no's with an X each, the count he says, the music stopping
+  dead for the best reaction of the other job, the hook track landing on the count of yeses, twelve walk-ups in under five seconds under
+  his line, a held frame, the card.
+- About forty five seconds on another angle: the reaction first with nothing under it, the job where people said yes with a slider on
+  each score, the other offer and its no's, the count, then his line about what an ad is doing over twelve walk-ups and three who walked
+  past in black and white.
+
+Claude's readings, to repeat:
+
+- He left the length to Claude. His last note on a promo was thirty seconds, shorter cuts, almost chaotic: the short cut is the pick
+  and goes last. The second cut carries another angle, so the test says which message pulls and not only which length.
+- A reel is all hook. The rule that keeps an offer that can read as a scam out of the first minute covers the whole reel: the word
+  under a tone, the print on his T-shirt in big pixels, stars in the captions and on the counter title, and a held card saying it is in
+  the full video. That is also the reel's open loop. What is hidden is shown and said in the full video.
+- "Same as you did for" the last one was read as the same card with the same comment word. Say in a line that the word can change or go.
+- A vertical raw run full frame shows the top and bottom of the street, which the wide video never showed. Scan every shot's source
+  frames for a web address before the render (`reel/scan.py`, `zoomc.py`): a theatre's screen and a wall banner each carried one, and
+  both shots were cropped clear. Read positions off a full size crop: a crop set from a scaled sheet left a sliver of the screen.
+- Claude's call on the rest of the street: shop signs, a venue's name on its own sign and brands on strangers' clothes are background
+  on his own channel and stay. A web address does not. Number plates too small to read stay.
+- A counter or a panel never sits on a head, even the back of one. Check each on a still and move it.
+- The boxes that hide a print are keyed by hand and followed between the keys (`reel/ks.py`, `kb.example.py`), then every crop is
+  looked at with the pixels applied. A very large box needs bigger pixels, or each block is one letter.
+- A piece levelled on its louder half leaves the question quiet once its loud word is under a tone. Measure the words, the tone and
+  the reply apart. An aligner's time for a one word reply is checked on the level trace before an X lands on it.
+- A speech model wrote one bleep as a letter and stars and the same sound elsewhere as stars. Check the sound: the tone starts in the
+  silence before the word, and the voice track holds only the tone inside it (`reel/bleep_check.py`).
+- Every walk-up once. When they run out, cut the line shorter rather than show a person twice.
+- After a hard entry of the music his line starts half a beat later, and the low hit stays down under it.
+- One render at a time on this machine. Two at once restarted the container, and the restart delivered two old messages again:
+  answer a repeat in one line and do not redo the work.
+- An install the permission system refuses is not worked round. An OCR package was refused, so the signs were read by eye on crops.
+- The reply carries the pick and why in a line, what is hidden, that his question runs over other approaches while every answer is in
+  sync, what is on the card, and a caption for each cut with its music credit.
+- The two files went through at 73 and 114 MiB.
 
 ## Delivery
 
