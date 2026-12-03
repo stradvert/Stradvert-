@@ -1,22 +1,27 @@
 # Cut list -> portrait parts (1080x1920, 30 fps) cropped from the 4K source around his face, cleaned voice,
-# base.mov, segs.json (where each piece lands on the new timeline) and words_cut.json (word times on the new timeline).
+# base.mov, wide.mov and segs.json (where each piece lands on the new timeline). Word times: words_pieces.py.
 import json, os, subprocess, wave
 import numpy as np, cv2
 
 SRC = "src/raw.mp4"
 FPS = 30
-W = json.load(open("words.json"))
-# (beat, raw start, raw end): best take of each line, joined on word edges
+# (beat, raw start, raw end[, [(beat, raw time), ...] where a later beat starts inside the same piece]).
+# Every edge was set on the waveform (qa/env.py) and checked by transcribing the first and last second of the piece
+# alone (qa/clips.py): whole words in, nothing of the neighbouring word left in. Word timestamps from the full
+# transcript are up to 0.3 s off at the start of a phrase, so they are never used to cut.
 CUTS = [
-    ("hook", 44.20, 52.10),
-    ("dies", 94.32, 97.10), ("dies", 102.74, 103.40), ("dies", 103.70, 106.12),
-    ("fix", 113.60, 114.56), ("fix", 115.06, 116.26), ("fix", 117.10, 119.42),
-    ("street", 128.55, 130.84), ("street", 131.16, 132.04), ("street", 164.12, 164.58), ("street", 164.96, 168.24),
-    ("faces", 186.92, 191.14), ("faces", 191.54, 192.55),
-    ("proof", 302.99, 304.66), ("proof", 305.62, 307.16), ("proof", 312.84, 317.32),
-    ("offer", 339.60, 340.76), ("offer", 341.22, 342.62), ("offer", 380.48, 381.94),
-    ("cta", 381.94, 382.72), ("cta", 383.32, 385.46),
+    ("hook", 44.30, 52.20),
+    ("dies", 94.70, 97.12), ("dies", 102.77, 106.32),
+    ("fix", 113.95, 116.36), ("fix", 117.12, 119.45),
+    ("street", 128.55, 132.10), ("street", 164.10, 168.35),
+    ("faces", 187.08, 191.16), ("faces", 191.65, 192.62),
+    ("proof", 303.075, 304.72), ("proof", 305.68, 307.40), ("proof", 312.88, 317.42),
+    ("offer", 339.475, 340.83), ("offer", 341.31, 342.75),
+    ("offer", 380.74, 386.55, [("cta", 381.91)]),
 ]
+# punch-in on alternate pieces, so the cuts between takes read as deliberate (eye line held where it was)
+ZOOM = [1.0 if i % 2 == 0 else 1.12 for i in range(len(CUTS))]
+EYE_Y = 780                                  # eye line in the 4K frame, from the top of the wide crop
 os.makedirs("parts", exist_ok=True)
 run = lambda *a: subprocess.run(list(a), check=True)
 
@@ -46,46 +51,38 @@ def face_x(a, b):
 AF = ("aresample=48000,pan=mono|c0=0.5*c0+0.5*c1,highpass=f=80,afftdn=nr=10:nf=-40,"
       "equalizer=f=250:t=q:w=1.0:g=-1.5,equalizer=f=4500:t=q:w=1.2:g=2,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=150")
 CW = 1215                                   # 9:16 window in the 3840x2160 source
-import wave as _wave
-_w = _wave.open("a16.wav"); _X = np.frombuffer(_w.readframes(_w.getnframes()), np.int16).astype(np.float32) / 32768
-
-
-def snap(t, win=0.07):
-    best = None
-    for c in np.arange(t - win, t + win + 1e-6, 0.005):
-        s0 = _X[int((c - 0.005) * 16000):int((c + 0.005) * 16000)]
-        e = float(np.sqrt((s0 ** 2).mean())) if len(s0) else 1
-        if best is None or e < best[0]: best = (e, c)
-    return round(float(best[1]), 3)
-
-
-CUTS = [(beat, snap(a), snap(b)) for beat, a, b in CUTS]
+CUTS = [c if len(c) == 4 else (*c, []) for c in CUTS]
 segs, files, t0 = [], [], 0.0
-for i, (beat, a, b) in enumerate(CUTS):
+for i, (beat, a, b, splits) in enumerate(CUTS):
     fx = face_x(a, b)
     x0 = int(np.clip(fx * 3840 - CW / 2, 0, 3840 - CW)) // 2 * 2
     d = b - a
     mov, wav = f"parts/{i:02d}.mp4", f"parts/{i:02d}.wav"
-    xw = int(np.clip(fx * 3840 - 1080, 0, 3840 - 2160)) // 2 * 2
+    z = ZOOM[i]; cw, ch = int(2160 / z) // 2 * 2, int(2040 / z) // 2 * 2
+    xw = int(np.clip(fx * 3840 - cw / 2, 0, 3840 - cw)) // 2 * 2; yw = int(EYE_Y - EYE_Y / z) // 2 * 2
     run("ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{d:.3f}", "-i", SRC, "-an", "-filter_complex",
         f"[0:v]fps={FPS},split[a][b];[a]crop={CW}:2160:{x0}:0,scale=1080:1920:flags=lanczos,format=yuv420p[t];"
-        f"[b]crop=2160:2040:{xw}:0,scale=1080:1020:flags=lanczos,format=yuv420p[w]",
+        f"[b]crop={cw}:{ch}:{xw}:{yw},scale=1080:1020:flags=lanczos,format=yuv420p[w]",
         "-map", "[t]", "-c:v", "libx264", "-crf", "12", "-preset", "fast", mov,
         "-map", "[w]", "-c:v", "libx264", "-crf", "12", "-preset", "fast", mov.replace(".mp4", "_w.mp4"))
     run("ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{d:.3f}", "-i", SRC, "-map", "0:a:0", "-af", AF, "-c:a", "pcm_s16le", wav)
     n = int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_frames", "-show_entries", "stream=nb_read_frames",
                             "-of", "csv=p=0", mov], capture_output=True, text=True).stdout.strip())
-    segs.append({"i": i, "beat": beat, "a": a, "b": b, "t0": round(t0, 4), "t1": round(t0 + n / FPS, 4), "f0": int(round(t0 * FPS)), "n": n, "x0": x0})
+    edges = [(beat, a)] + splits + [(None, b)]
+    for (bt, ra), (_, rb) in zip(edges, edges[1:]):
+        s0, s1 = t0 + ra - a, (t0 + rb - a) if rb < b else t0 + n / FPS
+        segs.append({"i": len(segs), "piece": i, "beat": bt, "a": ra, "b": rb, "t0": round(s0, 4), "t1": round(s1, 4),
+                     "f0": int(round(s0 * FPS)), "n": int(round(s1 * FPS)) - int(round(s0 * FPS)), "x0": x0, "zoom": z})
     files.append((mov, wav, n))
-    print(f"{i:02d} {beat:7s} {a:7.2f}-{b:7.2f} face {fx:.2f} x0 {x0} frames {n}", flush=True)
+    print(f"{i:02d} {beat:7s} {a:7.2f}-{b:7.2f} face {fx:.2f} zoom {z} frames {n}", flush=True)
     t0 += n / FPS
 
-# join: picture plus voice, 12 ms fades at every cut so nothing clicks
+# join: picture plus voice, 8 ms in and 28 ms out at every cut so nothing clicks
 ins, fc = [], []
 for i, (mov, wav, n) in enumerate(files):
     ins += ["-i", mov, "-i", wav]
     L = n / FPS
-    fc.append(f"[{2*i}:v:0]setpts=PTS-STARTPTS[v{i}];[{2*i+1}:a]afade=t=in:d=0.012,afade=t=out:st={max(0, L-0.02):.3f}:d=0.018,"
+    fc.append(f"[{2*i}:v:0]setpts=PTS-STARTPTS[v{i}];[{2*i+1}:a]afade=t=in:d=0.008,afade=t=out:st={max(0, L-0.03):.3f}:d=0.028,"
               f"apad=whole_dur={L:.5f},atrim=0:{L:.5f},asetpts=PTS-STARTPTS[a{i}]")
 fc.append("".join(f"[v{i}][a{i}]" for i in range(len(files))) + f"concat=n={len(files)}:v=1:a=1[v][a]")
 run(*(["ffmpeg", "-v", "error", "-y"] + ins + ["-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]",
@@ -95,12 +92,5 @@ with open("parts/wide.txt", "w") as fh:
     for mov, wav, n in files: fh.write(f"file '{os.path.basename(mov).replace('.mp4', '_w.mp4')}'\n")
 run("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "parts/wide.txt", "-c", "copy", "wide.mov")
 
-# word times on the new timeline
-wc = []
-for s in segs:
-    for x in W:
-        if s["a"] - 0.05 <= x["s"] < s["b"] - 0.05:
-            wc.append({"w": x["w"], "s": round(s["t0"] + max(0, x["s"] - s["a"]), 3), "e": round(s["t0"] + min(x["e"], s["b"]) - s["a"], 3), "beat": s["beat"]})
 json.dump({"segs": segs, "nf": int(round(t0 * FPS)), "dur": round(t0, 3)}, open("segs.json", "w"), indent=1)
-json.dump(wc, open("words_cut.json", "w"), indent=0)
-print("total", round(t0, 2), "s,", int(round(t0 * FPS)), "frames,", len(wc), "words")
+print("total", round(t0, 2), "s,", int(round(t0 * FPS)), "frames")

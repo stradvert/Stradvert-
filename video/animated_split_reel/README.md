@@ -60,12 +60,30 @@ him looking into the lens, and anywhere he is not, b-roll or animation takes ove
   in, a slow push and a pan where the action moves. `sound.py` adds a whip and a click on each cut in.
 - `fragments.py` rebuilds `words_cut.json` and `fragments.json` after every re-cut.
 
+## Version 5 (3 Dec 2026): clean edits, a proper ending
+
+Ryan's note on v4: "the ending is shit it sounds like u cut me off", and the cuts were rough.
+
+- Cause: the long transcript's word times are up to 0.3 s off (early at the start of a phrase, late inside one), and
+  the old snap-to-quietest-point moved edges into words. Results: "Poten-", "UG-", clipped "weeks", "filming", "All",
+  and the fragment muter silenced real syllables ("hour", "days", "streets").
+- Now every edge is set on the waveform (`tools/env.py start:end` prints a 10 ms level map with the transcript's word
+  marks) and proven by transcribing the first and last second of the piece on its own (`tools/clips.py a-b`).
+  Cut in a gap where there is one; in run-on speech cut on a stop or fricative onset (s, f, k), never vowel to vowel.
+- Where cutting a filler word left a vowel-to-vowel join, the filler stays ("So the fix actually isn't better ads",
+  "we are actually asking"). The CTA is one continuous take, "All you do is run the ads, so book a call right now and
+  we'll turn up with a free concept for you on the spot.", split into two beats inside the piece (`cut.py` splits).
+  The old ending stopped on "concept" while he carried on talking, which is why it sounded cut off.
+- `words_pieces.py` transcribes each piece alone for caption and cue timing; nothing is muted any more.
+- Alternate pieces punch in 12 % (eye line held), so the jump cuts between takes read as deliberate.
+- His eyes drop on "on the spot", so the ending cuts to a close-up of the door and the FREE CONCEPT, then the end card.
+
 ## Steps
 
 1. Raw into `src/raw.mp4`, transcribe it (`../square_trailer_edit/tr.py` or any word-level transcript) to `words.json`.
-2. Edit `CUTS` in `cut.py` (beat, raw start, raw end on word edges) and run it: `parts/`, `base.mov`, `voice.wav`,
+2. Edit `CUTS` in `cut.py` (beat, raw start, raw end, set with `tools/env.py` and checked with `tools/clips.py`) and run it: `parts/`, `base.mov`, `voice.wav`,
    `segs.json`, `words_cut.json`. The 9:16 window is centred on the head found by Robust Video Matting. Then
-   `python3 fragments.py`, check the eye line, list the look-aways in `maketakeover.py` and run it.
+   `python3 words_pieces.py`, check the eye line, list the look-aways in `maketakeover.py` and run it.
 3. `python3 onsets.py` (librosa syllable onsets for the tally marks).
 4. Copy the brand fonts into `comp/fonts/`, link pixelfx into `comp/pixelfx`, and
    `npm i @fontsource/shrikhand @fontsource/im-fell-english-sc @fontsource/playfair-display-sc` inside `comp/`.

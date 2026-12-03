@@ -136,10 +136,10 @@ sfx = sfx[:N]
 # librosa: duck the effects under his voice (RMS envelope, 6 dB down while he is speaking)
 vw = wave.open("voice.wav"); voice = np.frombuffer(vw.readframes(vw.getnframes()), np.int16).astype(np.float32) / 32768
 voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
-# mute the start of the next word caught at the very end of the last take
-cut0 = int((w("cta", "concept", 0, True) + 0.03) * SR)
+# fragments.json is empty now that every edge sits in a gap, kept for a future cut that needs a word muted
 for fa, fb in json.load(open("fragments.json")):
-    i0, i1 = int(fa * SR), int(fb * SR); voice[i0:i1] *= np.concatenate([np.linspace(1, 0, min(240, i1 - i0)), np.zeros(max(0, i1 - i0 - 240))]); voice[cut0:cut0 + 960] *= np.linspace(1, 0, 960)[: len(voice[cut0:cut0 + 960])]; voice[cut0 + 960:] = 0
+    i0, i1 = int(fa * SR), int(fb * SR); voice[i0:i1] *= np.concatenate([np.linspace(1, 0, min(240, i1 - i0)), np.zeros(max(0, i1 - i0 - 240))])
+voice[int(DUR * SR):] = 0                         # the last piece already ends in its own pause
 rms = librosa.feature.rms(y=voice, frame_length=2048, hop_length=480)[0]
 act = np.clip((librosa.amplitude_to_db(rms, ref=np.max) + 38) / 14, 0, 1)
 act = np.convolve(act, np.ones(9) / 9, mode="same")
