@@ -1056,6 +1056,34 @@ Claude's readings, to repeat:
   the frames either side of that cut at half size. It was nothing: the old phrase was gone before the cut.
 - The upload copy went through at 377 MiB for 10:38 at 1080p.
 
+### The hook's shots in a new order (3 Dec 2026, final v7)
+
+His note on final v6, in full: "I like walking up to the woman with dog as the hook better than this one please switch order the don't speak
+English girl".
+
+What that became: the cold open starts on that walk-up, which had been the second shot. His own line about it stays straight after it, and the
+pair who opened the video come third. The three pieces kept their lengths, so nothing after the seventh second moved: the same length, the same
+chapters, and from there to the end the same mix to the sample. Four pieces rendered, one new mix, both encode passes. v1 to v6 untouched.
+
+Claude's readings, to repeat:
+
+- He can name one shot twice in a sentence: by what is seen in it (a dog on a lead) and by what is said in it. Look at the frames of every
+  candidate before reading it as two people. The reply says in a line how it was read and what the other order would be.
+- A line of his that reacts to a moment moves with the moment.
+- When pieces swap places inside a stretch whose length does not change, what belongs to the place stays with the place (a music level that
+  climbs shot by shot, the bars easing in on the first piece) and what belongs to the piece moves with it (its X, its pixel boxes, its
+  captions). The first shot of a video carries no flash: take it off the piece that moves to the front and put one on the piece that moves back.
+- Read the music plan for anchors on a piece that moves. The hook track was pinned to the first piece by its id and would have started
+  four seconds late.
+- Render the moved pieces and the first kept piece after them. That one came out byte for byte the same, which shows nothing lingers into it.
+- Compare with the last version before the encode: the cut list (only the moved pieces differ), captions and cues (only inside the stretch),
+  the tracking files (the same), the join check, the first twelve frames and each new cut frame by frame, and the mix (identical to the sample
+  after the stretch).
+- Both encode passes run again after a change of order: the first pass's statistics hold the old cut points.
+- The new first frame is looked at once at full size, even when the shot has been in every version: it is now what people see first.
+- The stranger's reply in the new first shot is quieter than his question, as in every version he approved. It was left as it was and put
+  to him in one line as the thing to listen for.
+
 ## Delivery
 
 - Rendered MP4 into `video_out/` (git-ignored), named `<topic>_<style>_v<N>.mp4`, sent with the file tool.
