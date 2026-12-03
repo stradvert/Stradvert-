@@ -163,7 +163,7 @@ window.renderFrame = (f) => {
     // a white pop on every new beat
     // each new beat irises in, the way a 1930s cartoon changes scene
     const b = ck.b(beat), ir = pr(t, b.t0, 0.3, E.out3);
-    if (ir < 1 && beat !== "hook" && beat !== "fix") { pctx.save(); pctx.fillStyle = "#141210"; pctx.beginPath(); pctx.rect(0, 0, W, PH); pctx.arc(540, 420, Math.max(0.5, ir * 820), 0, Math.PI * 2, true); pctx.fill("evenodd"); pctx.restore(); }
+    if (ir < 1 && b.t0 > 0.05 && beat !== "fix") { pctx.save(); pctx.fillStyle = "#141210"; pctx.beginPath(); pctx.rect(0, 0, W, PH); pctx.arc(540, 420, Math.max(0.5, ir * 820), 0, Math.PI * 2, true); pctx.fill("evenodd"); pctx.restore(); }
     const dy = PH * k - PH;
     ctx.drawImage(panel, 0, dy);
     for (const s of screens) s.y += dy;

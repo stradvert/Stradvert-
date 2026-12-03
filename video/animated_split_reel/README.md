@@ -78,6 +78,23 @@ Ryan's note on v4: "the ending is shit it sounds like u cut me off", and the cut
 - Alternate pieces punch in 12 % (eye line held), so the jump cuts between takes read as deliberate.
 - His eyes drop on "on the spot", so the ending cuts to a close-up of the door and the FREE CONCEPT, then the end card.
 
+## Hook-test variants (3 Dec 2026)
+
+Three openings of the same ad for trial reels, so the hook is the only thing that changes:
+
+- A: v5 as signed off, opens on the CPA line.
+- B: drops the hook piece and opens on "Every creative dies in about three weeks." (about 41 s). The first 2.5 s is
+  already a cartoon takeover (he looks away on that line), so the opening frame is all cartoon.
+- C: opens on the proof ("We went to Manchester for one hour...") and then plays the CPA hook and the rest (48.6 s).
+
+`make_variant.py <dir> <piece order> [piece:zoom,...]` re-orders whole pieces of the v5 timeline: it slices the v5
+graded panel and voice by frame, shifts the words, takeovers and tally onsets, and links the shared code into `<dir>`.
+No edge moves, so every join is a join that already passed the clip check. Where the new order would put two pieces
+with the same punch-in next to each other, the named pieces are re-cropped from the 4K raw at the given zoom (eye
+line held) and graded again with `bgswap.py`. C uses `12:1.12,13:1.0,14:1.12`. The opening beat never irises in
+(`main.js`), and the beat whoosh and the hook cues only play for beats that exist and are not the opener (`sound.py`).
+Then run steps 5, 6, 8 (without bgswap) and 9 inside `<dir>` on its own port.
+
 ## Steps
 
 1. Raw into `src/raw.mp4`, transcribe it (`../square_trailer_edit/tr.py` or any word-level transcript) to `words.json`.

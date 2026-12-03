@@ -77,12 +77,13 @@ def chug(d, g=0.05):
 def creak():
     t = T(0.5); f = 180 + 60 * np.sin(2 * np.pi * 3 * t); return bp(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)), 300, 2500) * np.sin(np.pi * t / 0.5) * 0.03
 
-for name in ["dies", "fix", "street", "faces", "proof", "offer", "cta"]:
+for name in [n for n in beats if beats[n][0] > 0.05]:          # every beat but the opener
     add(whoosh(0.28, 500, 3500, 0.05), beats[name][0] - 0.1); add(woodblock(700), beats[name][0])
 
 # hook
-for i, t in enumerate(ON["tally"]): add(woodblock(820 + (i % 2) * 140), t)
-add(boing(), w("hook", "algorithm")); add(slide(1100, 300, 0.6), w("hook", "bored")); add(chalk(0.35), w("hook", "fourth")); add(slide(500, 900, 0.25), w("hook", "climbing", 1))
+if "hook" in beats:                                 # hook-test variants can open on another beat
+    for i, t in enumerate(ON["tally"]): add(woodblock(820 + (i % 2) * 140), t)
+    add(boing(), w("hook", "algorithm")); add(slide(1100, 300, 0.6), w("hook", "bored")); add(chalk(0.35), w("hook", "fourth")); add(slide(500, 900, 0.25), w("hook", "climbing", 1))
 
 # dies: calendar flips, each ad keels over with a falling whistle and a thump, its ghost whistles up
 tc, tth = w("dies", "creative"), w("dies", "three")
