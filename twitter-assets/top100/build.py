@@ -97,7 +97,7 @@ page = f"""<!doctype html>
   <div class="head">
     <div>
       <h1>The DTC brands running the most Meta ads right now</h1>
-      <div class="sub">Ranked by active ads in the Meta Ad Library, all countries. {CHECKED} DTC brands checked, top 100 shown.</div>
+      <div class="sub">Ranked by active ads in the Meta Ad Library, all countries. Top 100 of {CHECKED} DTC brands.</div>
     </div>
     <div class="badge">Data: Meta Ad Library · {PULLED}</div>
   </div>
@@ -107,7 +107,7 @@ page = f"""<!doctype html>
     {callout}
   </div>
   <div class="foot">
-    <div>Active ad counts read live from the Meta Ad Library on {PULLED}. Counts move daily. Number under each brand = ads live.</div>
+    <div>Active ad counts from the Meta Ad Library, {PULLED}. Counts move daily. Number under each brand = ads live.</div>
     <div class="by"><i></i>RYAN TREVIS · STRADVERT</div>
   </div>
 </div>

@@ -7,13 +7,13 @@ Spot-check the top 10 in the Meta Ad Library before it goes out.
 
 ## 1 (attach 03-dtc-top100.png)
 
-I checked the Meta Ad Library for 120+ DTC brands today.
-
-Ranked them by how many ads they have live right now.
+100 DTC brands, ranked by how many Meta ads they have live right now.
 
 No. 1 is Quince with 13,064.
 
 That's more than #2, #3 and #4 combined.
+
+Source: Meta Ad Library, 3 Dec.
 
 Full top 100:
 
