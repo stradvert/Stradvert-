@@ -1160,6 +1160,25 @@ Claude's readings, to repeat:
   which is not the real limit. Nothing was uploaded that day. Do not shrink videos to get under the cap. Until he picks
   a route (dropping the chat files in himself, or a session that can reach the folder on his computer), say in every
   delivery that the Drive copy was not made. A new month may mean a new folder: ask.
+- The folder again (3 Dec 2026). He asked whether every final and every cut to test was in it, for his own page, the
+  company page and his team's pages, and to "make sure everything in here and everywhere else that is" postable "is all in
+  this folder". What was true: the folder was empty. The connector now takes a file by reference (a checksum and a path,
+  no base64 typed out) and small files went in that way, but it refuses anything over 10 MB and the smallest finished
+  video was 18 MB. No computer was attached. He had asked the same thing in a second session, which had already built
+  numbered subfolders by where a video gets posted and filled them with copies of finished videos that sat in his Drive
+  (the connector can copy any file of his inside Drive, but it moves only files it made). Claude's readings, to repeat:
+  - Answer yes or no first, with the count of what is missing and why.
+  - Read the folder before writing to it. Fit into the other session's subfolders, never build a second set. Tell that
+    session what this one holds, and pass on anything he said here that touches a file it filed, as his words with the
+    date. He gets one answer.
+  - Put in what does fit: an index of the missing videos (file, length, where it goes, what is still open), the
+    description, the captions with their credit lines, the thumbnails. Read the index back from Drive after it is made.
+  - A status is "approved" only when his words say so. Otherwise it is "last version, your notes in", and the index says that.
+  - A cut he called weak that a later cut replaced stays out, and is listed as left out.
+  - Count the list the script will upload, not the list in your head. The first index said one more video than there was.
+  - The route offered for the videos: a Google access token he makes himself and enters in the secure credential form for
+    `www.googleapis.com` (never in chat), then Drive's resumable upload straight into the subfolders. Say plainly what the
+    token allows and for how long. Until a route is live, keep saying that the Drive copy was not made.
 - Reply short. Say which Drive file each b-roll shot came from and what could not be verified.
 - A free-licence clip that needs credit: give him the exact credit line for the description in the reply.
 - Always true and worth saying: audio is checked by measurement and transcription, not by ear, so he should
