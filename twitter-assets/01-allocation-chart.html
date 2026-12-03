@@ -1,0 +1,123 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  .chart { margin-top: 26px; flex: 1; display: flex; flex-direction: column; }
+  .grp {
+    font-family: "JetBrains Mono", monospace; font-weight: 700;
+    font-size: 19px; letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .grp.y { color: var(--y); }
+  .grp.g { color: var(--ink); margin-top: 20px; }
+  .row { display: flex; align-items: center; }
+  .id {
+    width: 132px; flex: none;
+    font-family: "JetBrains Mono", monospace; font-weight: 500;
+    font-size: 21px; color: var(--mute);
+  }
+  .track { flex: 1; display: flex; align-items: center; }
+  .bar { flex: none; }
+
+  .street .row { height: 61px; }
+  .street .bar { height: 48px; background: var(--y); display: flex; align-items: center; justify-content: flex-end; }
+  .street .val { font-family: "Big Shoulders", sans-serif; font-size: 42px; line-height: 1; }
+  .street .val.in { color: #0c0c0d; padding-right: 16px; }
+  .street .val.out { color: var(--y); padding-left: 14px; }
+
+  .other { position: relative; }
+  .other .row { height: 44px; }
+  .other .bar { height: 30px; background: #ffffff; }
+  .other .val { font-family: "Big Shoulders", sans-serif; font-size: 32px; line-height: 1; color: var(--ink); padding-left: 14px; }
+
+  .note {
+    position: absolute; left: 322px; top: 34px;
+    font-family: "Hand", cursive; font-size: 33px; line-height: 1.2; white-space: nowrap;
+    color: var(--y); transform: rotate(-3deg);
+  }
+  .arrow { position: absolute; left: 250px; top: 62px; }
+
+  .x {
+    position: absolute; right: 0; top: -2px; text-align: right;
+  }
+  .x .n { font-family: "Big Shoulders", sans-serif; font-size: 122px; line-height: 0.88; color: var(--y); }
+  .x .c { font-size: 20px; line-height: 1.3; color: var(--mute); font-weight: 500; margin-top: 6px; }
+  .x .c b { color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="tag">
+    <span><b>Real Mad Honey</b> · Meta ads · last 365 days</span>
+    <span>Spend per video ad</span>
+  </div>
+
+  <h1>
+    Same account. Same year.<br>
+    <span class="dim">One ad got €372.</span><br>
+    <span class="y">Another got €107,958.</span>
+  </h1>
+
+  <p class="sub">Same budget available to every ad in the account.<br><b>Nobody picked this split. Meta did.</b></p>
+
+  <div class="chart">
+    <div class="grp y">Street interview ads (made by Stradvert)</div>
+    <div class="street" id="street"></div>
+
+    <div class="grp g">The client's other video ads</div>
+    <div class="other" id="other">
+      <svg class="arrow" width="70" height="46" viewBox="0 0 70 46" fill="none">
+        <path d="M66 30 C 48 44, 26 40, 8 20" stroke="#ffd60a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M6 34 L7 18 L22 22" stroke="#ffd60a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="note">those tiny white lines?<br>bars. drawn to scale.</div>
+      <div class="x">
+        <div class="n">290x</div>
+        <div class="c">more budget than the client's<br><b>next best video</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="n y">33.5%</div><div class="c">of the whole account's spend went to those 5 ads</div></div>
+    <div class="stat"><div class="n">2.73</div><div class="c">blended ROAS across the 5, on €289,525 spend</div></div>
+    <div class="stat"><div class="n">€864K</div><div class="c">total account spend over the 12 months</div></div>
+  </div>
+
+  <div class="foot">
+    <div>Source: Meta ad account via Motion, 7 day attribution.<br>Unedited dashboards: <b>stradvert.org/proof</b></div>
+    <div class="mark"><i></i>STRADVERT</div>
+  </div>
+</div>
+
+<script>
+  // Every bar is drawn to the same scale: pixels = spend / top spend * MAX.
+  const MAX = 828;
+  const street = [["RMH603", 107958.82], ["RMH103", 90615.12], ["RMH291", 54347.69], ["RMH604", 22665.59], ["RMH032M", 13940.50]];
+  const other = [["RMH058M", 371.66], ["RMH762", 316.77], ["RMH070", 312.35], ["RMH625", 225.38]];
+  const topSpend = street[0][1];
+  const eur = v => "€" + v.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  const s = document.getElementById("street");
+  street.forEach(([id, v]) => {
+    const w = v / topSpend * MAX;
+    const inside = w > 260;
+    s.insertAdjacentHTML("beforeend",
+      `<div class="row"><div class="id">${id}</div><div class="track">` +
+      `<div class="bar" style="width:${w}px">${inside ? `<span class="val in">${eur(v)}</span>` : ""}</div>` +
+      `${inside ? "" : `<span class="val out">${eur(v)}</span>`}</div></div>`);
+  });
+
+  const o = document.getElementById("other");
+  other.slice().reverse().forEach(([id, v]) => {
+    const w = v / topSpend * MAX;
+    o.insertAdjacentHTML("afterbegin",
+      `<div class="row"><div class="id">${id}</div><div class="track">` +
+      `<div class="bar" style="width:${w}px"></div><span class="val">${eur(v)}</span></div></div>`);
+  });
+</script>
+</body>
+</html>

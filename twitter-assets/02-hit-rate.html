@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+  h1 { font-size: 124px; line-height: 0.93; }
+  .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 30px; }
+  .t {
+    aspect-ratio: 3 / 4; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    font-family: "JetBrains Mono", monospace; font-weight: 700;
+    font-size: 17px; letter-spacing: 0.14em;
+  }
+  .t span { position: absolute; left: 12px; bottom: 10px; }
+  .t.dead { background: #141416; border: 1px solid var(--line); color: #5b5953; }
+  .t.dead svg { opacity: 0.55; }
+  .t.live { background: var(--y); color: #0c0c0d; }
+  .kick { flex: 1; display: flex; align-items: center; font-size: 33px; line-height: 1.25; font-weight: 700; color: var(--ink); }
+  .kick em { font-style: normal; color: var(--y); }
+  .stats { margin-top: 0; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="tag">
+    <span><b>Pulse of Potential</b> · Meta ads · first 30 days</span>
+    <span>Hit rate</span>
+  </div>
+
+  <h1>
+    12 ads filmed.<br>
+    <span class="dim">7 died.</span> <span class="y">5 lived.</span>
+  </h1>
+
+  <p class="sub">One hour of filming in Manchester. Seven got switched off.<br><b>The five that survived carried the whole result.</b></p>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="kick"><div>If an agency shows you one winner,<br><em>ask how many they filmed that day.</em></div></div>
+
+  <div class="stats">
+    <div class="stat"><div class="n">€53,112</div><div class="c">ad spend behind the 5 survivors</div></div>
+    <div class="stat"><div class="n y">2.84</div><div class="c">ROAS on that spend</div></div>
+    <div class="stat"><div class="n">$164K</div><div class="c">revenue in the first 30 days, approx.</div></div>
+  </div>
+
+  <div class="foot">
+    <div>Source: Meta ad account, ad set level, 5 ads.<br>Unedited dashboards: <b>stradvert.org/proof</b></div>
+    <div class="mark"><i></i>STRADVERT</div>
+  </div>
+</div>
+
+<script>
+  // Which tiles are lit is illustrative layout only: the fact is 5 of 12.
+  const live = new Set([1, 4, 6, 9, 11]);
+  const g = document.getElementById("grid");
+  const x = '<svg width="46" height="46" viewBox="0 0 46 46" fill="none"><path d="M8 8 L38 38 M38 8 L8 38" stroke="#5b5953" stroke-width="4" stroke-linecap="round"/></svg>';
+  const play = '<svg width="50" height="50" viewBox="0 0 50 50"><path d="M14 8 L42 25 L14 42 Z" fill="#0c0c0d"/></svg>';
+  for (let i = 0; i < 12; i++) {
+    const on = live.has(i);
+    g.insertAdjacentHTML("beforeend", `<div class="t ${on ? "live" : "dead"}">${on ? play : x}<span>${on ? "KEPT" : "OFF"}</span></div>`);
+  }
+</script>
+</body>
+</html>
