@@ -46,11 +46,26 @@ make it better", and the mumbled read-through at about 20 seconds had to go.
   window pulled back, vignetted. `sky` (his own LA sunset b-roll) and `studio` (white seamless in code) are there too.
 - Captions sit on a dark strip at the bottom of the panel, never on his face.
 
+## Version 4 (3 Dec 2026): eye contact, or a cartoon covers it
+
+Ryan's note on v3: the "problem your product solves" line was not delivered properly; every take on screen must be
+him looking into the lens, and anywhere he is not, b-roll or animation takes over.
+
+- The street line is now the on-camera take ("we are asking questions about a problem that your product solves").
+- Eye-line check: contact sheets of the eye region at 5 fps for the whole cut, then 10 fps strips on anything doubtful.
+  A single closed frame is a blink and stays; two or more frames looking down or away is a look-away.
+- `maketakeover.py` maps the raw-time look-aways onto the cut (padded, stretched to a piece edge when it nearly
+  reaches one, close ranges merged) and writes `takeover.json`. Over those ranges the face panel cuts to a crisp
+  close-up of the same cartoon scene, re-drawn at 1.45x to 1.7x (not an upscaled bitmap), with a small rubber punch
+  in, a slow push and a pan where the action moves. `sound.py` adds a whip and a click on each cut in.
+- `fragments.py` rebuilds `words_cut.json` and `fragments.json` after every re-cut.
+
 ## Steps
 
 1. Raw into `src/raw.mp4`, transcribe it (`../square_trailer_edit/tr.py` or any word-level transcript) to `words.json`.
 2. Edit `CUTS` in `cut.py` (beat, raw start, raw end on word edges) and run it: `parts/`, `base.mov`, `voice.wav`,
-   `segs.json`, `words_cut.json`. The 9:16 window is centred on the head found by Robust Video Matting.
+   `segs.json`, `words_cut.json`. The 9:16 window is centred on the head found by Robust Video Matting. Then
+   `python3 fragments.py`, check the eye line, list the look-aways in `maketakeover.py` and run it.
 3. `python3 onsets.py` (librosa syllable onsets for the tally marks).
 4. Copy the brand fonts into `comp/fonts/`, link pixelfx into `comp/pixelfx`, and
    `npm i @fontsource/shrikhand @fontsource/im-fell-english-sc @fontsource/playfair-display-sc` inside `comp/`.
@@ -60,7 +75,7 @@ make it better", and the mumbled read-through at about 20 seconds had to go.
    (about a minute for 78 seconds).
 7. Manim morph: `manim -t --format=png-sequence -0 5 -r 1080,1920 --fps 30 fixscene.py Fix`, then copy its frames to
    `manim/<global frame>.png`.
-8. `python3 compose.py full layer manim video_only.mp4`, `python3 sound.py`, then mux with ffmpeg (about -14 LUFS).
+8. `LOOKS=room python3 bgswap.py full`, `WIDE=wide_room.mov python3 compose.py full layer - video_only.mp4`, `python3 sound.py`, then mux with ffmpeg (about -14 LUFS).
 9. Check a frame sheet of the whole file and re-transcribe the mix before sending.
 
 ## Lessons

@@ -233,7 +233,7 @@ export function fix(ctx, t, ck) {
   });
 }
 
-// ===== beat 4: street interviews, real people, real streets, one question ========================================
+// ===== beat 4: street interviews, real people, real streets, asking questions ========================================
 function street_set(ctx, t, ck) {
   ctx.fillStyle = G2; ctx.fillRect(0, 0, 1080, 560);
   // shop fronts
@@ -259,7 +259,7 @@ function street_set(ctx, t, ck) {
 export function street(ctx, t, ck) {
   const b = ck.b("street");
   const people = [{ x: 520, fill: G1, hat: "bowler", h: 250, w: 120 }, { x: 700, fill: WHITE, hat: "flower", h: 230, w: 140 }, { x: 870, fill: G2, hat: null, h: 280, w: 110 }];
-  const cues = [ck.w("street", "real"), ck.w("street", "real", 1), ck.w("street", "reacting"), ck.w("street", "problem")];
+  const cues = [ck.w("street", "real"), ck.w("street", "real", 1), ck.w("street", "asking"), ck.w("street", "problem")];
   let who = -1; cues.forEach((c, i) => { if (t >= c - 0.05) who = Math.min(i, 2); });
   if (t >= cues[3] - 0.05) who = 0;
   stage(ctx, t, () => {
@@ -276,7 +276,7 @@ export function street(ctx, t, ck) {
     const handX = mix(80, (tx - 230) / 0.82, k), handY = -320;
     ryan(ctx, 230, 700, 0.82, { arms: [[-40, -230, -46, -170], [80 + handX * 0.4, -300, handX, handY]], legs: STAND, mic: "R", micAng: -0.2, mouth: "smile", eyes: "open" });
     // the one question
-    const tq = ck.w("street", "question"), kq = pr(t, tq - 0.05, 0.25, E.outBack) * (1 - pr(t, tq + 1.2, 0.2));
+    const tq = ck.w("street", "questions"), kq = pr(t, tq - 0.05, 0.25, E.outBack) * (1 - pr(t, tq + 1.2, 0.2));
     if (kq > 0) { ctx.save(); ctx.translate(110, 250); ctx.scale(kq, kq); blob(ctx, WHITE, () => ctx.ellipse(0, 0, 70, 58, 0, 0, Math.PI * 2)); blob(ctx, WHITE, () => ctx.arc(30, 70, 14, 0, Math.PI * 2), 4); ctx.fillStyle = INK; ctx.font = "84px Shrikhand"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("?", 0, 4); ctx.restore(); }
     const tp = ck.w("street", "problem"), kp = pr(t, tp - 0.05, 0.25, E.outBack);
     if (kp > 0) { ctx.save(); ctx.translate(people[0].x + 40, 300); ctx.scale(kp, kp); blob(ctx, WHITE, () => ctx.ellipse(0, 0, 60, 50, 0, 0, Math.PI * 2)); ctx.fillStyle = INK; ctx.font = "80px Shrikhand"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("!", 0, 4); ctx.restore(); }

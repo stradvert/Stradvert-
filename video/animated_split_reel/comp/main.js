@@ -6,7 +6,7 @@ const cv = document.getElementById("c"), ctx = cv.getContext("2d");
 const panel = new OffscreenCanvas(W, PH), pctx = panel.getContext("2d");
 const Y = "#fcef00", INK = "#050506";
 
-const [words, segs, onsets] = await Promise.all(["../words_cut.json", "../segs.json", "../onsets.json"].map((u) => fetch(u).then((r) => r.json())));
+const [words, segs, onsets, takes] = await Promise.all(["../words_cut.json", "../segs.json", "../onsets.json", "../takeover.json"].map((u) => fetch(u).then((r) => r.json())));
 const FIX = { "romeless,": "Roamless,", "164k": "$164K", "esim": "eSIM" };
 for (const w of words) { const k = w.w.toLowerCase(); if (FIX[k]) w.w = FIX[k]; }
 const ck = new Clock(words, segs);
@@ -116,6 +116,35 @@ function endCard(t) {
   ctx.fillStyle = Y; ctx.fillRect(540 - 300 * k2, 960, 600 * k2, 8);
 }
 
+// ---- takeovers: wherever he looks away from the lens, the face panel cuts to a cartoon close-up of the same scene ---
+// (re-drawn crisp at the zoom, not an upscaled bitmap). takeover.json holds [t0, t1, beat, focus x, focus y] in cut time.
+const close = new OffscreenCanvas(W, H - PH), cctx = close.getContext("2d");
+function drawScene(c, beat, t) {
+  if (beat === "fix") fix(c, t, ck);
+  else if (beat === "hook") hook(c, t, ck);
+  else if (beat === "dies") dies(c, Math.min(t, ck.b("dies").t1 - 0.01), ck);
+  else if (beat === "street") street(c, t, ck);
+  else if (beat === "faces") faces(c, t, ck);
+  else if (beat === "proof") proof(c, t, ck);
+  else if (beat === "offer") offer(c, t, ck);
+  else if (beat === "cta") cta(c, t, ck);
+}
+function takeover(t, beat) {
+  const tk = takes.find(([a, b]) => t >= a && t < b);
+  if (!tk) return false;
+  const [a, b, , fx0, fy0, fx1, fy1, z0] = tk, CH = H - PH;
+  // a hard cut in, a small rubber punch on the first frames, then a slow push (and a pan where the action moves)
+  const z = z0 * (0.9 + 0.1 * pr(t, a, 0.22, E.outBack)) + 0.03 * (t - a);
+  const ww = W / z, hh = CH / z, u = E.inOut(pr(t, a, b - a));
+  const fx = clamp(mix(fx0, fx1, u), ww / 2, W - ww / 2), fy = clamp(mix(fy0, fy1, u), hh / 2, 885 - hh / 2);
+  cctx.setTransform(1, 0, 0, 1, 0, 0); cctx.fillStyle = "#141210"; cctx.fillRect(0, 0, W, CH);
+  cctx.setTransform(z, 0, 0, z, W / 2 - fx * z, CH / 2 - fy * z);
+  drawScene(cctx, beat, t);
+  cctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.drawImage(close, 0, PH);
+  return true;
+}
+
 function beatAt(t) {
   for (const [name, b] of Object.entries(ck.beats)) if (t >= b.t0 && t < b.t1) return name;
   return "cta";
@@ -130,16 +159,7 @@ window.renderFrame = (f) => {
   const k = L.k;
   if (k > 0.001) {
     pctx.clearRect(0, 0, W, PH);
-    const scene = beat;
-    if (scene === "fix") fix(pctx, t, ck);
-    else if (scene === "hook") hook(pctx, t, ck);
-    else if (scene === "dies") dies(pctx, Math.min(t, ck.b("dies").t1 - 0.01), ck);
-    else if (scene === "street") street(pctx, t, ck);
-    else if (scene === "faces") faces(pctx, t, ck);
-    else if (scene === "roam") roam(pctx, t, ck);
-    else if (scene === "proof") proof(pctx, t, ck);
-    else if (scene === "offer") offer(pctx, t, ck);
-    else if (scene === "cta") cta(pctx, t, ck);
+    drawScene(pctx, beat, t);
     // a white pop on every new beat
     // each new beat irises in, the way a 1930s cartoon changes scene
     const b = ck.b(beat), ir = pr(t, b.t0, 0.3, E.out3);
@@ -148,8 +168,9 @@ window.renderFrame = (f) => {
     ctx.drawImage(panel, 0, dy);
     for (const s of screens) s.y += dy;
   }
+  const tko = takeover(t, beat);
   captions(t, PH - 52);
-  return { k, cut: false, screens };
+  return { k, cut: false, screens, takeover: tko };
 };
 window.TOTAL = TOTAL;
 window.ready = true;

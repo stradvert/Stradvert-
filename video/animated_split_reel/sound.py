@@ -100,8 +100,8 @@ for i, word in enumerate(["ads", "that", "don't", "get", "old"]): add(woodblock(
 # street: footsteps as people arrive, the rubber arm stretches with a boing to each one, the ? and ! pop
 b0 = beats["street"][0]
 for i in range(10): add(woodblock(520 + (i % 2) * 60) * 0.6, b0 + 0.3 + i * 0.15)
-for word, n in [("real", 0), ("real", 1), ("reacting", 0), ("problem", 0)]: add(boing() * 0.7, w("street", word, n) - 0.05)
-add(pop(900, 0.07), w("street", "question")); add(pop(1100, 0.07), w("street", "problem"))
+for word, n in [("real", 0), ("real", 1), ("asking", 0), ("problem", 0)]: add(boing() * 0.7, w("street", word, n) - 0.05)
+add(pop(900, 0.07), w("street", "questions")); add(pop(1100, 0.07), w("street", "problem"))
 
 # faces: a tick for every new face on the phone, a ding on the stars, a little boing on the gauge
 b0, b1 = beats["faces"]
@@ -126,6 +126,11 @@ add(thump(120, 50, 0.3, 0.28), w("offer", "run")); add(noise_burst(0.5, 2000, 90
 add(ring(max(0.3, w("cta", "call") - w("cta", "book") + 0.1)), w("cta", "book") - 0.1)
 add(creak(), w("cta", "turn") - 0.2); add(pop(700, 0.08), w("cta", "free")); add(chip_seq([523, 659, 784, 1046], 0.08, 0.03), w("cta", "free") + 0.05)
 add(thump(100, 40, 0.4, 0.3), DUR); add(ding(1568, 0.04), DUR + 0.25)
+
+# a quick whip and a click wherever the face panel cuts to a cartoon close-up (skipped where a beat whoosh already is)
+_starts = sorted({min(x["t0"] for x in SEG["segs"] if x["beat"] == bt) for bt in {x["beat"] for x in SEG["segs"]}})
+for ta, tb, *_ in json.load(open("takeover.json")):
+    if min(abs(ta - s0) for s0 in _starts) > 0.15: add(whoosh(0.16, 900, 5000, 0.045), ta - 0.1); add(pop(1500, 0.045), ta)
 
 sfx = sfx[:N]
 # librosa: duck the effects under his voice (RMS envelope, 6 dB down while he is speaking)
