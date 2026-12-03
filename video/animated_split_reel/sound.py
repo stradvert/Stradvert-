@@ -8,7 +8,7 @@ from scipy.signal import butter, sosfilt
 
 SR = 48000
 W = json.load(open("words_cut.json")); SEG = json.load(open("segs.json")); ON = json.load(open("onsets.json"))
-DUR = SEG["dur"]; END = DUR + 1.6; N = int(END * SR)
+DUR = SEG["dur"]; END = DUR + 1.2; N = int(END * SR)
 beats = {}
 for s in SEG["segs"]:
     b = beats.setdefault(s["beat"], [s["t0"], s["t1"]]); b[0] = min(b[0], s["t0"]); b[1] = max(b[1], s["t1"])
@@ -65,7 +65,7 @@ def chalk(d=0.35):
 
 
 # ---- beat transitions: a whoosh as each new world drops in
-for name in ["dies", "street", "faces", "roam", "proof", "offer", "cta"]:
+for name in ["dies", "street", "faces", "proof", "offer", "cta"]:
     add(whoosh(0.3, 600, 4000, 0.06), beats[name][0] - 0.12)
 add(whoosh(0.4, 300, 2500, 0.07), beats["fix"][0] - 0.1)
 
@@ -96,45 +96,28 @@ t0 = w("faces", "cut") - 0.2
 for i in range(60): add(pop(1400 + (i % 5) * 90, 0.018), t0 + (i / 60) * 0.9 + 0.3)
 add(ding(1175, 0.05), w("faces", "format"))
 
-# ---- 6. roam: a chip blip per month, shield hum
-tf, tm = w("roam", "filmed"), w("roam", "months", 0, True)
-for m in range(1, 16): add(square(1046 + m * 20, 0.03, 0.025), tf + (max(0.3, tm - tf) * m) / 15)
-add(chip_seq([523, 659, 784, 1046], 0.08, 0.035), w("roam", "still"))
-add(thump(140, 70, 0.25, 0.12), beats["roam"][0] + 0.35)
-
-# ---- 7. origin, silent film: projector gate clatter and hiss for the whole cutaway, a thud on the stumble
-o0, o1 = beats["origin"]
-t = T(o1 - o0); proj = (lp(rng.normal(0, 1, len(t)), 3000) * 0.008 + bp(rng.normal(0, 1, len(t)), 900, 2600) * 0.02 * (np.sin(2 * np.pi * 24 * t) > 0.6))
-fade = np.minimum(1, np.minimum(t / 0.3, (t[-1] - t) / 0.3)); add(proj * fade, o0)
-add(thump(90, 40, 0.35, 0.22), w("origin", "stumbled") + 0.28)
-add(slide(900, 200, 0.4), w("origin", "died") - 0.25)
-add(whoosh(0.3, 300, 2000, 0.05), w("origin", "and") - 0.3); add(whoosh(0.3, 300, 2000, 0.05), w("origin", "and", 1) - 0.3)
-
 # ---- 8. proof: footsteps, a window blip, coins rolling, a fanfare, then a clean whoosh to the real screenshot
 for i in range(8): add(square(180, 0.03, 0.02), beats["proof"][0] + i * 0.25)
 add(chip_seq([784, 1046], 0.06, 0.035), w("proof", "pulse"))
 tg, td = w("proof", "generated"), w("proof", "dollars", 0, True)
 for i in range(14): add(square(1568 + (i % 3) * 200, 0.05, 0.025), tg + (td - tg) * i / 14)
 add(chip_seq([523, 659, 784, 1046, 1318, 1568], 0.07, 0.04), w("proof", "30") - 0.1)
-add(whoosh(0.35, 1000, 7000, 0.06), w("proof", "person") - 0.15)
-add(ding(1760, 0.04), w("proof", "actual"))
-
 # ---- 9. offer: a ding as each station lights, pops for the badges, the big button
 for word in ["concepts", "filming", "editing"]: add(ding(1046 if word == "concepts" else 1175 if word == "filming" else 1318, 0.04), w("offer", word))
-for word in ["uk", "usa", "bali"]: add(pop(820, 0.07), w("offer", word))
 add(thump(120, 50, 0.3, 0.28), w("offer", "run")); add(noise_burst(0.5, 2000, 9000, 0.06), w("offer", "run") + 0.05)
 
 # ---- 10. cta: chest rattle and open, item fanfare, heart blip; end card thump
 tfree = w("cta", "free")
-for i in range(6): add(woodblock(500 + i * 30), tfree - 0.6 + i * 0.07)
+for i in range(8): add(woodblock(500 + i * 30), w("cta", "book") - 0.2 + i * 0.09)
 add(chip_seq([392, 523, 659, 784, 1046], 0.08, 0.045), tfree)
-add(chip_seq([1046, 1318], 0.06, 0.03), w("cta", "even") + 0.3)
 add(thump(100, 40, 0.4, 0.3), DUR); add(ding(1568, 0.04), DUR + 0.25)
 
 sfx = sfx[:N]
 # librosa: duck the effects under his voice (RMS envelope, 6 dB down while he is speaking)
 vw = wave.open("voice.wav"); voice = np.frombuffer(vw.readframes(vw.getnframes()), np.int16).astype(np.float32) / 32768
 voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
+# mute the start of the next word caught at the very end of the last take
+cut0 = int(43.98 * SR); voice[cut0:cut0 + 960] *= np.linspace(1, 0, 960)[: len(voice[cut0:cut0 + 960])]; voice[cut0 + 960:] = 0
 rms = librosa.feature.rms(y=voice, frame_length=2048, hop_length=480)[0]
 act = np.clip((librosa.amplitude_to_db(rms, ref=np.max) + 38) / 14, 0, 1)
 act = np.convolve(act, np.ones(9) / 9, mode="same")

@@ -1,8 +1,14 @@
 # Animated split reel (cartoon panel over a talking head)
 
-Built on 2 Dec 2026 from the "run the ads" Osmo raw (a 7 minute take of a Stradvert sales ad). Output is 1080x1920,
-about 78 seconds: the best take of each line, a cartoon panel on the top half (900 px) with the face pushed to the
-bottom half, word-by-word captions on the seam, one full-screen cutaway, and an end card with stradvert.org.
+Built on 2 to 3 Dec 2026 from the "run the ads" Osmo raw (a 7 minute take of a Stradvert sales ad). Output is
+1080x1920, 45 seconds: the best take of each line, a cartoon panel on the top 900 px, the speaker in a
+head-and-shoulders frame on the bottom 1020 px, word-by-word captions on a dark strip just above his head, and an end
+card with stradvert.org. A first 78 second cut also had a Roamless beat and a silent film origin story
+(`comp/silent.js`, still in the folder).
+
+Framing (Ryan, 3 Dec 2026: "framing is awful" on the first cut): the bottom panel is cut from the 4K source as a
+2160x2040 window scaled to 1080x1020, centred on the head, so the whole face, chin and shoulders show. Never push the
+tight 9:16 frame down under the panel: it cuts the mouth off. Keep the same framing on every beat.
 
 Every beat is drawn in code. No stock footage, no generated imagery. The looks follow the style guides in
 Lemo-Opuscar (`/opt/creative-tools/lemo-opuscar/styles/<slug>/STYLE.md`), the pixel effects come from the pixelfx
@@ -38,7 +44,10 @@ library, the type morph is Manim, and librosa times the tally marks and ducks th
 8. `python3 compose.py full layer manim video_only.mp4`, `python3 sound.py`, then mux with ffmpeg (about -14 LUFS).
 9. Check a frame sheet of the whole file and re-transcribe the mix before sending.
 
-## Lessons from the first build
+## Lessons
+
+- When one ffmpeg call writes two filtered outputs, do not also `-map 0:v:0`: the raw 4K stream lands in the first
+  output and the join picks it up.
 
 - Word lookups match exactly first. A prefix match made "we" find "went" and started a scene 4 seconds early.
 - Manim waits on a still scene write no frames in `png-sequence` mode: keep one mobject with an updater in the scene.

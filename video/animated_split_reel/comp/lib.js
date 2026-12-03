@@ -45,15 +45,5 @@ export class Clock {
 // Layout: how far the cartoon panel has pushed the talking head down (0 = full-frame face, 1 = split),
 // and whether a full-screen cutaway covers everything.
 export function layout(ck, t) {
-  const B = ck.beats;
-  const END = ck.dur;
-  const keys = [
-    [0, 1], [B.fix.t0, 0], [B.street.t0, 1], [B.origin.t0, 1], [B.proof.t0, 1],
-  ];
-  let k = 1;
-  // split everywhere except the fix beat (full face, type below)
-  if (t >= B.fix.t0 - 0.0 && t < B.street.t0) k = 1 - pr(t, B.fix.t0, 0.28, E.inOut);
-  else if (t >= B.street.t0 && t < B.street.t0 + 0.28) k = pr(t, B.street.t0, 0.28, E.inOut);
-  const cut = (t >= B.origin.t0 && t < B.origin.t1) || t >= END;
-  return { k, cut };
+  return { k: 1, cut: t >= ck.dur };
 }

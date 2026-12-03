@@ -26,12 +26,9 @@ const fxFrame = createFrame(270, 225), fxImg = new ImageData(270, 225), fxOff = 
 let conf = null;
 
 export function offer(ctx, t, ck) {
-  const b = ck.b("offer"), tfully = ck.w("offer", "fully"), trun = ck.w("offer", "run");
+  const b = ck.b("offer"), trun = ck.w("offer", "run");
   ctx.fillStyle = CREAM; ctx.fillRect(0, 0, 1080, PH);
   ctx.fillStyle = "rgba(30,42,74,0.05)"; for (let x = 0; x < 1080; x += 40) for (let y = 0; y < PH; y += 40) ctx.fillRect(x, y, 2, 2);
-  // header
-  const hk = pr(t, tfully - 0.1, 0.35, E.outBack);
-  if (hk > 0) { ctx.save(); ctx.translate(540, 92); ctx.scale(hk, hk); ctx.fillStyle = NAVY; ctx.font = "82px Anton"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("FULLY DONE FOR YOU", 0, 0); ctx.restore(); }
   // conveyor belt with turning rollers
   const BY = 640;
   sh(ctx, MID, () => ctx.roundRect(20, BY, 1040, 46, 23));
@@ -60,15 +57,6 @@ export function offer(ctx, t, ck) {
     ctx.restore();
     ctx.fillStyle = NAVY; ctx.font = "44px Anton"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(name, sx, 268);
     crew(ctx, sx + 96, 620, t, sx, Y, on ? 1 : 0.3);
-  }
-  // where the crew are
-  for (const [lab, bx, w] of BADGES) {
-    const k = pr(t, ck.w("offer", w) - 0.05, 0.3, E.outBack);
-    if (k <= 0) continue;
-    ctx.save(); ctx.translate(bx + 96, 452 - 50); ctx.scale(k, k);
-    sh(ctx, RED, () => ctx.roundRect(-52, -30, 104, 60, 30));
-    ctx.fillStyle = WHITE; ctx.font = "40px Anton"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(lab, 0, 2);
-    ctx.restore();
   }
   // the client and the one button
   const press = pr(t, trun - 0.08, 0.12, E.out3) * (1 - pr(t, trun + 0.25, 0.2));

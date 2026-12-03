@@ -29,14 +29,14 @@ def broll_frames(src, t0, n, w, h):
     return a[: k * w * h * 3].reshape(k, h, w, 3)
 
 
-def base_iter():
-    p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", "base.mov", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+def base_iter(path="base.mov", h=H):
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", path, "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
     last = None
     while True:
-        b = p.stdout.read(W * H * 3)
-        if len(b) < W * H * 3:
+        b = p.stdout.read(W * h * 3)
+        if len(b) < W * h * 3:
             break
-        last = np.frombuffer(b, np.uint8).reshape(H, W, 3)
+        last = np.frombuffer(b, np.uint8).reshape(h, W, 3)
         yield last
     while True:
         yield last
@@ -50,12 +50,15 @@ def over(dst, rgba):
 _br = {}
 
 
-def frame(f, base, layer_png, lay, manim_png=None):
+def frame(f, base, layer_png, lay, manim_png=None, wide=None):
     out = np.zeros((H, W, 3), np.uint8)
     L = lay.get(f, {"k": 1, "cut": False, "screens": []})
     if not L["cut"]:
         dy = int(round(PH * L["k"]))
-        out[dy:] = base[: H - dy]
+        if dy >= PH and wide is not None:
+            out[PH:] = wide
+        else:
+            out[dy:] = base[: H - dy]
         for s in L["screens"]:
             x, y, w, h = int(s["x"]), int(round(s["y"])), int(s["w"]), int(s["h"])
             key = s["clip"]
@@ -83,11 +86,12 @@ if __name__ == "__main__":
         ld, fs, od = sys.argv[2], [int(x) for x in sys.argv[3].split(",")], sys.argv[4]
         os.makedirs(od, exist_ok=True)
         lay = read_layout(ld)
-        cap = cv2.VideoCapture("base.mov")
+        cap = cv2.VideoCapture("base.mov"); capw = cv2.VideoCapture("wide.mov")
         for f in fs:
             cap.set(cv2.CAP_PROP_POS_FRAMES, min(f, NF - 1)); ok, bgr = cap.read()
-            base = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
-            img = frame(f, base, f"{ld}/{f:05d}.png", lay, f"manim/{f:05d}.png" if os.path.isdir("manim") else None)
+            capw.set(cv2.CAP_PROP_POS_FRAMES, min(f, NF - 1)); ok, bgrw = capw.read()
+            base = cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB); wide = cv2.cvtColor(bgrw, cv2.COLOR_BGR2RGB)
+            img = frame(f, base, f"{ld}/{f:05d}.png", lay, f"manim/{f:05d}.png" if os.path.isdir("manim") else None, wide)
             cv2.imwrite(f"{od}/s_{f:05d}.jpg", cv2.cvtColor(img, cv2.COLOR_RGB2BGR), [cv2.IMWRITE_JPEG_QUALITY, 88])
         print("stills", len(fs))
     else:
@@ -100,10 +104,10 @@ if __name__ == "__main__":
                 mp[int(os.path.basename(p).split(".")[0])] = p
         enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                                 "-c:v", "libx264", "-crf", "15", "-preset", "medium", "-pix_fmt", "yuv420p", outp], stdin=subprocess.PIPE)
-        bi = base_iter()
+        bi = base_iter(); wi = base_iter("wide.mov", H - PH)
         for f in range(total):
-            base = next(bi)
-            enc.stdin.write(frame(f, base, f"{ld}/{f:05d}.png", lay, mp.get(f)).tobytes())
+            base = next(bi); wide = next(wi)
+            enc.stdin.write(frame(f, base, f"{ld}/{f:05d}.png", lay, mp.get(f), wide).tobytes())
             if f % 300 == 0:
                 print("frame", f, flush=True)
         enc.stdin.close(); enc.wait()

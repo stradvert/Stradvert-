@@ -46,11 +46,11 @@ class Fix(Scene):
             self.play(*a, run_time=rt)
             clock[0] += rt
 
-        eyebrow = Text("THE FIX", font="Anton", color=Y).scale(0.75).move_to(P(540, 1160))
-        better = Text("BETTER ADS", font="Anton", color=WH).scale(1.55).move_to(P(540, 1340))
+        eyebrow = Text("THE FIX", font="Anton", color=Y).scale(0.75).move_to(P(540, 210))
+        better = Text("BETTER ADS", font="Anton", color=WH).scale(1.55).move_to(P(540, 440))
         strike = Line(better.get_left() + LEFT * 0.15, better.get_right() + RIGHT * 0.15, color=Y, stroke_width=22)
         new = Text("ADS THAT\nDON'T GET OLD", font="Anton", color=WH, t2c={"DON'T GET OLD": Y}, line_spacing=0.9)
-        new.scale_to_fit_width(7.6).move_to(P(540, 1420))
+        new.scale_to_fit_width(7.6).move_to(P(540, 500))
 
         until(wt("fix") - 0.05)
         play(FadeIn(eyebrow, shift=UP * 0.3), rt=0.25)

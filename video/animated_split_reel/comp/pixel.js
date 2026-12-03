@@ -52,12 +52,12 @@ export function win(x, y, w, h) {
   B.dither(x + 3, y + 3, w - 6, h - 6, C.navy1, C.navy2, (i, j) => 0.15 + 0.6 * ((j - y) / h));
 }
 // a dialog box that types at ~38 characters a second
-export function say(text, t0, t, y = 184) {
+export function say(text, t0, t, y = 168) {
   if (t < t0) return;
   const n = Math.min(text.length, Math.floor((t - t0) * 38));
-  win(6, y, PW - 12, PHN - y - 6);
+  win(6, y, PW - 12, 30);
   B.text(text.slice(0, n), 14, y + 10, C.white, "big");
-  if (n >= text.length && Math.floor(t * 4) % 2) B.rect(PW - 20, PHN - 16, 5, 3, C.white);
+  if (n >= text.length && Math.floor(t * 4) % 2) B.rect(PW - 20, y + 22, 5, 3, C.white);
 }
 export function hpBar(x, y, w, k) {
   B.rect(x - 1, y - 1, w + 2, 5, C.ink); B.rect(x, y, w, 3, C.dgrey);
@@ -217,18 +217,13 @@ export function proof(ctx, t, ck) {
 // ===== beat 10: book a call, free concept ==========================================================================
 export function cta(ctx, t, ck) {
   B.clear(C.navy0); clearFrame(frame); bg(true);
-  const t0 = ck.b("cta").t0, tb = ck.w("cta", "book"), tfree = ck.w("cta", "free"), tev = ck.w("cta", "even");
+  const tb = ck.w("cta", "book"), tfree = ck.w("cta", "free");
   B.sprite(SPR.hero, 40, 98 - (Math.floor(t * 3) % 2));
-  if (t < tev) fxAt("chest2", chest, { x: 165, y: 160, seed: 9 }, tfree - 0.6, t);
-  if (t >= tfree) {
-    fxAt("loot", loot, { x: 165, y: 160, seed: 2 }, tfree, t, "back");
-    const k = pr(t, tfree + 0.2, 0.5, E.outBack), sy = mix(140, 70, k);
-    if (t < tev) B.sprite(SPR.scroll, 139, Math.round(sy - 10));
-  }
-  if (t >= tev) {
-    // the hero holds the scroll up, hearts pop
-    B.sprite(SPR.scroll, 38, 62);
-    fxAt("heart", hearts, { x: 64, y: 70, seed: 1 }, tev + 0.3, t);
+  fxAt("chest2", chest, { x: 165, y: 160, seed: 9 }, tb - 0.2, t);
+  if (t >= tfree - 0.1) {
+    fxAt("loot", loot, { x: 165, y: 160, seed: 2 }, tfree - 0.1, t, "back");
+    const k = pr(t, tfree, 0.45, E.outBack);
+    B.sprite(SPR.scroll, 139, Math.round(mix(140, 50, k)));
   }
   say(t >= tfree ? "FREE CONCEPT" : "BOOK A CALL", t >= tfree ? tfree : tb, t);
   present(ctx);

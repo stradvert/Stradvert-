@@ -11,7 +11,7 @@ const N = 60, COLS = 6, ROWS = 10;
 const people = Array.from({ length: N }, (_, i) => ({
   skin: SKIN[Math.floor(rnd(i, 1) * SKIN.length)], hair: HAIR[Math.floor(rnd(i, 2) * HAIR.length)],
   shirt: SHIRT[Math.floor(rnd(i, 3) * SHIRT.length)], style: Math.floor(rnd(i, 4) * 6), glasses: rnd(i, 5) > 0.75,
-  mouth: Math.floor(rnd(i, 6) * 3), x: 70 + rnd(i, 7) * 940, y: 260 + rnd(i, 8) * 520, s: 0.8 + rnd(i, 9) * 0.35, ph: rnd(i, 10) * 6.28,
+  mouth: Math.floor(rnd(i, 6) * 3), x: 70 + rnd(i, 7) * 940, y: 240 + rnd(i, 8) * 470, s: 0.8 + rnd(i, 9) * 0.35, ph: rnd(i, 10) * 6.28,
 }));
 people.sort((a, b) => a.y - b.y);
 
@@ -48,21 +48,21 @@ export function faces(ctx, t, ck) {
   for (let x = 0; x < 1080; x += 60) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, PH); ctx.stroke(); }
   for (let y = 0; y < PH; y += 60) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1080, y); ctx.stroke(); }
   // the crowd walks in, then every face jumps into its own ad tile
-  const tw = 1080 / COLS, th = 82;
+  const tw = 1080 / COLS, th = 70;
   people.forEach((p, i) => {
     const enter = pr(t, b.t0 + (i % 12) * 0.03, 0.4, E.outBack);
     const go = pr(t, tcut - 0.2 + (i / N) * 0.9, 0.42, E.inOut);
     const col = i % COLS, row = Math.floor(i / COLS);
-    const gx = col * tw + tw / 2, gy = 150 + row * th;
+    const gx = col * tw + tw / 2, gy = 130 + row * th;
     const bob = Math.sin(t * 7 + p.ph) * 4 * (1 - go);
     const x = mix(p.x, gx, go), y = mix(p.y + (1 - enter) * 500, gy + 8, go) + bob;
-    const s = mix(p.s * 1.05, 0.62, go);
+    const s = mix(p.s * 1.05, 0.55, go);
     if (go > 0.02) {
       // tile: a little ad card with a play mark
       const k = go;
       ctx.save(); ctx.globalAlpha = k;
       ctx.fillStyle = "#ffffff"; ctx.strokeStyle = INK; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.roundRect(gx - tw / 2 + 10, gy - th / 2 + 6, tw - 20, th - 8, 10); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.roundRect(gx - tw / 2 + 10, gy - th / 2 + 4, tw - 20, th - 6, 10); ctx.fill(); ctx.stroke();
       ctx.fillStyle = Y; ctx.strokeStyle = INK; ctx.beginPath(); ctx.moveTo(gx + 44, gy - 12); ctx.lineTo(gx + 62, gy - 2); ctx.lineTo(gx + 44, gy + 8); ctx.closePath(); ctx.fill(); ctx.stroke();
       ctx.restore();
     }

@@ -2,7 +2,6 @@ import { W, H, FPS, PH, Clock, layout, clamp, mix, pr, E, norm } from "./lib.js"
 import { hook } from "./hose.js";
 import { dies, roam, proof, cta } from "./pixel.js";
 import { faces, street } from "./crowd.js";
-import { origin, ORIGIN_GATE } from "./silent.js";
 import { offer } from "./line.js";
 
 const cv = document.getElementById("c"), ctx = cv.getContext("2d");
@@ -16,7 +15,7 @@ const ck = new Clock(words, segs);
 ck.tallyTimes = onsets.tally;
 const shot = new Image(); shot.src = "proof_koala.jpeg"; await shot.decode();
 await Promise.all(["400 60px Anton", "800 60px AX", "60px Shrikhand", "60px Fell", "60px PlayfairSC"].map((f) => document.fonts.load(f)));
-const END = ck.dur, TOTAL = Math.round((END + 1.6) * FPS);
+const END = ck.dur, TOTAL = Math.round((END + 1.2) * FPS);
 
 // ---- captions: short groups of the spoken words, the word being said lights up ----------------------------------
 const groups = [];
@@ -37,13 +36,15 @@ function captions(t, y, style = "seam") {
   const g = groups.find((g) => t >= g.t0 && t < g.t1);
   if (!g) return;
   const period = style === "intertitle";
-  const size = period ? 58 : 66;
+  const size = period ? 58 : 62;
   ctx.font = period ? `${size}px Fell` : `800 ${size}px AX`;
   const parts = g.map((w) => (period ? w.w.replace(/[,.]$/, "") : w.w.toUpperCase()));
   const sp = ctx.measureText(" ").width, ws = parts.map((p) => ctx.measureText(p).width);
   const total = ws.reduce((a, b) => a + b, 0) + sp * (parts.length - 1);
   const sc = Math.min(1, 980 / total);
-  ctx.save(); ctx.translate(540, y); ctx.scale(sc, sc);
+  ctx.save();
+  if (!period) { ctx.fillStyle = "rgba(5,5,6,0.9)"; ctx.fillRect(0, y - 52, W, 104); ctx.fillStyle = Y; ctx.fillRect(0, y + 48, W, 6); }
+  ctx.translate(540, y); ctx.scale(sc, sc);
   if (period) {
     ctx.fillStyle = "#0c0a08"; ctx.fillRect(-total / 2 - 50, -62, total + 100, 124);
     ctx.strokeStyle = "#e9e1cf"; ctx.lineWidth = 3; ctx.strokeRect(-total / 2 - 38, -50, total + 76, 100); ctx.strokeRect(-total / 2 - 30, -42, total + 60, 84);
@@ -128,32 +129,33 @@ window.renderFrame = (f) => {
   const L = layout(ck, t), screens = [];
   if (t >= END) { endCard(t); return { k: 0, cut: true, screens }; }
   const beat = beatAt(t);
-  if (L.cut) { origin(ctx, t, ck); captions(t, 1720, "intertitle"); return { k: 0, cut: true, screens }; }
   const k = L.k;
   if (k > 0.001) {
     pctx.clearRect(0, 0, W, PH);
-    const scene = beat === "fix" ? "dies" : beat === "street" && t < ck.b("street").t0 + 0.28 ? "street" : beat;
-    if (scene === "hook") hook(pctx, t, ck);
+    const scene = beat;
+    if (scene === "fix") {
+      // a dark stage for the Manim type
+      pctx.fillStyle = "#0b0b0e"; pctx.fillRect(0, 0, W, PH);
+      pctx.strokeStyle = "rgba(252,239,0,0.06)"; pctx.lineWidth = 2;
+      for (let x = -PH; x < W; x += 46) { pctx.beginPath(); pctx.moveTo(x, 0); pctx.lineTo(x + PH, PH); pctx.stroke(); }
+    }
+    else if (scene === "hook") hook(pctx, t, ck);
     else if (scene === "dies") dies(pctx, Math.min(t, ck.b("dies").t1 - 0.01), ck);
     else if (scene === "street") street(pctx, t, ck);
     else if (scene === "faces") faces(pctx, t, ck);
     else if (scene === "roam") roam(pctx, t, ck);
-    else if (scene === "proof") { const ti = ck.w("proof", "person") - 0.1; t < ti ? proof(pctx, t, ck) : screenshotPanel(pctx, t, ti); }
+    else if (scene === "proof") proof(pctx, t, ck);
     else if (scene === "offer") offer(pctx, t, ck);
     else if (scene === "cta") cta(pctx, t, ck);
     // a white pop on every new beat
     const b = ck.b(beat), fl = 1 - pr(t, b.t0, 0.13);
-    if (fl > 0 && beat !== "fix" && beat !== "hook") { pctx.fillStyle = `rgba(255,255,255,${0.55 * fl})`; pctx.fillRect(0, 0, W, PH); }
+    if (fl > 0 && beat !== "hook") { pctx.fillStyle = `rgba(255,255,255,${0.55 * fl})`; pctx.fillRect(0, 0, W, PH); }
     const dy = PH * k - PH;
     ctx.drawImage(panel, 0, dy);
     for (const s of screens) s.y += dy;
-    ctx.fillStyle = Y; ctx.fillRect(0, PH * k - 4, W, 8);
   }
-  if (beat === "fix") {
-    // a dark floor under the Manim type
-    const g = ctx.createLinearGradient(0, 1080, 0, 1920); g.addColorStop(0, "rgba(5,5,6,0)"); g.addColorStop(0.45, "rgba(5,5,6,0.72)"); g.addColorStop(1, "rgba(5,5,6,0.88)");
-    ctx.fillStyle = g; ctx.fillRect(0, 1080, W, 840);
-  } else captions(t, PH * k + 4);
+  if (beat === "fix") { ctx.fillStyle = Y; ctx.fillRect(0, PH - 4, W, 6); }
+  else captions(t, PH - 52);
   return { k, cut: false, screens };
 };
 window.TOTAL = TOTAL;

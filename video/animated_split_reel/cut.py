@@ -9,15 +9,13 @@ W = json.load(open("words.json"))
 # (beat, raw start, raw end): best take of each line, joined on word edges
 CUTS = [
     ("hook", 44.20, 52.10),
-    ("dies", 94.32, 97.10), ("dies", 102.24, 106.12),
+    ("dies", 94.32, 97.10), ("dies", 102.24, 103.40), ("dies", 103.70, 106.12),
     ("fix", 113.60, 116.26), ("fix", 117.10, 119.42),
     ("street", 124.28, 128.32),
     ("faces", 177.08, 180.95),
-    ("roam", 202.98, 206.32), ("roam", 206.68, 210.14),
-    ("origin", 243.52, 246.14), ("origin", 246.32, 254.34),
-    ("proof", 302.96, 307.16), ("proof", 312.84, 317.34), ("proof", 321.28, 325.52), ("proof", 327.08, 328.06),
-    ("offer", 338.16, 342.62), ("offer", 349.66, 352.42), ("offer", 394.70, 396.64),
-    ("cta", 409.24, 413.12), ("cta", 413.12, 416.88),
+    ("proof", 302.99, 307.16), ("proof", 312.84, 317.32),
+    ("offer", 339.60, 342.62), ("offer", 380.48, 381.94),
+    ("cta", 381.94, 385.52),
 ]
 os.makedirs("parts", exist_ok=True)
 run = lambda *a: subprocess.run(list(a), check=True)
@@ -54,9 +52,12 @@ for i, (beat, a, b) in enumerate(CUTS):
     x0 = int(np.clip(fx * 3840 - CW / 2, 0, 3840 - CW)) // 2 * 2
     d = b - a
     mov, wav = f"parts/{i:02d}.mp4", f"parts/{i:02d}.wav"
-    run("ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{d:.3f}", "-i", SRC, "-map", "0:v:0", "-an",
-        "-vf", f"crop={CW}:2160:{x0}:0,scale=1080:1920:flags=lanczos,fps={FPS},format=yuv420p",
-        "-c:v", "libx264", "-crf", "12", "-preset", "fast", mov)
+    xw = int(np.clip(fx * 3840 - 1080, 0, 3840 - 2160)) // 2 * 2
+    run("ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{d:.3f}", "-i", SRC, "-an", "-filter_complex",
+        f"[0:v]fps={FPS},split[a][b];[a]crop={CW}:2160:{x0}:0,scale=1080:1920:flags=lanczos,format=yuv420p[t];"
+        f"[b]crop=2160:2040:{xw}:0,scale=1080:1020:flags=lanczos,format=yuv420p[w]",
+        "-map", "[t]", "-c:v", "libx264", "-crf", "12", "-preset", "fast", mov,
+        "-map", "[w]", "-c:v", "libx264", "-crf", "12", "-preset", "fast", mov.replace(".mp4", "_w.mp4"))
     run("ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-t", f"{d:.3f}", "-i", SRC, "-map", "0:a:0", "-af", AF, "-c:a", "pcm_s16le", wav)
     n = int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-count_frames", "-show_entries", "stream=nb_read_frames",
                             "-of", "csv=p=0", mov], capture_output=True, text=True).stdout.strip())
@@ -70,12 +71,15 @@ ins, fc = [], []
 for i, (mov, wav, n) in enumerate(files):
     ins += ["-i", mov, "-i", wav]
     L = n / FPS
-    fc.append(f"[{2*i}:v]setpts=PTS-STARTPTS[v{i}];[{2*i+1}:a]afade=t=in:d=0.012,afade=t=out:st={max(0, L-0.02):.3f}:d=0.018,"
+    fc.append(f"[{2*i}:v:0]setpts=PTS-STARTPTS[v{i}];[{2*i+1}:a]afade=t=in:d=0.012,afade=t=out:st={max(0, L-0.02):.3f}:d=0.018,"
               f"apad=whole_dur={L:.5f},atrim=0:{L:.5f},asetpts=PTS-STARTPTS[a{i}]")
 fc.append("".join(f"[v{i}][a{i}]" for i in range(len(files))) + f"concat=n={len(files)}:v=1:a=1[v][a]")
 run(*(["ffmpeg", "-v", "error", "-y"] + ins + ["-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[a]",
        "-c:v", "libx264", "-crf", "12", "-preset", "fast", "-pix_fmt", "yuv420p", "-c:a", "pcm_s16le", "base.mov"]))
 run("ffmpeg", "-v", "error", "-y", "-i", "base.mov", "-vn", "-af", "loudnorm=I=-15:TP=-2:LRA=9", "-ar", "48000", "-ac", "1", "voice.wav")
+with open("parts/wide.txt", "w") as fh:
+    for mov, wav, n in files: fh.write(f"file '{os.path.basename(mov).replace('.mp4', '_w.mp4')}'\n")
+run("ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "parts/wide.txt", "-c", "copy", "wide.mov")
 
 # word times on the new timeline
 wc = []
