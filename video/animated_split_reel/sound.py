@@ -8,7 +8,7 @@ from scipy.signal import butter, sosfilt
 
 SR = 48000
 W = json.load(open("words_cut.json")); SEG = json.load(open("segs.json")); ON = json.load(open("onsets.json"))
-DUR = SEG["dur"]; END = DUR + 1.2; N = int(END * SR)
+DUR = SEG["dur"]; END = DUR + 1.0; N = int(END * SR)
 beats = {}
 for s in SEG["segs"]:
     b = beats.setdefault(s["beat"], [s["t0"], s["t1"]]); b[0] = min(b[0], s["t0"]); b[1] = max(b[1], s["t1"])
@@ -64,52 +64,67 @@ def chalk(d=0.35):
     t = T(d); return bp(rng.normal(0, 1, len(t)), 2000, 7000) * (0.6 + 0.4 * np.sin(2 * np.pi * 23 * t)) * np.sin(np.pi * t / d) * 0.05
 
 
-# ---- beat transitions: a whoosh as each new world drops in
-for name in ["dies", "street", "faces", "proof", "offer", "cta"]:
-    add(whoosh(0.3, 600, 4000, 0.06), beats[name][0] - 0.12)
-add(whoosh(0.4, 300, 2500, 0.07), beats["fix"][0] - 0.1)
+# ---- one world: 1930s cartoon foley throughout
+def ring(d=0.9):
+    t = T(d); x = np.sin(2 * np.pi * 1250 * t) * (np.sin(2 * np.pi * 22 * t) > 0) + 0.5 * np.sin(2 * np.pi * 1870 * t) * (np.sin(2 * np.pi * 22 * t) > 0)
+    return x * np.minimum(1, (d - t) / 0.05) * 0.035
+def kaching():
+    return np.concatenate([noise_burst(0.06, 2000, 9000, 0.08), np.zeros(int(0.03 * SR))]).astype(np.float32)
+def chug(d, g=0.05):
+    out = np.zeros(int(d * SR) + SR, np.float32)
+    for i in range(int(d * 4)): s0 = int(i * SR / 4); x = noise_burst(0.12, 300, 2500, g); out[s0:s0 + len(x)] += x
+    return out[: int(d * SR)]
+def creak():
+    t = T(0.5); f = 180 + 60 * np.sin(2 * np.pi * 3 * t); return bp(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)), 300, 2500) * np.sin(np.pi * t / 0.5) * 0.03
 
-# ---- 1. hook, rubber hose: woodblock on every tally mark, boing on the shrug, slide whistle into sleep, chalk ring
+for name in ["dies", "fix", "street", "faces", "proof", "offer", "cta"]:
+    add(whoosh(0.28, 500, 3500, 0.05), beats[name][0] - 0.1); add(woodblock(700), beats[name][0])
+
+# hook
 for i, t in enumerate(ON["tally"]): add(woodblock(820 + (i % 2) * 140), t)
-add(boing(), w("hook", "algorithm"))
-add(slide(1100, 300, 0.6), w("hook", "bored"))
-add(chalk(0.35), w("hook", "fourth"))
-add(slide(500, 900, 0.25), w("hook", "climbing", 1))
+add(boing(), w("hook", "algorithm")); add(slide(1100, 300, 0.6), w("hook", "bored")); add(chalk(0.35), w("hook", "fourth")); add(slide(500, 900, 0.25), w("hook", "climbing", 1))
 
-# ---- 2. dies, pixel game: a falling blip as the bars drain, a KO and a poof for each format
-add(chip_seq([660, 620, 580, 540, 500, 460, 420], 0.09, 0.03), w("dies", "creative"))
+# dies: calendar flips, each ad keels over with a falling whistle and a thump, its ghost whistles up
+tc, tth = w("dies", "creative"), w("dies", "three")
+for tt in [(tc + tth) / 2, tth]: add(noise_burst(0.09, 1500, 7000, 0.05), tt)
 for word in ["ugc", "talking", "studio", "ai"]:
-    t = w("dies", word); add(chip_seq([880, 0.001, 880, 0.001, 880], 0.04, 0.04), t); add(noise_burst(0.35, 200, 3000, 0.09), t + 0.2); add(chip_seq([330, 220, 147], 0.06, 0.04), t + 0.22)
+    t = w("dies", word); add(slide(900, 250, 0.3), t + 0.12); add(thump(120, 50, 0.25, 0.18), t + 0.42); add(slide(700, 1400, 0.8) * 0.5, t + 0.45)
 
-# ---- 3. fix, Manim: swipe on the strike, shimmer on the morph
-add(pop(520, 0.07), w("fix", "better"))
-add(whoosh(0.22, 2000, 8000, 0.05), w("fix", "ads") + 0.12)
-add(whoosh(0.5, 800, 6000, 0.06), w("fix", "ads", 1) - 0.3)
-add(ding(1568, 0.04), w("fix", "don't"))
+# fix: the plate pops, the fancy ad struts in, ages with a creak, gets an X, the title card words land
+add(pop(600, 0.07), w("fix", "fix"))
+for i in range(4): add(woodblock(950 + i * 40), w("fix", "better") - 0.1 + i * 0.12)
+add(slide(800, 220, 0.6), w("fix", "ads") + 0.15); add(creak(), w("fix", "ads") + 0.4); add(thump(140, 60, 0.25, 0.16), w("fix", "ads") + 0.5)
+add(whoosh(0.3, 300, 2500, 0.05), w("fix", "fix", 1) - 0.38)
+for i, word in enumerate(["ads", "that", "don't", "get", "old"]): add(woodblock(700 + i * 90), w("fix", word, 1 if word == "ads" else 0))
 
-# ---- 4. street: the mic hops, the question bubble pops
-for word in ["real", "streets", "question", "problem"]: add(pop(600 + 80 * len(word), 0.06), w("street", word) - 0.05)
-add(pop(900, 0.07), w("street", "question"))
+# street: footsteps as people arrive, the rubber arm stretches with a boing to each one, the ? and ! pop
+b0 = beats["street"][0]
+for i in range(10): add(woodblock(520 + (i % 2) * 60) * 0.6, b0 + 0.3 + i * 0.15)
+for word, n in [("real", 0), ("real", 1), ("reacting", 0), ("problem", 0)]: add(boing() * 0.7, w("street", word, n) - 0.05)
+add(pop(900, 0.07), w("street", "question")); add(pop(1100, 0.07), w("street", "problem"))
 
-# ---- 5. faces: a tick per face landing in its tile, a ding on the meter
-t0 = w("faces", "cut") - 0.2
-for i in range(60): add(pop(1400 + (i % 5) * 90, 0.018), t0 + (i / 60) * 0.9 + 0.3)
-add(ding(1175, 0.05), w("faces", "format"))
+# faces: a tick for every new face on the phone, a ding on the stars, a little boing on the gauge
+b0, b1 = beats["faces"]
+for i in range(int((b1 - b0) / 0.33)): add(pop(1300 + (i % 4) * 110, 0.02), b0 + i * 0.33)
+add(ding(1320, 0.04), w("faces", "cut")); add(boing() * 0.5, w("faces", "fatigue") - 0.1)
 
-# ---- 8. proof: footsteps, a window blip, coins rolling, a fanfare, then a clean whoosh to the real screenshot
-for i in range(8): add(square(180, 0.03, 0.02), beats["proof"][0] + i * 0.25)
-add(chip_seq([784, 1046], 0.06, 0.035), w("proof", "pulse"))
-tg, td = w("proof", "generated"), w("proof", "dollars", 0, True)
-for i in range(14): add(square(1568 + (i % 3) * 200, 0.05, 0.025), tg + (td - tg) * i / 14)
-add(chip_seq([523, 659, 784, 1046, 1318, 1568], 0.07, 0.04), w("proof", "30") - 0.1)
-# ---- 9. offer: a ding as each station lights, pops for the badges, the big button
-for word in ["concepts", "filming", "editing"]: add(ding(1046 if word == "concepts" else 1175 if word == "filming" else 1318, 0.04), w("offer", word))
+# proof: the train chugs and whistles into Manchester, the clock ticks round, the register rings up
+b0 = beats["proof"][0]; tg = w("proof", "generated"); td = w("proof", "dollars", 0, True)
+add(chug(max(0.5, tg - b0 - 0.2)), b0)
+add(square(587, 0.35, 0.03) + square(740, 0.35, 0.02), w("proof", "manchester"))
+for i in range(8): add(woodblock(1500 if i % 2 else 1200) * 0.5, w("proof", "one") + i * 0.15)
+add(pop(800, 0.07), w("proof", "pulse"))
+add(kaching(), tg - 0.1); add(ding(2093, 0.05), tg - 0.05)
+for i in range(8): add(ding(1568 + (i % 3) * 200, 0.02), tg + (td - tg) * i / 8)
+add(pop(900, 0.07), w("proof", "30")); add(ding(1760, 0.04), td)
+
+# offer: each machine wakes with a ding, the plunger goes down with a thump and a burst
+for word, f in [("concepts", 1046), ("filming", 1175), ("editing", 1318)]: add(ding(f, 0.04), w("offer", word))
 add(thump(120, 50, 0.3, 0.28), w("offer", "run")); add(noise_burst(0.5, 2000, 9000, 0.06), w("offer", "run") + 0.05)
 
-# ---- 10. cta: chest rattle and open, item fanfare, heart blip; end card thump
-tfree = w("cta", "free")
-for i in range(8): add(woodblock(500 + i * 30), w("cta", "book") - 0.2 + i * 0.09)
-add(chip_seq([392, 523, 659, 784, 1046], 0.08, 0.045), tfree)
+# cta: the phone rings until he answers, the door creaks open, the box pops, a little fanfare
+add(ring(max(0.3, w("cta", "call") - w("cta", "book") + 0.1)), w("cta", "book") - 0.1)
+add(creak(), w("cta", "turn") - 0.2); add(pop(700, 0.08), w("cta", "free")); add(chip_seq([523, 659, 784, 1046], 0.08, 0.03), w("cta", "free") + 0.05)
 add(thump(100, 40, 0.4, 0.3), DUR); add(ding(1568, 0.04), DUR + 0.25)
 
 sfx = sfx[:N]
@@ -117,7 +132,9 @@ sfx = sfx[:N]
 vw = wave.open("voice.wav"); voice = np.frombuffer(vw.readframes(vw.getnframes()), np.int16).astype(np.float32) / 32768
 voice = np.pad(voice, (0, max(0, N - len(voice))))[:N]
 # mute the start of the next word caught at the very end of the last take
-cut0 = int(43.98 * SR); voice[cut0:cut0 + 960] *= np.linspace(1, 0, 960)[: len(voice[cut0:cut0 + 960])]; voice[cut0 + 960:] = 0
+cut0 = int((w("cta", "concept", 0, True) + 0.03) * SR)
+for fa, fb in json.load(open("fragments.json")):
+    i0, i1 = int(fa * SR), int(fb * SR); voice[i0:i1] *= np.concatenate([np.linspace(1, 0, min(240, i1 - i0)), np.zeros(max(0, i1 - i0 - 240))]); voice[cut0:cut0 + 960] *= np.linspace(1, 0, 960)[: len(voice[cut0:cut0 + 960])]; voice[cut0 + 960:] = 0
 rms = librosa.feature.rms(y=voice, frame_length=2048, hop_length=480)[0]
 act = np.clip((librosa.amplitude_to_db(rms, ref=np.max) + 38) / 14, 0, 1)
 act = np.convolve(act, np.ones(9) / 9, mode="same")

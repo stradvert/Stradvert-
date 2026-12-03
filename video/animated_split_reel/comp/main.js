@@ -1,8 +1,6 @@
 import { W, H, FPS, PH, Clock, layout, clamp, mix, pr, E, norm } from "./lib.js";
 import { hook } from "./hose.js";
-import { dies, roam, proof, cta } from "./pixel.js";
-import { faces, street } from "./crowd.js";
-import { offer } from "./line.js";
+import { dies, fix, street, faces, proof, offer, cta } from "./hose2.js";
 
 const cv = document.getElementById("c"), ctx = cv.getContext("2d");
 const panel = new OffscreenCanvas(W, PH), pctx = panel.getContext("2d");
@@ -15,7 +13,7 @@ const ck = new Clock(words, segs);
 ck.tallyTimes = onsets.tally;
 const shot = new Image(); shot.src = "proof_koala.jpeg"; await shot.decode();
 await Promise.all(["400 60px Anton", "800 60px AX", "60px Shrikhand", "60px Fell", "60px PlayfairSC"].map((f) => document.fonts.load(f)));
-const END = ck.dur, TOTAL = Math.round((END + 1.2) * FPS);
+const END = ck.dur, TOTAL = Math.round((END + 1.0) * FPS);
 
 // ---- captions: short groups of the spoken words, the word being said lights up ----------------------------------
 const groups = [];
@@ -133,12 +131,7 @@ window.renderFrame = (f) => {
   if (k > 0.001) {
     pctx.clearRect(0, 0, W, PH);
     const scene = beat;
-    if (scene === "fix") {
-      // a dark stage for the Manim type
-      pctx.fillStyle = "#0b0b0e"; pctx.fillRect(0, 0, W, PH);
-      pctx.strokeStyle = "rgba(252,239,0,0.06)"; pctx.lineWidth = 2;
-      for (let x = -PH; x < W; x += 46) { pctx.beginPath(); pctx.moveTo(x, 0); pctx.lineTo(x + PH, PH); pctx.stroke(); }
-    }
+    if (scene === "fix") fix(pctx, t, ck);
     else if (scene === "hook") hook(pctx, t, ck);
     else if (scene === "dies") dies(pctx, Math.min(t, ck.b("dies").t1 - 0.01), ck);
     else if (scene === "street") street(pctx, t, ck);
@@ -148,14 +141,14 @@ window.renderFrame = (f) => {
     else if (scene === "offer") offer(pctx, t, ck);
     else if (scene === "cta") cta(pctx, t, ck);
     // a white pop on every new beat
-    const b = ck.b(beat), fl = 1 - pr(t, b.t0, 0.13);
-    if (fl > 0 && beat !== "hook") { pctx.fillStyle = `rgba(255,255,255,${0.55 * fl})`; pctx.fillRect(0, 0, W, PH); }
+    // each new beat irises in, the way a 1930s cartoon changes scene
+    const b = ck.b(beat), ir = pr(t, b.t0, 0.3, E.out3);
+    if (ir < 1 && beat !== "hook" && beat !== "fix") { pctx.save(); pctx.fillStyle = "#141210"; pctx.beginPath(); pctx.rect(0, 0, W, PH); pctx.arc(540, 420, Math.max(0.5, ir * 820), 0, Math.PI * 2, true); pctx.fill("evenodd"); pctx.restore(); }
     const dy = PH * k - PH;
     ctx.drawImage(panel, 0, dy);
     for (const s of screens) s.y += dy;
   }
-  if (beat === "fix") { ctx.fillStyle = Y; ctx.fillRect(0, PH - 4, W, 6); }
-  else captions(t, PH - 52);
+  captions(t, PH - 52);
   return { k, cut: false, screens };
 };
 window.TOTAL = TOTAL;

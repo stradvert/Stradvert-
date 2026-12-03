@@ -27,6 +27,25 @@ library, the type morph is Manim, and librosa times the tally marks and ducks th
 | Done for you | Assembly line: three stations, crew badges, the RUN THE ADS button, pixel confetti | `comp/line.js` |
 | CTA | Pixel chest and loot beam, FREE CONCEPT scroll, then the end card | `comp/pixel.js`, `comp/main.js` |
 
+## Version 3 (3 Dec 2026): one world, one story
+
+Ryan's notes on v2: "it needs to really tell a story", keep the 2D cartoon from the hook, "leave background ... just
+make it better", and the mumbled read-through at about 20 seconds had to go.
+
+- Every beat is now the 1930s rubber hose world from the hook (`comp/hose2.js`), with one cast: the bored viewer on
+  his sofa, four ad characters (UGC, talking head, studio, AI) that keel over, a BETTER AD that ages on the spot, a
+  title card, cartoon Ryan whose mic arm stretches to each passer-by, the viewer wide awake with a new face on his
+  phone, a train to Manchester and a cash register rolling to $164K, a factory with a RUN THE ADS plunger, and the
+  phone ringing before Ryan turns up at the door with a FREE CONCEPT. Beats change with an iris, like the period.
+- Mumbled takes: read-throughs sit about 5 dB below performed takes (-19 to -21 dBFS against -14). Measure every
+  piece and swap any quiet one for a performed take; cut long pauses inside a take.
+- Cut points snap to the quietest 10 ms within 70 ms. Words cut off at the end of a piece are muted and dropped
+  from the captions (`fragments.json`).
+- `bgswap.py`: Robust Video Matting on the bottom panel. The `room` look keeps his room, grades him (balance, lifted
+  mids, clean whites, less red in the skin, local contrast) and sets the room a stop darker, slightly defocused,
+  window pulled back, vignetted. `sky` (his own LA sunset b-roll) and `studio` (white seamless in code) are there too.
+- Captions sit on a dark strip at the bottom of the panel, never on his face.
+
 ## Steps
 
 1. Raw into `src/raw.mp4`, transcribe it (`../square_trailer_edit/tr.py` or any word-level transcript) to `words.json`.

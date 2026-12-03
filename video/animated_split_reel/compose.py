@@ -8,8 +8,8 @@ import numpy as np, cv2
 PH, W, H, FPS = 900, 1080, 1920, 30
 SEGS = json.load(open("segs.json"))
 NF = SEGS["nf"]
-# real footage for phone screens: vertical phone clips inside a 1920x1080 frame
-BROLL = []  # (source file, start second) per phone screen, when a beat shows real footage
+# real street interviews from 1130.mp4 (Drive), vertical phone clips inside a 1920x1080 frame
+BROLL = [("src/d1130.mp4", 230.0), ("src/d1130.mp4", 232.0)]
 
 
 def read_layout(d):
@@ -86,7 +86,7 @@ if __name__ == "__main__":
         ld, fs, od = sys.argv[2], [int(x) for x in sys.argv[3].split(",")], sys.argv[4]
         os.makedirs(od, exist_ok=True)
         lay = read_layout(ld)
-        cap = cv2.VideoCapture("base.mov"); capw = cv2.VideoCapture("wide.mov")
+        cap = cv2.VideoCapture("base.mov"); capw = cv2.VideoCapture(os.environ.get("WIDE", "wide.mov"))
         for f in fs:
             cap.set(cv2.CAP_PROP_POS_FRAMES, min(f, NF - 1)); ok, bgr = cap.read()
             capw.set(cv2.CAP_PROP_POS_FRAMES, min(f, NF - 1)); ok, bgrw = capw.read()
@@ -104,7 +104,7 @@ if __name__ == "__main__":
                 mp[int(os.path.basename(p).split(".")[0])] = p
         enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                                 "-c:v", "libx264", "-crf", "15", "-preset", "medium", "-pix_fmt", "yuv420p", outp], stdin=subprocess.PIPE)
-        bi = base_iter(); wi = base_iter("wide.mov", H - PH)
+        bi = base_iter(); wi = base_iter(os.environ.get("WIDE", "wide.mov"), H - PH)
         for f in range(total):
             base = next(bi); wide = next(wi)
             enc.stdin.write(frame(f, base, f"{ld}/{f:05d}.png", lay, mp.get(f), wide).tobytes())

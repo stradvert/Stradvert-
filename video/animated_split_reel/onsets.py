@@ -8,6 +8,11 @@ a, b = w("seen") - 0.05, w("times", True)
 env = librosa.onset.onset_strength(y=y, sr=sr, hop_length=256)
 on = librosa.onset.onset_detect(onset_envelope=env, sr=sr, hop_length=256, units="time", backtrack=False, delta=0.02, wait=2)
 on = [float(t) for t in on if a <= t <= b]
+# no two marks closer than 0.1 s
+keep = []
+for t in on:
+    if not keep or t - keep[-1] >= 0.1: keep.append(t)
+on = keep
 # keep the 11 strongest-spaced onsets; fill evenly if his delivery gives fewer
 if len(on) >= 11:
     idx = np.round(np.linspace(0, len(on) - 1, 11)).astype(int); tally = [on[i] for i in idx]

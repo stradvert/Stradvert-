@@ -27,7 +27,7 @@ function limb(ctx, x0, y0, x1, y1, x2, y2, wid, col) {
 }
 
 // cartoon Ryan: swept blond hair, white tee, dark trousers. p: { arms: [[ex,ey,hx,hy],[...]], legs, lean, mouth, eyes, mic }
-function ryan(ctx, x, y, s, p) {
+export function ryan(ctx, x, y, s, p) {
   ctx.save(); ctx.translate(x, y); ctx.scale(s * (p.flip ? -1 : 1), s); ctx.rotate(p.lean ?? 0);
   const [lA, rA] = p.arms, [lL, rL] = p.legs;
   // legs (hip at 0,-150, feet near 0)
@@ -61,18 +61,18 @@ function ryan(ctx, x, y, s, p) {
   if (p.mic) { const [mx, my] = p.mic === "L" ? [lA[2], lA[3]] : [rA[2], rA[3]]; mic(ctx, mx, my, p.micAng ?? -0.8, 1); }
   ctx.restore();
 }
-function mic(ctx, x, y, ang, s = 1) {
+export function mic(ctx, x, y, ang, s = 1) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s);
   shape(ctx, K(0.15), () => ctx.roundRect(-8, -6, 16, 62, 6), 4);
   shape(ctx, K(0.55), () => ctx.arc(0, -18, 20, 0, Math.PI * 2), 4);
   lw(ctx, 2); ctx.beginPath(); for (let i = -12; i <= 12; i += 6) { ctx.moveTo(i, -34); ctx.lineTo(i, -2); } ctx.stroke();
   ctx.restore();
 }
-const walk = (ph, amp = 1) => {
+export const walk = (ph, amp = 1) => {
   const a = Math.sin(ph) * 34 * amp, b = -a;
   return [[-18 + a * 0.4, -80, -14 + a, -2 + Math.max(0, -Math.cos(ph)) * -10], [18 + b * 0.4, -80, 18 + b, -2 + Math.max(0, Math.cos(ph)) * -10]];
 };
-const STAND = [[-20, -80, -26, -2], [20, -80, 26, -2]];
+export const STAND = [[-20, -80, -26, -2], [20, -80, 26, -2]];
 
 // --- shots -----------------------------------------------------------------------------------------------------
 function ship(ctx, ts, t, lit, tOff) {

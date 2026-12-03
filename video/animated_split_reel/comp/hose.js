@@ -3,20 +3,20 @@
 // twos, film damage over the top).
 import { PH, clamp, mix, pr, E, rnd, twos } from "./lib.js";
 
-const INK = "#141210", WHITE = "#f7f5f0", G1 = "#d9d5cc", G2 = "#b3aea4", G3 = "#8f8a80", G4 = "#6c675f", G5 = "#4a4640", G6 = "#2e2b27";
+export const INK = "#141210", WHITE = "#f7f5f0", G1 = "#d9d5cc", G2 = "#b3aea4", G3 = "#8f8a80", G4 = "#6c675f", G5 = "#4a4640", G6 = "#2e2b27";
 const LW = 6;
 
-function ink(ctx, w = LW) { ctx.lineWidth = w; ctx.strokeStyle = INK; ctx.lineJoin = "round"; ctx.lineCap = "round"; }
-function blob(ctx, fill, path, w = LW) { ctx.beginPath(); path(); ctx.fillStyle = fill; ctx.fill(); ink(ctx, w); ctx.stroke(); }
+export function ink(ctx, w = LW) { ctx.lineWidth = w; ctx.strokeStyle = INK; ctx.lineJoin = "round"; ctx.lineCap = "round"; }
+export function blob(ctx, fill, path, w = LW) { ctx.beginPath(); path(); ctx.fillStyle = fill; ctx.fill(); ink(ctx, w); ctx.stroke(); }
 
 // a noodle limb: constant width tube with one smooth bend, ink edge
-function noodle(ctx, x0, y0, cx, cy, x1, y1, wid, fill = INK) {
+export function noodle(ctx, x0, y0, cx, cy, x1, y1, wid, fill = INK) {
   ctx.lineCap = "round";
   ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(cx, cy, x1, y1);
   ctx.strokeStyle = INK; ctx.lineWidth = wid + LW * 2; ctx.stroke();
   if (fill !== INK) { ctx.strokeStyle = fill; ctx.lineWidth = wid; ctx.stroke(); }
 }
-function glove(ctx, x, y, s, rot = 0) {
+export function glove(ctx, x, y, s, rot = 0) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
   const parts = () => {
     ctx.moveTo(-14, 6); ctx.ellipse(0, 0, 17, 15, 0, 0, Math.PI * 2);
@@ -30,7 +30,7 @@ function glove(ctx, x, y, s, rot = 0) {
   ctx.restore();
 }
 // pie eye: white oval, black pupil with a wedge cut; lid 0 = open, 1 = shut
-function pieEye(ctx, x, y, rx, ry, lid, look = 0) {
+export function pieEye(ctx, x, y, rx, ry, lid, look = 0) {
   ctx.save();
   ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.fillStyle = WHITE; ctx.fill(); ink(ctx, 4); ctx.stroke();
   ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); ctx.clip();
@@ -44,7 +44,7 @@ function pieEye(ctx, x, y, rx, ry, lid, look = 0) {
   ctx.restore();
 }
 
-function room(ctx, br) {
+export function room(ctx, br) {
   // wall: wallpaper stripes with a small diamond motif, in the middle greys
   ctx.fillStyle = G3; ctx.fillRect(0, 0, 1080, 650);
   for (let x = 0; x < 1080; x += 54) { ctx.fillStyle = (x / 54) % 2 ? "#878279" : "#938e85"; ctx.fillRect(x, 0, 54, 650); }
@@ -60,7 +60,7 @@ function room(ctx, br) {
   ctx.fillStyle = G6; ctx.fillRect(0, 636, 1080, 16); ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(0, 652); ctx.lineTo(1080, 652); ctx.stroke();
 }
 
-function chart(ctx, t, ck, br) {
+export function chart(ctx, t, ck, br) {
   // a framed chart on the wall: CPA climbing
   const x = 70, y = 70, w = 330, h = 250;
   ctx.save(); ctx.translate(x + w / 2, y + h); ctx.scale(1 + br * 0.6, 1 - br * 0.6); ctx.translate(-(x + w / 2), -(y + h));
@@ -84,7 +84,7 @@ function chart(ctx, t, ck, br) {
   ctx.restore();
 }
 
-function tally(ctx, t, ck, br) {
+export function tally(ctx, t, ck, br) {
   const x = 720, y = 70, w = 300, h = 230;
   ctx.save(); ctx.translate(x + w / 2, y + h); ctx.scale(1 + br * 0.6, 1 - br * 0.6); ctx.translate(-(x + w / 2), -(y + h));
   blob(ctx, G5, () => ctx.rect(x - 14, y - 14, w + 28, h + 28));
@@ -114,7 +114,7 @@ function tally(ctx, t, ck, br) {
   ctx.restore();
 }
 
-function robot(ctx, t, ck, br) {
+export function robot(ctx, t, ck, br) {
   // the algorithm: a little box robot on a side table that shrugs "not me"
   const ta = ck.w("hook", "algorithm"), sh = pr(t, ta - 0.1, 0.25, E.out3) * (1 - pr(t, ta + 1.1, 0.3));
   const shake = Math.sin(twos(t) * 26) * 0.16 * sh;
@@ -139,7 +139,7 @@ function robot(ctx, t, ck, br) {
   ctx.restore();
 }
 
-function sofa(ctx, br) {
+export function sofa(ctx, br) {
   ctx.save(); ctx.translate(710, 700); ctx.scale(1 + br * 0.5, 1 - br * 0.5); ctx.translate(-710, -700);
   blob(ctx, G6, () => ctx.roundRect(430, 360, 560, 230, 60));
   ctx.fillStyle = "#3b3834"; for (const bx of [520, 620, 720, 820, 920]) { ctx.beginPath(); ctx.arc(bx, 430, 7, 0, Math.PI * 2); ctx.fill(); }
@@ -150,7 +150,7 @@ function sofa(ctx, br) {
   ctx.restore();
 }
 
-function viewer(ctx, t, ck, br) {
+export function viewer(ctx, t, ck, br) {
   const marks = ck.tallyTimes, n = marks.filter((m) => t >= m).length;
   const tb = ck.w("hook", "bored"), t4 = ck.w("hook", "fourth");
   const tt = twos(t);
@@ -211,7 +211,7 @@ function viewer(ctx, t, ck, br) {
 }
 
 // film damage: weave, flicker, dust, scratches, vignette (greyscale, changes every output frame)
-function damage(ctx, t) {
+export function damage(ctx, t) {
   const f = Math.floor(t * 30);
   const fl = (rnd(f, 3) - 0.5) * 0.08;
   ctx.fillStyle = fl > 0 ? `rgba(255,255,250,${fl})` : `rgba(0,0,0,${-fl})`; ctx.fillRect(0, 0, 1080, PH);

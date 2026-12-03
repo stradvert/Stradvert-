@@ -9,13 +9,13 @@ W = json.load(open("words.json"))
 # (beat, raw start, raw end): best take of each line, joined on word edges
 CUTS = [
     ("hook", 44.20, 52.10),
-    ("dies", 94.32, 97.10), ("dies", 102.24, 103.40), ("dies", 103.70, 106.12),
-    ("fix", 113.60, 116.26), ("fix", 117.10, 119.42),
-    ("street", 124.28, 128.32),
-    ("faces", 177.08, 180.95),
-    ("proof", 302.99, 307.16), ("proof", 312.84, 317.32),
-    ("offer", 339.60, 342.62), ("offer", 380.48, 381.94),
-    ("cta", 381.94, 385.52),
+    ("dies", 94.32, 97.10), ("dies", 102.74, 103.40), ("dies", 103.70, 106.12),
+    ("fix", 113.60, 114.56), ("fix", 115.06, 116.26), ("fix", 117.10, 119.42),
+    ("street", 128.55, 130.84), ("street", 131.16, 132.04), ("street", 133.04, 136.05),
+    ("faces", 186.92, 191.14), ("faces", 191.54, 192.55),
+    ("proof", 302.99, 304.66), ("proof", 305.62, 307.16), ("proof", 312.84, 317.32),
+    ("offer", 339.60, 340.76), ("offer", 341.22, 342.62), ("offer", 380.48, 381.94),
+    ("cta", 381.94, 382.72), ("cta", 383.32, 385.46),
 ]
 os.makedirs("parts", exist_ok=True)
 run = lambda *a: subprocess.run(list(a), check=True)
@@ -46,6 +46,20 @@ def face_x(a, b):
 AF = ("aresample=48000,pan=mono|c0=0.5*c0+0.5*c1,highpass=f=80,afftdn=nr=10:nf=-40,"
       "equalizer=f=250:t=q:w=1.0:g=-1.5,equalizer=f=4500:t=q:w=1.2:g=2,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=150")
 CW = 1215                                   # 9:16 window in the 3840x2160 source
+import wave as _wave
+_w = _wave.open("a16.wav"); _X = np.frombuffer(_w.readframes(_w.getnframes()), np.int16).astype(np.float32) / 32768
+
+
+def snap(t, win=0.07):
+    best = None
+    for c in np.arange(t - win, t + win + 1e-6, 0.005):
+        s0 = _X[int((c - 0.005) * 16000):int((c + 0.005) * 16000)]
+        e = float(np.sqrt((s0 ** 2).mean())) if len(s0) else 1
+        if best is None or e < best[0]: best = (e, c)
+    return round(float(best[1]), 3)
+
+
+CUTS = [(beat, snap(a), snap(b)) for beat, a, b in CUTS]
 segs, files, t0 = [], [], 0.0
 for i, (beat, a, b) in enumerate(CUTS):
     fx = face_x(a, b)
