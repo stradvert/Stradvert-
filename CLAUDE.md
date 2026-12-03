@@ -1048,6 +1048,13 @@ Claude's readings, to repeat:
   encode and clear mix stems that can be made again.
 - Chapter times after the change, the time of a line quoted in the upload list and the start of the end screen all move. Take them
   from the cut list again: the whole second each chapter's first piece starts in.
+- Judge a change on the two mixes, not on the sound decoded from the two upload copies. The decoded sound was the same to the
+  sample up to the first place the mixes differed by a few steps, and from there it differed by thousands, because the encoder
+  makes other choices. Decoded sound is good for one thing: showing that a stretch before the change is the one he approved
+  (a word the whole-file check flags there was settled in the last version, and the notes say so).
+- On a small sheet tile, a phrase that is fading can read as the next phrase sitting on the old shot. Before changing anything, pull
+  the frames either side of that cut at half size. It was nothing: the old phrase was gone before the cut.
+- The upload copy went through at 377 MiB for 10:38 at 1080p.
 
 ## Delivery
 
