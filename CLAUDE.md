@@ -29,7 +29,7 @@ Templates, each with a README:
 - `video/brand_trip_reel/` : a client's street ad remade in the client's own colours and type, product highlight, honey drip "minutes later" and a trippy WebGL payoff (4:5).
 - `video/square_interview_reel/` : interview answer as a square inside a portrait canvas, one body with three hooks, graphics in the left column (halfway style).
 - `video/street_ad_reel/` : street interview ad for a brand (client or spec): organic first half, a short full-frame brand card late, brand bug, end card, plus face blur and sign clean-up tools.
-- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. And `trip/` for a long form cut from a trip in many clips (one timeline, a clean look, a counter for each run of asks). Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks). And `trip/vlog_cut.py`: the vlog cut for a long form (a trailer open cut on the beat, his own voice from the raw over b-roll, place titles, plain subtitles). And `trip/cinematic.py` with `first_minute.py` and `aud.sh`: the cinematic pass (one grade, big narrator type, quiet titles), a cold open built after timing the last video's first minute, and the same cut on three scores for him to pick by ear. And `trip/retention_read.py` with `trip/check_join.py`: the platform's retention curve read against the cut list, and the check that a joined picture is its cut list. And `trip/moves.py`: graphics that move in place of an asset he does not have (messages, a row of ads, the steps of a task), a muted player and a phone feed for his own finished ads. And `trip/vo_match.py`: a first draft of which take of his recording is which line. And `trip/prefinal.py`, `srcmap.py`, `lvl_check.py` and `fsheet.py`: the final with his voice (clean pieces rendered ahead of the recording, which seconds of each clip the cut uses, voice against music, the finished picture as sheets). And `trip/stab.py` with `steady.py`, `repick.py`, `stab_check.py` and `add_clip.py`: steady b-roll (a shot held still or made one even move), calm stretches found by measure, and a clip added to a finished timeline. And `trip/wu.py` with `crops.py`: every walk-up in the raws found on frame strips, for a montage. And `trip/reel/`: a vertical promo reel for a trip long form in two cuts to test (an offer held back with a tone, big pixels and stars, a scan of every shot for a web address on a sign, checks on the finished file).
+- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. And `trip/` for a long form cut from a trip in many clips (one timeline, a clean look, a counter for each run of asks). Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks). And `trip/vlog_cut.py`: the vlog cut for a long form (a trailer open cut on the beat, his own voice from the raw over b-roll, place titles, plain subtitles). And `trip/cinematic.py` with `first_minute.py` and `aud.sh`: the cinematic pass (one grade, big narrator type, quiet titles), a cold open built after timing the last video's first minute, and the same cut on three scores for him to pick by ear. And `trip/retention_read.py` with `trip/check_join.py`: the platform's retention curve read against the cut list, and the check that a joined picture is its cut list. And `trip/moves.py`: graphics that move in place of an asset he does not have (messages, a row of ads, the steps of a task), a muted player and a phone feed for his own finished ads. And `trip/vo_match.py`: a first draft of which take of his recording is which line. And `trip/prefinal.py`, `srcmap.py`, `lvl_check.py` and `fsheet.py`: the final with his voice (clean pieces rendered ahead of the recording, which seconds of each clip the cut uses, voice against music, the finished picture as sheets). And `trip/stab.py` with `steady.py`, `repick.py`, `stab_check.py` and `add_clip.py`: steady b-roll (a shot held still or made one even move), calm stretches found by measure, and a clip added to a finished timeline. And `trip/wu.py` with `crops.py`: every walk-up in the raws found on frame strips, for a montage. And `trip/reel/`: a vertical promo reel for a trip long form in two cuts to test (an offer held back with a tone, big pixels and stars, a scan of every shot for a web address on a sign, checks on the finished file). And `trip/mix_diff.py` with `type_times.py`: after a small change to a final, the new mix against the last one piece by piece, and how long the last word of each phrase of big type stays up.
 
 ## Video rules (every edit)
 
@@ -1003,6 +1003,51 @@ Claude's readings, to repeat:
 - The reply carries the pick and why in a line, what is hidden, that his question runs over other approaches while every answer is in
   sync, what is on the card, and a caption for each cut with its music credit.
 - The two files went through at 73 and 114 MiB.
+
+### One line changed in a final (3 Dec 2026, final v6)
+
+His note on final v5, in full: "One small thing La vlog where I'm talking about friends I say that right here then it cuts let's take
+this out just say when you have 7 it helps the day".
+
+What that became (`video/long_form_assembly/trip/mix_diff.py` and `type_times.py`, a fix in `vo_tools.py`): the tail he trailed off on came out, and the
+line now ends on a sentence of his own from later in the same recording that makes the point. A second and a half shorter: three
+pieces rendered again, one more for the counter move after them, a new mix, the last four chapter times moved. v1 to v5 untouched.
+
+Claude's readings, to repeat:
+
+- "Take this out, just say X": X is the point he wants made, not a script. Search his recording for his own words that make it before
+  a card, a caption or a new line to record. The reply says which words went in and gives the shorter ending as the fallback.
+- A stumble before a clean take hides in a transcript. Two larger speech models wrote the sentence clean and stretched one word over
+  most of a second, the small model wrote every false start. A word far longer than its neighbours is the sign: read the level trace
+  and start the cut in the pause after the last false start (`force_start`).
+- His sentence ran straight on into a name that is never heard. End the cut while the last vowel still holds (the 1.5 to 3 kHz band
+  against the low band shows where the glide into the next word begins), fade 20 ms, and read the cut line back with three models for
+  the next word.
+- A forced edge is no longer searched for. Around a stumble the aligned word times overlap, the edge finder had nothing to look at,
+  and the cutter stopped with an error.
+- A shorter line has its pictures timed again, each cut on the frame where the type changes phrase. One shot grew: read that clip
+  frame by frame for where the action holds. It opened on the wrong moment from one start and ended on it from another.
+- New type is looked at frame by frame, not on a sheet at four frames a second. The first build broke the new sentence between two
+  words he says a fifth of a second apart, and the first of them was on screen for three frames, all inside the fade: a flicker on
+  the one line he would be watching. The sheet never showed it. `trip/type_times.py` lists how long the last word of every phrase is
+  up: break a phrase after a long gap. The master was rebuilt before anything went out, and only the second encode pass ran again.
+- That measure found the same thing all through the finished video (a quarter of the phrase ends under 0.15 s, in every version he
+  had approved). Claude left those as they were, told him in one line and fixed only the type it had just written. A fault in the
+  engine is fixed for the next video, not slipped into one he has signed off: for the next one, hold a phrase until the next
+  phrase's first word starts.
+- After a change of length, compare the new mix with the last one piece by piece (`trip/mix_diff.py`) before the encode. Allowed to
+  differ: the changed line; a music region that runs across the change (after it the track is at another place); narration over
+  footage, because the room tone under it is read by timeline position and the music level under that line moves a few steps with
+  it. Everything else matches to the sample. The first comparison flagged every later narration line over footage, and it took
+  reading the engine to see that it was the same room tone from another place in its loop.
+- The room tone loops carry the street's own knocks. They land somewhere else under each later line after a change of length. That is
+  natural sound, not a click from a cut: check the cut edges, not those.
+- The mixer peaks at about 4 GB of memory. Run it alone. One run was killed (exit code 137), the container restarted and delivered
+  his note again.
+- A ten minute 1080p master is 1.2 GB and the first pass log of the upload copy is a few hundred MB. Look at the free disk before the
+  encode and clear mix stems that can be made again.
+- Chapter times after the change, the time of a line quoted in the upload list and the start of the end screen all move. Take them
+  from the cut list again: the whole second each chapter's first piece starts in.
 
 ## Delivery
 

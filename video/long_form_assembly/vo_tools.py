@@ -199,14 +199,18 @@ def cut():
             j = int(np.argmin(np.abs(E_ - t1)))
             lv = float(np.percentile(e[fr(S_[i]):fr(E_[j]) + 1], 75))
             q = e < 0.10 * lv
-            a, ka = start_edge(e, q, fr(S_[i]), fr(E_[i - 1]) if i else None)
-            fs_ = (m.get('force_start') or {}).get(len(segs))       # {part number: seconds}: start this part here (past an 'um' the edge finder kept)
+            # A forced edge is not searched for. Around a stumble (two false starts, then the clean run) the aligned word times
+            # overlap, the edge finder gets an empty window and the cut used to stop with an error.
+            fs_ = (m.get('force_start') or {}).get(len(segs))       # {part number: seconds}: start this part here (past an 'um' or a false start the edge finder kept)
             if fs_ is not None:
                 a, ka = fr(fs_), 'tight'
-            b, kb = end_edge(e, q, fr(E_[j]), fr(S_[j + 1]) if j + 1 < len(A) else None)
+            else:
+                a, ka = start_edge(e, q, fr(S_[i]), fr(E_[i - 1]) if i else None)
             fe_ = (m.get('force_end') or {}).get(len(segs))         # {part number: seconds}: end this part here (the next word runs on with no silence, or starts on a hiss the edge finder cannot see)
             if fe_ is not None:
                 b, kb = fr(fe_), 'pause'
+            else:
+                b, kb = end_edge(e, q, fr(E_[j]), fr(S_[j + 1]) if j + 1 < len(A) else None)
             cuts = long_pauses(q, a, b)
             keep = [[a, None]]
             for (c0, c1) in cuts:

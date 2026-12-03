@@ -271,6 +271,19 @@ His notes on a final are small in footage and large in checks. What the second e
   beside the pieces each time they are rendered.
 - If only a few pieces changed and the frame count is the same, the second encode pass can run again on the first pass's statistics.
   Compare the copy with the master (SSIM over every frame) as usual.
+- A line that ends on other words of his (the fifth change to the second long form: a tail he trailed off on came out, and a
+  sentence from later in the recording closed the line). Give the take map two parts. If he stumbles into the sentence, `force_start`
+  on the second part puts the cut in the pause after the last false start; a forced edge is taken as given, the edge finder is not
+  asked. Time the pictures again from the new word times, each cut on the frame where the type changes phrase.
+- `mix_diff.py old_mix.wav new_mix.wav old_cut_list.json new_cut_list.json` after any change of length, before the encode: every
+  piece that did not change, compared sample for sample at its old and new place. Its header lists what may differ (the changed line,
+  a music region that runs across the change, narration over footage because its room tone is read by timeline position). Anything
+  else is a fault.
+- The mixer needs about 4 GB of memory. Nothing else runs beside it.
+- `type_times.py [seconds] [line id ...]` after `plan`: every phrase of big type whose last word is on screen for less than the limit
+  (0.15 s by default), and for a named line the gap after each word. The type swaps a phrase a tenth of a second before the next
+  phrase's first word, so a break between two words he says in one breath leaves the first of them on screen for a few frames.
+  Break after a long gap, then look at the rendered piece frame by frame (a crop of the type, tiled, every frame numbered).
 
 ## Clean b-roll, people who stopped, and length (the third export of the second long form)
 
