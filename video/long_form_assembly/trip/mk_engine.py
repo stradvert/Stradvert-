@@ -104,7 +104,9 @@ t = patch(t, "            shown = [a['kind'] for a in (done[:-1] if fly else don
             shown = [None] * max(tot_, len(C['asks']))
             for q_, a_ in enumerate(vis_):
                 shown[a_['pos'] if a_.get('pos') is not None else q_] = a_['kind']""", name='shown')
-t = patch(t, "                cx0, cy0 = 960 + (-170, 0, 170)[len(shown) % 3], 300", "                cx0, cy0 = 960 + (-170, 0, 170)[len(vis_) % 3], 300", name='cx0')
+t = patch(t, "                cx0, cy0 = 960 + (-170, 0, 170)[len(shown) % 3], 300",
+          "                cx0, cy0 = o.get('pop') or (960 + (-170, 0, 170)[len(vis_) % 3], 300)     # 'pop': where this ask's stamp pops, when the middle of the frame is a head",
+          name='cx0')
 t = patch(t, "                self.asks.append(dict(t=when, kind=g['ask'], base=g['base']))",
           "                self.asks.append(dict(t=when, kind=g['ask'], base=g['base'], pos=self.first[g['base']].get('pos')))", name='pos')
 

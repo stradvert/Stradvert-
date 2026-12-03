@@ -34,6 +34,7 @@ python3 /path/to/trip/mk_engine.py
   `pos=` gives an ask its block when the cut shows asks out of the order they happened: the card still fills in the real order.
 - `opts`: `fy` (window top by hand), `dy` (nudge a tracked window, to keep a sign out), `focus=(x, y)` with `zoom` (hold a small
   figure at the edge of a vertical frame), `pip=('name', seconds)` (a small square clip beside a reveal), `pan`.
+  `pop=(x, y)`: where that ask's tick or X pops before it flies to the counter, when the middle of the frame is a head.
 - `lift=[(from, to, gain)]`: a quiet reply next to his loud line.
 - Drawn scenes as shots: `('G', 'score:hook')`, `('G', 'score:all')`, `('G', 'card:<name>')`, `('G', 'photo:<name>')`, `('G', 'steps')`,
   `('G', 'formula')`, `('G', 'link')`. The same scene under several lines in a row runs as one scene.
@@ -348,3 +349,25 @@ What that pass taught:
 **The promo reel.** `reel/` holds the engine for a vertical reel in the long form's look, with its own README: two cuts to test, an
 offer held back with a tone, big pixels and stars, a scan of every shot for a web address on a sign, and the checks on the finished
 file.
+
+## A hand-set window, checked to the last frame (3 Dec 2026)
+
+His note on a final was that one line, "a key part of video", was "framed terribly". The take played in three places from one vertical
+clip, each with its window top set by hand (`fy`) and looked at on the first frames only. By the line he was cut off at the mouth or had
+no head, and the counter sat on the stranger's face.
+
+`window.py` (run in the project folder):
+
+- `window.py faces f0 f1 [step]` prints the face boxes on the source frames, and `window.py ruler out.jpg f1,f2,...` shows source
+  frames with a ruler of rows. Set the top from those, not by eye.
+- `window.py try out.jpg k1,k2,... piece:top[:flags] ...` draws frames of a piece with another top and every overlay (captions,
+  counter, slider, bars, type), one row a candidate. `FULL=1` writes each frame at full size too.
+
+What it taught:
+
+- Look at the last frames and the key line of every hand-set window. People move through a take.
+- Bars, a punch-in and a steadied shot's own zoom each shrink what shows. Work out the rows that are really visible.
+- The heads sit below the panels in both top corners. If the product cannot fit as well, it is seen in the shot before.
+- A picture-only fix runs `plan` and `track`, nothing else: compare `caps.json`, `events.json`, `sides.json` and `stab.json` with the
+  last version's copies, and copy the last version's sound stream into the new master.
+- Do not run `sides` again after a reframe: with the heads lower it picks the left corner by default.

@@ -29,7 +29,7 @@ Templates, each with a README:
 - `video/brand_trip_reel/` : a client's street ad remade in the client's own colours and type, product highlight, honey drip "minutes later" and a trippy WebGL payoff (4:5).
 - `video/square_interview_reel/` : interview answer as a square inside a portrait canvas, one body with three hooks, graphics in the left column (halfway style).
 - `video/street_ad_reel/` : street interview ad for a brand (client or spec): organic first half, a short full-frame brand card late, brand bug, end card, plus face blur and sign clean-up tools.
-- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. And `trip/` for a long form cut from a trip in many clips (one timeline, a clean look, a counter for each run of asks). Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks). And `trip/vlog_cut.py`: the vlog cut for a long form (a trailer open cut on the beat, his own voice from the raw over b-roll, place titles, plain subtitles). And `trip/cinematic.py` with `first_minute.py` and `aud.sh`: the cinematic pass (one grade, big narrator type, quiet titles), a cold open built after timing the last video's first minute, and the same cut on three scores for him to pick by ear. And `trip/retention_read.py` with `trip/check_join.py`: the platform's retention curve read against the cut list, and the check that a joined picture is its cut list. And `trip/moves.py`: graphics that move in place of an asset he does not have (messages, a row of ads, the steps of a task), a muted player and a phone feed for his own finished ads. And `trip/vo_match.py`: a first draft of which take of his recording is which line. And `trip/prefinal.py`, `srcmap.py`, `lvl_check.py` and `fsheet.py`: the final with his voice (clean pieces rendered ahead of the recording, which seconds of each clip the cut uses, voice against music, the finished picture as sheets). And `trip/stab.py` with `steady.py`, `repick.py`, `stab_check.py` and `add_clip.py`: steady b-roll (a shot held still or made one even move), calm stretches found by measure, and a clip added to a finished timeline. And `trip/wu.py` with `crops.py`: every walk-up in the raws found on frame strips, for a montage. And `trip/reel/`: a vertical promo reel for a trip long form in two cuts to test (an offer held back with a tone, big pixels and stars, a scan of every shot for a web address on a sign, checks on the finished file). And `trip/mix_diff.py` with `type_times.py`: after a small change to a final, the new mix against the last one piece by piece, and how long the last word of each phrase of big type stays up.
+- `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. And `trip/` for a long form cut from a trip in many clips (one timeline, a clean look, a counter for each run of asks). Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks). And `trip/vlog_cut.py`: the vlog cut for a long form (a trailer open cut on the beat, his own voice from the raw over b-roll, place titles, plain subtitles). And `trip/cinematic.py` with `first_minute.py` and `aud.sh`: the cinematic pass (one grade, big narrator type, quiet titles), a cold open built after timing the last video's first minute, and the same cut on three scores for him to pick by ear. And `trip/retention_read.py` with `trip/check_join.py`: the platform's retention curve read against the cut list, and the check that a joined picture is its cut list. And `trip/moves.py`: graphics that move in place of an asset he does not have (messages, a row of ads, the steps of a task), a muted player and a phone feed for his own finished ads. And `trip/vo_match.py`: a first draft of which take of his recording is which line. And `trip/prefinal.py`, `srcmap.py`, `lvl_check.py` and `fsheet.py`: the final with his voice (clean pieces rendered ahead of the recording, which seconds of each clip the cut uses, voice against music, the finished picture as sheets). And `trip/stab.py` with `steady.py`, `repick.py`, `stab_check.py` and `add_clip.py`: steady b-roll (a shot held still or made one even move), calm stretches found by measure, and a clip added to a finished timeline. And `trip/wu.py` with `crops.py`: every walk-up in the raws found on frame strips, for a montage. And `trip/reel/`: a vertical promo reel for a trip long form in two cuts to test (an offer held back with a tone, big pixels and stars, a scan of every shot for a web address on a sign, checks on the finished file). And `trip/mix_diff.py` with `type_times.py`: after a small change to a final, the new mix against the last one piece by piece, and how long the last word of each phrase of big type stays up. And `trip/window.py`: a hand-set window on a vertical clip placed from measurements (a ruler of source rows, face boxes) and seen with every overlay before a render.
 
 ## Video rules (every edit)
 
@@ -1092,6 +1092,54 @@ Claude's readings, to repeat:
   the sound, and count the word search of the last version for the stretches the model dropped this time.
 - A reply read back one way under the hook music and another way where the same take plays clean later in the video. The clean one settles
   the caption.
+
+### A key shot framed wrong (3 Dec 2026, final v8)
+
+His note on final v7, in full: "The part you guys are gonna sell Millions is framed terribly it's a key part of video so fix it now".
+
+What that became (`video/long_form_assembly/trip/window.py`, and the `pop` option in `mk_engine.py`): the take plays in three places (the
+cold open, its own chapter, a callback at the proof), all cut from one vertical clip. All three were reframed, and so was the shot just
+before it in the chapter, which has the same people and had the same fault. Both faces are in frame from the first frame of each shot to
+the last. The same length, the same sound stream, and every other frame of the picture is the last version's, packet for packet. Six
+pieces rendered, no new mix, both encode passes. v1 to v7 untouched.
+
+The fault was Claude's. The window of each shot was set by hand and only ever looked at on its first frames. Six seconds later, on the
+line he cares about, he was cut off at the mouth in the open, had no head in the chapter, and the counter panel sat on the stranger's face.
+
+Claude's readings, to repeat:
+
+- "Framed terribly" about a line: find every place that take plays (a hook, its chapter, a callback) and the shots either side of it
+  with the same people. Fix them all in one version and say which.
+- Look at every hand-set window on its last frames and on the line that matters, at full size, with every overlay drawn. People move:
+  he rose fifty source rows in six seconds.
+- Measure where the heads are with the face finder on the source frames (`window.py faces`, `ruler`). Hair starts well above a face
+  box. The first guesses by eye were up to forty rows out.
+- What makes a window smaller than it looks: letterbox bars (460 of the 608 rows show), a punch-in (a tenth off the height, and the
+  sides come in), and the zoom a steadied shot carries on top of its push.
+- A panel on a face is a framing fault as much as a cut-off head. Set the window so the heads sit below the panels in both top corners
+  for as long as each panel is up, and check the frames where a panel fades as someone rises towards it.
+- When the heads and the product cannot both fit under the panels, the heads win and the product is seen in the shot before. Say what
+  went out of frame and what would bring it back (bars off that shot), as his call.
+- A punch-in that pushes a head against the edge of the frame comes off. It drove no sound cue, so the mix did not change.
+- Once a head is back in the frame, the stamp that pops in the middle of the frame lands on it. `opts={'pop': (x, y)}` puts that ask's
+  stamp in the gap between the two panels.
+- Do not run the side picker again after a reframe. It scores faces in the top 300 pixels only, and with the heads lower it falls back
+  to the left corner, onto his hair. Keep the last version's sides and look at stills.
+- A change of picture with no change of length needs `plan` and `track` only. Captions, cues, sides and steadying must come out byte
+  for byte the same as the last version's files, the cut list may differ only in the options of the pieces meant, and the sound stream
+  is the last version's, copied (same checksum).
+- Diff the cut list script's output against the last version's before planning. A builder run without the title length setting gave
+  the title another length without a word.
+- A kept piece rendered again to other bytes although nothing in it had changed. Before blaming the engine, compare frames: no shift,
+  no frame offset, a noise-like difference of a level or two. The film grain is picked by the piece's number, and that piece was last
+  rendered when its number was one higher. Put the approved file back, so the packet check against the last master shows only the
+  frames that were meant to change.
+- Pull a frame by seeking half a frame early. A time rounded to four places lands one frame late on every third frame, and a check of
+  the frames either side of a cut then shows the wrong side.
+- When the disk is short, working files that can be made again go first (proxies and wavs of the raws, old option folders, old mix
+  stems). Nothing in `video_out/` was touched.
+- The reply opens with a before and after still of the line in each place it plays, says in a line what was wrong and that it was
+  Claude's, then what changed and what did not.
 
 ## Delivery
 
