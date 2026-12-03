@@ -193,13 +193,13 @@ export function dies(ctx, t, ck) {
 
 // ===== beat 3: the fix isn't better ads, it's ads that don't get old =============================================
 export function fix(ctx, t, ck) {
-  const b = ck.b("fix"), tf = ck.w("fix", "fix"), tb = ck.w("fix", "better"), ta = ck.w("fix", "ads"), tf2 = ck.w("fix", "fix", 1);
+  const b = ck.b("fix"), tf = ck.w("fix", "fix"), tb = ck.w("fix", "actually"), ta = ck.w("fix", "ads"), tf2 = ck.w("fix", "fix", 1);
   stage(ctx, t, () => {
     if (t < tf2 - 0.1) {
       room(ctx, breath(t));
       plate(ctx, "THE FIX", 540, 110, 62, pr(t, tf - 0.05, 0.3, E.outBack));
       // a fancy BETTER AD struts in... and gets old on the spot
-      const k = pr(t, tb - 0.1, 0.35, E.outBack), old = pr(t, ta + 0.15, 0.5, E.out3);
+      const k = pr(t, tb - 0.1, 0.5, E.outBack), old = pr(t, ta + 0.15, 0.5, E.out3);
       if (k > 0) {
         adGuy(ctx, mix(1250, 600, k), 690, 1.15, t, { top: old < 0.5, old: old > 0 ? old : 0, cane: old > 0.3, dance: old < 0.1, ph: 2,
           armsL: [-150, -260], icon: null });

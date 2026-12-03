@@ -92,7 +92,7 @@ for word in ["ugc", "talking", "studio", "ai"]:
 
 # fix: the plate pops, the fancy ad struts in, ages with a creak, gets an X, the title card words land
 add(pop(600, 0.07), w("fix", "fix"))
-for i in range(4): add(woodblock(950 + i * 40), w("fix", "better") - 0.1 + i * 0.12)
+for i in range(5): add(woodblock(950 + i * 40), w("fix", "actually") - 0.1 + i * 0.12)
 add(slide(800, 220, 0.6), w("fix", "ads") + 0.15); add(creak(), w("fix", "ads") + 0.4); add(thump(140, 60, 0.25, 0.16), w("fix", "ads") + 0.5)
 add(whoosh(0.3, 300, 2500, 0.05), w("fix", "fix", 1) - 0.38)
 for i, word in enumerate(["ads", "that", "don't", "get", "old"]): add(woodblock(700 + i * 90), w("fix", word, 1 if word == "ads" else 0))
