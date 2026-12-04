@@ -1179,6 +1179,25 @@ Claude's readings, to repeat:
   - The route offered for the videos: a Google access token he makes himself and enters in the secure credential form for
     `www.googleapis.com` (never in chat), then Drive's resumable upload straight into the subfolders. Say plainly what the
     token allows and for how long. Until a route is live, keep saying that the Drive copy was not made.
+- A Google key from him (3 Dec 2026). He asked for the uploads to be done "through tools". No connected tool could carry a
+  video (the Drive connector stops at 10 MB; the analytics connector had no video account on it, its plan had no room for one,
+  and its upload action takes a public link and stops at 100 MB), so Claude asked for a one hour Google key through the secure
+  form. Nothing was uploaded, and most of that was Claude's doing. To repeat:
+  - The steps go in the message before the form opens: where the key comes from, what to copy, what it allows and for how long.
+    The first form went out with no words at all, and he closed it because he had nothing to paste.
+  - A form he has closed is opened again only on his plain word. "When can you" is a question, not a go. Claude opened it a
+    third time on a guess, told him so, and stopped.
+  - A key that arrives in the chat, typed or in a screenshot, is never used and never copied into a command, a file or a
+    message. Tell him at once to switch it off at Google (the app's page in his account, "Delete all": it removes the app's
+    access and no files), and that the secure form is the only place a key goes.
+  - Read what a screenshot of the key page says before anything else. His first key covered Drive only, so the video upload
+    could never have run on it.
+  - That sign-in page is close to unusable on a phone. Ask what he is on first. On a phone, put the finished file and the
+    description at the bottom of the chat and let him upload in the app: five minutes, against an hour lost here.
+  - The uploaders (resumable upload into Drive folders, and to the video platform as private with title, description and
+    thumbnail) were tested against a local stand-in only. They have never run against the real service: say so if they are used.
+  - He can ask for a file again long after it was sent ("Where's my 30 second video"). Send it again as the last card, with
+    its caption in the reply.
 - Reply short. Say which Drive file each b-roll shot came from and what could not be verified.
 - A free-licence clip that needs credit: give him the exact credit line for the description in the reply.
 - Always true and worth saying: audio is checked by measurement and transcription, not by ear, so he should
