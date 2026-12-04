@@ -1187,6 +1187,11 @@ Claude's readings, to repeat:
 - When a cut opens on his back, name the frame that makes the better cover.
 - The reply: where the line sits in each cut, the pick and why in a line, that the no's and the line come from two jobs, what
   is hidden, what runs over other pictures, and a caption for each cut with its music credit.
+- Then he asked for the caption his own way (4 Dec 2026): "Give insta caption it was footage I sat on for a while", and "Link
+  is in bio or search" his name "full video". Claude's reading: an Instagram caption opens on his own line about the footage
+  and adds no reason he did not give. It sends people to the full video by the link in his bio or a search for his channel
+  name, and keeps the card's comment word for as long as the card carries it. One caption that fits both cuts, in a box he can
+  copy, with the music credit of each. Short paragraphs, never one sentence a line.
 
 ## Delivery
 
