@@ -36,6 +36,8 @@ OUT = f'{R}/reel.mp4'
 CHAOS = False                               # the fast cut: a punch on every cut, a flash on some, a shake when an X lands
 PUNCH = 0.10
 CARD_SPEED = 1.0                            # below 1 the end card builds faster
+LIMIT = 0.79                                # the limiter's ceiling. Lower it, and raise ABR, when the encoded sound's true peak comes out near full scale
+ABR = '192k'                                # the bitrate of the encoded sound: a hard music entry after a dry line overshot at 192k and not at 256k
 STAMP_AT = (540, 470)                       # where an X or a tick lands unless a piece says otherwise: above the heads
 HOLD_LINES = ('What I offered', 'IS IN THE', 'FULL VIDEO')
 CTA = 'FULL VIDEO ON YOUTUBE'               # words only, never a platform's logo
@@ -75,9 +77,10 @@ def sync(clip, a, b, words=(), groups=None, hit=None, bleep=None, crop=None, sub
     p = add(kind='shot', mode='sync', clip=clip, t0=f0 / FPS, n=f1 - f0, tin=a, tout=b, bleep=bleep or [], crop=crop, mos=mos, **o)
     if subs:
         left_n, out = p['n'], []
-        for m, c, tp, cr, mk in subs:
+        for sb in subs:                                 # (frames, clip, seconds, crop, mos[, options: speed, bw])
+            m, c, tp, cr, mk = sb[:5]
             m = left_n if m is None else m
-            out.append(dict(m=m, clip=c, t=tp, crop=cr, mos=mk))
+            out.append(dict(dict(sb[5]) if len(sb) > 5 else {}, m=m, clip=c, t=tp, crop=cr, mos=mk))
             left_n -= m
         assert left_n == 0 and all(s_['m'] > 0 for s_ in out), (left_n, out)
         p['subs'] = out
@@ -278,7 +281,7 @@ def rating_at(fr, value, dt, x, y, s=1.3):
 
 
 # ------------------------------------------------------------------------------------------------ pictures
-def reader(clip, t0, n):
+def reader(clip, t0, n, speed=1.0):
     s = SL[clip]
     k = s['kind']
     if k == 'p':
@@ -288,6 +291,8 @@ def reader(clip, t0, n):
     else:
         assert k == 'v', (clip, k)
         vf = 'fps=30,scale=1080:1920:flags=bicubic:in_color_matrix=bt709:out_range=pc,format=bgr24'
+    if speed != 1.0:                                   # slow motion: only from a clip shot at 60 frames a second
+        vf = f'setpts=PTS/{speed},' + vf
     return subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{t0:.4f}', '-i', s['path'], '-frames:v', str(n), '-vf', vf, '-f', 'rawvideo', '-'],
                             stdout=subprocess.PIPE, bufsize=10 ** 8)
 
@@ -345,7 +350,7 @@ def frame(p, k, raw, kk=None, sub=None, clean=False):
     idx = p['i'] + (sub['j'] if sub else 0)
     raw = raw.copy()
     if keys:
-        tc = (sub['t'] + kc / FPS) if sub else (p['t0'] + (0 if p['kind'] == 'freeze' else k / FPS))
+        tc = (sub['t'] + kc / FPS * sub.get('speed', 1.0)) if sub else (p['t0'] + (0 if p['kind'] == 'freeze' else k / FPS))
         apply_mos(raw, keys, tc)
     if p['kind'] == 'shot':                            # a punch on every cut: it lands zoomed in and settles in four frames
         z = 1.0 + 0.045 * (k / max(1, p['n'] - 1)) + (PUNCH * (1 - fx.ease(kc / 4.0)) if CHAOS else 0.0)
@@ -361,7 +366,7 @@ def frame(p, k, raw, kk=None, sub=None, clean=False):
         fr = np.roll(np.roll(fr, int(r_.integers(-16, 17)), axis=1), int(r_.integers(-12, 13)), axis=0)
     if p.get('hit') and p['hit'][1] == 'no' and u >= p['hit'][0]:
         fr = fx.bw_grain(fr, fx.ease((u - p['hit'][0]) / 0.08), p['i'] * 1000 + k, grain=0)
-    if p.get('bw'):
+    if p.get('bw') or (sub and sub.get('bw')):
         fr = fx.bw_grain(fr, 1.0, p['i'] * 1000 + k, grain=0)
     fr = fx.grade(fr, p['i'] * 7 + k)                  # the one film grade of the long form
     if p.get('dark'):
@@ -393,7 +398,7 @@ def frame(p, k, raw, kk=None, sub=None, clean=False):
             _cards['hold'] = hold_text()
         a_ = min(1.0, max(0.0, (u - 0.04) / 0.1))
         cy = p.get('cy', 1010)
-        s_ = max(0.3, fx.back((u - 0.04) / 0.22))
+        s_ = max(0.3, fx.back((u - 0.04) / 0.22)) * p.get('hs', 1.0)      # hs: a smaller panel, to sit under the heads
         if a_ > 0:
             pw, ph = int(940 * s_), int(450 * s_)
             fx.glass(fr, 540 - pw / 2, cy - ph / 2, pw, ph, int(58 * s_), a_)
@@ -425,7 +430,7 @@ def frames_of(p, clean=False, raw_too=False):
     if p.get('subs'):                                  # several pictures under one stretch of sound
         k = 0
         for j, s_ in enumerate(p['subs']):
-            pr = reader(s_['clip'], s_['t'], s_['m'])
+            pr = reader(s_['clip'], s_['t'], s_['m'], s_.get('speed', 1.0))
             last = None
             for kk in range(s_['m']):
                 buf = pr.stdout.read(nb)
@@ -528,14 +533,15 @@ def check():
             keys = (s_ or p).get('mos')
             if not keys:
                 continue
-            pr = reader(s_['clip'] if s_ else p['clip'], s_['t'] if s_ else p['t0'], m)
+            sp_ = s_.get('speed', 1.0) if s_ else 1.0
+            pr = reader(s_['clip'] if s_ else p['clip'], s_['t'] if s_ else p['t0'], m, sp_)
             for kk in range(m):
                 buf = pr.stdout.read(nb)
                 if len(buf) < nb:
                     break
                 if kk % 3 == 0 or kk == m - 1:
                     raw = np.frombuffer(buf, dtype=np.uint8).reshape(H, W, 3).copy()
-                    tc = (s_['t'] if s_ else p['t0']) + kk / FPS
+                    tc = (s_['t'] if s_ else p['t0']) + kk / FPS * sp_
                     x, y, w, h = mos_box(keys, tc)
                     done = apply_mos(raw, keys, tc)
                     half = int(max(w, h, 60) * 0.5 + 110)
@@ -685,7 +691,7 @@ def audio():
     I = float(re.findall(r'I:\s+(-?[0-9.]+) LUFS', r)[-1])
     g = -14.0 - I
     for _ in range(3):                                     # the limiter takes a little off: measure the result and correct
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', R + '/premix.wav', '-af', f'volume={g:.2f}dB,alimiter=limit=0.79:level=false:attack=3:release=60,aresample=48000',
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', R + '/premix.wav', '-af', f'volume={g:.2f}dB,alimiter=limit={LIMIT}:level=false:attack=3:release=60,aresample=48000',
                         '-c:a', 'pcm_s16le', R + '/mix.wav'], check=True)
         r2 = subprocess.run(['ffmpeg', '-nostats', '-i', R + '/mix.wav', '-af', 'ebur128=peak=true', '-f', 'null', '-'], capture_output=True, text=True).stderr
         I2 = float(re.findall(r'I:\s+(-?[0-9.]+) LUFS', r2)[-1])
@@ -716,10 +722,15 @@ def render():
         print('piece', p['i'], 'of', len(P), flush=True)
     enc.stdin.close()
     enc.wait()
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', R + '/video.mp4', '-i', R + '/mix.wav', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-aac_pns', '0',
+    mux()
+
+
+def mux():
+    """the rendered picture with the current mix: a new mix needs this step only, not a render"""
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', R + '/video.mp4', '-i', R + '/mix.wav', '-c:v', 'copy', '-c:a', 'aac', '-b:a', ABR, '-aac_pns', '0',
                     '-map_metadata', '-1', '-movflags', '+faststart', '-shortest', OUT], check=True)
     print(OUT, round(os.path.getsize(OUT) / 1e6, 1), 'MB')
 
 
 if __name__ == '__main__':
-    {'stills': stills, 'check': check, 'audio': audio, 'render': render, 'full': full}[sys.argv[1]]()
+    {'stills': stills, 'check': check, 'audio': audio, 'render': render, 'mux': mux, 'full': full}[sys.argv[1]]()
