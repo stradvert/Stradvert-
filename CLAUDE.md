@@ -1232,6 +1232,21 @@ Claude's readings, to repeat:
 - In the brief, the numbers that decide the answer come first (reach, then engagement), so a read that stops early still helps.
 - One request to the feed a reading. A refusal from a host is not worked round.
 
+Then, the same day: "can you fix all mistakes now via tools". What was true: nothing in a cloud session can write to his video page.
+The analytics connector does list write actions for the video platform (a video's title, description, tags and visibility, an upload
+from a public link up to 100 MB, replies to comments), but no account of his was on it and its free plan was full. It has no action
+for a pinned comment, a thumbnail, an end screen or a Short's related video. Claude's readings, to repeat:
+
+- Fix what is Claude's own first, with tools, and say so: the description file, every older copy of it, and the copy in his Drive.
+  The Drive connector changes a file's details, never its content: make the corrected file beside the old one, compare its checksum
+  with the local file, then put the old one in the bin.
+- The page itself goes in one block for the Claude extension in his own Chrome: the exact line to replace and its replacement, what
+  must not be touched, stop if a save would end a test, the comment to post and pin, then the numbers. Fixes first and the read
+  after, so a run that stops early has still fixed the page. The Short is his to drop in: give its title and description above the block.
+- A change to his channel's own words that he has not asked for in so many words goes in as one marked step he can delete before pasting.
+- A title for a Short cut from two jobs on two days says "one offer, the other", never "then".
+- Searching a folder of finished videos for a line of text reads every video. Search the text files only.
+
 ## Delivery
 
 - Rendered MP4 into `video_out/` (git-ignored), named `<topic>_<style>_v<N>.mp4`, sent with the file tool.
