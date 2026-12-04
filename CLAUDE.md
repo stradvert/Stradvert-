@@ -678,9 +678,13 @@ What the first build in that look taught (draft 7, the same day):
 ### His YouTube Studio numbers, read into the cut: draft 8 (1 Dec 2026)
 
 He had said "logged in on chrome now chek again", then "no you can use chrome tools stop wasting time". What was true: a cloud
-session has no Chrome tools and no computer attached, so nothing in it can see his browser. What worked: one card that starts a
-session on his own computer (it can drive his Chrome), with the same read-only brief in the reply as a block to paste into the
-Chrome extension. He ran it there, and the numbers came back as text, passed on by another of his sessions.
+session has no Chrome tools and no computer attached, so nothing in it can see his browser. What worked: the read-only brief as one
+block in the reply, which he pasted into the Claude extension in his own Chrome. The numbers came back as text, passed on by another
+of his sessions.
+
+Corrected on 4 Dec 2026: an earlier version of this note said a card that starts a session on his computer was the route. It is
+not. Every card suggested from this chat has opened in a cloud container (both on 1 Dec, again on 4 Dec), with no Chrome tools.
+He starts it, waits, and a second session has to tell him nothing was read. Never send a session card for a Studio read.
 
 Claude's readings, to repeat:
 
@@ -1220,8 +1224,12 @@ Claude's readings, to repeat:
 - Two reads that give two titles mean a title test is running or the title was changed. Say which reads gave which, and do not guess.
 - Compare his Shorts with his long videos on the same feed before calling a long video slow: the gap between them is the size of
   the audience problem, and it is the reason a Short that points at the long video is the first free lever.
-- The Studio numbers are still asked for, the short way: the session card for his computer, or on a phone two screenshots of the
-  video's analytics (Reach and Engagement). One line each, no explanation of the product.
+- The Studio numbers are still asked for, the short way: the read-only brief as one block he pastes into the Claude extension in
+  his own Chrome, written in his voice and ending with "give it back as one block I can copy", or on a phone two screenshots of
+  the video's analytics (Reach and Engagement). One line each, no explanation of the product. That day Claude sent a session card
+  instead of the block. He started it within two minutes, it opened in the cloud, and eight minutes went on nothing. Claude said
+  so and sent the block.
+- In the brief, the numbers that decide the answer come first (reach, then engagement), so a read that stops early still helps.
 - One request to the feed a reading. A refusal from a host is not worked round.
 
 ## Delivery
