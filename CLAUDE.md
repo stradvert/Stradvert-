@@ -1277,7 +1277,8 @@ Claude's readings, to repeat:
 
 - The footage he gives for a job is the job. A clip from another trip goes in only when he asks for it. "Sway away from the
   prompt" was about how the edit is made, not which footage it uses or which shot opens it.
-- The hook he wrote stays the hook. Options change what follows it.
+- The hook he wrote stays the hook on the cuts made for reach. Options change what follows it. The value post opened on the
+  same shot with a line of Claude's own that sets up the client's message, and the reply said the line was Claude's.
 - The voice of whoever is filming does not carry an edit on his page unless he asks for it.
 - He reads the progress lines and the task label while a build runs. Say a change of direction to him in one line before
   building on it. A scrapped cut is moved out of the delivery folder at once, so it cannot be sent by mistake.
