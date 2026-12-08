@@ -29,7 +29,7 @@ Templates, each with a README:
 - `video/brand_trip_reel/` : a client's street ad remade in the client's own colours and type, product highlight, honey drip "minutes later" and a trippy WebGL payoff (4:5).
 - `video/square_interview_reel/` : interview answer as a square inside a portrait canvas, one body with three hooks, graphics in the left column (halfway style).
 - `video/street_ad_reel/` : street interview ad for a brand (client or spec): organic first half, a short full-frame brand card late, brand bug, end card, plus face blur and sign clean-up tools.
-- `video/held_shot_reel/` : short reels on one handheld shot held still and looped with no join: his line in the dark of the frame, real screenshot crops landing on the beat with a highlight on the key words, takeaways on frosted glass, and a montage cut where a bracket line changes with each shot.
+- `video/held_shot_reel/` : short reels on one handheld shot held still and looped with no join: his line in the dark of the frame, real screenshot crops landing on the beat with a highlight on the key words, takeaways on frosted glass, and a montage cut where a bracket line changes with each shot. And `turn_reel.py`: one shot at half speed with lines that land on what he does in it (his back to the camera, the turn, the point), sent with no music for a sound he adds in the app, with `onsets.py` and `recmap.py` to read that sound's beat from a screen recording of his editor and `track.py` for a camera path from the far background.
 - `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. And `trip/` for a long form cut from a trip in many clips (one timeline, a clean look, a counter for each run of asks). Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks). And `trip/vlog_cut.py`: the vlog cut for a long form (a trailer open cut on the beat, his own voice from the raw over b-roll, place titles, plain subtitles). And `trip/cinematic.py` with `first_minute.py` and `aud.sh`: the cinematic pass (one grade, big narrator type, quiet titles), a cold open built after timing the last video's first minute, and the same cut on three scores for him to pick by ear. And `trip/retention_read.py` with `trip/check_join.py`: the platform's retention curve read against the cut list, and the check that a joined picture is its cut list. And `trip/moves.py`: graphics that move in place of an asset he does not have (messages, a row of ads, the steps of a task), a muted player and a phone feed for his own finished ads. And `trip/vo_match.py`: a first draft of which take of his recording is which line. And `trip/prefinal.py`, `srcmap.py`, `lvl_check.py` and `fsheet.py`: the final with his voice (clean pieces rendered ahead of the recording, which seconds of each clip the cut uses, voice against music, the finished picture as sheets). And `trip/stab.py` with `steady.py`, `repick.py`, `stab_check.py` and `add_clip.py`: steady b-roll (a shot held still or made one even move), calm stretches found by measure, and a clip added to a finished timeline. And `trip/wu.py` with `crops.py`: every walk-up in the raws found on frame strips, for a montage. And `trip/reel/`: a vertical promo reel for a trip long form in two cuts to test (an offer held back with a tone, big pixels and stars, a scan of every shot for a web address on a sign, checks on the finished file), and a story cut built around the best line of the video (`reel_spec.story.example.py`, with `cuts.py` for the frames either side of every cut inside a line). And `trip/mix_diff.py` with `type_times.py`: after a small change to a final, the new mix against the last one piece by piece, and how long the last word of each phrase of big type stays up. And `trip/window.py`: a hand-set window on a vertical clip placed from measurements (a ruler of source rows, face boxes) and seen with every overlay before a render. And `trip/public_read.py`: after an upload, the public view counts of the channel's last uploads logged to a file, and the published description printed.
 
 ## Video rules (every edit)
@@ -1299,6 +1299,42 @@ Claude's readings, to repeat:
   frame, so it stayed. Fit the ratio on the length in use, and read the beat check to the last beat.
 - A search of a finished file for tag words can hit the picture data by chance (three letters in 33 MB). See which part of
   the file the match sits in before calling it a tag.
+
+### His notes on those reels, and a third on the shot with his back to the camera (8 Dec 2026)
+
+His notes on the three, in one voice message: "we need at least 2 of them need to be different hooks", "have one of them where
+it's the sunset" and "my back's facing and you can see the view", "a completely different concept to the other 2". The cut with
+only his line was "just like 10 seconds of apparently" and had to go. The montage "was okay, but still, I feel like you can do
+better". And "the music was shit". On the value post: "I really like it, but I don't like the music for it". He was adding a sound
+of his own in the app and asked for "the beats of the notifications" to match it, with a screen recording of his editor. Minutes
+later: "Forget number 1 I'm finished just give me My third video now".
+
+What went out (`video/held_shot_reel/turn_reel.py`): one shot from the folder at half speed. A new hook line over the view as he
+walks in, a line over his back, a line that lands as he turns round, and the last one as he points, on a frame held for under a
+second. No music in the file.
+
+Claude's readings, to repeat:
+
+- His line over a held shot with nothing else is not a video to him. A cut for reach needs something to happen in it.
+- A fresh concept means a new hook as well, and the lines get their meaning from what he does in the shot. Look through the
+  trip's clips for the picture he describes before writing anything: it was there.
+- When he says he is finished with one video, stop work on it in one line and send the one he is waiting for. A request he
+  takes back in his next message (a caption) is not answered.
+- "My third video" was read as the one he had not seen yet, not the third file of the last delivery. The reply named it.
+- Music from a library has now missed on every job. A reel for his feed goes out with no music unless he asks for some, and
+  the reply says so: he adds a sound in the app, and had done that on the value post before being told how. Lines that land
+  on the action fit any sound.
+- A sound he names can be read from a screen recording of his editor (`onsets.py` for the note onsets and the pulse,
+  `recmap.py` for the frame each card appears in, which maps the recording onto the reel). That recording showed a project
+  twice the reel's length: the app was playing the reel at half speed. It held eight seconds of the song, so later beats
+  would have been worked out from the tempo. Say both.
+- A clip filmed at 60 frames a second runs at half speed with one source frame for each reel frame. Measure the shake before
+  writing a stabiliser (`track.py`): with the pans taken out this clip moved under half a pixel a frame at the reel's size,
+  so nothing was steadied and the camera path was never used.
+- The frame held at the end is picked on close crops of his face, frame by frame. The first pick froze a blink. Four frames
+  later his eyes were open and on the camera.
+- The build was one script and a 36 second render. When he is waiting, the file card goes first with a two line caption,
+  then the reply.
 
 ## Delivery
 

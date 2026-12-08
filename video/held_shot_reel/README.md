@@ -57,3 +57,30 @@ percent out and the cuts drifted. Every landing in the reels sits on a beat of t
 Stills of every moment first (`stills`), read at full size for the type, heads and edges. Then on the finished
 file: one frame a second as a sheet, picture against sound length, loudness and peak of the encoded sound,
 and the last frame against the first for a loop.
+
+## One shot at half speed, lines on the action (`turn_reel.py`)
+
+A fourth kind of reel on the same footage, for when one shot has something happening in it: he walks in with
+his back to the camera, stands in front of the view, turns round and points. The lines land on those moments,
+the last picture is held for under a second with a slow push so the last line can be read, and no music is
+laid in (he adds a sound in the app).
+
+    python3 -I turn_reel.py clip.mov plan
+    python3 -I turn_reel.py clip.mov stills out_dir [t ...]
+    python3 -I turn_reel.py clip.mov render out.mp4
+
+- The clip has to be 60 frames a second: one source frame for each reel frame is half speed with nothing made up.
+- `K0` and `K1` are the first and last source frames. Pick the last one on close crops of his face, frame by
+  frame: a blink is four frames long and a held blink reads as a mistake.
+- `T2`, `T3` and `T4` are the reel times of the moments the lines land on. Read them off a strip of the clip.
+- Measure the shake before steadying anything. `track.py` gives the camera path from the far background (the
+  skyline band): take the pans out and look at what is left. Under half a pixel a frame at the reel's size
+  needs nothing done.
+
+## A sound he adds in the app
+
+When he names a sound and sends a screen recording of his editor: `onsets.py` reads the note onsets and the
+pulse from the recording's sound, and `recmap.py` finds the frame each card first appears in, which maps the
+recording's clock onto the reel's. Check the project length in the recording against the reel's length (the
+app can be playing the reel at half speed), and say how many seconds of the song the recording holds: beats
+after that are worked out from the tempo.
