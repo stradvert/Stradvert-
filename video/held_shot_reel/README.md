@@ -84,3 +84,36 @@ pulse from the recording's sound, and `recmap.py` finds the frame each card firs
 recording's clock onto the reel's. Check the project length in the recording against the reel's length (the
 app can be playing the reel at half speed), and say how many seconds of the song the recording holds: beats
 after that are worked out from the tempo.
+
+## A story in lines over several shots (`story_reel.py`)
+
+For a reel that has to say something: a hook, a middle where the viewer finds themselves in it, a turn, a point, and a
+last line that is the first half of a sentence the opening line finishes, so the loop has a reason. No voice and no
+music in the file. One script, a JSON spec, three modes:
+
+    python3 -I story_reel.py spec.json plan
+    python3 -I story_reel.py spec.json stills out_dir [t ...]
+    python3 -I story_reel.py spec.json render out.mp4
+
+The spec (`story_spec.example.json`) has two lists.
+
+`shots`, in order. Each has `id`, `path`, `fps` of the clip, `k0` (first source frame) and `n` (frames). One source frame
+plays for each reel frame, so a 60 frames a second clip runs at half speed and a 30 one at real speed. Optional:
+`zoom`, `cx`, `top` (a crop, in pixels of the upright 1080 x 1920 frame), `bw` (black and white), `con` (a little more
+contrast), `sat`, `warm`, `grad` (a darker top for the type), `hold` (frames to hold the last picture, with `push` and
+`push_c` for a slow move in), and `range: "rgb"` for a piece that is already full range RGB.
+
+`lines`: `[text, size, weight, y, centre x, in, out]`. `in` and `out` are seconds, or `[shot id, seconds after its
+start]`, or `[shot id, seconds, "hold"]` for seconds after its hold begins. `null` for `in` means there from the first
+frame, `null` for `out` means to the end. A line that ends 0.14 s before a cut is gone on the cut.
+
+What worked on the first one:
+
+- The opening shot comes back for the ending, so the reel starts and ends in the same place.
+- People who walk past are black and white at half speed. People who stop are in colour at real speed, half a second each.
+- Nobody's words are captioned. The lines are his, the pictures show what happened.
+- `plan` prints the box of every line. Keep them inside x 60 to 960 and off heads, hands and a raised arm.
+- `steady_piece.py` turns the held shot (see `plate.py`, `derot.py`) into a short steady piece with one slow push that
+  the script reads like any other clip.
+- After the render: a sheet of two frames a second, the two frames either side of every cut, picture against sound
+  length. An export of edited clips can hold repeated frames of its own: check the source before chasing one.

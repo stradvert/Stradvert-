@@ -29,7 +29,7 @@ Templates, each with a README:
 - `video/brand_trip_reel/` : a client's street ad remade in the client's own colours and type, product highlight, honey drip "minutes later" and a trippy WebGL payoff (4:5).
 - `video/square_interview_reel/` : interview answer as a square inside a portrait canvas, one body with three hooks, graphics in the left column (halfway style).
 - `video/street_ad_reel/` : street interview ad for a brand (client or spec): organic first half, a short full-frame brand card late, brand bug, end card, plus face blur and sign clean-up tools.
-- `video/held_shot_reel/` : short reels on one handheld shot held still and looped with no join: his line in the dark of the frame, real screenshot crops landing on the beat with a highlight on the key words, takeaways on frosted glass, and a montage cut where a bracket line changes with each shot. And `turn_reel.py`: one shot at half speed with lines that land on what he does in it (his back to the camera, the turn, the point), sent with no music for a sound he adds in the app, with `onsets.py` and `recmap.py` to read that sound's beat from a screen recording of his editor and `track.py` for a camera path from the far background.
+- `video/held_shot_reel/` : short reels on one handheld shot held still and looped with no join: his line in the dark of the frame, real screenshot crops landing on the beat with a highlight on the key words, takeaways on frosted glass, and a montage cut where a bracket line changes with each shot. And `turn_reel.py`: one shot at half speed with lines that land on what he does in it (his back to the camera, the turn, the point), sent with no music for a sound he adds in the app, with `onsets.py` and `recmap.py` to read that sound's beat from a screen recording of his editor and `track.py` for a camera path from the far background. And `story_reel.py`: a reel told in lines over several shots (the opening shot comes back at the end, walk-pasts in black and white, a last line that runs into the first).
 - `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. And `trip/` for a long form cut from a trip in many clips (one timeline, a clean look, a counter for each run of asks). Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks). And `trip/vlog_cut.py`: the vlog cut for a long form (a trailer open cut on the beat, his own voice from the raw over b-roll, place titles, plain subtitles). And `trip/cinematic.py` with `first_minute.py` and `aud.sh`: the cinematic pass (one grade, big narrator type, quiet titles), a cold open built after timing the last video's first minute, and the same cut on three scores for him to pick by ear. And `trip/retention_read.py` with `trip/check_join.py`: the platform's retention curve read against the cut list, and the check that a joined picture is its cut list. And `trip/moves.py`: graphics that move in place of an asset he does not have (messages, a row of ads, the steps of a task), a muted player and a phone feed for his own finished ads. And `trip/vo_match.py`: a first draft of which take of his recording is which line. And `trip/prefinal.py`, `srcmap.py`, `lvl_check.py` and `fsheet.py`: the final with his voice (clean pieces rendered ahead of the recording, which seconds of each clip the cut uses, voice against music, the finished picture as sheets). And `trip/stab.py` with `steady.py`, `repick.py`, `stab_check.py` and `add_clip.py`: steady b-roll (a shot held still or made one even move), calm stretches found by measure, and a clip added to a finished timeline. And `trip/wu.py` with `crops.py`: every walk-up in the raws found on frame strips, for a montage. And `trip/reel/`: a vertical promo reel for a trip long form in two cuts to test (an offer held back with a tone, big pixels and stars, a scan of every shot for a web address on a sign, checks on the finished file), and a story cut built around the best line of the video (`reel_spec.story.example.py`, with `cuts.py` for the frames either side of every cut inside a line). And `trip/mix_diff.py` with `type_times.py`: after a small change to a final, the new mix against the last one piece by piece, and how long the last word of each phrase of big type stays up. And `trip/window.py`: a hand-set window on a vertical clip placed from measurements (a ruler of source rows, face boxes) and seen with every overlay before a render. And `trip/public_read.py`: after an upload, the public view counts of the channel's last uploads logged to a file, and the published description printed.
 
 ## Video rules (every edit)
@@ -1335,6 +1335,44 @@ Claude's readings, to repeat:
   later his eyes were open and on the camera.
 - The build was one script and a 36 second render. When he is waiting, the file card goes first with a two line caption,
   then the reply.
+
+### The third reel again: an ending that means something (8 Dec 2026)
+
+His note on the reel with the turn and the point. The first half "is good. I like how it sets it up", but the turnaround
+"makes no bloody sense. It isn't profound. It isn't thought-provoking. It isn't cool. It doesn't tell a story. We need all
+these things." He wanted "a really strong hook", then a middle that is "some sort of hook, some sort of analogy, something
+profound that's really going to make people think", something to "make them watch the whole video" and "watch the video
+again". "You've got my whole story", "this is really weak". And: "Feel free to use other footage", "even if you need to
+use a street interview in there to make it make sense, or me in a call".
+
+What went out (`video/held_shot_reel/story_reel.py`, 17 seconds, no music in the file): the set-up he liked, untouched.
+Then two real walk-pasts from a street shoot in black and white at half speed, a line that turns it on the viewer (they do
+the same to every ad they scroll past), three people who stopped in colour, why brands hire him over the held balcony shot,
+and on the turn the point of it all (people trust strangers before ads, which is why they read the reviews first). The
+last line is the first half of a sentence that the opening line finishes.
+
+While it was being built he read in the progress lines that the print on his T-shirt was being painted out of the street
+shots: "Why are you deleting the branding on t shirt you are doing things that take a long time for no fucking reason I did
+not ask". Claude had been keying it out frame by frame because an earlier promo reel hid that offer. It stopped, rendered
+with the T-shirt as filmed, and the reply said in one line that the print can be read.
+
+Claude's readings, to repeat:
+
+- A gesture is not an ending. A line that only names what he does in the shot says nothing. Each line moves a thought on:
+  who he is, what happens to him, where the viewer does the same, the turn, why it matters to someone who buys ads.
+- The middle is where the viewer finds themselves in it. An analogy from their own life is what he means by
+  thought-provoking.
+- A loop needs a reason: the last line is an unfinished sentence and the first line finishes it.
+- "Feel free to use other footage" lifts the rule about a job's footage for that edit only. The shot he gave still opens
+  and closes it, and the reply says where every other shot came from.
+- People who walk past go black and white at half speed. People who stop stay in colour at real speed. Nobody's words are
+  captioned, so no stranger's words are made up.
+- Clean-up he has not asked for is not done on his own feed. What he wears stays as filmed. Hiding that print was
+  Claude's call on one promo reel, and he has now said no to it on another: it is not a standing rule. If something on
+  screen looks like a risk, say it in one line, keep building, and let him decide.
+- When he is waiting on one file, the order is the cut, the stills, the render, the check, the card. Anything else is
+  offered after, in a line. Two fixes he never asked for (a paint-out, then a better paint-out) cost him the wait.
+- An export of edited clips can hold repeated frames of its own. Check the source before chasing one in the reel.
 
 ## Delivery
 
