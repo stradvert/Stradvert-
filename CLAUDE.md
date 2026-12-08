@@ -29,6 +29,7 @@ Templates, each with a README:
 - `video/brand_trip_reel/` : a client's street ad remade in the client's own colours and type, product highlight, honey drip "minutes later" and a trippy WebGL payoff (4:5).
 - `video/square_interview_reel/` : interview answer as a square inside a portrait canvas, one body with three hooks, graphics in the left column (halfway style).
 - `video/street_ad_reel/` : street interview ad for a brand (client or spec): organic first half, a short full-frame brand card late, brand bug, end card, plus face blur and sign clean-up tools.
+- `video/held_shot_reel/` : short reels on one handheld shot held still and looped with no join: his line in the dark of the frame, real screenshot crops landing on the beat with a highlight on the key words, takeaways on frosted glass, and a montage cut where a bracket line changes with each shot.
 - `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. And `trip/` for a long form cut from a trip in many clips (one timeline, a clean look, a counter for each run of asks). Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks). And `trip/vlog_cut.py`: the vlog cut for a long form (a trailer open cut on the beat, his own voice from the raw over b-roll, place titles, plain subtitles). And `trip/cinematic.py` with `first_minute.py` and `aud.sh`: the cinematic pass (one grade, big narrator type, quiet titles), a cold open built after timing the last video's first minute, and the same cut on three scores for him to pick by ear. And `trip/retention_read.py` with `trip/check_join.py`: the platform's retention curve read against the cut list, and the check that a joined picture is its cut list. And `trip/moves.py`: graphics that move in place of an asset he does not have (messages, a row of ads, the steps of a task), a muted player and a phone feed for his own finished ads. And `trip/vo_match.py`: a first draft of which take of his recording is which line. And `trip/prefinal.py`, `srcmap.py`, `lvl_check.py` and `fsheet.py`: the final with his voice (clean pieces rendered ahead of the recording, which seconds of each clip the cut uses, voice against music, the finished picture as sheets). And `trip/stab.py` with `steady.py`, `repick.py`, `stab_check.py` and `add_clip.py`: steady b-roll (a shot held still or made one even move), calm stretches found by measure, and a clip added to a finished timeline. And `trip/wu.py` with `crops.py`: every walk-up in the raws found on frame strips, for a montage. And `trip/reel/`: a vertical promo reel for a trip long form in two cuts to test (an offer held back with a tone, big pixels and stars, a scan of every shot for a web address on a sign, checks on the finished file), and a story cut built around the best line of the video (`reel_spec.story.example.py`, with `cuts.py` for the frames either side of every cut inside a line). And `trip/mix_diff.py` with `type_times.py`: after a small change to a final, the new mix against the last one piece by piece, and how long the last word of each phrase of big type stays up. And `trip/window.py`: a hand-set window on a vertical clip placed from measurements (a ruler of source rows, face boxes) and seen with every overlay before a render. And `trip/public_read.py`: after an upload, the public view counts of the channel's last uploads logged to a file, and the published description printed.
 
 ## Video rules (every edit)
@@ -1246,6 +1247,57 @@ for a pinned comment, a thumbnail, an end screen or a Short's related video. Cla
 - A change to his channel's own words that he has not asked for in so many words goes in as one marked step he can delete before pasting.
 - A title for a Short cut from two jobs on two days says "one offer, the other", never "then".
 - Searching a folder of finished videos for a line of text reads every video. Search the text files only.
+
+## Reels from one trip's footage: a held shot (8 Dec 2026)
+
+His brief was a finished reel on one clip, him at a laptop on a balcony at sunset: his own line as the opening text "in the dark
+space above the skyline", a client's results as screenshots over the middle, a loop, music, and "No logos, branded graphics,
+sales CTAs or additional marketing copy". With it came a folder of clips from the trip and "maybe make me two different videos
+from all of this footage both using balcony shot", one to "attract brands", one to "get a lot of views". Then: "Feel free to do
+whatever is highest" leverage "and sway away from the prompt if necessary". Template: `video/held_shot_reel/`.
+
+Claude got the second video wrong twice before anything went out:
+
+- First it was built on the talk between him and the person filming. He said he did not want that audio: "it needs to be music".
+- Then the viral cut opened on walk-ups from another trip, because his best shorts open on a walk-up. He saw it in the progress
+  notes: "Why are you not using the sunset video as hook? Now you are using" the other trip's "stuff it's confusing why did I
+  give u" these "files to not use them", "make me something else to choose from", "we need one value post showing results and
+  then one post that's just gonna go viral". He also offered: "If you give me something to film a voiceover for I can also do
+  that".
+
+What went out, every frame from that trip and every reel opening on the sunset shot:
+
+- The first reel: his line, three real screenshot crops landing on the beat, a loop with no join.
+- A value post: a hook line, the same crops with a highlight on the key words of each, then three takeaways on frosted glass.
+- Two viral versions to choose from: his line over the shot and nothing else (his brief as written), and Claude's pick, where
+  his line stays up and a bracket line under it changes with each shot of the trip ("the office", "the commute", "the view").
+- A voiceover script for the value post in the reply, as one block, with the three beats of the hook labelled.
+
+Claude's readings, to repeat:
+
+- The footage he gives for a job is the job. A clip from another trip goes in only when he asks for it. "Sway away from the
+  prompt" was about how the edit is made, not which footage it uses or which shot opens it.
+- The hook he wrote stays the hook. Options change what follows it.
+- The voice of whoever is filming does not carry an edit on his page unless he asks for it.
+- He reads the progress lines and the task label while a build runs. Say a change of direction to him in one line before
+  building on it. A scrapped cut is moved out of the delivery folder at once, so it cannot be sent by mistake.
+- "Something to choose from": one version that is his brief as written and one that is Claude's pick, sent together, the pick last.
+- A value post built on a client's messages: the hook line has to be true of every card under it (a line about one weekend sat
+  over a dashboard crop of the whole month, and was reworded), a dashboard crop carries its own date range, a remark about how
+  long an ad has run stays in the client's own words on the real screenshot, and the takeaways are advice, never results.
+- A total in a client's message that the dashboard rows on screen do not add up to rests on the message. Say so in the reply.
+- A number he says on a call in the footage goes on screen only if a screenshot shows it. Tell him which one was left out.
+- Screenshots that are not results (a contract chat) and a clip of him with someone who has not asked to be in the edit stay
+  out, with one line in the reply.
+- A bracket line gag names what the shot shows and claims nothing.
+- The track he names cannot be laid in from the server. The cuts sit on its listed tempo, a free-licence track is baked in with
+  its credit line, and the reply says how to swap it in the app (add the track there, pull the reel's own sound to zero).
+- Three reels on one render queue (18, 6 and 9.6 seconds of picture) took eight minutes. He was told what was running every
+  few minutes.
+- The score's tempo ratio was fitted on a 12 second reel. On the 18 second one the snare ran 26 ms late by the end: under a
+  frame, so it stayed. Fit the ratio on the length in use, and read the beat check to the last beat.
+- A search of a finished file for tag words can hit the picture data by chance (three letters in 33 MB). See which part of
+  the file the match sits in before calling it a tag.
 
 ## Delivery
 

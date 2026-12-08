@@ -1,0 +1,59 @@
+# Held shot reel
+
+Short vertical reels built on one handheld shot that is held still on its background and played as a loop
+with no join. His line sits in the dark of the frame, and everything else lands on the beat over it.
+Made for a casual flex on his own feed: no logo, no link, no call to action.
+
+Three reels came out of the first job (a balcony at sunset, footage of one trip only):
+
+| Spec | Length | What it is |
+| --- | --- | --- |
+| `flex_reel.py` | 12 s | His line, then three real screenshot crops land on the beat and leave. Loops. |
+| `reel_set.py value` | 18 s | A value post: the crops, a highlight on the key words of each, then three takeaways on frosted glass. Loops. |
+| `reel_set.py loop` | 6 s | His line over the shot and nothing else. Loops. |
+| `reel_set.py mont` | 9.6 s | His line stays up and a bracket line under it changes with each shot of the trip, cut on the beat. Loops. |
+
+## How the shot is held
+
+1. `derot.py clip.mov out.json t_ref t_start t_end` fits the camera's rotation for every frame from features on
+   the far background (the masks at the top are set by hand for the shot: sky rows, window bars left out).
+   The sideways sway stays in as parallax on the near objects, so it still reads as handheld.
+2. `plate.py` shows a window of the held frame at a chosen zoom, and converts a phone's wide-gamut colour
+   to standard colour in linear light. No grade is added.
+3. The loop: the shot plays out and back over a stretch where the subject is still (`spos` in `flex_reel.py`).
+   One end is a moment where the camera is at rest, the other is eased, and the frames between are blended.
+   A reel whose length is a multiple of the period has no join. Check it with `check_reel.py file sheet.jpg loop`.
+
+## Screenshot crops
+
+`cards.py` cuts each card from the real screenshot: nothing is redrawn. A chat bubble is masked by its own
+colour, a dashboard crop carries its own date range so the period is on the card. Screenshots never go in
+this repo: point `CARD_SRC` at their folder.
+
+A highlight is laid on the crop before the tilt and shadow, so it sits on the words. Read word edges with
+`wordgaps.py` (and `srcgrid.py` for a ruler): a box set by eye touched the word beside it.
+
+Before a crop goes on screen: names, photos, other ads' names and any filter chip stay out of the crop, and
+every figure is one the screenshot itself shows.
+
+## The montage cut
+
+`reel_set.py mont` keeps his two lines in one place for the whole reel and swaps a bracket line under them on
+each cut. Each shot is listed with its start, speed (real, or half speed from a 60 fps clip), a slow push and the
+point it pushes about. Two rules that the stills caught:
+
+- The type never touches a head or a landmark. A shot where the camera drifts up pushes in about the top edge,
+  so the subject moves down and away from the type.
+- White type over stone or a sunlit wall gets a soft darkening at the top of that shot only.
+
+## Sound
+
+`score_cut.py` cuts a stretch of one track onto the reel's beat grid and levels it. `beatcheck.py` prints how
+early or late the hits sit at every beat: measure the track's real tempo this way, a listed tempo was a
+percent out and the cuts drifted. Every landing in the reels sits on a beat of the grid.
+
+## Checks before sending
+
+Stills of every moment first (`stills`), read at full size for the type, heads and edges. Then on the finished
+file: one frame a second as a sheet, picture against sound length, loudness and peak of the encoded sound,
+and the last frame against the first for a loop.
