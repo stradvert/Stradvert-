@@ -72,3 +72,8 @@ video/**/tmp/
 video/**/qc/
 video/**/m/
 video/**/sb/
+# Call clips: the alignment cache holds the words of a call, and the real set-ups, clip list and delivery names are per job
+video/call_clips/cache/
+video/call_clips/clips.py
+video/call_clips/setups.py
+video/call_clips/finalize.py

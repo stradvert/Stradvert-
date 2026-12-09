@@ -30,6 +30,7 @@ Templates, each with a README:
 - `video/square_interview_reel/` : interview answer as a square inside a portrait canvas, one body with three hooks, graphics in the left column (halfway style).
 - `video/street_ad_reel/` : street interview ad for a brand (client or spec): organic first half, a short full-frame brand card late, brand bug, end card, plus face blur and sign clean-up tools.
 - `video/held_shot_reel/` : short reels on one handheld shot held still and looped with no join: his line in the dark of the frame, real screenshot crops landing on the beat with a highlight on the key words, takeaways on frosted glass, and a montage cut where a bracket line changes with each shot. And `turn_reel.py`: one shot at half speed with lines that land on what he does in it (his back to the camera, the turn, the point), sent with no music for a sound he adds in the app, with `onsets.py` and `recmap.py` to read that sound's beat from a screen recording of his editor and `track.py` for a camera path from the far background. And `story_reel.py`: a reel told in lines over several shots (the opening shot comes back at the end, walk-pasts in black and white, a last line that runs into the first).
+- `video/call_clips/` : short videos from a recording of him on calls: one cut in three hooks, as a square for LinkedIn and X and a vertical for Reels, from one spec (sound cut on word edges, his face followed, word captions, the other speaker as a line on glass, b-roll and graphics that hang off words), with checks for heads under the headline.
 - `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. And `trip/` for a long form cut from a trip in many clips (one timeline, a clean look, a counter for each run of asks). Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks). And `trip/vlog_cut.py`: the vlog cut for a long form (a trailer open cut on the beat, his own voice from the raw over b-roll, place titles, plain subtitles). And `trip/cinematic.py` with `first_minute.py` and `aud.sh`: the cinematic pass (one grade, big narrator type, quiet titles), a cold open built after timing the last video's first minute, and the same cut on three scores for him to pick by ear. And `trip/retention_read.py` with `trip/check_join.py`: the platform's retention curve read against the cut list, and the check that a joined picture is its cut list. And `trip/moves.py`: graphics that move in place of an asset he does not have (messages, a row of ads, the steps of a task), a muted player and a phone feed for his own finished ads. And `trip/vo_match.py`: a first draft of which take of his recording is which line. And `trip/prefinal.py`, `srcmap.py`, `lvl_check.py` and `fsheet.py`: the final with his voice (clean pieces rendered ahead of the recording, which seconds of each clip the cut uses, voice against music, the finished picture as sheets). And `trip/stab.py` with `steady.py`, `repick.py`, `stab_check.py` and `add_clip.py`: steady b-roll (a shot held still or made one even move), calm stretches found by measure, and a clip added to a finished timeline. And `trip/wu.py` with `crops.py`: every walk-up in the raws found on frame strips, for a montage. And `trip/reel/`: a vertical promo reel for a trip long form in two cuts to test (an offer held back with a tone, big pixels and stars, a scan of every shot for a web address on a sign, checks on the finished file), and a story cut built around the best line of the video (`reel_spec.story.example.py`, with `cuts.py` for the frames either side of every cut inside a line). And `trip/mix_diff.py` with `type_times.py`: after a small change to a final, the new mix against the last one piece by piece, and how long the last word of each phrase of big type stays up. And `trip/window.py`: a hand-set window on a vertical clip placed from measurements (a ruler of source rows, face boxes) and seen with every overlay before a render. And `trip/public_read.py`: after an upload, the public view counts of the channel's last uploads logged to a file, and the published description printed.
 
 ## Video rules (every edit)
@@ -1373,6 +1374,67 @@ Claude's readings, to repeat:
 - When he is waiting on one file, the order is the cut, the stills, the render, the check, the card. Anything else is
   offered after, in a line. Two fixes he never asked for (a paint-out, then a better paint-out) cost him the wait.
 - An export of edited clips can hold repeated frames of its own. Check the source before chasing one in the reel.
+
+## Clips from call recordings (8 to 9 Dec 2026)
+
+His brief, left to run overnight: one long file of him on calls, and "I want a few videos out of this". It changed as he
+spoke. One video, then two (one "brand facing, like middle of funnel", one that has "just got to go for reach", "maybe
+storytelling, inspiring", "maybe origin story"), then "Let's do 6 videos, if possible, out of this. 3 hooks for each video",
+"If you don't think you can get 6 videos out of it, just do 3". Why calls: "a lot of my calls are doing well on LinkedIn".
+The look: "square or widescreen, so it looks cinematic", "I don't want to go heavy on the editing", "This looks like a good
+editor did it", "not like cringy and too much to watch". The channels: "1 cut for LinkedIn, 1 cut for Reels. That's probably
+more engaging, more like edit heavy. And then one for Twitter". On b-roll: "don't just find the last few things that we've
+been working on", "search keywords", "scan the whole of the Google Drive". The goal: "We need at least 1 video that really
+pops off. It needs to either get a client or it needs to go viral". And: "Spend as much time as you need on it. I'm going to
+leave this to go overnight", "Probably you're going to get some revisions".
+
+What went out (template `video/call_clips/`): six videos and a short bonus reel, each in three hooks, each as a square and a
+vertical. 42 files, a caption for each video, and a private notes file in `video_out/`.
+
+Claude's readings, to repeat:
+
+- An overnight brief replaces the plan round. Say the reading in two lines, build, and let him wake to files. When a brief
+  changes its mind as it goes, the last instruction stands (six if the footage carries six, three if not).
+- The square is for LinkedIn and X, the vertical for Reels. Every video went out in both, with a pick for each channel. The
+  vertical was the same cut framed closer with the type mid-frame, not the heavier Reels edit he floated. The reply said so
+  plainly and offered it as the next pass.
+- "Square or widescreen" was read as a plain 1080x1080 square. The square inside a portrait canvas (his ask of 27 Nov) is
+  a short render: say so in a line.
+- Pick the videos by what a buyer wants answered: a question a brand asked on the call and his honest answer, proof, how
+  the work is done, who does it. One story for reach. A funny aside made a short bonus reel.
+- A hook is another order of the same pieces under its own headline, so every hook is his own words from the call. Give
+  each hook's headline and first spoken line in the reply, with the three beats named.
+- Out of every call clip: prices, package sizes, what a client paid, the prospect's brand, product and people, a
+  competitor's name, loose figures he cannot screenshot, and lines about faking. The other speaker is a role label, their
+  words on glass and a disguised voice.
+- One thing went in for him to decide: an admission of his that is already public in a press feature, kept because the
+  video is his honest answer to that exact question. It went first in the list of his calls.
+- A figure he says on a call goes on screen from his own screenshot only. Read it at full size: both real figures were
+  above the round number he says, so nothing was rounded up. The card is the real crop with its date range, the client is
+  unnamed, the word is "spend", and the reply says the figure is not in the proof file yet. A label on the card that
+  disagrees with his words (a count of ads) is told to him.
+- B-roll from years of footage: search Drive by keyword, as he asked, and the right clips turn up. What stopped the job
+  was how they were looked at. Frame strips read over the network from dozens of files used up the account's download
+  allowance in one evening, and nothing more could be fetched that night. Fetch a whole small file once, keep it, and look
+  at it on the server. When the allowance is gone, stills cached before the lock are all there is: open the reply with it,
+  say it was Claude's doing, and name the files he could drop in the chat.
+- Many of the best matches were private files. A share call on one was refused by the permission system, so no sharing
+  was changed on that job, and only files already open by link were used. The reply lists the private files that would
+  have been the exact picture.
+- A walk-up that opens a reel is the shot with both people in frame. His stock line from the call over walk-ups from a
+  shoot is sound over other pictures: say so.
+- Many files: one video a message, six cards, the alternates first and the pick last, then the two that matter most
+  again at the bottom. Sent without an alert while he sleeps. The captions go in the reply in boxes he can copy.
+- The server restarted near the end and delivered his brief a second time. It got one line, and nothing was rebuilt.
+
+Faults the checks caught, to look for again (detail in the template's README):
+
+- A head under the headline panel in five b-roll shots, seen only on the finished files. The call footage had been framed
+  for the headline, the b-roll had not. Scan every spec for b-roll inside a headline's time and frame each shot for that
+  shape and hook.
+- The glass panel hides hair. Two first fixes moved a head only half far enough, because its top had been behind the panel.
+- A doubled word that read as one in the transcript. It was heard on the readback of the finished sound and cut at the pause.
+- A b-roll source taken for wide that was vertical. Probe the file before choosing how to move the window.
 
 ## Delivery
 
