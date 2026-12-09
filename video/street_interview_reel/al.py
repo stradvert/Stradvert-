@@ -186,7 +186,9 @@ def loop_tone(tone, n, sr, xf=0.08):
 
 def build(pieces, out_wav, gap=0.06, tail=1.6, target_rms=0.07, lufs=-14.0, tp=-2.6, denoise=0.5, tone_range=None, tone_src='raw',
           extras=(), lead_in=0.0, log=print):
-    """pieces: [{'id','src','a','b','who','gap'(after),'gain'(dB),'lift'([(ta, tb, dB)] in source seconds),'mute'}] in playing order.
+    """pieces: [{'id','src','a','b','who','gap'(after),'gain'(dB),'lift'([(ta, tb, dB)] in source seconds),'mute','gmax','wordless'}] in playing order.
+       Each spoken piece is levelled on its own. A piece with no words has nothing to level on: it takes the gain of the nearest spoken
+       piece of its source (none if there is no such piece), unless it sets 'gmax' itself.
        extras: [{'t': output seconds, 'x': mono float array at 48 kHz, 'gain': dB}] laid over the levelled voice (clips, effects).
        Returns [(id, o0, o1)] in output seconds and writes the finished mono wav at 48 kHz."""
     sr = 48000; tl = []; t = lead_in
@@ -196,8 +198,16 @@ def build(pieces, out_wav, gap=0.06, tail=1.6, target_rms=0.07, lufs=-14.0, tp=-
     n = int(total * sr) + 1
     prog = np.zeros(n, np.float32); env = np.zeros(n, np.float32)
     tmp = out_wav[:-4]
-    gains = []
-    for p, (_, o0, o1) in zip(pieces, tl):
+    gains = []; later = []
+
+    def lay(p, x, e, g, o0):
+        g *= 10 ** (p.get('gain', 0.0) / 20)
+        i0 = int(o0 * sr); m = min(len(x), n - i0)
+        prog[i0:i0 + m] += (x * e * g)[:m]; env[i0:i0 + m] = np.maximum(env[i0:i0 + m], e[:m])
+        p['_g'] = 20 * np.log10(g)
+        if p.get('src', 'raw') == tone_src: gains.append(g)
+
+    for k, (p, (_, o0, o1)) in enumerate(zip(pieces, tl)):
         if p.get('mute'): continue
         x, _ = rd(SRCS[p.get('src', 'raw')]['a48'], p['a'], p['b']); x = x.copy()
         if len(x) < 64: continue
@@ -209,13 +219,17 @@ def build(pieces, out_wav, gap=0.06, tail=1.6, target_rms=0.07, lufs=-14.0, tp=-
             x[i0:i1] *= g_
         fi = min(int(p.get('fin', 0.012) * sr), len(x) // 2); fo = min(int(p.get('fout', 0.030) * sr), len(x) // 2)
         e = np.ones(len(x), np.float32); e[:fi] = np.linspace(0, 1, fi); e[-fo:] = np.linspace(1, 0, fo)
+        if p.get('wordless') and p.get('gmax') is None:       # nothing spoken to level on: levelled alone, its noise would come up to voice level
+            later.append((k, p, x, e, o0)); continue
         g = target_rms / max(1e-5, gated_rms(x, sr))
-        g = min(g, p.get('gmax', 12.0))
-        g *= 10 ** (p.get('gain', 0.0) / 20)
-        i0 = int(o0 * sr); m = min(len(x), n - i0)
-        prog[i0:i0 + m] += (x * e * g)[:m]; env[i0:i0 + m] = np.maximum(env[i0:i0 + m], e[:m])
-        p['_g'] = 20 * np.log10(g)
-        if p.get('src', 'raw') == tone_src: gains.append(g)
+        g = min(g, p.get('gmax') or 12.0)
+        p['_lev'] = (k, g)
+        lay(p, x, e, g, o0)
+    for k, p, x, e, o0 in later:
+        near = sorted((abs(k - q['_lev'][0]), q['_lev'][1]) for q in pieces if '_lev' in q and q.get('src', 'raw') == p.get('src', 'raw'))
+        g = near[0][1] if near else 1.0
+        log(f"  {p['id']}: no words, so it takes the gain of the nearest spoken piece of its source ({20 * np.log10(g):+.1f} dB)")
+        lay(p, x, e, g, o0)
     voiced = [p for p in pieces if not p.get('mute') and p.get('src', 'raw') == tone_src]
     if voiced:
         lo = tone_range[0] if tone_range else min(p['a'] for p in voiced) - 20

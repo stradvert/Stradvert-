@@ -487,7 +487,8 @@ def make_plan(spec, hook, log=None):
 def build_audio(plan, out_wav, log=print):
     spec = plan['spec']; hk = plan['hk']
     pcs = [dict(id=p['id'], src=p['src'], a=p['a'], b=p['b'], who=p['who'], gap=(p['pic_end'] - p['o1']), gain=p.get('gain', 0.0),
-                lift=p.get('lift', []), mute=p.get('mute', False), fin=p.get('fin', 0.012), fout=p.get('fout', 0.030), gmax=p.get('gmax', 12.0))
+                lift=p.get('lift', []), mute=p.get('mute', False), fin=p.get('fin', 0.012), fout=p.get('fout', 0.030), gmax=p.get('gmax'),
+                wordless=not p['toks'])
            for p in plan['pieces']]
     extras = []
     for cu in plan['cues']:

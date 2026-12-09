@@ -6,7 +6,8 @@ no logo, no link and no end card unless he asks. No music in the file (he adds a
 
 Two looks from the same engine. The first is the one above (panel, boxes, stamps, a tease). The second is the plain
 cut: captions and nothing else, every piece one take in sync with its own picture. He asked for the plain one after
-seeing the first, so on his own feed the plain cut is the default (see "The plain cut" below).
+seeing the first, so on his own feed the plain cut is the default (see "The plain cut" below). He then asked for it
+shorter: "The short cut" below is the plain cut at about half the length.
 
 Nothing from a shoot is in this repo. Raws, transcripts, specs with real lines and notes stay in the job folder and
 in `video_out/`.
@@ -16,7 +17,8 @@ in `video_out/`.
 Sound first, picture second.
 
 1. A reel is a list of pieces. A piece is a stretch of a source and the words said in it (`segs` in the spec). A piece
-   with no words (a walk-up, a look, a laugh) is used from its first second to its last as given.
+   with no words (a walk-up, a look, a laugh) is used from its first second to its last as given. It has nothing to
+   level on, so it takes the gain of the nearest spoken piece of its source (`gmax` or `mute` on the piece overrule that).
 2. `al.py` aligns each piece's words to the sound (wav2vec2 CTC), cuts in the quiet beside the first and last word,
    levels each piece, joins them over the street's own tone and brings the result to about -14 LUFS. Clips and
    effects are added after the voice chain, so the noise reducer never touches them.
@@ -119,7 +121,13 @@ python3 -I check.py <job>/out/<out name>.mp4 2
 python3 -I rb.py --words <private list> <job>/out/<out name>.mp4
 ```
 
+```bash
+python3 -I cutpairs.py <job>/out/<out name>.mp4 <job>/out/chk/cuts <cut seconds ...>
+```
+
 `check.py`: streams, picture against sound length, tags, loudness, peak by second, sheets of frames.
+`cutpairs.py`: the frames either side of every cut of the finished file (the cut seconds are the "pic to" values the
+plan prints).
 `rb.py`: what a speech model hears in the finished file, searched for terms that must not be heard. The list is a
 private file in the job folder, one term a line.
 
@@ -186,3 +194,30 @@ pay-off shown. The second version (75 seconds, the same day) is `spec.plain.exam
 - End a take before the camera swings off the two people.
 - After the render: `check.py`, the sheets, the frames either side of every cut into an inserted clip, and `rb.py`
   with two models. Never render over a file a readback is still reading.
+
+## The short cut
+
+His note on the plain cut: too long, make it shorter and snappy, cut the dead space, as short as it can be while it
+still shows everything necessary. The third version (39 seconds against 75, sent 25 minutes after the note) is
+`spec.short.example.py`:
+
+- The same story in the same order. Every step he asked for stays and gets one short beat. Nothing new goes in.
+- A question heard in full in the hook comes back only as its tail before the yes (`fa` on a dip between two words).
+- A long answer is cut to its best sentence. Pieces of one take sit side by side with a clear change of zoom (wide,
+  tight, wide), so a jump reads as a punch-in.
+- Out: a lead-in to a line, the wait before an answer, an opinion question the story does not need, the seconds of
+  an inserted clip before its line. A pause under about half a second inside a sentence stays: it is how people talk.
+- No piece without words. A silent shot is dead space here, and in the 75 second cut a silent shot of the inserted
+  clip had gone out with its noise at voice level, because every piece was levelled on its own. Found while building
+  this cut, told to him, and fixed in `al.py` (see "How a reel is made"). Measure every piece in the mix, wordless ones too.
+- Every new edge sits on a measured dip (`trace.py`). Then every piece is read back from the mixed wav with two models
+  (`wtb.py` on `out/<spec>_<hook>.wav`) before the render. A read window that starts on the tail of the piece before
+  adds a word that is not there.
+- Measure each line in the mix. The clip's two lines sat 2 to 3 dB over the street voices and came down with `gain`.
+- A piece of an inserted clip opens on a frame with the eyes open and on the camera, after the clip's own shot change.
+- A take that ends as he walks out of the frame on its last word: the cut lands on his exit. Trace the last word
+  before trimming it. Its last consonant ran 0.2 s past the vowel, so nothing could come off.
+- The mixer prints the peak of its mono file. The finished file carries that sound on two channels, each 3 dB lower,
+  at the same loudness. Compare a finished file with the last finished file, not with the mixer's line.
+- After the render: `check.py`, the sheets, `cutpairs.py` on every cut, `rb.py` with two models.
+- If only the picture changes after that, the sound stream's checksum says whether the sound checks still stand.
