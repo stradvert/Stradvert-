@@ -55,10 +55,19 @@ How rule 3 works when there is no voiceover (day in the life, 27 Nov 2026): pill
 his brief, in plain facts from the footage or the brief. Still no performance claims and no client names. If his
 brief and what he says on camera disagree, the edit says what the footage shows, and the reply tells him.
 
-Coached answers: raw footage can contain answers given after someone was asked to pretend or make something up.
-Those are never used as genuine, and any line on camera about faking stays out, because it undercuts the pitch that
-street ads are real. The honest answer a person gave first can still be used. Point these out to Ryan in the reply.
-Whether a directed take goes in at all is his call for each job: ask, and keep it short if he says yes (28 Nov 2026).
+Directed takes (his rule, 9 Dec 2026: it replaces the note that stood here). Some takes in his shoots are directed or
+scripted. That is a normal part of his productions, and how a video is made is his decision, not Claude's. A directed,
+scripted or acted take is used like any other footage: where the cut needs it, as the moment it shows, with no label and
+no question to him first. Never cut one, hold a draft back or build a version without one because it was directed, and
+never open a reply with it. The old note here said the opposite. Claude followed it on a street interview, told him a
+directed reaction would stay out, and he answered in the strongest terms: do not disobey, and never do this again.
+
+- What stays out of the cut is the set-up: him arranging the take or giving someone their line.
+- This overrules every older note below that keeps a coached, fed or acted take out, puts a label or a name on it, or
+  takes it out of a count. Those notes record what was done on those jobs. They are not the rule now.
+- Claude's reading of the scope: this is about what happens between people on camera. Figures, client results, product
+  claims and prices are untouched: they still come from the proof file or his own screenshot. Nothing on screen or in a
+  caption argues about how a take was made: it simply plays.
 
 Counter edits (Ryan's idea, 27 Nov 2026: "a bunch of no's and a counter til we get someone who does"): count only
 asks with an answer on camera, keep them in the real order, and the number on screen matches the asks shown. Template
