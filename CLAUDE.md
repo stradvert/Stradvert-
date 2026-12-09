@@ -31,7 +31,7 @@ Templates, each with a README:
 - `video/street_ad_reel/` : street interview ad for a brand (client or spec): organic first half, a short full-frame brand card late, brand bug, end card, plus face blur and sign clean-up tools.
 - `video/held_shot_reel/` : short reels on one handheld shot held still and looped with no join: his line in the dark of the frame, real screenshot crops landing on the beat with a highlight on the key words, takeaways on frosted glass, and a montage cut where a bracket line changes with each shot. And `turn_reel.py`: one shot at half speed with lines that land on what he does in it (his back to the camera, the turn, the point), sent with no music for a sound he adds in the app, with `onsets.py` and `recmap.py` to read that sound's beat from a screen recording of his editor and `track.py` for a camera path from the far background. And `story_reel.py`: a reel told in lines over several shots (the opening shot comes back at the end, walk-pasts in black and white, a last line that runs into the first).
 - `video/call_clips/` : short videos from a recording of him on calls: one cut in three hooks, as a square for LinkedIn and X and a vertical for Reels, from one spec (sound cut on word edges, his face followed, word captions, the other speaker as a line on glass, b-roll and graphics that hang off words), with checks for heads under the headline. And `G.result`: a real screenshot crop with two of its cells added up on glass, the total landing on the word he says it on.
-- `video/street_interview_reel/` : organic street interview for his own feed from one raw, vertical: a walk-up hook with both people in frame, a run of no's that fill a row of boxes on a glass panel, the yes, and a pay-off held to the end (a clip hidden in big pixels, then shown in a card that follows the phone playing it in the shot). Sound cut on word edges, captions for both speakers, hooks as orders of the same pieces, no logo, link or music. Tools to read a long raw from the local file (keyframe sheets, transcript, ask index, clip sync) and to check the finished file (sheets, readback with a private word search). Built 9 Dec 2026, first reel delivered the same day: see its README and the section on it below.
+- `video/street_interview_reel/` : organic street interview for his own feed from one raw, vertical: a walk-up hook with both people in frame, a run of no's that fill a row of boxes on a glass panel, the yes, and a pay-off held to the end (a clip hidden in big pixels, then shown in a card that follows the phone playing it in the shot). Sound cut on word edges, captions for both speakers, hooks as orders of the same pieces, no logo, link or music. Tools to read a long raw from the local file (keyframe sheets, transcript, ask index, clip sync) and to check the finished file (sheets, readback with a private word search). And the plain cut (`spec.plain.example.py`): captions and nothing else, every piece one take in sync, with `wtb.py` to read many short windows with several speech models. Built 9 Dec 2026, first reel delivered the same day and its plain second version an hour and a quarter after his notes: see its README and the section on it below.
 - `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. And `trip/` for a long form cut from a trip in many clips (one timeline, a clean look, a counter for each run of asks). Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks). And `trip/vlog_cut.py`: the vlog cut for a long form (a trailer open cut on the beat, his own voice from the raw over b-roll, place titles, plain subtitles). And `trip/cinematic.py` with `first_minute.py` and `aud.sh`: the cinematic pass (one grade, big narrator type, quiet titles), a cold open built after timing the last video's first minute, and the same cut on three scores for him to pick by ear. And `trip/retention_read.py` with `trip/check_join.py`: the platform's retention curve read against the cut list, and the check that a joined picture is its cut list. And `trip/moves.py`: graphics that move in place of an asset he does not have (messages, a row of ads, the steps of a task), a muted player and a phone feed for his own finished ads. And `trip/vo_match.py`: a first draft of which take of his recording is which line. And `trip/prefinal.py`, `srcmap.py`, `lvl_check.py` and `fsheet.py`: the final with his voice (clean pieces rendered ahead of the recording, which seconds of each clip the cut uses, voice against music, the finished picture as sheets). And `trip/stab.py` with `steady.py`, `repick.py`, `stab_check.py` and `add_clip.py`: steady b-roll (a shot held still or made one even move), calm stretches found by measure, and a clip added to a finished timeline. And `trip/wu.py` with `crops.py`: every walk-up in the raws found on frame strips, for a montage. And `trip/reel/`: a vertical promo reel for a trip long form in two cuts to test (an offer held back with a tone, big pixels and stars, a scan of every shot for a web address on a sign, checks on the finished file), and a story cut built around the best line of the video (`reel_spec.story.example.py`, with `cuts.py` for the frames either side of every cut inside a line). And `trip/mix_diff.py` with `type_times.py`: after a small change to a final, the new mix against the last one piece by piece, and how long the last word of each phrase of big type stays up. And `trip/window.py`: a hand-set window on a vertical clip placed from measurements (a ruler of source rows, face boxes) and seen with every overlay before a render. And `trip/public_read.py`: after an upload, the public view counts of the channel's last uploads logged to a file, and the published description printed.
 
 ## Video rules (every edit)
@@ -1522,6 +1522,51 @@ Claude's readings, to repeat:
   it. Say so in the reply that day.
 - One cached speech model had no weights (large-v3). Check what loads before planning a read with three models.
 - The caption opens on what he did, holds the result back and ends on a question. Short paragraphs, no brand.
+
+### His notes on that cut: plain, captions only (9 Dec 2026, v2)
+
+His notes on the first cut, in one message with a link to a reel of the same shoot on his company page: "No the cut
+looks fake", "don't show the part where it's saying it's taking long", "while that is loading maybe answer general
+questions", "it must show her" giving the two things the pay-off is made from, "Have only the captions also it needs
+to look like organic at first", and of the reference, "you can make it much better".
+
+What went out (75 seconds against 45, v1 kept, `spec.plain.example.py` and `wtb.py` in the template): his walk-up and
+a no, two more no's, his come-back to one of them, her view, the yes, how it works in his words, the two things she
+gives on camera, a general question and her answers where the wait was, then the pay-off cut against her two
+reactions, ending on the pay-off's own last line. Captions and nothing else.
+
+Claude's readings, to repeat:
+
+- On his own feed an organic street interview carries captions and nothing else unless he asks. A panel, stamps, a
+  counter, black and white, a pixel tease, a "coming up" tag and a loading bar made the first cut read as an ad, and
+  as fake. "Only the captions" took the chip off the clip too: his own words in the take before it say what it is.
+- "Looks fake" is about sync as much as graphics. No picture run ahead of its sound, no line finished over another
+  shot, one take where a take exists. The first frame was him alone and the stranger walked in inside the first
+  second: the reply said that this is the cost of keeping the walk-up in sync.
+- The process is the story. Show what the stranger gives and him taking it, then the result: it is what makes the
+  pay-off believable.
+- A wait is never shown as a wait. Conversation goes there: a general question and the answers.
+- A reference link from a site the server cannot open: read what the research tool gives (whose page, the caption,
+  the length), build to the shape he describes, and say in the reply that it was not watched. Strip the tracking part
+  of a link he pastes before it goes to any tool.
+- Read the transcript either side of an exchange already picked. The best general question was the unbroken
+  continuation of a take already in the cut.
+- Who is speaking: look at frames (where the mic points, whose mouth moves). A pitch tracker on street sound could
+  not tell the two voices apart.
+- With the panel gone, each shot is zoomed so the captions sit on bodies, never on a head. A full-face close-up has
+  no room for a caption: an inserted clip with its own captions burned in plays as the file is, and the reply asks for
+  a clean export.
+- A long take holds with slow punch-ins on a word, not with cuts.
+- When the readback hears a word at the start of a piece that the caption lacks, caption it. When it mishears the
+  first word of a sentence, the cut starts inside the sentence: start on the silence before it.
+- End a take before the camera swings off the two people.
+- Pieces cut from an inserted clip: find that clip's own shot changes first and start each piece a frame after one.
+  A piece that started a tenth of a second early flashed three frames of the shot before. It showed on the sheet of
+  the finished file only because a tile happened to land on it: pull the frames either side of every cut into an
+  inserted clip.
+- A background job is given as a plain command chain. Wrapped in brackets with an ampersand it died with the shell
+  and left empty logs. A file is never rendered over while a readback is reading it: that readback is thrown away.
+- The card and the caption went first, the notes after. He was waiting on one file.
 
 ## Delivery
 

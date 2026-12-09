@@ -4,6 +4,10 @@ An organic street interview for his own feed, cut from one raw: a walk-up hook w
 no's that fill a row of boxes, the yes, and a pay-off held to the very end. Vertical 1080x1920. Not an ad: no brand,
 no logo, no link and no end card unless he asks. No music in the file (he adds a sound in the app).
 
+Two looks from the same engine. The first is the one above (panel, boxes, stamps, a tease). The second is the plain
+cut: captions and nothing else, every piece one take in sync with its own picture. He asked for the plain one after
+seeing the first, so on his own feed the plain cut is the default (see "The plain cut" below).
+
 Nothing from a shoot is in this repo. Raws, transcripts, specs with real lines and notes stay in the job folder and
 in `video_out/`.
 
@@ -78,6 +82,14 @@ Words of a stretch with times. `trace.py <file> t0 t1` prints the level in 10 ms
 (`fa`, `fb` on a piece).
 
 ```bash
+python3 -I wtb.py <job>/work/raw_a16.wav <job>/tx2/pieces turbo,medium,small 120 128 150.5 170 240 255
+```
+
+Many short windows read by several speech models, each model loaded once. One file a model (`pieces.turbo.txt`), one
+line a window, every word with its time. Give it the stretch of every piece before the first render, and the mixed
+wav (`out/<spec>_<hook>.wav`) to read a rebuilt line back without a render.
+
+```bash
 python3 -I sync.py <job>/dl/clip/clip.mp4 <job>/work/raw_a48.wav 290 330
 ```
 
@@ -119,7 +131,8 @@ private file in the job folder, one term a line.
   person's answer.
 - An X or a tick sits between or above the heads. Type never sits on a head.
 - Something hidden in pixels is shown later in the same video.
-- A clip made by an image or video model is labelled as an AI video for as long as it is up.
+- A clip made by an image or video model is labelled as an AI video for as long as it is up. In the plain cut there is
+  no chip: the take before it says what it is in his own words, so nothing plays unexplained.
 - A person who says on camera that they should not be in a video stays out.
 - A client's name is never heard, shown or written in an organic cut: run `rb.py` with the private list.
 
@@ -148,3 +161,28 @@ What it taught:
 - A line that ends after he has walked out of the frame can finish over the start of the next walk-up, on his back.
 - A clip with its own captions burned in: a tease of it runs from before they start, and the reply asks for a clean file.
 - If the mix under a second render has the same checksum, the sound checks of the first render stand.
+
+## The plain cut
+
+His notes on the first reel asked for captions only, an organic look, no waiting on screen and the steps of the
+pay-off shown. The second version (75 seconds, the same day) is `spec.plain.example.py`:
+
+- No `title`, `counter`, `stamps`, `gfx` or `bw_on_no` in the spec. The engine then draws captions and nothing else.
+- Every piece is in sync with its own picture. No `pshift`, no line that finishes over another shot. A walk-up is one
+  take from the question to the answer, so the stranger may walk into frame a moment after the first frame: sync wins
+  over the two people in the first frame, and the reply says so.
+- What the stranger gives on camera is shown as it happens, then the result. Where a wait would be, a general
+  question and the answers, as one take.
+- With the panel gone, each shot is zoomed so the captions (centred at 0.646 of the height) sit on bodies, never on
+  a head. A camera that pans at the start of a take gets a pan of the window in its first half second (`steps` with
+  `w` as seconds, written as a float, and `focus` as a pair).
+- A long take holds with slow punch-ins on a word (`steps`), not with cuts.
+- An inserted clip with its own captions burned in plays full frame with `nocap`. Find the clip's own shot changes
+  first (mean difference between frames, scaled small) and start each piece a frame after one. A piece that started
+  0.09 s early showed three frames of the shot before.
+- A quiet one word reply is lifted on its own (`lift`) and read back.
+- When the readback hears a word at the start of a piece that the caption lacks, caption it. When it mishears the first
+  word, the cut starts inside a sentence: start on the silence before the sentence.
+- End a take before the camera swings off the two people.
+- After the render: `check.py`, the sheets, the frames either side of every cut into an inserted clip, and `rb.py`
+  with two models. Never render over a file a readback is still reading.
