@@ -394,6 +394,7 @@ def make_plan(spec, hook, log=None):
             q = other(it['until'][0])
             if q is not None:
                 t1 = q['pic_end'] if it['until'][1] is None else q['toks'][find(it['until'][1], 0, q['toks'])]['oe'] + it.get('trail', 0.12)
+        t1 += it.get('over', 0.0)                # stay up a little longer: a card that ends the video holds under the end card as it arrives
         marks = []
         for mk in it.get('marks', []):
             if mk is None: marks.append(None); continue

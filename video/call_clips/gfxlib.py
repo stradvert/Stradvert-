@@ -105,6 +105,77 @@ def proof(fr, u, pic, it):
     card(fr, img, (W - w2) / 2, cy - h2 / 2, w2, h2, r=28, a=a, shadow=0.5, edge=0.0)
 
 
+def _cells(fr, s, cx, y, size, fnt, fill, a):
+    """A number with every digit in a cell of the same width, centred on cx, so a count does not shake."""
+    dw = max(twidth(d, size, fnt) for d in '0123456789')
+    ws = [dw if ch.isdigit() else twidth(ch, size, fnt) for ch in s]
+    x = cx - sum(ws) / 2
+    for ch, w in zip(s, ws):
+        text(fr, ch, x + (w - twidth(ch, size, fnt)) / 2, y, size, fnt, fill, a, sh=0)
+        x += w
+    return sum(ws)
+
+
+def _money(cents, cur):
+    return f"{cur}{cents // 100:,}.{cents % 100:02d}"
+
+
+def result(fr, u, pic, it):
+    """The real crop with its highlights (as proof), then the sum of two of its cells on glass under it: each term arrives
+    with its cell, the total counts up and lands on a mark, a small line follows. Every figure is one on the crop, or the
+    exact sum of two of them.
+    it: img, parts, hl, width, cy as proof; sum=dict(terms=(cents, cents), cur, terms_at=(mark, mark), land=mark index,
+    sub=text or None, y={'sq':..}, size={'sq':..})."""
+    H, W = fr.shape[:2]; fmt = pic.fmt
+    proof(fr, u, pic, it)
+    sm = it['sum']; m = u['m']; t = u['t']
+    def mk(i): return m[i] if i < len(m) and m[i] is not None else None
+    ta, tb = mk(sm['terms_at'][0]), mk(sm['terms_at'][1])
+    if ta is None or t < ta - 0.02: return
+    tb = ta + 0.12 if tb is None else tb
+    aa = min(_a(u, 0.22, 0.18), max(0.0, (t - ta) / 0.2))
+    size = sm.get('size', {'sq': 104, 'v': 118, 'w': 104})[fmt]
+    s1 = int(size * 0.35); s3 = int(size * 0.31)
+    cur = sm.get('cur', '')
+    a_, b_ = sm['terms']; tot = a_ + b_
+    la, lb, lt = _money(a_, cur), _money(b_, cur), _money(tot, cur)
+    dw = max(twidth(d, size, 'm8') for d in '0123456789')
+    wt = sum(dw if ch.isdigit() else twidth(ch, size, 'm8') for ch in lt)
+    plus = '+'; gp = s1 * 0.55
+    w1 = twidth(la, s1, 'm6') + gp + twidth(plus, s1, 'm6') + gp + twidth(lb, s1, 'm6')
+    w3 = twidth(sm['sub'], s3, 'm6') if sm.get('sub') else 0
+    pad = 50; pw = max(wt, w1, w3) + 2 * pad
+    y = sm.get('y', {'sq': 548, 'v': 900, 'w': 548})[fmt]
+    h1 = int(s1 * 1.75); h2 = int(size * 1.16); h3 = int(s3 * 1.9) if sm.get('sub') else 0
+    ph = 24 + h1 + h2 + h3 + 20
+    rise = (1 - spring(min(1.0, (t - ta) / 0.4))) * 16
+    glass(fr, (W - pw) / 2, y + rise, (W + pw) / 2, y + rise + ph, r=36, dim=0.56, a=aa)
+    # the two terms, each with its cell
+    x = (W - w1) / 2; yy = y + rise + 24
+    pa = min(1.0, (t - ta) / 0.25)
+    text(fr, la, x, yy + (1 - spring(pa)) * 8, s1, 'm6', (236, 236, 236), aa * min(1.0, pa * 3), sh=0)
+    x += twidth(la, s1, 'm6') + gp
+    if t >= tb:
+        pb = min(1.0, (t - tb) / 0.25)
+        text(fr, plus, x, yy, s1, 'm6', (190, 190, 190), aa * min(1.0, pb * 3), sh=0)
+        x += twidth(plus, s1, 'm6') + gp
+        text(fr, lb, x, yy + (1 - spring(pb)) * 8, s1, 'm6', (236, 236, 236), aa * min(1.0, pb * 3), sh=0)
+    # the total: counts up from the second term's arrival, lands on its mark
+    t0 = tb + 0.14
+    tl = mk(sm['land']); tl = t0 + 0.9 if tl is None else max(tl, t0 + 0.55)
+    if t >= t0:
+        yt = yy + h1
+        if t < tl:
+            p = (t - t0) / (tl - t0); f = 1 - (1 - p) ** 2.4
+            _cells(fr, _money(int(tot * f), cur), W / 2, yt, size, 'm8', WHITE, aa * min(1.0, (t - t0) / 0.15))
+        else:
+            k = spring(min(1.0, (t - tl) / 0.4))
+            _cells(fr, lt, W / 2, yt + (1 - k) * 12, size, 'm8', YEL, aa)
+            if sm.get('sub'):
+                ps = (t - tl - 0.3) / 0.3
+                if ps > 0: text(fr, sm['sub'], W / 2, yt + h2, s3, 'm6', (226, 226, 226), aa * min(1.0, ps), anchor='c', sh=0)
+
+
 _ph = {}
 def _photo(pc, cw):
     """One photo as an RGBA sprite: a white border, rounded corners, a tilt and a soft shadow, at card width cw."""

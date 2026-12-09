@@ -30,7 +30,7 @@ Templates, each with a README:
 - `video/square_interview_reel/` : interview answer as a square inside a portrait canvas, one body with three hooks, graphics in the left column (halfway style).
 - `video/street_ad_reel/` : street interview ad for a brand (client or spec): organic first half, a short full-frame brand card late, brand bug, end card, plus face blur and sign clean-up tools.
 - `video/held_shot_reel/` : short reels on one handheld shot held still and looped with no join: his line in the dark of the frame, real screenshot crops landing on the beat with a highlight on the key words, takeaways on frosted glass, and a montage cut where a bracket line changes with each shot. And `turn_reel.py`: one shot at half speed with lines that land on what he does in it (his back to the camera, the turn, the point), sent with no music for a sound he adds in the app, with `onsets.py` and `recmap.py` to read that sound's beat from a screen recording of his editor and `track.py` for a camera path from the far background. And `story_reel.py`: a reel told in lines over several shots (the opening shot comes back at the end, walk-pasts in black and white, a last line that runs into the first).
-- `video/call_clips/` : short videos from a recording of him on calls: one cut in three hooks, as a square for LinkedIn and X and a vertical for Reels, from one spec (sound cut on word edges, his face followed, word captions, the other speaker as a line on glass, b-roll and graphics that hang off words), with checks for heads under the headline.
+- `video/call_clips/` : short videos from a recording of him on calls: one cut in three hooks, as a square for LinkedIn and X and a vertical for Reels, from one spec (sound cut on word edges, his face followed, word captions, the other speaker as a line on glass, b-roll and graphics that hang off words), with checks for heads under the headline. And `G.result`: a real screenshot crop with two of its cells added up on glass, the total landing on the word he says it on.
 - `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. And `trip/` for a long form cut from a trip in many clips (one timeline, a clean look, a counter for each run of asks). Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks). And `trip/vlog_cut.py`: the vlog cut for a long form (a trailer open cut on the beat, his own voice from the raw over b-roll, place titles, plain subtitles). And `trip/cinematic.py` with `first_minute.py` and `aud.sh`: the cinematic pass (one grade, big narrator type, quiet titles), a cold open built after timing the last video's first minute, and the same cut on three scores for him to pick by ear. And `trip/retention_read.py` with `trip/check_join.py`: the platform's retention curve read against the cut list, and the check that a joined picture is its cut list. And `trip/moves.py`: graphics that move in place of an asset he does not have (messages, a row of ads, the steps of a task), a muted player and a phone feed for his own finished ads. And `trip/vo_match.py`: a first draft of which take of his recording is which line. And `trip/prefinal.py`, `srcmap.py`, `lvl_check.py` and `fsheet.py`: the final with his voice (clean pieces rendered ahead of the recording, which seconds of each clip the cut uses, voice against music, the finished picture as sheets). And `trip/stab.py` with `steady.py`, `repick.py`, `stab_check.py` and `add_clip.py`: steady b-roll (a shot held still or made one even move), calm stretches found by measure, and a clip added to a finished timeline. And `trip/wu.py` with `crops.py`: every walk-up in the raws found on frame strips, for a montage. And `trip/reel/`: a vertical promo reel for a trip long form in two cuts to test (an offer held back with a tone, big pixels and stars, a scan of every shot for a web address on a sign, checks on the finished file), and a story cut built around the best line of the video (`reel_spec.story.example.py`, with `cuts.py` for the frames either side of every cut inside a line). And `trip/mix_diff.py` with `type_times.py`: after a small change to a final, the new mix against the last one piece by piece, and how long the last word of each phrase of big type stays up. And `trip/window.py`: a hand-set window on a vertical clip placed from measurements (a ruler of source rows, face boxes) and seen with every overlay before a render. And `trip/public_read.py`: after an upload, the public view counts of the channel's last uploads logged to a file, and the published description printed.
 
 ## Video rules (every edit)
@@ -1435,6 +1435,38 @@ Faults the checks caught, to look for again (detail in the template's README):
 - The glass panel hides hair. Two first fixes moved a head only half far enough, because its top had been behind the panel.
 - A doubled word that read as one in the transcript. It was heard on the readback of the finished sound and cut at the pause.
 - A b-roll source taken for wide that was vertical. Probe the file before choosing how to move the window.
+
+### A note on one call video: the result goes back in (9 Dec 2026)
+
+His note the morning after, on the video about a client's sale weekend: he starts on what the client put behind each
+ad "and then it doesn't say where I say" the return and what they made; "Even if I don't say this in the call, can you
+just show this with an animation?"; then the cut goes on to "what I'll do is, I'll do this, I'll do that", and "this
+should just be about the results in this one".
+
+What was true: he does say the result on the call. Claude had cut it because the spoken figures are rounder than the
+screenshot, and had filled the video with how the work is done.
+
+What that became (`G.result` and `over` in `video/call_clips/`): his own words about the result back in, and with them
+the real crop of his screenshot, its cells highlighted, and the exact total counting up to land on the word he says
+it on. The lines about how the work is done came out of all three hooks. Only that video was rebuilt: six files as
+v2, v1 kept.
+
+Claude's readings, to repeat:
+
+- A result he says loosely is never a reason to cut the result. His words stay, the screen carries the exact figures
+  from his screenshot, and the reply says where the two differ (a rounder number, another currency).
+- "Even if I don't say this, show it" lifts rule 3 for that result only. The figures on the card are cells of his
+  screenshot or the exact sum of two of them. Nothing else unsaid goes on screen.
+- A proof video carries no process. How the work is done is another video.
+- Before agreeing that a line is not on the call, search the transcript. It was there.
+- Never show one cell times another as a sum. A dashboard rounds its ratios, so spend times the return shown does
+  not give the value in the next cell. Show the cells and add only what adds exactly.
+- A rounder version of the same result said a second earlier, a remark about how long an ad has run and a count of
+  days that disagrees with the screenshot's date range stay out. Say which in the reply.
+- A card that ends a video holds under the end card as it arrives. Plain footage flashed between the two on the
+  first render, and it was seen on the finished file's sheet, not on the stills.
+- The figures on a card like this are not in the proof file until he adds them: say so every time.
+- A note on one video is that video's next version. The other videos and the last version stay as they are.
 
 ## Delivery
 

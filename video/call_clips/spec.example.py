@@ -46,5 +46,15 @@ SPEC = dict(
         # A real screenshot as a card, with a highlighter on each mark (boxes in the screenshot's own pixels):
         # dict(seg='why', w=('reason', 'words'), marks=['simple,'], fn=G.proof, img='/path/to/screenshot.png',
         #      parts=[(20, 100, 540, 300)], hl=[(0, 40, 150, 300, 190)]),
+        # The same card with two of its cells added up under it (G.result). Terms are whole cents, so the total is
+        # exact. marks are seconds after the item starts (floats), or words; a (piece, word) pair is a word in a
+        # later piece. The highlights take the first marks in order. terms_at and land are indexes into marks: when
+        # each term arrives and where the total lands (a term can share the mark of its cell's highlight).
+        # until=(piece, None) keeps the card up to the end of that piece, and over holds it under the end card as
+        # it arrives when the card is the last thing in the video.
+        # dict(seg='why', until=('close', None), over=0.5, marks=[0.0, 0.2, 0.5, 0.8, ('close', 'whole')],
+        #      fn=G.result, img='/path/to/screenshot.png', parts=[(20, 100, 540, 300)],
+        #      hl=[(0, 40, 150, 300, 190), (0, 40, 220, 300, 260)],
+        #      sum=dict(terms=(1234567, 7654321), cur='$', terms_at=(2, 3), land=4, sub='from the two rows above')),
     ],
 )

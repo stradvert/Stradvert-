@@ -93,6 +93,21 @@ python3 -I run.py <spec> frame sq C 1.8 12.0
 | `hl.py out.jpg file@t,t` | The band under the headline panel from finished files, to see heads against it. |
 | `grab.py`, `tri.py` | Frames from several files on one sheet, and check sheets side by side. |
 
+## A result from a screenshot
+
+`G.proof` puts a crop of a real screenshot on a card, with a highlighter on each mark. `G.result` does the same and
+then adds two of its cells on glass under the card: each term arrives with its cell, the total counts up and lands
+on a word, and a small line follows. The terms are whole cents, so the total is exact, and the digits sit in cells
+of one width so the count does not shake.
+
+- The card shows cells and the exact sum of two of them. Never one cell times another: a dashboard rounds its
+  ratios, so spend times the return shown does not give the value in the next cell.
+- When what he says is rounder than the screenshot, his words stay as he said them and the card carries the
+  screenshot's figures. The reply tells him where the two differ.
+- A card that ends the video holds under the end card as it arrives (`over=0.5` on the item). Without it the card
+  faded out a fifth of a second early and plain footage flashed between the two.
+- Crop the screenshot to the columns the line is about, with its own date range as a second part of the card.
+
 ## What the first job taught
 
 - In a vertical cut of a wide call frame the top edge of the source is the limit. To get a head clear of the
@@ -112,6 +127,22 @@ python3 -I run.py <spec> frame sq C 1.8 12.0
 - `waitq.sh` waits for a count of lines in the queue log. Count the lines that are already there first.
 - A spec edited while its render may have started is rendered again.
 - A headline and a card can differ by shape: a short headline for the vertical, a narrower card in the square.
+
+## What the first revision taught
+
+- A note on one video rebuilds that video only, as the next version. `finalize.example.py` moves the files of
+  every spec: for a revision, move only the files that changed, under the new version number, and leave the last
+  version where it is.
+- Before putting a result back in, find where it is said (`wt.py`), then read the level around it (`trace.py`).
+  A figure worked out aloud comes as short sentences far apart. Each becomes its own piece, with a gap set by
+  hand after the ones that end a thought (`gap` in the hook).
+- A forced start (`fa`) set because the level at the aligner's edge looked low was wrong. The aligner had skipped
+  an "uh". Read back the piece on its own before overriding the aligner.
+- Name only a speech model that is already on disk (`WMODEL`). One that is not cached starts a download of several
+  GB, and on a nearly full disk it fails halfway. Look at the cache and the free disk first.
+- A change in the engine after a render means every file of that video is rendered again, and the checks run on
+  the files of the last render.
+- A piece that is in no hook takes its b-roll and graphics out with it. Nothing else in the spec needs to change.
 
 ## Not in this repo
 
