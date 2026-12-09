@@ -61,7 +61,8 @@ python3 -I tx.py <job>/work/raw_a16.wav <job>/tx/raw
 ```
 
 The whole transcript with word times, written as it goes. Read it for every ask and its answer in the real order,
-who says yes, anyone who asks not to be posted, coached takes, and any word that must not be heard.
+who says yes, anyone who asks not to be posted, where a take is being set up (the set-up stays out of the cut, the take
+is used like any other), and any word that must not be heard.
 
 ```bash
 python3 -I strip.py <job>/dl/raw/raw.mp4 120 128 0.25 10 200
@@ -124,5 +125,26 @@ private file in the job folder, one term a line.
 
 ## Status
 
-Built on 9 Dec 2026. Run so far on two test clips only (a ten second vertical clip and one walk-up from an older raw):
-plan, stills, sound, render and the finished-file check. The first delivered reel will add what it teaches here.
+Built on 9 Dec 2026 and used for one delivered reel the same day (45 seconds, one hook). What that reel added:
+
+- `title_wins` on a hook: the top panel in several windows, down while heads sit under it and back before the tick, so
+  the tick has a box to fly to. A time is seconds, `(piece, seconds)` or `(piece, word, seconds after the word starts)`.
+- `G.pixels` (big pixels over the frame, or a box of it, that can change size) and `G.loadbar` (a bar on glass that
+  fills to a number said in the video): a tease and a wait.
+- A `broll` item with no `fn` replaces the picture of its piece: another stretch of the raw, or a clip at `speed=0.5`.
+- `freeze=True` on a piece holds its last frame through a gap or the end hold. A clip run past its end gives black frames.
+- `{word}` in a piece's text is aligned and not captioned. `[18%.=eighteen percent]` shows one thing and aligns on another.
+- `pshift` on a piece runs its picture ahead of its sound (a question asked with his back to the camera, so both people
+  are in the first frame). Only where his mouth is not seen.
+
+What it taught:
+
+- Read every piece's stretch of the raw with several speech models, in short windows (`wt.py`, or a few lines of
+  Python), before the first render. The whole-file transcript had two words nobody says, missed a second "no", an
+  "and" and a "Right", and had one word wrong in a line of his. Three renders went on captions.
+- Look at the stills sheet tile by tile for the top panel on a head. Heads near the top of a two-shot cannot be
+  cleared by moving the panel: take it down for those shots.
+- A line said off camera does not open a piece. Start on the words where both people are in frame.
+- A line that ends after he has walked out of the frame can finish over the start of the next walk-up, on his back.
+- A clip with its own captions burned in: a tease of it runs from before they start, and the reply asks for a clean file.
+- If the mix under a second render has the same checksum, the sound checks of the first render stand.

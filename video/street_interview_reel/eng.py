@@ -213,7 +213,7 @@ class Reader:
         if vi['trc'] in ('arib-std-b67', 'smpte2084'): vf.append(HDR_PRE)       # a phone's HDR clip: bring it to normal range first
         if speed != 1.0: vf.append(f'setpts=PTS/{speed}')
         vf += [f'fps={FPS}', f'scale={self.w}:{self.h}:flags=bicubic:in_color_matrix=bt709:in_range=tv:out_range=pc', 'format=rgb24']
-        cmd = ['ffmpeg', '-v', 'error', '-ss', f'{max(0, t0):.4f}', '-i', path, '-an', '-sn', '-vf', ','.join(vf),
+        cmd = ['ffmpeg', '-v', 'error', '-ss', f'{max(0, t0 * speed):.4f}', '-i', path, '-an', '-sn', '-vf', ','.join(vf),
                '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']
         self.p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, bufsize=10 ** 8)
         self.n = 0; self.last = None
@@ -572,6 +572,17 @@ def draw_caption(fr, ph, c, t, yoff=0):
 TOP = dict(size=56, size2=38, y=262, lh=68, w=900, box=(56, 48), bgap=12, padx=44, pady=26, dim=0.46)   # inside the centre 3:4 of the cover
 
 
+def _when(plan, v):
+    """Seconds of the cut, or (piece id, seconds from its start), or (piece id, word[, seconds after the word starts])."""
+    if isinstance(v, (tuple, list)):
+        pp = [p for p in plan['pieces'] if p['id'] == v[0]]
+        if not pp: return plan['end_t0']
+        if isinstance(v[1], str):
+            return pp[0]['toks'][_find(pp[0]['toks'], v[1])]['os'] + (v[2] if len(v) > 2 else 0.0)
+        return pp[0]['o0'] + (v[1] or 0.0)
+    return v
+
+
 def top_layout(plan):
     if 'top' in plan: return plan['top']
     spec, hk = plan['spec'], plan['hk']
@@ -615,7 +626,8 @@ def top_layout(plan):
         y += bh_
     y1 = y + c['pady'] - 2
     plan['top'] = dict(rect=((W - pw) / 2, y0, (W + pw) / 2, y1), lines=lines, lws=lws, ys=ys, sub_y=sub_y, subs=subs, boxes=boxes, c=c, sp=sp,
-                       t=hk.get('title_t', spec.get('title_t', (0.0, plan['end_t0'] + 0.01))))
+                       wins=[tuple(_when(plan, v) for v in w) for w in
+                             (hk.get('title_wins', spec.get('title_wins')) or [hk.get('title_t', spec.get('title_t', (0.0, plan['end_t0'] + 0.01)))])])   # when the panel is up: one window, or several (off while heads sit under it)
     return plan['top']
 
 
@@ -636,9 +648,11 @@ def box_img(kind, w, h):
 def draw_top(fr, plan, t, p):
     L = top_layout(plan)
     if L is None or p.get('top') is False: return
-    c = L['c']; t0, t1 = L['t']
-    a = fade(t, t0, t1, 0.01 if t0 == 0 else 0.25, 0.3)
-    if t0 == 0 and t < 0.05: a = 1.0                      # the first frame is the cover: the panel is on it
+    c = L['c']; a = 0.0
+    for (t0, t1) in L['wins']:
+        ak = fade(t, t0, t1, 0.01 if t0 == 0 else 0.25, 0.3)
+        if t0 == 0 and t < 0.05: ak = 1.0                 # the first frame is the cover: the panel is on it
+        a = max(a, ak)
     if a <= 0: return
     W = fr.shape[1]
     dy = p.get('topy', 0)

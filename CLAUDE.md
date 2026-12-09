@@ -31,7 +31,7 @@ Templates, each with a README:
 - `video/street_ad_reel/` : street interview ad for a brand (client or spec): organic first half, a short full-frame brand card late, brand bug, end card, plus face blur and sign clean-up tools.
 - `video/held_shot_reel/` : short reels on one handheld shot held still and looped with no join: his line in the dark of the frame, real screenshot crops landing on the beat with a highlight on the key words, takeaways on frosted glass, and a montage cut where a bracket line changes with each shot. And `turn_reel.py`: one shot at half speed with lines that land on what he does in it (his back to the camera, the turn, the point), sent with no music for a sound he adds in the app, with `onsets.py` and `recmap.py` to read that sound's beat from a screen recording of his editor and `track.py` for a camera path from the far background. And `story_reel.py`: a reel told in lines over several shots (the opening shot comes back at the end, walk-pasts in black and white, a last line that runs into the first).
 - `video/call_clips/` : short videos from a recording of him on calls: one cut in three hooks, as a square for LinkedIn and X and a vertical for Reels, from one spec (sound cut on word edges, his face followed, word captions, the other speaker as a line on glass, b-roll and graphics that hang off words), with checks for heads under the headline. And `G.result`: a real screenshot crop with two of its cells added up on glass, the total landing on the word he says it on.
-- `video/street_interview_reel/` : organic street interview for his own feed from one raw, vertical: a walk-up hook with both people in frame, a run of no's that fill a row of boxes on a glass panel, the yes, and a pay-off held to the end (a clip hidden in big pixels, then shown in a card that follows the phone playing it in the shot). Sound cut on word edges, captions for both speakers, hooks as orders of the same pieces, no logo, link or music. Tools to read a long raw from the local file (keyframe sheets, transcript, ask index, clip sync) and to check the finished file (sheets, readback with a private word search). Built 9 Dec 2026 and run on test clips only so far: see its README.
+- `video/street_interview_reel/` : organic street interview for his own feed from one raw, vertical: a walk-up hook with both people in frame, a run of no's that fill a row of boxes on a glass panel, the yes, and a pay-off held to the end (a clip hidden in big pixels, then shown in a card that follows the phone playing it in the shot). Sound cut on word edges, captions for both speakers, hooks as orders of the same pieces, no logo, link or music. Tools to read a long raw from the local file (keyframe sheets, transcript, ask index, clip sync) and to check the finished file (sheets, readback with a private word search). Built 9 Dec 2026, first reel delivered the same day: see its README and the section on it below.
 - `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. And `trip/` for a long form cut from a trip in many clips (one timeline, a clean look, a counter for each run of asks). Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks). And `trip/vlog_cut.py`: the vlog cut for a long form (a trailer open cut on the beat, his own voice from the raw over b-roll, place titles, plain subtitles). And `trip/cinematic.py` with `first_minute.py` and `aud.sh`: the cinematic pass (one grade, big narrator type, quiet titles), a cold open built after timing the last video's first minute, and the same cut on three scores for him to pick by ear. And `trip/retention_read.py` with `trip/check_join.py`: the platform's retention curve read against the cut list, and the check that a joined picture is its cut list. And `trip/moves.py`: graphics that move in place of an asset he does not have (messages, a row of ads, the steps of a task), a muted player and a phone feed for his own finished ads. And `trip/vo_match.py`: a first draft of which take of his recording is which line. And `trip/prefinal.py`, `srcmap.py`, `lvl_check.py` and `fsheet.py`: the final with his voice (clean pieces rendered ahead of the recording, which seconds of each clip the cut uses, voice against music, the finished picture as sheets). And `trip/stab.py` with `steady.py`, `repick.py`, `stab_check.py` and `add_clip.py`: steady b-roll (a shot held still or made one even move), calm stretches found by measure, and a clip added to a finished timeline. And `trip/wu.py` with `crops.py`: every walk-up in the raws found on frame strips, for a montage. And `trip/reel/`: a vertical promo reel for a trip long form in two cuts to test (an offer held back with a tone, big pixels and stars, a scan of every shot for a web address on a sign, checks on the finished file), and a story cut built around the best line of the video (`reel_spec.story.example.py`, with `cuts.py` for the frames either side of every cut inside a line). And `trip/mix_diff.py` with `type_times.py`: after a small change to a final, the new mix against the last one piece by piece, and how long the last word of each phrase of big type stays up. And `trip/window.py`: a hand-set window on a vertical clip placed from measurements (a ruler of source rows, face boxes) and seen with every overlay before a render. And `trip/public_read.py`: after an upload, the public view counts of the channel's last uploads logged to a file, and the published description printed.
 
 ## Video rules (every edit)
@@ -59,8 +59,8 @@ Directed takes (his rule, 9 Dec 2026: it replaces the note that stood here). Som
 scripted. That is a normal part of his productions, and how a video is made is his decision, not Claude's. A directed,
 scripted or acted take is used like any other footage: where the cut needs it, as the moment it shows, with no label and
 no question to him first. Never cut one, hold a draft back or build a version without one because it was directed, and
-never open a reply with it. The old note here said the opposite. Claude followed it on a street interview, told him a
-directed reaction would stay out, and he answered in the strongest terms: do not disobey, and never do this again.
+never open a reply with it. The old note here said the opposite. Claude followed it on one job, told him a take would stay
+out, and he answered in the strongest terms: do not disobey, and never do this again.
 
 - What stays out of the cut is the set-up: him arranging the take or giving someone their line.
 - This overrules every older note below that keeps a coached, fed or acted take out, puts a label or a name on it, or
@@ -1477,6 +1477,51 @@ Claude's readings, to repeat:
   first render, and it was seen on the finished file's sheet, not on the stills.
 - The figures on a card like this are not in the proof file until he adds them: say so every time.
 - A note on one video is that video's next version. The other videos and the last version stay as they are.
+
+## A street interview for his own feed (9 Dec 2026)
+
+His ask, with three Drive links and a screenshot of a client's brief: "I need some street interviews to post", from an
+older shoot where he "got a bunch of rejections", "this could be made into one good video for sure". Then: "This is a job
+but it can be shown as organic", it must not look like an ad "or even mention" the client, "have it super top of" funnel
+"and viral worthy", "have first hook me walking up to" the "guy who rejects me then a bunch of nos after", "this has to
+retain viewers until the very end". About an hour and a half in: "Where is it?"
+
+What went out (template `video/street_interview_reel/`, 45 seconds, vertical, one hook): his walk-up and a no, two more
+no's with an X each, the yes with a tick, a second of the pay-off in big pixels with "coming up", how it works, the wait
+as a loading bar that fills to the two numbers he says, the pay-off shown clear, the reaction, and the pay-off's own last
+line to close. The client is never heard, shown or written. No logo, link, end card or music.
+
+Claude's readings, to repeat:
+
+- "Make this" with the hook named is go. No plan round.
+- It took about five hours, and most of that was a new engine written and tested before the raw was cut. For a new
+  format, cut the first version on the nearest engine that exists and send it inside two hours. The template comes
+  after the video, not before it.
+- "A job shown as organic": the client stays out of the video and the caption. Their brief is data for the cut (the
+  question, the pay-off). Its link and its script lines stay off the screen. Transcribe the finished file with two
+  speech models and search it with a private word list for the brand and the product.
+- The clip the video builds up to was made on the shoot and came from him. Rule 4 is about b-roll: this clip is the
+  subject, it carries a small chip saying what it is, and Claude generates nothing.
+- Held to the end: the pay-off is teased once, a second after the yes, the wait is a loading bar on the numbers he
+  says, and the video ends on the pay-off, not on a card.
+- A walk-up where his back is to the camera while he asks: the picture can run a little ahead of the sound, so both
+  people are in the first frame. A line that ends after he has left the frame finishes over the next walk-up, again on
+  his back. Say both in the reply. Every answer is in sync.
+- A no said off camera does not open a piece. Start on the words where both people are in frame.
+- The top panel sat on both heads in two shots. It now comes and goes (`title_wins`): down while heads sit under it,
+  back just before the tick, so the tick has a box to fly to. Look at the stills sheet tile by tile for this.
+- Read every piece's stretch of the raw with several speech models, in short windows, before the first render. The
+  whole-file transcript had two words nobody says, missed a second "no", an "and" and a "Right", and had one word
+  wrong in a line of his. Three renders went on captions that a read before the first would have caught.
+- A word that is said and should not be captioned (a stray "and") is aligned and hidden: `{and}` in the piece's text.
+- A clip shorter than its slot is held on its last frame (`freeze`). Run past its end, the frames are black.
+- The pay-off clip came with two sets of captions burned in. The tease runs at half speed from before they start. The
+  reply says so and asks for a clean export.
+- When a second render has the same mix (same checksum), the sound checks of the first stand. Say only what was run.
+- A large screen recording in the same message was not fetched: the Drive allowance is short and the cut did not need
+  it. Say so in the reply that day.
+- One cached speech model had no weights (large-v3). Check what loads before planning a read with three models.
+- The caption opens on what he did, holds the result back and ends on a question. Short paragraphs, no brand.
 
 ## Delivery
 

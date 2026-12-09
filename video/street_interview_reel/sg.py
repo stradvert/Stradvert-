@@ -123,3 +123,41 @@ def region_pixels(fr, u, pic, it):
     x0, y0, x1, y1 = [int(v) for v in it['box']]
     reg = fr[y0:y1, x0:x1]
     if reg.size: fr[y0:y1, x0:x1] = mosaic(reg, it.get('block', 36))
+
+
+def pixels(fr, u, pic, it):
+    """Big pixels over the frame, or a box of it, that change size while the item is up. it: block (one size, or (from, to)),
+    box=(x0, y0, x1, y1), over (seconds the change takes: the whole item if left out)."""
+    H, W = fr.shape[:2]
+    x0, y0, x1, y1 = [int(v) for v in it.get('box', (0, 0, W, H))]
+    b = it.get('block', 48)
+    if isinstance(b, (tuple, list)):
+        k = ease(u['t'] / it['over']) if it.get('over') else ease(u['p'])
+        b = b[0] + (b[1] - b[0]) * k
+    b = int(round(b))
+    if b >= 2: fr[y0:y1, x0:x1] = mosaic(fr[y0:y1, x0:x1], b)
+
+
+def loadbar(fr, u, pic, it):
+    """A loading bar on glass that fills to a number said in the video. it: pct=(from, to), label, at=(cx, y top), bw (width), fill_d."""
+    H, W = fr.shape[:2]
+    a = _a(u, 0.12, 0.12)
+    cx, y = it.get('at', (W / 2, 900)); w = it.get('bw', 760); h = it.get('h', 168)
+    p0, p1 = it['pct']
+    pct = p0 + (p1 - p0) * eout(u['t'] / it.get('fill_d', 0.55))
+    s = 0.95 + 0.05 * spring(min(1.0, u['t'] / 0.4))
+    x0 = cx - w * s / 2; x1 = cx + w * s / 2
+    glass(fr, x0, y, x1, y + h * s, r=38, dim=0.58, a=a)
+    text(fr, it.get('label', 'AI VIDEO'), x0 + 40, y + 34 * s, 30, 'm7', WHITE, a, sh=0, track=3)
+    text(fr, f"{int(round(pct))}%", x1 - 40, y + 14 * s, 62, 'm8', YEL, a, anchor='r', sh=0)
+    bx0 = int(x0 + 40); bx1 = int(x1 - 40); bh = 18; by = int(y + h * s - 44 * s)
+    bw_ = bx1 - bx0
+    m, _ = eng.rmask(bw_, bh, bh // 2)
+    reg = fr[by:by + bh, bx0:bx1].astype(np.float32)
+    mm = m[:, :, None] * a
+    out = reg * (1 - mm * 0.30) + 255.0 * mm * 0.30
+    fw = int(bw_ * pct / 100.0)
+    if fw > 2:
+        fm = mm.copy(); fm[:, fw:] = 0
+        out = out * (1 - fm) + np.array(YEL, np.float32) * fm
+    fr[by:by + bh, bx0:bx1] = (out + 0.5).astype(np.uint8)
