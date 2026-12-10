@@ -1658,8 +1658,8 @@ What goes in:
 
 - Finished cuts he has been sent. Never a reel he has already posted: read his recent posts (`get_media`) and match by caption and
   length. He posts most days, so check the last few weeks, not only the last post.
-- Never the same file twice, and never two cuts of one video on the same day. The hooks of one video go out on different days in
-  the same slot, so their numbers compare like with like.
+- Never the same file twice, and never two cuts of one video on the same day. The hooks of one video go out on different days,
+  in the same slot where the queue allows it, so their numbers compare like with like.
 - The caption is the job's caption with its first line matched to the hook, ending "#explore" as his own posts do. Nothing goes in
   it that the caption file does not say.
 - Out: client work without the client's OK, cuts he called weak, older versions, anything held for his word. A folder of finished
