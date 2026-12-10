@@ -65,7 +65,8 @@ Two routes to the same picture:
 
 Sound: the engine's mix (`run.py <spec> audio <hook>`) is the voice; `snd_cues.py data.json music.wav sfx.wav` gives the
 effects; lay the effects under the voice (about 6 dB down) and bring the whole to -14 LUFS. Encode the frames with that
-sound with metadata stripped (`-map_metadata -1`).
+sound with metadata stripped (`-map_metadata -1`). `snd_cues.py` imports `synth` from its own folder, so it runs without
+`-I`, and a cue's kind goes under the key `type`.
 
 ## Checks before sending
 
@@ -73,3 +74,12 @@ The street interview README's checks on the finished file: picture against sound
 either side of every cut (`cutpairs.py`), the two-model readback with the private word search. In this look also: the
 pill, the bracket line, every X and every sticker off faces; each caption phrase matches what is heard; the first frame
 has the pill on it.
+
+What the first reel in this look taught (10 Dec 2026):
+
+- Look at stills of every X and sticker before the full render. A sticker set beside a head landed on it, an X landed on
+  a stranger, and one sticker hung in empty sky after the man had walked out of the shot.
+- Everything ends before the next cut. An X stays up for `xHold` plus 0.14 s after it lands, a sticker for `d` plus
+  0.16 s, a pill or the tag until its `e`. The cut check found two X's and a sticker running a few frames onto the next
+  shot and the tag a quarter of a second into it. `xHold` 0.18 s, an X a few frames earlier and the tag's `e` on the cut
+  fixed it. Render again only the frames that changed, then check those cuts again on the new file.
