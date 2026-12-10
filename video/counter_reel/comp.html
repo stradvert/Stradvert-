@@ -148,7 +148,7 @@ window.render=async function(f){
   if(kind==='q'){const fast=qq&&t>qq[3];s*=1+(fast?0.1:0.06)*Math.sin((t-born)*Math.PI*2*(fast?3.2:1.6));}
   const xx=tileX(i,nn);el.style.left=xx+'px';el.style.transform=`scale(${s.toFixed(4)})`;});
  // ---- X slams ----
- [...$('slams').children].forEach((el,i)=>{const x=D.xs[i],he=slamHoldEnd(i);let o=0,cx=540,cy=1020,s=1,r=0;
+ [...$('slams').children].forEach((el,i)=>{const x=D.xs[i],he=slamHoldEnd(i);const xp=(D.xPos&&D.xPos[i])||[540,1020];let o=0,cx=xp[0],cy=xp[1],s=1,r=0;
   const XS_=D.xScale||1,HOLD=D.xHold||0.30;
   if(D.noTiles){if(t>=x-0.02&&t<x+HOLD+0.14){if(t<x+SLAM_IN){const q=(t-x+0.02)/(SLAM_IN+0.02);s=(2.4-1.4*back(q))*XS_;r=-14*(1-eo(q));o=cl(q*2.5);}
     else if(t<x+HOLD){s=XS_;o=1;}else{const q=(t-x-HOLD)/0.14;s=XS_*(1-0.5*q);o=1-q;}}}

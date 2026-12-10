@@ -9,6 +9,9 @@ cut: captions and nothing else, every piece one take in sync with its own pictur
 seeing the first, so on his own feed the plain cut is the default (see "The plain cut" below). He then asked for it
 shorter: "The short cut" below is the plain cut at about half the length.
 
+Since 10 Dec 2026 every reel for his own feed wears his fixed look (`.claude/skills/street-interview-edit`): the cut
+is made here, then `to_counter.py` writes the clean frames and the caption data for `video/counter_reel/comp.html`.
+
 Nothing from a shoot is in this repo. Raws, transcripts, specs with real lines and notes stay in the job folder and
 in `video_out/`.
 
@@ -128,6 +131,8 @@ python3 -I cutpairs.py <job>/out/<out name>.mp4 <job>/out/chk/cuts <cut seconds 
 `check.py`: streams, picture against sound length, tags, loudness, peak by second, sheets of frames.
 `cutpairs.py`: the frames either side of every cut of the finished file (the cut seconds are the "pic to" values the
 plan prints).
+`to_counter.py`: the cut's clean frames (framed and graded, nothing drawn on them) and a `data.json` of shots, caption
+words and times and X times, for his fixed look in `video/counter_reel/comp.html`.
 `rb.py`: what a speech model hears in the finished file, searched for terms that must not be heard. The list is a
 private file in the job folder, one term a line.
 

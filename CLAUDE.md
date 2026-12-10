@@ -7,15 +7,18 @@ Stradvert is a street interview ad agency (stradvert.org). This repo holds the p
 client figures, private rules, credentials or anything personal. Code and public-facing copy only. The
 `.gitignore` already blocks the usual working files under `video/`.
 
-## Video edits: two saved styles
+## Video edits: three saved styles
 
 | Style | Skill | When to use |
 | --- | --- | --- |
 | Minimal portrait reel | `minimal-edit` | The default. Most edits. |
 | Trailer, high production | `trailer-edit` | Only when asked for trailer, high production, intense or premium. |
+| Street interview reel, his fixed look | `street-interview-edit` | Every street interview reel for his own feed. He said "Don't keep Changing it" (10 Dec 2026). |
 
 Ryan (founder) said on 27 Nov 2026 that the portrait edits are the majority of his edits and the trailer
 edit is for when he wants something more intense. Claude's reading of that: if no style is named, build minimal.
+A street interview reel for his own feed is built in the `street-interview-edit` look, every time, and the look does not
+change unless he asks for a change (10 Dec 2026, see the section on it below).
 
 Templates, each with a README:
 
@@ -31,7 +34,8 @@ Templates, each with a README:
 - `video/street_ad_reel/` : street interview ad for a brand (client or spec): organic first half, a short full-frame brand card late, brand bug, end card, plus face blur and sign clean-up tools.
 - `video/held_shot_reel/` : short reels on one handheld shot held still and looped with no join: his line in the dark of the frame, real screenshot crops landing on the beat with a highlight on the key words, takeaways on frosted glass, and a montage cut where a bracket line changes with each shot. And `turn_reel.py`: one shot at half speed with lines that land on what he does in it (his back to the camera, the turn, the point), sent with no music for a sound he adds in the app, with `onsets.py` and `recmap.py` to read that sound's beat from a screen recording of his editor and `track.py` for a camera path from the far background. And `story_reel.py`: a reel told in lines over several shots (the opening shot comes back at the end, walk-pasts in black and white, a last line that runs into the first).
 - `video/call_clips/` : short videos from a recording of him on calls: one cut in three hooks, as a square for LinkedIn and X and a vertical for Reels, from one spec (sound cut on word edges, his face followed, word captions, the other speaker as a line on glass, b-roll and graphics that hang off words), with checks for heads under the headline. And `G.result`: a real screenshot crop with two of its cells added up on glass, the total landing on the word he says it on.
-- `video/street_interview_reel/` : organic street interview for his own feed from one raw, vertical: a walk-up hook with both people in frame, a run of no's that fill a row of boxes on a glass panel, the yes, and a pay-off held to the end (a clip hidden in big pixels, then shown in a card that follows the phone playing it in the shot). Sound cut on word edges, captions for both speakers, hooks as orders of the same pieces, no logo, link or music. Tools to read a long raw from the local file (keyframe sheets, transcript, ask index, clip sync) and to check the finished file (sheets, readback with a private word search). And the plain cut (`spec.plain.example.py`): captions and nothing else, every piece one take in sync, with `wtb.py` to read many short windows with several speech models. And the short cut (`spec.short.example.py`): the plain cut at half the length, one short beat for each step, with `cutpairs.py` for the frames either side of every cut. Built 9 Dec 2026, first reel delivered the same day, its plain second version an hour and a quarter after his notes and the short third version 25 minutes after his next: see its README and the section on it below.
+- `video/street_interview_reel/` : organic street interview for his own feed from one raw, vertical (since 10 Dec 2026 it is
+  given his fixed look with `to_counter.py` and `video/counter_reel/comp.html`, see `street-interview-edit`): a walk-up hook with both people in frame, a run of no's that fill a row of boxes on a glass panel, the yes, and a pay-off held to the end (a clip hidden in big pixels, then shown in a card that follows the phone playing it in the shot). Sound cut on word edges, captions for both speakers, hooks as orders of the same pieces, no logo, link or music. Tools to read a long raw from the local file (keyframe sheets, transcript, ask index, clip sync) and to check the finished file (sheets, readback with a private word search). And the plain cut (`spec.plain.example.py`): captions and nothing else, every piece one take in sync, with `wtb.py` to read many short windows with several speech models. And the short cut (`spec.short.example.py`): the plain cut at half the length, one short beat for each step, with `cutpairs.py` for the frames either side of every cut. Built 9 Dec 2026, first reel delivered the same day, its plain second version an hour and a quarter after his notes and the short third version 25 minutes after his next: see its README and the section on it below.
 - `video/long_form_assembly/` : draft of a long form vlog from one long raw: the script order, sound pieces cut on word edges, vertical footage cropped to fill 16:9 on the faces, captions, voiceover lines as narration subtitles, counter and tile wall, plus tools to compare two exports and settle lip sync. And `trip/` for a long form cut from a trip in many clips (one timeline, a clean look, a counter for each run of asks). Also the meme layer (`meme.py`): old-software window counter, download pop-ups, big type for his lines, funny music, laughter scan. And `tension.py`: tension, impact and suspense cues with no tune (draft 5). And `library.py` with `audition.py`: free-licence music picked from a catalogue, and audition clips for him to choose from. And `promo_reel.py`: a vertical trailer of the finished long form that sends people to the full video (a minute, or thirty seconds fast, with walk-up hooks). And `trip/vlog_cut.py`: the vlog cut for a long form (a trailer open cut on the beat, his own voice from the raw over b-roll, place titles, plain subtitles). And `trip/cinematic.py` with `first_minute.py` and `aud.sh`: the cinematic pass (one grade, big narrator type, quiet titles), a cold open built after timing the last video's first minute, and the same cut on three scores for him to pick by ear. And `trip/retention_read.py` with `trip/check_join.py`: the platform's retention curve read against the cut list, and the check that a joined picture is its cut list. And `trip/moves.py`: graphics that move in place of an asset he does not have (messages, a row of ads, the steps of a task), a muted player and a phone feed for his own finished ads. And `trip/vo_match.py`: a first draft of which take of his recording is which line. And `trip/prefinal.py`, `srcmap.py`, `lvl_check.py` and `fsheet.py`: the final with his voice (clean pieces rendered ahead of the recording, which seconds of each clip the cut uses, voice against music, the finished picture as sheets). And `trip/stab.py` with `steady.py`, `repick.py`, `stab_check.py` and `add_clip.py`: steady b-roll (a shot held still or made one even move), calm stretches found by measure, and a clip added to a finished timeline. And `trip/wu.py` with `crops.py`: every walk-up in the raws found on frame strips, for a montage. And `trip/reel/`: a vertical promo reel for a trip long form in two cuts to test (an offer held back with a tone, big pixels and stars, a scan of every shot for a web address on a sign, checks on the finished file), and a story cut built around the best line of the video (`reel_spec.story.example.py`, with `cuts.py` for the frames either side of every cut inside a line). And `trip/mix_diff.py` with `type_times.py`: after a small change to a final, the new mix against the last one piece by piece, and how long the last word of each phrase of big type stays up. And `trip/window.py`: a hand-set window on a vertical clip placed from measurements (a ruler of source rows, face boxes) and seen with every overlay before a render. And `trip/public_read.py`: after an upload, the public view counts of the channel's last uploads logged to a file, and the published description printed.
 
 ## Video rules (every edit)
@@ -1600,6 +1604,30 @@ Claude's readings, to repeat:
   Compare a finished file with the last finished file. Claude nearly wrote down a louder peak that was not there.
 - The reply: the card first, then the length against the last version, what is still in, what came out as a list, what
   could still go with its seconds and a recommendation to keep it, and the caption again in a box.
+
+### His fixed look for street interviews (10 Dec 2026)
+
+His message the morning after the short cut, in full: "Remember this edit style" with a link to his own posted reel, and
+"Don't keep Changing it". The reel was Part 2 of the LimeWire New York series, cut on 27 Nov 2026 with `video/counter_reel/`:
+captions on a dark plate with the word being said on a yellow block, a white headline pill with a yellow key word and a
+bracket line through the hook, a red X with a red edge flash on each no, emoji stickers on reactions, a location tag, a
+thin yellow progress bar. The look is written down to the pixel in `.claude/skills/street-interview-edit/SKILL.md`.
+
+Claude's readings, to repeat:
+
+- Each street interview reel since that series had come out in a new look: glass panels, a row of boxes in a panel,
+  captions with no plate. That is what "don't keep changing it" is about. The look is fixed. A change is made only when
+  he asks for one, and then it is written into the skill the same day.
+- It replaces the reading above that an organic street interview carries captions and nothing else. His note "Have only
+  the captions" was about the panel, stamps, loading bar and chips of a first cut. The pill, the X and the stickers of
+  this look are his own style, and he pointed at them.
+- The cut still follows the notes above: sound first, every piece in sync, the walk-up and the no's first, the process,
+  the pay-off held to the end, short and snappy. Only the look is new.
+- The reel he pointed at had a quiet tension bed made in code. Reels for his own feed go out with no music since 8 Dec
+  2026, so the bed stays out, the X and the stickers keep their effects, and the reply offers the bed in one line.
+- His message answered the last cut of a job in hand, so that cut was given the look as its next version, said in one
+  line before the build.
+- The tracking part of the link he pasted was taken off before the link went to any tool.
 
 ## Delivery
 

@@ -1,0 +1,75 @@
+---
+name: street-interview-edit
+description: Ryan's fixed look for street interview reels on his own feed, taken from Part 2 of the LimeWire New York series. Captions on a dark plate with the word being said on a yellow block, a white headline pill with a yellow key word and a bracket line under it through the hook, a red X with a red edge flash on each no, emoji stickers on reactions, a location tag, a thin yellow progress bar. Use for every street interview reel for his own feed unless he names another style. Do not change the look unless he asks.
+---
+
+# Street interview edit (his fixed look)
+
+On 10 Dec 2026 Ryan sent his own posted reel, Part 2 of the LimeWire New York series (cut on 27 Nov 2026 with
+`video/counter_reel/`), with two lines: "Remember this edit style" and "Don't keep Changing it". The street interview
+reels before that message each came out in a different look (glass panels, a row of boxes in a panel, captions with
+no plate). That is what he means.
+
+- This is the look for every street interview reel on his own feed, whatever engine cuts the footage.
+- Nothing is added to it and nothing is taken off it unless he asks. No glass, panels, counters in a panel, loading
+  bars, pixelated teases, "coming up" tags or chips on clips.
+- When he asks for a change to the look, make it, and write it into this file the same day so the next reel has it.
+- The cut itself (the story, the order, what stays in or out) still follows the street interview notes in `CLAUDE.md`.
+
+## The look (measured on the posted file and in `video/counter_reel/comp.html`)
+
+- 1080x1920, 30 fps. Full-bleed vertical footage, jump cuts with punch-ins, a light vignette, a soft shade over the
+  top 560 px.
+- Montserrat: 800 for captions and the pill, 600 for the bracket line and tags, 900 italic for the series tag.
+  Colours: `#111`, white, yellow `#FCEF00`, red `#FF3B30` for the X.
+- **Captions:** one line of 2 to 4 words, 800 at 66 px, white on a dark rounded plate (`rgba(17,17,17,.88)`, radius
+  26) whose top sits at 1250 px. The word being said sits on a yellow block (radius 14) with dark text and a small pop.
+  Verbatim, punctuation kept, swears starred (`f***ing`). On bodies, never on a head.
+- **Headline pill:** white with dark text, 800 at 50 px, radius 44, top 150 px, on screen from the first frame to the
+  end of the hook. One key word on a yellow wipe (`**word**`). A first person line that says what the video is, in
+  the words of the video ("I was filming for **LimeWire**").
+- **Bracket line:** under the pill (top 340 px), 600 at 38 px, white on the dark plate, lowercase in brackets. It lands
+  about half a second after the pill and teases the turn of the story ("(then a stranger asked for the owner)").
+  Pill and bracket line leave together when the hook ends.
+- **Location tag:** the bracket line's plate with a pin and the place ("📍 Times Square"), at the top (about 160 px),
+  for a second and a half when the place first shows or just after the pill goes. Only a place said in the video.
+- **X on each no:** a red X with a white outline stamped in (`noTiles: true`, `xScale` 0.8), a red edge flash and a
+  short shake. No row of boxes and no count on screen. Placed off faces (`xPos`).
+- **Emoji stickers:** three or four in a video, 150 px with a drop shadow, popping beside a head on a reaction: 🤷 on
+  a shrug or a no, 😩 after rejections, 👀 on a turn, 🤯 on a surprise. Never on a face.
+- **Progress bar:** thin yellow bar (8 px) on the top edge.
+- **Series only:** a small yellow tilted tag above the pill ("PART 2"), and at the end the cliffhanger card: the last
+  frame dimmed and blurred, a big yellow "PART 3" with a dark outline, a white pill under it ("(his answer)").
+- **Not in this look:** glass, panels, rows of boxes, loading bars, pixel teases, "coming up" tags, chips, black and
+  white drains, a logo, a link or an end card on an organic reel.
+
+## Sound
+
+- Voice and natural sound on top, about -14 LUFS.
+- The look's effects: a buzzer under each X and a pop under each sticker (`snd_cues.py` cues `buzzer` and `pop`).
+- Part 2 also had a quiet tension bed made in code. Since 8 Dec 2026 a reel for his own feed goes out with no music
+  unless he asks (he adds a sound in the app), so the bed stays out and the reply says in one line that it can go back.
+
+## How to build
+
+Two routes to the same picture:
+
+1. **Cut in the street interview engine** (`video/street_interview_reel/`, sound first, every piece in sync), then
+   `python3 -I to_counter.py <spec> <hook> <outdir>` from the job's `eng/` folder. It writes the engine's clean frames
+   (framed and graded, nothing drawn on them) and a `data.json` with the shots, the caption words and times and the X
+   times. Fill in by hand: `pills` (the headline with `s` below 0, the bracket line with `sub`, the location tag with
+   `sub` and `top`), `xs` and `xPos`, `stickers`, `cues`. Copy `video/counter_reel/` and the fonts from
+   `video/minimal_portrait_reel/fonts/` into a scratch folder with the frames, look at stills
+   (`node render.js 0,150,300 test`), then `node render.js`.
+2. **Cut with `video/counter_reel/cut.py`**, as the series was cut (steps in its README).
+
+Sound: the engine's mix (`run.py <spec> audio <hook>`) is the voice; `snd_cues.py data.json music.wav sfx.wav` gives the
+effects; lay the effects under the voice (about 6 dB down) and bring the whole to -14 LUFS. Encode the frames with that
+sound with metadata stripped (`-map_metadata -1`).
+
+## Checks before sending
+
+The street interview README's checks on the finished file: picture against sound length, a sheet of frames, the frames
+either side of every cut (`cutpairs.py`), the two-model readback with the private word search. In this look also: the
+pill, the bracket line, every X and every sticker off faces; each caption phrase matches what is heard; the first frame
+has the pill on it.
