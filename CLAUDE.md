@@ -1629,6 +1629,50 @@ Claude's readings, to repeat:
   line before the build.
 - The tracking part of the link he pasted was taken off before the link went to any tool.
 
+## Trial reels on Instagram, posted for him (10 Dec 2026)
+
+His ask, in three messages: "i need some kinda automation now for isntagram reels.. i am generating a bunch of reels here all the
+time but it gets very confusing", "upload trial rells 3 x a day on here without my hands"; then, once the account was connected,
+"upload my first trial rell now and make sure you go through every single one and keep scaling this starting from 3 a day and then
+improving", "you can create videos there and upload", "scaling gradually so i dont get banened".
+
+How it runs (the Upload-Post connector, his personal Instagram on its default profile):
+
+- A file goes up from the server in three calls: `create_media_upload`, a PUT of the file to the storage link it returns (reachable
+  with no change to the environment), then `complete_media_upload`. The media link it gives goes into `upload_video`. A free plan
+  holds three staging uploads open at a time: stage in threes.
+- Every post: `instagramMediaType` REELS, `instagramShareMode` TRIAL_REELS_SHARE_TO_FOLLOWERS_IF_LIKED, and a `scheduledDate` with
+  the timezone Europe/London. A scheduled post is held by the scheduler and does not need this server. A reel that is only on the
+  server is lost with the session: load the backlog into the scheduler as soon as the plan allows it.
+- A scheduled post counts against the monthly allowance when it is queued, not when it goes out. Read the allowance first
+  (`get_account_info`) and keep one upload spare for a retry. A free plan's allowance can run out on the first day of queuing: say
+  so in the first lines of the reply, with the upgrade link the connector gives.
+- Instagram's API does not say whether a reel went out as a trial. The queue (`list_scheduled`) shows the share mode. Ask him once
+  to check that the first one is not on his grid.
+
+The ramp, Claude's reading of "gradually": three a day in the first week, at about 12:00, 17:00 and 21:00 UK, a few minutes off the
+hour; four a day from the second week and five from the third, only if nothing failed and Instagram sent no warning; never more than
+five a day on top of his own posts. A failure or a warning stops the queue and opens the next reply.
+
+What goes in:
+
+- Finished cuts he has been sent. Never a reel he has already posted: read his recent posts (`get_media`) and match by caption and
+  length. He posts most days, so check the last few weeks, not only the last post.
+- Never the same file twice, and never two cuts of one video on the same day. The hooks of one video go out on different days in
+  the same slot, so their numbers compare like with like.
+- The caption is the job's caption with its first line matched to the hook, ending "#explore" as his own posts do. Nothing goes in
+  it that the caption file does not say.
+- Out: client work without the client's OK, cuts he called weak, older versions, anything held for his word. A folder of finished
+  videos is checked file by file (his posts, frames, a transcript against the private word list, links) before anything from it is
+  queued. Files in his Drive go a few a day, never whole folders (the download allowance).
+- A reel Claude makes for the queue is sent in chat first and waits a day before its slot, so he can say hold.
+
+Improving: after two to three days, read each trial's numbers (`get_post_analytics`: views, reach, average watch time, skip rate,
+shares, saves), rank the hooks of each video, and cut the next videos on the winners.
+
+A daily check-in into the session does the round: what went out, the numbers, the queue two days ahead, a few files from Drive, and
+a report of five lines. The queue log with its ids lives in `video_out/`. His handle, post ids and numbers never go in this file.
+
 ## Delivery
 
 - Rendered MP4 into `video_out/` (git-ignored), named `<topic>_<style>_v<N>.mp4`, sent with the file tool.
