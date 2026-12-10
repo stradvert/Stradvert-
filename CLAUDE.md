@@ -1673,6 +1673,19 @@ shares, saves), rank the hooks of each video, and cut the next videos on the win
 A daily check-in into the session does the round: what went out, the numbers, the queue two days ahead, a few files from Drive, and
 a report of five lines. The queue log with its ids lives in `video_out/`. His handle, post ids and numbers never go in this file.
 
+The same afternoon he asked for the schedule "day by day" and for a test of each style: "a call video, me in a call, like
+speaking to a client", "a street interview", and "a B-roll with some text over it that gives some sort of value", with "actual
+music rather than generated music that's actually on Instagram", "not just fucking shit, AI generated shit". Claude's readings:
+
+- One of each format a day, the slot order rotating so no format always gets the best time. In the second week a fourth slot goes
+  to the format that leads at the first read of the numbers.
+- Music on anything for his feed is a real track, never one made in code or by AI. Instagram's API cannot attach a song from
+  Instagram's own library (`instagramAudioName` only names the reel's own sound), and a chart song baked into a file risks a mute,
+  a takedown and a copyright strike. So the b-roll format carries a licensed track he picked by ear, or someone posts that reel
+  from his phone with a trending sound. Calls and street interviews run on voice and natural sound.
+- A b-roll value reel is his own trip footage with advice lines, and any number on it is a real screenshot from the proof page.
+- The schedule goes in the reply a line a day, with the stock of each format, and the questions numbered at the end.
+
 ## Delivery
 
 - Rendered MP4 into `video_out/` (git-ignored), named `<topic>_<style>_v<N>.mp4`, sent with the file tool.
@@ -1733,7 +1746,7 @@ a report of five lines. The queue log with its ids lives in `video_out/`. His ha
 - Reply short. Say which Drive file each b-roll shot came from and what could not be verified.
 - A free-licence clip that needs credit: give him the exact credit line for the description in the reply.
 - Always true and worth saying: audio is checked by measurement and transcription, not by ear, so he should
-  listen once before posting. Any music is synthesised in code. The logo in the templates is an SVG redraw of
+  listen once before posting. Music is a real licensed track he picked, never one made in code or by AI (his word, 10 Dec 2026). The logo in the templates is an SVG redraw of
   his logo, swap in the real file if he uploads it.
 
 ## Working practice
