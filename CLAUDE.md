@@ -36,6 +36,13 @@ Templates, each with a README:
 - `video/call_clips/` : short videos from a recording of him on calls: one cut in three hooks, as a square for LinkedIn and X and a vertical for Reels, from one spec (sound cut on word edges, his face followed, word captions, the other speaker as a line on glass, b-roll and graphics that hang off words), with checks for heads under the headline. And `G.result`: a real screenshot crop with two of its cells added up on glass, the total landing on the word he says it on.
 - `.claude/skills/free-b-roll/` : free stock b-roll (Pixabay, Pexels, Unsplash) from a repo he saved on 11 Dec 2026 "for another
   time". Only when he asks for outside b-roll on a job: rule 4 still holds by default, and it was not used on the job in hand.
+- `.claude/skills/gaze-correction/` : eye contact correction (makes a speaker look at the camera) from a repo he saved on 11 Dec 2026 "for another time". Only when he asks for it.
+- `.claude/skills/rotoscope-matting/` : Robust Video Matting, the cut-out the trailer templates already use (`rvm.py`), saved as a skill
+  when he sent the repo on 11 Dec 2026. People only.
+- `.claude/skills/ai-sound-effects/` : AI sound effects from a clip or text (MMAudio), saved 11 Dec 2026. Only when he asks for AI sound
+  by name: its weights are non-commercial only, so never on client work.
+- `.claude/skills/ai-music/` : AI music (ACE-Step 1.5), saved 11 Dec 2026. Only when he asks for AI music by name on that job: his
+  standing rule is a real licensed track he picked.
 - `video/cinema_shot/` : 3D graphic inserts rendered in Blender (bpy, Cycles on the CPU), from a cinema skill pack
   he shared on 11 Dec 2026: a bar chart that rises with an honest count on top, his yellow as the one accent, a
   finishing pass (bloom, vignette, light grain). Skill: `cinema-shot`. For long form and trailer edits, never inside
