@@ -172,6 +172,11 @@ His notes on a client batch of street ads (11 Dec 2026), to repeat:
   Check a file's name against the queue's done list before queuing it: a name reused from earlier in the day was skipped.
 - Blur boxes are keyed in fractions of the output frame, so a reframe moves them. Carry each key through the source frame
   into the new window, or track the sign again by template. A box left where it was landed on a stranger's face.
+- The watermark on client previews moves: "the watermarks static and I feel like it could move more so it's harder to
+  steal". Two marks drift over the whole frame on slow paths that never repeat (`video/street_ad_reel/watermark.py`), so
+  no corner is clean to crop to and no one spot can be blurred. Run it on the clean master. The client set goes out named
+  by concept and number (`<Brand>_C2_01_<name>.mp4`), the pick sent last. In a shell loop that reads a list, give ffmpeg
+  `-nostdin`: it read the list as key presses and skipped half the files.
 
 ## Long form (a vlog from a trip raw)
 
@@ -1737,7 +1742,7 @@ music rather than generated music that's actually on Instagram", "not just fucki
 - The folder again (3 Dec 2026). He asked whether every final and every cut to test was in it, for his own page, the
   company page and his team's pages, and to "make sure everything in here and everywhere else that is" postable "is all in
   this folder". What was true: the folder was empty. The connector now takes a file by reference (a checksum and a path,
-  no base64 typed out) and small files went in that way, but it refuses anything over 10 MB and the smallest finished
+  no base64 typed out) and small files went in that way, but it refuses anything over 10 MB (on 11 Dec 2026 it said about 7 MB) and the smallest finished
   video was 18 MB. No computer was attached. He had asked the same thing in a second session, which had already built
   numbered subfolders by where a video gets posted and filled them with copies of finished videos that sat in his Drive
   (the connector can copy any file of his inside Drive, but it moves only files it made). Claude's readings, to repeat:
