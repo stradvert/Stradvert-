@@ -166,6 +166,10 @@ His notes on a client batch of street ads (11 Dec 2026), to repeat:
   pair stand far off, set the window so the heads sit about a fifth of the way down and the feet stay in. Zoom in up to
   about 1.6 on a 1080 wide source (any more goes soft) and move the window down, not only in. Read every shot of every
   cut for this on the finished sheet, not only the hook, and fix every file that reuses the shot.
+  Claude's reading: the note covers the other concept's files too. A handheld take drifts, so one window for the whole
+  take left heads at 35 to 45% in one ad: measure the heads in each stretch of the source and give each shot its own
+  window. On a walk-up where the heads only rise in the last second, hold the window low and make the move late.
+  Check a file's name against the queue's done list before queuing it: a name reused from earlier in the day was skipped.
 - Blur boxes are keyed in fractions of the output frame, so a reframe moves them. Carry each key through the source frame
   into the new window, or track the sign again by template. A box left where it was landed on a stranger's face.
 
