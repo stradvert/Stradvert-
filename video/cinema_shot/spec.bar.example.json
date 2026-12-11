@@ -1,0 +1,18 @@
+{
+  "size": [1920, 1080],
+  "seconds": 5,
+  "currency": "€",
+  "title": "Where the budget went",
+  "subtitle": "One ad account, spend per video ad (example figures)",
+  "bars": [
+    {"name": "Ad A", "value": 410.20},
+    {"name": "Ad B", "value": 520.75},
+    {"name": "Ad C", "value": 615.00},
+    {"name": "Street ad", "value": 48250.40, "accent": true}
+  ],
+  "groups": [
+    {"bars": [0, 1, 2], "label": "Other video ads"},
+    {"bars": [3], "label": "Street interview ad", "accent": true}
+  ],
+  "pool_x": 3.0
+}
