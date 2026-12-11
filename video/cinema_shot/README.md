@@ -32,6 +32,24 @@ python3 finish.py out/frames shot.mp4                                      # blo
   `order`), `groups`, `hmax`, `gap`, `x0`, `plinth`, `pool_x`, `lens`, `fstop`, `cam_from`, `cam_to`,
   `target`, `title_pos`, light powers (`key_w`, `rim_w`, `fill_w`, `pool_w`), `haze`.
 
+## Card cull (twelve ads in, seven die, five live)
+
+```
+python3 card_cull.py spec.json out --still 70,160 --samples 8   # stills to check the beats
+python3 card_cull.py spec.json out --frames 1-162 --samples 8   # the clip
+python3 finish.py out/frames cards.mp4 --fps 30
+```
+
+- A grid of ad cards on stepped tiers (`rows` x `cols`). Each pops in on its own beat, the dead ones fall
+  back flat and go dark, the survivors push forward with a yellow rim and a yellow play glyph.
+- Put the beats on his words: `in_at` on the first word of the count, `die_at` on "died", `live_at` on
+  "survived" (seconds from the start of the shot), with `in_step`, `die_step`, `live_step` as the stagger.
+- `survivors` is a list of card indexes. The count on screen is the count he says, nothing more: no
+  labels, no numbers on the cards.
+- Other keys: `size`, `seconds`, `lens`, `target`, `cam_from`, `cam_to`.
+- First used on 11 Dec 2026 for an X post at 1080x1080: about 16 s a frame at 8 samples, 162 frames in
+  about 45 minutes.
+
 ## Render times on this server (4 CPUs, 11 Dec 2026)
 
 | Setting | Time a frame at 1920x1080 |
