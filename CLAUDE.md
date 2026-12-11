@@ -157,6 +157,18 @@ Claude's calls on that build, to repeat unless he says otherwise: another brand'
 painted out, a shop that is part of the joke stays, and numbers on the product screen that nobody says are hidden. If
 two transcription passes disagree on a word, test it several ways, caption the majority and tell him.
 
+His notes on a client batch of street ads (11 Dec 2026), to repeat:
+
+- A stranger's crude joke is kept with a bleep, not cut: "how about beep it instead because its funny dont kill good
+  moments". Caption the word as stars, put a tone over the word only, at the level of the speech around it, and tell him
+  what the line probably meant if it is ambiguous.
+- Headroom: "there's a lot of headroom unneeded", "it looks shit with all space at top". On a wide street shot where the
+  pair stand far off, set the window so the heads sit about a fifth of the way down and the feet stay in. Zoom in up to
+  about 1.6 on a 1080 wide source (any more goes soft) and move the window down, not only in. Read every shot of every
+  cut for this on the finished sheet, not only the hook, and fix every file that reuses the shot.
+- Blur boxes are keyed in fractions of the output frame, so a reframe moves them. Carry each key through the source frame
+  into the new window, or track the sign again by template. A box left where it was landed on a stranger's face.
+
 ## Long form (a vlog from a trip raw)
 
 His brief for the first one (28 Nov 2026, a two hour raw of a filming trip): "Don't go straight into anything", "think
