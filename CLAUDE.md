@@ -178,6 +178,20 @@ His notes on a client batch of street ads (11 Dec 2026), to repeat:
   by concept and number (`<Brand>_C2_01_<name>.mp4`), the pick sent last. In a shell loop that reads a list, give ffmpeg
   `-nostdin`: it read the list as key presses and skipped half the files.
 
+The client's own notes on that batch (12 Dec 2026), passed on by him with "make changes now and fix it all": show the product
+used the way the brand says it is used, and never call it something it is not (a balm described as a foam). Claude's readings:
+
+- Every line and shot that shows use is checked against the brand's method in every file of the set, the unchanged ones too.
+  A host line that adds a step the brand does not have comes out (split the line at a silence and keep both halves), and so
+  does a host line that names the wrong kind of product. A stranger's wrong guess stays when the host corrects it straight after.
+- The demonstration inset is the take that shows the method best. Where no take shows a step the brand lists, say so and offer
+  a short pickup, not a reshoot. Comparisons and reactions the client asks for are built from takes already shot first.
+- A card placed on a word of a line that came out is moved with it: one flashed for under a second. `until=(piece, None)` runs
+  to the end of that piece, so step cards on one piece overlapped and an earlier step showed again. Read every graphic's times
+  in the plan before a render.
+- A render log stays empty until the render ends (its output is buffered), and a long piece takes about seven minutes. An empty
+  log is not a hang: Claude stopped one by mistake that day.
+
 ## Long form (a vlog from a trip raw)
 
 His brief for the first one (28 Nov 2026, a two hour raw of a filming trip): "Don't go straight into anything", "think
