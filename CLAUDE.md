@@ -157,6 +157,16 @@ looks shit". Claude's readings, to repeat:
   picture, and the reply says the zero stands for the word he says. Frost the glass heavily: a light blur left shapes behind
   a zero that read as hidden digits.
 
+Library music missed again on the same reel (12 Dec 2026). He asked for previews of sounds, then for "violins or something intense
+and dramatic". Five lofi tracks went first, then five library string tracks with each big entry on the turn of his story, one of
+them the track he had approved on a long form trailer. His answer: "music is shit on these it doesnt add tension or mystique it
+sounds like action movie on them all", and he took the reel with no music to add his own. Claude's readings, to repeat:
+
+- What he wants under a voiceover reel is tension and mystique, not action. Orchestral library tracks tagged intense or epic read
+  as an action film to him, even one he liked under a long form trailer.
+- After two rounds of library previews miss on one reel, stop offering library music for it. Send the files with voice and
+  natural sound only, and let him lay in his own sound.
+
 ## Street interview ads (client or spec)
 
 Ryan's flow, in his words (28 Nov 2026). The hook is "a walk-up hook or a reaction hook, someone reacting to something, or
