@@ -127,7 +127,21 @@ getting number and looking for him, the approach". Show how the two moments conn
 Branding (28 Nov 2026): on the square interview reel he said "take off my logo and the yellow bar", it "still needs to
 look like my video" and "dont have website or any brandy stuff til end". The logo and stradvert.org now arrive on an end
 card only. Claude's reading: in a new style for his own feeds, ask before a logo, link or progress bar sits over the
-running video. The saved minimal style keeps its progress bar until he says otherwise.
+running video.
+
+No progress bar, ever (12 Dec 2026). On the travelling reel he said "the yellow bar at the top is shit never do this
+again". He had already said "no yellow line" on the origin reel, and the next edit still carried one. No style has a
+progress bar now, the minimal style and his street interview look included: the templates hide it (`display:none`).
+
+No blurs on his own feed unless he asks (12 Dec 2026). On the same reel he said "nothing needs blurring i dont care" about a
+seat screen with a wifi code, a flyer on a table and a laptop screen. Claude's reading: screens, flyers, signs and the like
+stay as filmed on his own feed. His own words about his address still stand, and client work keeps its own notes.
+
+Widescreen b-roll in a portrait reel goes in a square (12 Dec 2026): "put the brolls in a square inside portrait because
+theyre filmed widescreen so the frame isnt great". The 1080 square sits at y 480 to 1560 on #07080A (his square template),
+the pill above it at 296, captions over its bottom edge at about 1410. Claude's reading: once one b-roll is in the square,
+every shot after the hook is, vertical ones cropped to the square too, so the frame does not jump between sizes. The hook
+keeps the full frame. Probe each source first: a phone clip with a rotation tag is vertical even when its size reads 1920x1080.
 
 ## Street interview ads (client or spec)
 
@@ -1659,7 +1673,7 @@ His message the morning after the short cut, in full: "Remember this edit style"
 "Don't keep Changing it". The reel was Part 2 of the LimeWire New York series, cut on 27 Nov 2026 with `video/counter_reel/`:
 captions on a dark plate with the word being said on a yellow block, a white headline pill with a yellow key word and a
 bracket line through the hook, a red X with a red edge flash on each no, emoji stickers on reactions, a location tag, a
-thin yellow progress bar. The look is written down to the pixel in `.claude/skills/street-interview-edit/SKILL.md`.
+thin yellow progress bar (taken out on 12 Dec 2026, when he said never again). The look is written down to the pixel in `.claude/skills/street-interview-edit/SKILL.md`.
 
 Claude's readings, to repeat:
 

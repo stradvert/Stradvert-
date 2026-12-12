@@ -13,7 +13,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#050506;color:#f
 .hw,.hy{display:inline-block;-webkit-background-clip:text;background-clip:text;color:transparent}
 .hw{background-image:linear-gradient(180deg,#ffffff 0%,#f4f4f4 46%,#c9ccd1 78%,#9da1a8 100%)}
 .hy{background-image:linear-gradient(180deg,#fffcbe 0%,#FCEF00 34%,#f1e300 66%,#b3a700 100%);margin:0 .2em;transform-origin:50% 60%}
-#pbar{position:absolute;left:0;top:1560px;width:1080px;height:6px;background:rgba(255,255,255,.10)}
+/* no progress bar, ever (Ryan, 12 Dec 2026) */
+#pbar{display:none;position:absolute;left:0;top:1560px;width:1080px;height:6px;background:rgba(255,255,255,.10)}
 #pfill{display:block;height:100%;width:0;background:#FCEF00;box-shadow:0 0 14px rgba(252,239,0,.7)}
 #ft{position:absolute;left:44px;top:1588px;width:992px;display:flex;align-items:center;justify-content:space-between}
 #fturl{display:flex;align-items:center;gap:14px;font:italic 800 36px/1 AX;font-stretch:122%;letter-spacing:.3px}

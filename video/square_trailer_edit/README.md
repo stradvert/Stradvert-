@@ -1,7 +1,7 @@
 # Square trailer edit inside a portrait canvas (high production)
 
 Output is 1080x1920. The picture is a 1080x1080 square at y 480 to 1560, with the hook as a headline above it
-and a progress bar and the link below. Everything that matters sits inside the centre 4:5 so LinkedIn and X
+and the link below (the progress bar is hidden: he said never again on 12 Dec 2026). Everything that matters sits inside the centre 4:5 so LinkedIn and X
 feed crops keep it. Inside the square: the speaker is cut out from the footage and sits in front of big type,
 the location stays sharp and bright, stats count up, cards and charts fly in with 3D, cuts get flashes and
 glitches, every frame is rendered several times for real motion blur, then a finishing pass adds bloom,

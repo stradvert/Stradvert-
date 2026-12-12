@@ -1,6 +1,6 @@
 ---
 name: minimal-edit
-description: Stradvert's default video edit, used for most videos. Clean portrait reel (1080x1920) with word-by-word captions, white headline pills, b-roll cards, a progress bar and a logo end card. Use when asked to edit a raw or a clip and no style is named, or for a "minimal", "clean", "simple", "normal" or "usual" edit. For the intense trailer look use trailer-edit instead.
+description: Stradvert's default video edit, used for most videos. Clean portrait reel (1080x1920) with word-by-word captions, white headline pills, b-roll cards (no progress bar) and a logo end card. Use when asked to edit a raw or a clip and no style is named, or for a "minimal", "clean", "simple", "normal" or "usual" edit. For the intense trailer look use trailer-edit instead.
 ---
 
 # Minimal edit (the default)
@@ -19,7 +19,7 @@ from: `video/claude_founder_reel/comp.html`.
 - **Pills:** white rounded headline at the top, one idea each, key words get a yellow wipe. One on screen at a time, 3 to 5 per video.
 - **B-roll:** a rounded card in the top half while the talking head shrinks into a card underneath. 2.5 to 3.5 seconds each, slow zoom. Use it to break up long stretches of talking head.
 - **Cards:** quote card, ranking, status card. Only when they show something said in the video.
-- Thin yellow progress bar on the top edge. End card: logo and a white pill with the link, about 2 seconds.
+- **No progress bar, ever.** Ryan, 12 Dec 2026: "the yellow bar at the top is shit never do this again". End card: logo and a white pill with the link, about 2 seconds.
 - **Sound:** soft pad and a light pluck, a whoosh on layout changes, a tick on highlights. Voice clearly on top, about -14 LUFS.
 - Not in this style: cut-outs, big type behind the speaker, flashes, glitches, count-ups. Calm and readable is the point.
 

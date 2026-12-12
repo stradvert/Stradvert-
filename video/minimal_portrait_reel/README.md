@@ -2,7 +2,7 @@
 
 Clean 1080x1920 edit: full-bleed talking head with a slow push-in, short word-by-word captions with a yellow
 block on the spoken word, white headline pills with a yellow highlight wipe, b-roll cards (the talking head
-shrinks into a rounded card underneath), a thin progress bar and a logo end card.
+shrinks into a rounded card underneath), a logo end card (no progress bar: he said never again on 12 Dec 2026).
 
 Everything on screen comes from `data.json`. No footage, frames, transcripts or `data.json` live in this repo.
 

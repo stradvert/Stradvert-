@@ -37,7 +37,8 @@ no plate). That is what he means.
   short shake. No row of boxes and no count on screen. Placed off faces (`xPos`).
 - **Emoji stickers:** three or four in a video, 150 px with a drop shadow, popping beside a head on a reaction: 🤷 on
   a shrug or a no, 😩 after rejections, 👀 on a turn, 🤯 on a surprise. Never on a face.
-- **Progress bar:** thin yellow bar (8 px) on the top edge.
+- **Progress bar:** none. It was part of this look until 12 Dec 2026, when he said "the yellow bar at the top is shit never
+  do this again". The template hides it.
 - **Series only:** a small yellow tilted tag above the pill ("PART 2"), and at the end the cliffhanger card: the last
   frame dimmed and blurred, a big yellow "PART 3" with a dark outline, a white pill under it ("(his answer)").
 - **Not in this look:** glass, panels, rows of boxes, loading bars, pixel teases, "coming up" tags, chips, black and
