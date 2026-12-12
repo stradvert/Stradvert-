@@ -143,6 +143,20 @@ the pill above it at 296, captions over its bottom edge at about 1410. Claude's 
 every shot after the hook is, vertical ones cropped to the square too, so the frame does not jump between sizes. The hook
 keeps the full frame. Probe each source first: a phone clip with a rotation tag is vertical even when its size reads 1920x1080.
 
+The best shot, not the first one (12 Dec 2026). On the same reel: "you're not using the best shots possible", the b-roll "needs
+to be better and tidied up", "make sure laptop is in show" in the shots of him editing on the plane, and "the show with the food
+looks shit". Claude's readings, to repeat:
+
+- Frame every shot on what its line is about. The plane shots had been cropped on his head, and the laptop sat outside the
+  square. A graphic laid over the thing he wants seen comes off: the edit timeline card sat on the laptop and was dropped.
+- Sheet every clip in the folder at one frame a second before picking, and pick the moment, not the clip: the lit second of
+  the meal, the hand on the forehead for "a harder job", the champagne for "decent money".
+- One clip once. v2 had used one plane clip three times and one sunset clip twice. Footage of him talking to the camera is
+  not b-roll: it reads as a muted talking head.
+- When a line says "nothing" and he asks for an animation that shows it, a big zero on frosted glass with a flat line is the
+  picture, and the reply says the zero stands for the word he says. Frost the glass heavily: a light blur left shapes behind
+  a zero that read as hidden digits.
+
 ## Street interview ads (client or spec)
 
 Ryan's flow, in his words (28 Nov 2026). The hook is "a walk-up hook or a reaction hook, someone reacting to something, or
