@@ -1,0 +1,424 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: 'Anton'; src: url('../honey/fontpkg/fontsource-anton-5.3.0/files/anton-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Pix'; src: url('/root/.claude/skills/synced/3fb5187d-077b-4a10-bba6-e1a1be0dee2e_a029d514-cca3-4818-8a6c-d1e027b8e8b6/canvas-design/canvas-fonts/Silkscreen-Regular.ttf'); }
+@font-face { font-family: 'MontX'; src: url('../calls/fonts/montserrat-latin-800-normal.ttf'); }
+html, body { margin: 0; padding: 0; background: #d6d6d8; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+#paper { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+#world { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.photo { position: absolute; background: #fbfaf6; box-shadow: 0 10px 26px rgba(40,20,30,0.30), 0 2px 4px rgba(40,20,30,0.25); }
+.photo.bare { background: transparent; box-shadow: none; }
+.photo canvas { position: absolute; display: block; }
+.tape { position: absolute; width: 150px; height: 44px; background: rgba(238,226,196,0.78); box-shadow: 0 1px 2px rgba(0,0,0,0.12); }
+svg { position: absolute; left: 0; top: 0; }
+.chibi { position: absolute; }
+</style></head>
+<body>
+<div id="stage">
+  <img id="paper" src="assets/paper.jpg">
+  <div id="world">
+    <div id="photos"></div>
+    <svg id="ink" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+    <div id="chibis"></div>
+  </div>
+</div>
+<script>
+const INK = '#111114', PINK = '#FCEF00', WHITE = '#ffffff';
+const NS = 'http://www.w3.org/2000/svg';
+const ink = document.getElementById('ink');
+const photosEl = document.getElementById('photos');
+const chibisEl = document.getElementById('chibis');
+const world = document.getElementById('world');
+const ITEMS = [];   // {f0, f1, upd(f)}  every item hides outside [f0, f1)
+let SEED = 11;
+function rnd() { SEED = (SEED * 16807) % 2147483647; return (SEED - 1) / 2147483646; }
+function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+function easeOut(t) { t = clamp(t, 0, 1); return 1 - Math.pow(1 - t, 3); }
+function backOut(t) { t = clamp(t, 0, 1); const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || ink).appendChild(e); return e; }
+
+// ---------- hand drawn paths ----------
+function jit(a) { return (rnd() - 0.5) * 2 * a; }
+function wobLine(x1, y1, x2, y2, a = 3) {
+  const mx = (x1 + x2) / 2 + jit(a), my = (y1 + y2) / 2 + jit(a);
+  return `M${x1 + jit(1)},${y1 + jit(1)} Q${mx},${my} ${x2 + jit(1)},${y2 + jit(1)}`;
+}
+function polyPath(pts, a = 2.5) {
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+    d += ` Q${(x0 + x1) / 2 + jit(a)},${(y0 + y1) / 2 + jit(a)} ${x1},${y1}`;
+  }
+  return d;
+}
+function rectPath(x, y, w, h, o = 5) {   // a sketched box: each side overshoots a little, like a marker
+  return [wobLine(x - o, y, x + w + o * 0.6, y), wobLine(x + w, y - o * 0.6, x + w, y + h + o),
+          wobLine(x + w + o * 0.5, y + h, x - o, y + h), wobLine(x, y + h + o * 0.4, x, y - o)];
+}
+function ellPath(cx, cy, rx, ry, a0 = -100, sweep = 375, a = 0.04) {  // slightly open, overlapping ellipse
+  const n = 48; let d = '';
+  for (let i = 0; i <= n; i++) {
+    const t = (a0 + sweep * i / n) * Math.PI / 180, k = 1 + jit(a) * 0.5;
+    const x = cx + rx * k * Math.cos(t), y = cy + ry * k * Math.sin(t);
+    d += (i ? ' L' : 'M') + x.toFixed(1) + ',' + y.toFixed(1);
+  }
+  return d;
+}
+function arcPath(cx, cy, r, a0, a1) {
+  const n = 24; let d = '';
+  for (let i = 0; i <= n; i++) { const t = (a0 + (a1 - a0) * i / n) * Math.PI / 180;
+    d += (i ? ' L' : 'M') + (cx + r * Math.cos(t)).toFixed(1) + ',' + (cy + r * Math.sin(t)).toFixed(1); }
+  return d;
+}
+function arrowHead(x, y, ang, s = 30) {
+  const a = ang * Math.PI / 180, b = 28 * Math.PI / 180;
+  return `M${x - s * Math.cos(a - b)},${y - s * Math.sin(a - b)} L${x},${y} L${x - s * Math.cos(a + b)},${y - s * Math.sin(a + b)}`;
+}
+
+// draw one or more paths on, from frame f0 over dur frames (split evenly across the paths)
+function draw(ds, f0, dur, f1, opt = {}) {
+  if (typeof ds === 'string') ds = [ds];
+  const g = el('g', { opacity: 1 }, opt.parent);
+  const under = opt.color === PINK ? ds.map(d => el('path', { d, pathLength: 1, fill: 'none', stroke: INK, 'stroke-width': (opt.w || 9) + 8,
+    'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': '1 2', 'stroke-dashoffset': 1 }, g)) : [];
+  const ps = ds.map(d => el('path', { d, pathLength: 1, fill: 'none', stroke: opt.color || INK, 'stroke-width': opt.w || 9,
+    'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': '1 2', 'stroke-dashoffset': 1 }, g));
+  const each = dur / ps.length;
+  ITEMS.push({ f0, f1, node: g, upd(f) {
+    ps.forEach((p, i) => { const t = clamp((f - f0 - i * each) / Math.max(each, 0.001), 0, 1); p.setAttribute('stroke-dashoffset', 1 - easeOut(t)); if (under[i]) under[i].setAttribute('stroke-dashoffset', 1 - easeOut(t)); });
+    fade(g, f, f1, opt.out); } });
+  return g;
+}
+function fade(node, f, f1, out) {  // a short fade before the item ends (out = frames)
+  if (!out) return; node.setAttribute('opacity', clamp((f1 - f) / out, 0, 1));
+}
+// filled shape that pops in
+function popShape(d, f0, f1, cx, cy, opt = {}) {
+  const g = el('g', {}, opt.parent);
+  el('path', { d, fill: opt.fill || PINK, stroke: INK, 'stroke-width': opt.w || 6, 'stroke-linejoin': 'round' }, g);
+  ITEMS.push({ f0, f1, node: g, upd(f) { const s = backOut((f - f0) / 6); g.setAttribute('transform', `translate(${cx},${cy}) scale(${s}) translate(${-cx},${-cy})`); fade(g, f, f1, opt.out); } });
+  return g;
+}
+
+// ---------- type ----------
+function svgText(parent, txt, x, y, o) {
+  const t = el('text', { x, y, 'text-anchor': o.anchor || 'middle', 'font-family': o.font, 'font-size': o.size, fill: o.fill,
+    stroke: o.stroke || 'none', 'stroke-width': o.sw || 0, 'stroke-linejoin': 'round', 'paint-order': 'stroke', 'letter-spacing': o.ls || 0 }, parent);
+  t.textContent = txt; return t;
+}
+// headline: two lines of Anton, white with a thick plum edge, centred at the top. pink2 makes line 2 pink (the title)
+function headline(l1, l2, f0, f1, opt = {}) {
+  const g = el('g', {});
+  const size = opt.size || 96, y1 = opt.y || 232, gap = size * 1.12;
+  const a = svgText(g, l1, 540, y1, { font: 'Anton', size, fill: WHITE, stroke: INK, sw: 17, ls: 1 });
+  const b = l2 ? svgText(g, l2, 540, y1 + gap, { font: 'Anton', size, fill: opt.pink2 ? PINK : WHITE, stroke: INK, sw: 17, ls: 1 }) : null;
+  ITEMS.push({ f0, f1, node: g, fit: [a, b], upd(f) {
+    const t = (f - f0) / 5, s = opt.instant ? 1 : 0.9 + 0.1 * backOut(t);
+    g.setAttribute('opacity', opt.instant ? 1 : clamp(0.6 + t * 1.6, 0, 1));
+    g.setAttribute('transform', `translate(540,${y1}) scale(${s * (g._fit || 1)}) translate(-540,${-y1})`); } });
+}
+// pixel label, typed on
+function label(txt, x, y, f0, f1, opt = {}) {
+  const g = el('g', {});
+  const t = svgText(g, '', x, y, { font: 'Pix', size: opt.size || 44, fill: opt.fill || INK, ls: opt.ls || 5, anchor: opt.anchor || 'middle',
+    stroke: opt.stroke || 'none', sw: opt.sw || 0 });
+  ITEMS.push({ f0, f1, node: g, upd(f) { const n = Math.ceil(clamp((f - f0 + 1) / (opt.dur || 6), 0, 1) * txt.length); t.textContent = txt.slice(0, n); fade(g, f, f1, opt.out); } });
+  return g;
+}
+// white tag with plum border and pixel type, pops in rotated
+function tag(txt, x, y, rot, f0, f1, opt = {}) {
+  const g = el('g', {}); const size = opt.size || 50;
+  const t = svgText(g, txt, 0, size * 0.36, { font: 'Pix', size, fill: INK, ls: 4 });
+  const w = txt.length * size * 0.86 + 54, h = size + 40;
+  const r = el('rect', { x: -w / 2, y: -h / 2, width: w, height: h, fill: '#ffffff', stroke: INK, 'stroke-width': 6 }, g);
+  g.insertBefore(r, t);
+  ITEMS.push({ f0, f1, node: g, upd(f) { const s = backOut((f - f0) / 6); g.setAttribute('transform', `translate(${x},${y}) rotate(${rot}) scale(${s})`); fade(g, f, f1, opt.out); } });
+  return g;
+}
+// stamp: pink box, Anton type, slams in
+function stamp(txt, x, y, rot, f0, f1, opt = {}) {
+  const g = el('g', {}); const size = opt.size || 92;
+  const inner = el('g', {}, g);
+  const t = svgText(inner, txt, 0, size * 0.36, { font: 'Anton', size, fill: INK, ls: 1 });
+  const w = opt.w || (txt.length * size * 0.5 + 70), h = size + 46;
+  el('rect', { x: -w / 2 - 10, y: -h / 2 - 10, width: w + 20, height: h + 20, fill: INK }, inner).parentNode.insertBefore(inner.lastChild, t);
+  const r2 = el('rect', { x: -w / 2, y: -h / 2, width: w, height: h, fill: PINK }, inner); inner.insertBefore(r2, t);
+  ITEMS.push({ f0, f1, node: g, w, upd(f) { const tt = clamp((f - f0) / 5, 0, 1), s = 1.9 - 0.9 * easeOut(tt);
+    g.setAttribute('opacity', clamp(tt * 2.5, 0, 1) * (opt.out ? clamp((f1 - f) / opt.out, 0, 1) : 1));
+    g.setAttribute('transform', `translate(${x},${y}) rotate(${rot}) scale(${s * (g._fit || 1)})`); } });
+  g._stamp = t; g._w = w;
+  return g;
+}
+// big pink number with a dark edge
+function bigPink(txt, x, y, f0, f1, opt = {}) {
+  const g = el('g', {});
+  svgText(g, txt, 0, 0, { font: 'Anton', size: opt.size || 200, fill: PINK, stroke: INK, sw: 18, ls: 2 });
+  ITEMS.push({ f0, f1, node: g, upd(f) {
+    const s = backOut((f - f0) / 6) * (opt.scaleAt ? opt.scaleAt(f) : 1);
+    const [px, py] = opt.posAt ? opt.posAt(f) : [x, y];
+    g.setAttribute('transform', `translate(${px},${py}) scale(${s})`); fade(g, f, f1, opt.out); } });
+  return g;
+}
+function roundText(txt, x, y, size, f0, f1, opt = {}) {
+  const g = el('g', {});
+  svgText(g, txt, 0, 0, { font: opt.font || 'MontX', size, fill: opt.fill || WHITE, stroke: INK, sw: opt.sw || 14, ls: opt.ls || 0 });
+  ITEMS.push({ f0, f1, node: g, upd(f) { const s = backOut((f - f0) / 6); g.setAttribute('transform', `translate(${x},${y}) scale(${s})`); } });
+  return g;
+}
+
+// ---------- taped photos (real clips) ----------
+const CLIPS = {};  // name -> [Image]
+function loadClip(name, n) { CLIPS[name] = []; for (let i = 1; i <= n; i++) { const im = new Image(); im.src = `clips/${name}/${String(i).padStart(4, '0')}.jpg`; CLIPS[name].push(im); } }
+// photo of clip `name` (frames start at clip frame 0 on timeline frame cf0), display w x h, centre cx, cy, rotation rot
+function photo(name, cf0, f0, f1, cx, cy, w, h, rot, opt = {}) {
+  const d = document.createElement('div'); d.className = 'photo' + (opt.bare ? ' bare' : '');
+  const pad = opt.bare ? 0 : 14;
+  d.style.width = (w + pad * 2) + 'px'; d.style.height = (h + pad * 2) + 'px';
+  d.style.left = (cx - w / 2 - pad) + 'px'; d.style.top = (cy - h / 2 - pad) + 'px';
+  const c = document.createElement('canvas'); c.width = w; c.height = h; c.style.left = pad + 'px'; c.style.top = pad + 'px';
+  d.appendChild(c);
+  if (!opt.bare) {
+    const t1 = document.createElement('div'); t1.className = 'tape'; t1.style.left = '-36px'; t1.style.top = '-6px'; t1.style.transform = 'rotate(-32deg)'; d.appendChild(t1);
+    const t2 = document.createElement('div'); t2.className = 'tape'; t2.style.right = '-36px'; t2.style.top = '-6px'; t2.style.transform = 'rotate(32deg)'; d.appendChild(t2);
+  }
+  photosEl.appendChild(d);
+  const ctx = c.getContext('2d');
+  let last = -1;
+  ITEMS.push({ f0, f1, node: d, html: true, upd(f) {
+    const fr = CLIPS[name]; const i = clamp(f - cf0, 0, fr.length - 1);
+    if (i !== last) { ctx.drawImage(fr[i], 0, 0, w, h); last = i; }
+    let s = 1, dy = 0, dr = 0, op = 1;
+    const t = (f - f0) / (opt.inDur || 7);
+    if (opt.instant) { } else if (opt.slam) { s = 1.28 - 0.28 * easeOut(t); op = clamp(t * 3, 0, 1); }
+    else { dy = -70 * (1 - easeOut(t)); dr = -7 * (1 - easeOut(t)); s = 1.06 - 0.06 * easeOut(t); op = clamp(t * 2.5, 0, 1); }
+    if (opt.out) op *= clamp((f1 - f) / opt.out, 0, 1);
+    const sc = opt.scaleAt ? opt.scaleAt(f) : 1;
+    const [ox, oy] = opt.moveAt ? opt.moveAt(f) : [0, 0];
+    d.style.opacity = op;
+    d.style.transform = `translate(${ox}px,${dy + oy}px) rotate(${rot + dr}deg) scale(${s * sc})`; } });
+  return d;
+}
+
+// ---------- the chibi ----------
+function chibi(expr, f0, f1, opt = {}) {
+  const im = document.createElement('img'); im.className = 'chibi'; im.src = `assets/char_${expr}.png`;
+  const w = opt.w || 540; im.style.width = w + 'px';
+  const x = opt.x !== undefined ? opt.x : 1080 - w + 40, y = opt.y || 1440;
+  im.style.left = x + 'px'; im.style.top = y + 'px';
+  chibisEl.appendChild(im);
+  ITEMS.push({ f0, f1, node: im, html: true, upd(f) {
+    const tin = opt.instant ? 1 : (f - f0) / 9, tout = opt.stay ? 0 : clamp((f - (f1 - 6)) / 6, 0, 1);
+    const dy = 520 * (1 - backOut(tin)) + 560 * easeOut(tout) + Math.sin((f - f0) * 0.16) * 6;
+    const rot = Math.sin((f - f0) * 0.11) * 1.6;
+    im.style.transform = `translateY(${dy}px) rotate(${rot}deg)`; im.style.transformOrigin = '50% 100%'; } });
+}
+
+// ---------- global shake ----------
+const SHAKES = [];
+function shake(f0, amp, dur = 9) { SHAKES.push([f0, amp, dur]); }
+function shakeAt(f) {
+  let x = 0, y = 0;
+  for (const [f0, a, dur] of SHAKES) { const t = f - f0; if (t >= 0 && t < dur) { const k = a * (1 - t / dur); x += Math.sin(t * 2.7 + f0) * k; y += Math.cos(t * 3.3 + f0) * k; } }
+  return [x, y];
+}
+
+// =====================================================================
+// THE CUT (frames at 30 fps; word frames from the v3 timeline)
+// =====================================================================
+function build() {
+  // ---- 0 to 120: the battle clip, the title ----
+  photo('bat', 0, 0, 120, 540, 930, 1000, 750, -1.5, { instant: true });
+  headline('FROM BEATBOXER', 'TO STREET ADS', 0, 120, { pink2: true, instant: true, size: 112, y: 236 });
+  chibi('surprised', 0, 120, { w: 520, y: 1430, instant: true });
+  shake(18, 7, 8);
+
+  // ---- A 120 to 188: "I used to get paid to make noises with my mouth." ----
+  headline('I GOT PAID TO MAKE', 'NOISES WITH MY MOUTH', 120, 188);
+  const mouthG = el('g', {});
+  draw(['M330,880 C395,812 468,796 510,826 Q540,842 570,826 C612,796 685,812 750,880',
+        'M330,880 C432,908 648,908 750,880', 'M330,880 C418,1000 662,1000 750,880', 'M462,952 Q540,966 612,950'], 121, 16, 188, { parent: mouthG, w: 10 });
+  ITEMS.push({ f0: 120, f1: 188, node: mouthG, upd(f) { const t = f - 149; const k = (t >= 0 && t < 10) ? Math.sin(t * 2.4) * 8 * (1 - t / 10) : 0; mouthG.setAttribute('transform', `translate(${k},0)`); } });
+  for (const [i, r] of [[0, 70], [1, 120], [2, 170]].entries()) {
+    draw(arcPath(770, 880, r[1], -38, 38), 149 + i * 2, 5, 188, { w: 9 });
+    draw(arcPath(310, 880, r[1], 142, 218), 149 + i * 2, 5, 188, { w: 9 });
+  }
+  label('BOOM', 250, 660, 149, 188, { fill: PINK, stroke: INK, sw: 8, size: 56, dur: 3 });
+  label('TSS', 850, 670, 151, 188, { fill: PINK, stroke: INK, sw: 8, size: 56, dur: 3 });
+  label('KA', 860, 1110, 153, 188, { fill: PINK, stroke: INK, sw: 8, size: 56, dur: 3 });
+  label('PFF', 230, 1110, 155, 188, { fill: PINK, stroke: INK, sw: 8, size: 56, dur: 3 });
+  shake(149, 6, 8);
+  // the money note on "paid"
+  const noteG = el('g', {});
+  el('rect', { x: 200, y: 1250, width: 250, height: 130, rx: 6, fill: '#d9f2c9', stroke: INK, 'stroke-width': 7 }, noteG);
+  el('circle', { cx: 325, cy: 1315, r: 40, fill: 'none', stroke: INK, 'stroke-width': 6 }, noteG);
+  svgText(noteG, '£', 325, 1336, { font: 'Anton', size: 58, fill: INK });
+  ITEMS.push({ f0: 133, f1: 188, node: noteG, upd(f) { const s = backOut((f - 133) / 6); noteG.setAttribute('transform', `translate(325,1315) rotate(-9) scale(${s}) translate(-325,-1315)`); } });
+  tag('PAID.', 610, 1290, 6, 135, 188);
+  draw(ellPath(540, 890, 290, 160), 172, 12, 188, { color: PINK, w: 11 });
+
+  // ---- B1 B2 188 to 268: "I was a beatboxer, and that was actually my job." ----
+  headline('I WAS A BEATBOXER', 'THAT WAS MY JOB', 188, 306);
+  photo('champ', 192, 192, 270, 320, 860, 450, 600, -4);
+  chibi('grin', 201, 266, { w: 520, y: 1450 });
+  photo('crowd', 236, 236, 270, 730, 1170, 560, 420, 5);
+  tag('MY JOB.', 820, 935, -6, 255, 268, { size: 52 });
+  draw(polyPath([[700, 990], [672, 1020], [650, 1050]]) + ' ' + arrowHead(650, 1050, 130, 26), 257, 5, 268, { w: 8 });
+
+  // ---- hit 268 to 306: back to the battle, its own sound ----
+  photo('hit', 268, 268, 306, 540, 960, 920, 690, 2, { slam: true, inDur: 5 });
+  shake(268, 15, 10);
+
+  // ---- C 306 to 411: "But now, I've got a job that might even be a little bit weirder." ----
+  headline("NOW I'VE GOT A JOB", "THAT'S EVEN WEIRDER", 306, 411);
+  draw([...rectPath(360, 800, 360, 300), polyPath([[360, 800], [462, 700], [822, 700], [720, 800]]), polyPath([[720, 1100], [822, 1000], [822, 700]])], 306, 24, 411);
+  draw(['M486,890 C486,826 594,826 594,890 C594,934 540,938 540,980', ellPath(540, 1034, 9, 9, 0, 360, 0)], 326, 10, 411, { w: 13, color: PINK });
+  // flaps open on "job"
+  const flaps = el('g', {});
+  draw([polyPath([[360, 800], [286, 742], [388, 642], [462, 700]]), polyPath([[720, 800], [802, 760], [904, 660], [822, 700]])], 341, 8, 411, { parent: flaps });
+  ITEMS.push({ f0: 341, f1: 411, node: flaps, upd(f) { const t = f - 341; const k = t < 14 ? Math.sin(t * 1.3) * 4 * (1 - t / 14) : 0; flaps.setAttribute('transform', `rotate(${k} 540 760)`); } });
+  for (const [i, p] of [[300, 610], [770, 560], [880, 880]].entries()) {
+    const [x, y] = p;
+    draw([`M${x - 22},${y - 10} C${x - 22},${y - 46} ${x + 22},${y - 46} ${x + 22},${y - 12} C${x + 22},${y + 6} ${x},${y + 8} ${x},${y + 26}`, ellPath(x, y + 50, 5, 5, 0, 360, 0)], 348 + i * 5, 6, 411, { w: 8, color: PINK });
+  }
+  chibi('smirk', 357, 411, { w: 520, y: 1440 });
+  tag('WEIRDER.', 470, 1260, -4, 397, 411, { size: 60 });
+
+  // ---- D1 411 to 524: "Brands pay my company to walk up to complete strangers with a microphone," ----
+  headline('BRANDS PAY MY COMPANY', 'TO WALK UP TO STRANGERS', 411, 524);
+  draw(rectPath(350, 465, 380, 115), 411, 9, 524);
+  label('BRANDS', 540, 540, 414, 524, { size: 52 });
+  draw([wobLine(540, 592, 540, 700, 2), arrowHead(540, 700, 90, 26)], 420, 6, 524);
+  const coin = el('g', {});
+  el('circle', { cx: 655, cy: 645, r: 40, fill: '#ffd84a', stroke: INK, 'stroke-width': 6 }, coin);
+  svgText(coin, '£', 655, 665, { font: 'Anton', size: 54, fill: INK });
+  ITEMS.push({ f0: 421, f1: 524, node: coin, upd(f) { const s = backOut((f - 421) / 6); coin.setAttribute('transform', `translate(655,645) scale(${s}) rotate(${Math.sin((f - 421) * 0.3) * 8}) translate(-655,-645)`); } });
+  draw(rectPath(262, 712, 556, 115), 428, 9, 524);
+  label('MY COMPANY', 540, 788, 431, 524, { size: 52, dur: 8 });
+  draw([wobLine(540, 838, 540, 945, 2), arrowHead(540, 945, 90, 26)], 441, 6, 524);
+  // the host with a mic, and the stranger
+  draw([ellPath(410, 1022, 38, 40, 0, 370), wobLine(410, 1062, 410, 1180), wobLine(410, 1180, 370, 1282), wobLine(410, 1180, 450, 1282),
+        polyPath([[410, 1095], [452, 1100], [480, 1082]])], 446, 14, 524);
+  draw([ellPath(690, 1022, 38, 40, 0, 370), wobLine(690, 1062, 690, 1180), wobLine(690, 1180, 650, 1282), wobLine(690, 1180, 730, 1282),
+        wobLine(690, 1095, 650, 1160), wobLine(690, 1095, 730, 1160)], 462, 14, 524);
+  label('STRANGER', 690, 1350, 473, 524, { size: 40 });
+  draw(['M480,1082 L512,1060', ellPath(522, 1052, 16, 16, 0, 360, 0)], 486, 5, 524, { w: 10 });
+  draw(ellPath(522, 1055, 62, 54), 498, 10, 524, { color: PINK, w: 10 });
+
+  // ---- D2 524 to 626: "and then ask them something ... on their lunch break." ----
+  headline('AND ASK THEM SOMETHING', 'ON THEIR LUNCH BREAK', 524, 626);
+  photo('dot', 524, 524, 626, 300, 920, 420, 560, -5);
+  photo('bh75', 545, 545, 626, 770, 1000, 420, 560, 4);
+  draw([ellPath(800, 612, 110, 78, -60, 345), polyPath([[740, 676], [712, 722], [770, 688]])], 552, 10, 626);
+  draw(['M778,598 C778,560 826,560 826,594 C826,616 802,620 802,640', ellPath(802, 662, 5, 5, 0, 360, 0)], 560, 6, 626, { w: 10, color: PINK });
+  // the sandwich on "lunch break"
+  draw(['M410,1410 C410,1350 670,1350 670,1410 Z', polyPath([[404, 1424], [430, 1412], [456, 1426], [482, 1412], [508, 1426], [534, 1412], [560, 1426], [586, 1412], [612, 1426], [638, 1412], [676, 1424]], 1),
+        ...rectPath(410, 1436, 260, 44, 3)], 608, 10, 626);
+  tag('LUNCH BREAK.', 560, 1560, -3, 614, 626, { size: 50 });
+
+  // ---- F1 626 to 787: "You have got three seconds to make someone stop and pay attention, whether you're beatboxing in the streets," ----
+  headline("YOU'VE GOT 3 SECONDS", 'TO MAKE SOMEONE STOP', 626, 787);
+  const watch = el('g', {});
+  const wedge = el('path', { d: '', fill: PINK, stroke: INK, 'stroke-width': 4 }, watch);
+  draw([ellPath(540, 880, 210, 210, -90, 370, 0.01), ...rectPath(512, 632, 56, 34, 3), wobLine(470, 660, 448, 640, 1)], 626, 12, 735, { parent: watch, w: 10 });
+  const ticks = []; for (let i = 0; i < 12; i++) { const a = i * 30 * Math.PI / 180; ticks.push(`M${540 + 180 * Math.sin(a)},${880 - 180 * Math.cos(a)} L${540 + 160 * Math.sin(a)},${880 - 160 * Math.cos(a)}`); }
+  draw(ticks, 636, 8, 735, { parent: watch, w: 7 });
+  const hand = el('path', { d: 'M540,880 L540,722', stroke: INK, 'stroke-width': 10, 'stroke-linecap': 'round' }, watch);
+  el('circle', { cx: 540, cy: 880, r: 12, fill: INK }, watch);
+  ITEMS.push({ f0: 626, f1: 742, node: watch, upd(f) {
+    const p = clamp((f - 643) / (735 - 643), 0, 1), a = p * 360;
+    hand.setAttribute('transform', `rotate(${a} 540 880)`);
+    if (p > 0) { const r = 170, x = 540 + r * Math.sin(a * Math.PI / 180), y = 880 - r * Math.cos(a * Math.PI / 180);
+      wedge.setAttribute('d', `M540,880 L540,${880 - r} A${r},${r} 0 ${a > 180 ? 1 : 0} 1 ${x},${y} Z`); } else wedge.setAttribute('d', '');
+    hand.setAttribute('opacity', f >= 640 ? 1 : 0);
+    const t = clamp((f - 735) / 7, 0, 1); watch.setAttribute('opacity', 1 - t);
+    watch.setAttribute('transform', `translate(540,880) scale(${1 - 0.2 * t}) translate(-540,-880)`); } });
+  bigPink('3 SEC', 540, 1250, 643, 861, { size: 210,
+    posAt: f => { const t = easeOut((f - 735) / 8); return [540, 1250 + 160 * t]; },
+    scaleAt: f => 1 - 0.3 * easeOut((f - 735) / 8) });
+  shake(643, 10, 9);
+  stamp('STOP!', 820, 640, 9, 685, 742, { size: 96, out: 5 });
+  label('+ PAY ATTENTION', 540, 1360, 716, 742, { size: 46, dur: 8, out: 5 });
+  photo('samui', 744, 750, 861, 300, 900, 480, 360, -4);
+  label('STREETS', 300, 1136, 772, 861, { size: 50 });
+  draw(wobLine(190, 1156, 410, 1158, 2), 776, 5, 861, { w: 7 });
+
+  // ---- F2 787 to 861: "or whether you're an ad on the Meta feed." ----
+  headline('STREET OR FEED,', 'SAME 3 SECONDS', 787, 861);
+  photo('rmh', 812, 812, 861, 790, 872, 240, 300, 0, { bare: true, inDur: 3 });
+  draw([`M690,608 Q650,608 650,648 L650,1112 Q650,1152 690,1152 L890,1152 Q930,1152 930,1112 L930,648 Q930,608 890,608 Z`, wobLine(755, 636, 825, 636, 1)], 800, 10, 861, { w: 9 });
+  draw([ellPath(690, 680, 14, 14, 0, 360, 0), wobLine(716, 674, 860, 674, 1), wobLine(716, 694, 820, 694, 1)], 806, 5, 861, { w: 6 });
+  draw([wobLine(676, 1050, 904, 1050, 1), wobLine(676, 1076, 860, 1076, 1), wobLine(676, 1102, 880, 1102, 1)], 810, 5, 861, { w: 6 });
+  label('THE FEED', 790, 1206, 846, 861, { size: 50 });
+  draw(wobLine(670, 1226, 910, 1228, 2), 850, 5, 861, { w: 7 });
+
+  // ---- H 861 to 954: "And now there's a team. We film all over the world. I've even filmed in India." ----
+  headline("NOW THERE'S A TEAM", 'WE FILM ALL OVER THE WORLD', 861, 954);
+  const xs = [330, 460, 620, 750];
+  xs.forEach((x, i) => {
+    const ds = [ellPath(x, 470, 26, 28, 0, 370), wobLine(x, 498, x, 580), wobLine(x, 580, x - 26, 650), wobLine(x, 580, x + 26, 650), wobLine(x, 520, x - 30, 566), wobLine(x, 520, x + 30, 566)];
+    if (i === 0) ds.push(...rectPath(x + 22, 520, 50, 36, 2), ellPath(x + 82, 538, 10, 10, 0, 360, 0));
+    if (i === 2) ds.push('M' + (x + 30) + ',566 L' + (x + 48) + ',540', ellPath(x + 54, 532, 10, 10, 0, 360, 0));
+    draw(ds, 861 + i * 4, 8, 954, { w: 7 });
+  });
+  label('TEAM', 540, 722, 877, 954, { size: 50 });
+  draw([ellPath(470, 1080, 235, 235, -90, 365, 0.01), ellPath(470, 1080, 235, 70, 0, 360, 0.01), ellPath(470, 1080, 110, 235, -90, 360, 0.01),
+        wobLine(235, 1080, 705, 1080, 1), wobLine(470, 845, 470, 1315, 1)], 889, 18, 954, { w: 8 });
+  const pin = (x, y, f0) => popShape(`M${x},${y} C${x - 34},${y - 40} ${x - 30},${y - 82} ${x},${y - 82} C${x + 30},${y - 82} ${x + 34},${y - 40} ${x},${y} Z`, f0, 954, x, y, { w: 5 });
+  pin(380, 1010, 897); pin(560, 1150, 903); pin(330, 1200, 909); pin(620, 980, 913);
+  photo('india', 924, 932, 954, 820, 1250, 360, 480, 5);
+  tag('INDIA.', 830, 970, -5, 941, 954, { size: 52 });
+
+  // ---- I 954 to 1048: "And I want to find out how big this thing can actually get." ----
+  headline('HOW BIG CAN THIS', 'ACTUALLY GET?', 954, 1048);
+  draw([wobLine(150, 1520, 150, 560, 2), wobLine(150, 1520, 960, 1520, 2)], 954, 8, 1048, { w: 7 });
+  draw([polyPath([[175, 1480], [320, 1340], [410, 1395], [560, 1170], [650, 1230], [790, 860], [905, 520]], 3)], 962, 34, 1048, { w: 12 });
+  draw(arrowHead(905, 520, -71, 46), 994, 4, 1048, { w: 12 });
+  stamp('HOW BIG?', 420, 760, -8, 980, 1048, { size: 100 });
+  shake(980, 10, 9);
+  chibi('focused', 1004, 1048, { w: 500, y: 1450 });
+  draw(ellPath(905, 548, 80, 80), 1036, 10, 1048, { color: PINK, w: 10 });
+
+  // ---- J 1048 to 1165: "if you've just found me right now, make sure you follow along because we're just getting started." ----
+  roundText('JUST FOUND ME?', 540, 620, 104, 1048, 1165, { font: 'Anton', sw: 17, ls: 1 });
+  roundText('FOLLOW ALONG', 540, 790, 150, 1094, 1165, { font: 'Anton', fill: PINK, sw: 20, ls: 2 });
+  chibi('smile', 1060, 1165, { w: 600, x: 480, y: 1290, stay: true });
+  stamp('JUST GETTING STARTED', 470, 1080, -5, 1139, 1165, { size: 74 });
+  shake(1139, 7, 8);
+}
+
+function fitAll() {
+  for (const it of ITEMS) {
+    if (it.fit) { const ws = it.fit.filter(Boolean).map(t => t.getComputedTextLength()); const m = Math.max(...ws); it.node._fit = m > 980 ? 980 / m : 1; }
+  }
+  // stamps: size the box to the type
+  for (const g of ink.querySelectorAll('g')) if (g._stamp) { const tw = g._stamp.getComputedTextLength(); const rects = g.querySelectorAll('rect');
+    const w = tw + 70, h = parseFloat(rects[1].getAttribute('height')); rects[0].setAttribute('x', -w / 2 - 10); rects[0].setAttribute('width', w + 20);
+    rects[1].setAttribute('x', -w / 2); rects[1].setAttribute('width', w); }
+  // tags: size the box to the type
+  for (const g of ink.querySelectorAll('g')) { const r = g.querySelector(':scope > rect'), t = g.querySelector(':scope > text');
+    if (r && t && t.getAttribute('font-family') === 'Pix' && r.getAttribute('fill') === '#ffffff') { const w = t.getComputedTextLength() + 56; r.setAttribute('x', -w / 2); r.setAttribute('width', w); } }
+}
+
+window.seek = function (f) {
+  for (const it of ITEMS) {
+    const on = f >= it.f0 && f < it.f1;
+    if (it.html) it.node.style.display = on ? 'block' : 'none'; else it.node.style.display = on ? 'inline' : 'none';
+    if (on) it.upd(f);
+  }
+  const [sx, sy] = shakeAt(f);
+  world.style.transform = `translate(${sx}px,${sy}px)`;
+};
+window.ready = (async () => {
+  for (const [k, n] of Object.entries({ bat: 120, hit: 38, champ: 60, crowd: 1, samui: 47, dot: 100, bh75: 54, rmh: 70, india: 60 })) loadClip(k, n);
+  build();
+  await Promise.all([document.fonts.load('96px Anton'), document.fonts.load('44px Pix'), document.fonts.load('84px MontX')]);
+  await document.fonts.ready;
+  const ims = [...Object.values(CLIPS).flat(), ...document.querySelectorAll('img')];
+  await Promise.all(ims.map(im => im.decode().catch(() => null)));
+  fitAll();
+  return true;
+})();
+</script>
+</body></html>

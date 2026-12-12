@@ -1772,6 +1772,26 @@ music rather than generated music that's actually on Instagram", "not just fucki
 - A b-roll value reel is his own trip footage with advice lines, and any number on it is a real screenshot from the proof page.
 - The schedule goes in the reply a line a day, with the stock of each format, and the questions numbered at the end.
 
+## A doodle explainer from a reference reel (12 Dec 2026)
+
+He sent a reel he liked (a creator explaining a product over crumpled paper with hand-drawn line art, a two-line headline per
+beat, pixel-font labels, stamps, and an anime character popping up in the corner) and asked for his origin story "with this
+style using animations and characters the same way". He said it would run as another trial. Engine: `video/doodle_explainer/`.
+
+His note on the first look, in full: "i like it but dont use hearts and gay anime face just use me as character but not anime
+theme its not my style something more masculine but not corny and keep my brand colours still". Claude's readings, to repeat:
+
+- Take the reference's structure and motion (paper, line art drawing on with the words, a headline each beat, labels, stamps,
+  his real clips as taped photos), never its palette or its character. The accent is his yellow `#FCEF00` with near black
+  `#111114` and white. Yellow strokes on light paper get a dark edge under them so they read.
+- His character is him as a flat editorial cartoon: small eyes, thick brows, a squarer jaw, his cap, hoodie and T-shirt.
+  No anime eyes, blush, hearts, sparkles, sweat drops, kaomoji or "!" marks. Expression lives in the brows and mouth.
+- The end card is his type (Anton), not a rounded font.
+- The reel's audio is the last approved cut's sound, untouched, and the new picture is timed to its word frames.
+- The frame pipe from the browser must give exactly the cut's frame count. The first render through an MJPEG pipe lost four
+  frames (1161 of 1165), which would have drifted the sound. A PNG pipe with `-fps_mode passthrough` gave 1165. Count the
+  frames of every render.
+
 ## Delivery
 
 - Rendered MP4 into `video_out/` (git-ignored), named `<topic>_<style>_v<N>.mp4`, sent with the file tool.
