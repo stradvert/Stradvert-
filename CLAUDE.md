@@ -67,6 +67,16 @@ Templates, each with a README:
 9. The private word list, client figures and claims rules are not in this repo because it is public. Before any
    claim, client name, number or link goes on screen, use the brief pasted in the session and Ryan's account
    skills (`stradvert-standing-facts`, `stradvert-proof-vault`). If neither is available, ask him for the hard rules.
+10. Never cut mid-sentence or mid-word. His words (15 Dec 2026): "don't ever cut off mid-sentence or mid-word, and you
+    always do that, and you need to stop doing it". Every piece starts on the first word of a sentence and ends after the
+    last word of one, each edge in a measured dip (`trace.py`, 20 ms steps), never on a word time from a transcript alone.
+    Never take the middle out of a sentence to make it shorter: drop whole sentences, or use a shorter take. A clean restart
+    after a false start counts as the start of the sentence. Read every new edge back with two speech models before the render.
+
+Outtake reels for his page (15 Dec 2026): funny moments only. Him coaching someone (feeding a line, "you seem a bit too
+happy, let's do it again") is fluff and stays out, and so does any section he already took out of another cut from the same
+shoot (the Turkish coffee section). When he says the clips of someone should be short, the clip is one or two whole
+sentences, not a sentence trimmed at both ends.
 
 How rule 3 works when there is no voiceover (day in the life, 27 Nov 2026): pills may tell the story Ryan gave in
 his brief, in plain facts from the footage or the brief. Still no performance claims and no client names. If his
