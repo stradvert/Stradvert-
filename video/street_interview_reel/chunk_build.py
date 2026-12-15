@@ -14,8 +14,10 @@ plan = eng.make_plan(spec, hook, log=lambda *a: None)
 FPS = eng.FPS; N = int(round(plan['total'] * FPS))
 os.makedirs(od, exist_ok=True)
 C = od + '/comp'; os.makedirs(C + '/frames', exist_ok=True); os.makedirs(C + '/fonts', exist_ok=True); os.makedirs(C + '/img', exist_ok=True)
-for f in ['comp.html', 'render.js']: shutil.copy(f'{REPO}/counter_reel/{f}', C)
-for f in glob.glob(f'{REPO}/minimal_portrait_reel/fonts/*.woff2'): shutil.copy(f, C + '/fonts')
+# the look: his comp.html, or a client's own look made by brand_comp.py (gfx.COMP), with any extra fonts (gfx.FONTS, paths)
+shutil.copy(f'{REPO}/counter_reel/render.js', C)
+shutil.copy(getattr(gfx, 'COMP', None) or f'{REPO}/counter_reel/comp.html', C + '/comp.html')
+for f in glob.glob(f'{REPO}/minimal_portrait_reel/fonts/*.woff2') + list(getattr(gfx, 'FONTS', [])): shutil.copy(f, C + '/fonts')
 # images the job's graphics use (cards, icons): gfx_<spec>.ASSETS lists file names in <job>/assets
 A = eng.C + '/assets'
 for f in getattr(gfx, 'ASSETS', []): shutil.copy(f'{A}/{f}', C + '/img')
@@ -41,8 +43,34 @@ json.dump(dict(pieces=[dict(id=p['id'], src=p['src'], a=round(p['a'], 3), b=roun
                total=plan['total']), open(od + '/cutlist.json', 'w'), indent=1)
 print(f'{hook}: {N} frames, {plan["total"]:.2f} s, {len(pcs)} pieces, {len(caps)} caption phrases, X at {D["xs"]}', flush=True)
 
+# A clip playing in a small card over the picture (the payoff video while someone reacts to it): D['pip'] =
+# [dict(s, e, t0, x, y, w)] in output seconds, t0 the clip's own second at s; the clip is gfx.PIP_SRC. Drawn under the look.
+PIPD = od + '/pip'
+if D.get('pip') and not os.path.exists(PIPD + '/00001.png'):
+    os.makedirs(PIPD, exist_ok=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', gfx.PIP_SRC, '-vf', f'fps={FPS},scale={D["pip"][0]["w"]}:-2:flags=lanczos',
+                    PIPD + '/%05d.png'], check=True)
+NPIP = len(glob.glob(PIPD + '/*.png'))
+from PIL import ImageDraw as _ID
+
+def pip(im, n):
+    t = n / FPS
+    for P in D.get('pip', []):
+        if not (P['s'] <= t < P['e']): continue
+        k = min(NPIP, max(1, int(round((P['t0'] + t - P['s']) * FPS)) + 1))
+        fr = Image.open(f'{PIPD}/{k:05d}.png').convert('RGB')
+        b = 8; w_, h_ = fr.size
+        card = Image.new('RGB', (w_ + 2 * b, h_ + 2 * b), (17, 17, 17)); card.paste(fr, (b, b))
+        m = Image.new('L', card.size, 0); _ID.Draw(m).rounded_rectangle((0, 0, card.size[0] - 1, card.size[1] - 1), 18, fill=255)
+        pop = min(1.0, (t - P['s']) / 0.16); s_ = 0.85 + 0.15 * (1 - (1 - pop) ** 3)
+        if s_ < 0.999:
+            card = card.resize((int(card.size[0] * s_), int(card.size[1] * s_)), Image.BICUBIC); m = m.resize(card.size, Image.BICUBIC)
+        x = int(P['x'] + (w_ + 2 * b) * (1 - s_) / 2); y = int(P['y'] + (h_ + 2 * b) * (1 - s_) / 2)
+        sh = Image.new('RGB', card.size, (17, 17, 17)); im.paste(sh, (x + 12, y + 12), m); im.paste(card, (x, y), m)
+    return im
+
 def eng_frames(ns, q=90):
-    for n in ns: Image.fromarray(pic.frame(n, clean=True)).save(f'{C}/frames/{n + 1:05d}.jpg', quality=q)
+    for n in ns: pip(Image.fromarray(pic.frame(n, clean=True)), n).save(f'{C}/frames/{n + 1:05d}.jpg', quality=q)
 
 def node(ns, out):
     subprocess.run(['node', 'render.js', ','.join(map(str, ns)), out, '4'], cwd=C, check=True, capture_output=True)

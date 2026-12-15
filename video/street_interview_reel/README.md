@@ -257,3 +257,34 @@ What the first job with it taught (a direct response ad, four hooks on one body,
 - Picture and sound within a frame, loudness and true peak are read on the finished file (`check.py`, ebur128). The
   sample peak in `check.py` folds two equal channels to one and reads 3 dB high.
 - Client copies get the moving watermark (`street_ad_reel/watermark.py`) only after the last render is checked.
+
+## An app ad in the client's own look (`brand_comp.py`, `phone_mock.py`)
+
+His notes on the first cut of that ad (15 Dec 2026): about 45 seconds and "way faster paced"; "don't keep asking the same
+question to multiple people", show the rejections; no plate behind the captions, "still bold" with "a thick outlining";
+copy the brand's look "so it looks like" the brand "made the video"; "you need to show part where I take a photo of her and
+screen recording putting in prompt and showing interface etc this is very important"; and one hook with no text over the
+opening, just him running up to her, her no, more no's, his line to camera, then back to him convincing her.
+
+```
+python3 -I brand_comp.py <job>/eng/comp_brand.html '#FFD20A' '#111111' anton-latin-400-normal.woff2
+```
+
+`gfx_<spec>.py` then sets `COMP` (that file), `FONTS` (the font file's path) and, for a clip in a small card, `PIP_SRC`
+and `D['pip']`. `phone_mock.py` makes the b-roll as plain 1080x1920 mp4s the spec lists under `clips` (zoom `(1.0, 1.0)`,
+a flat grade): `phone()` for a screen recording in a phone on the brand colour with a pop in and a push to the line that
+matters, `card()` for the brand's art or the finished video in a bordered card with a label, `full()` for a camera view
+cropped to fill the frame. A clip with sound (the finished video) is a source of its own, so its sound plays with it.
+
+What that build taught:
+
+- One question, then only answers. The hook can carry the question; every no after it starts on the answer.
+- Split a line at its own pause and punch in on the second half (another zoom), so the jump reads as a cut.
+- A 2.6 GB screen recording on Drive can be read in byte ranges into a sparse file (`truncate` to its size, then
+  ranged requests for the index at the end and for the stretches needed); ffprobe and ffmpeg read that file.
+  The index lists every packet's offset, so a keyframe sheet costs a few MB.
+- The phone's own shutter is a two frame black blink in the recording. It is the photo moment: no added flash.
+- Look at every frame of a screen recording before it goes in: a notification from another app sat on two
+  keyframes of a timelapse, and the storyboard of an earlier version was left out because it was not clear whose face
+  it showed.
+- Push the phone in until the text is readable at phone size (about 1.6 times): at 1.0 the app text was too small.

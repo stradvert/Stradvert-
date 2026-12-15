@@ -230,6 +230,15 @@ used the way the brand says it is used, and never call it something it is not (a
 - A render log stays empty until the render ends (its output is buffered), and a long piece takes about seven minutes. An empty
   log is not a hang: Claude stopped one by mistake that day.
 
+His notes on a direct response app ad (15 Dec 2026), to repeat on the next one (tools: `brand_comp.py`, `phone_mock.py`):
+
+- About 45 seconds, fast. The question is asked once; every no after it starts on the answer.
+- A client's ad can wear the client's look "so it looks like" the brand "made the video": their colour, type and characters,
+  captions with no plate (bold caps, a thick outline). His own feed keeps his fixed look.
+- The process is the proof: the photo being taken, the prompt going in and the app's screens, then the result with its own
+  sound. Screens go in a phone on the brand colour, pushed in until the text reads at phone size.
+- One hook with no text over the opening at all, for the test against the hooks with a pill.
+
 ## Long form (a vlog from a trip raw)
 
 His brief for the first one (28 Nov 2026, a two hour raw of a filming trip): "Don't go straight into anything", "think
