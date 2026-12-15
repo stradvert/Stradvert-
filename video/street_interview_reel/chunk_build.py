@@ -69,8 +69,34 @@ def pip(im, n):
         sh = Image.new('RGB', card.size, (17, 17, 17)); im.paste(sh, (x + 12, y + 12), m); im.paste(card, (x, y), m)
     return im
 
+# A split screen (the payoff video under someone watching it live): D['split'] = [dict(s, e, t0)] in output seconds, t0 the
+# clip's own second at s. The top half is the engine frame (frame that piece so the person sits in rows 0 to 960, e.g. focus
+# y = (top + 960 / 2 / z) / 1920 with z on a 1080x1920 source), the bottom half is gfx.PIP_SRC cut by gfx.SPLIT_VF, with a seam
+# and gfx.SPLIT_LABEL (text) in gfx.LABEL_FONT (a .ttf). The clip's own sound goes under the voice, about 9 dB down (see the mix).
+SBD = od + '/split'
+if D.get('split') and not os.path.exists(SBD + '/00001.jpg'):
+    os.makedirs(SBD, exist_ok=True)
+    vf = getattr(gfx, 'SPLIT_VF', 'crop=iw:iw*8/9:0:(ih-iw*8/9)*0.4,scale=1080:960:flags=lanczos,unsharp=5:5:0.45')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', gfx.PIP_SRC, '-vf', f'fps={FPS},{vf}', '-q:v', '2', SBD + '/%05d.jpg'], check=True)
+NSB = len(glob.glob(SBD + '/*.jpg'))
+
+def split(im, n):
+    t = n / FPS
+    for P in D.get('split', []):
+        if not (P['s'] <= t < P['e']): continue
+        k = min(NSB, max(1, int(round((P['t0'] + t - P['s']) * FPS)) + 1))
+        im.paste(Image.open(f'{SBD}/{k:05d}.jpg').convert('RGB'), (0, 960))
+        d = _ID.Draw(im); d.rectangle((0, 953, 1080, 966), fill=(17, 17, 17))
+        if getattr(gfx, 'SPLIT_LABEL', None):
+            from PIL import ImageFont
+            f = ImageFont.truetype(gfx.LABEL_FONT, 46); tw = int(d.textlength(gfx.SPLIT_LABEL, font=f)); x, y, h = 36, 990, 74
+            d.rounded_rectangle((x + 7, y + 7, x + tw + 55, y + h + 7), 14, fill=(17, 17, 17))
+            d.rounded_rectangle((x, y, x + tw + 48, y + h), 14, fill=(255, 210, 10), outline=(17, 17, 17), width=5)
+            d.text((x + 24, y + 9), gfx.SPLIT_LABEL, font=f, fill=(17, 17, 17))
+    return im
+
 def eng_frames(ns, q=90):
-    for n in ns: pip(Image.fromarray(pic.frame(n, clean=True)), n).save(f'{C}/frames/{n + 1:05d}.jpg', quality=q)
+    for n in ns: split(pip(Image.fromarray(pic.frame(n, clean=True)), n), n).save(f'{C}/frames/{n + 1:05d}.jpg', quality=q)
 
 def node(ns, out):
     subprocess.run(['node', 'render.js', ','.join(map(str, ns)), out, '4'], cwd=C, check=True, capture_output=True)
@@ -89,6 +115,22 @@ if mode == 'stills':
 
 if mode in ('all', 'audio'):
     wav = od + '/voice.wav'; eng.build_audio(plan, wav)
+    if D.get('split'):          # the split screen clip's own sound under the voice, about 9 dB down, faded in and out
+        import numpy as np, soundfile as sf
+        v, vsr = sf.read(wav, dtype='float32'); mono = v.ndim == 1
+        S = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', gfx.PIP_SRC, '-vn', '-ac', '1', '-ar', str(vsr), '-f', 'f32le', '-'],
+                                         capture_output=True, check=True).stdout, np.float32)
+        def loud(x):            # level of the louder half of 50 ms blocks
+            nb = len(x) // 2400; e = np.sort((x[:nb * 2400].reshape(nb, 2400) ** 2).mean(1))[nb // 2:]
+            return 10 * np.log10(e.mean() + 1e-12)
+        for P in D['split']:
+            a = int(P['s'] * vsr); s0 = int(P['t0'] * vsr); seg = S[s0:s0 + int((P['e'] - P['s']) * vsr)].copy(); L = len(seg)
+            if L < 4800: continue
+            g = min(4.0, 10 ** ((loud(v[a:a + L] if mono else v[a:a + L, 0]) - 9.0 - loud(seg)) / 20))
+            fd = int(0.04 * vsr); r = np.ones(L, np.float32); r[:fd] = np.linspace(0, 1, fd); r[-fd:] = np.linspace(1, 0, fd)
+            if mono: v[a:a + L] += seg * r * g
+            else: v[a:a + L] += (seg * r * g)[:, None]
+        sf.write(wav, v, vsr, subtype='FLOAT')
     subprocess.run(['python3', f'{REPO}/counter_reel/snd_cues.py', C + '/data.json', od + '/music.wav', od + '/sfx.wav'], check=True, capture_output=True)
     # effects about 8 dB under the voice, then the whole to -14 LUFS with a limiter
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-i', od + '/sfx.wav', '-filter_complex',
@@ -110,11 +152,11 @@ for k, a in enumerate(range(0, N, CH)):
             if os.path.exists(f): os.remove(f)
     chunks.append(cp); print(f'  chunk {k} frames {a}-{b} {time.time() - t0:.0f}s', flush=True)
 pic.close()
-with open(od + '/chunks.txt', 'w') as fh: fh.writelines(f"file '{c}'\n" for c in chunks)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', od + '/chunks.txt', '-c', 'copy', od + '/video.mp4'], check=True)
-for c in chunks: os.remove(c)
+# absolute paths: ffmpeg reads the paths in a concat list relative to the list's folder, so relative ones failed
+with open(od + '/chunks.txt', 'w') as fh: fh.writelines(f"file '{os.path.abspath(c)}'\n" for c in chunks)
+# joined and given its sound in one pass (no joined copy on disk: the disk is short)
 out = f'{od}/{spec["name"]}_{hook}.mp4'
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', od + '/video.mp4', '-i', od + '/mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
-                '-c:a', 'aac', '-b:a', '256k', '-shortest', '-map_metadata', '-1', '-movflags', '+faststart', out], check=True)
-os.remove(od + '/video.mp4')
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', od + '/chunks.txt', '-i', od + '/mix.wav', '-map', '0:v', '-map', '1:a',
+                '-c:v', 'copy', '-c:a', 'aac', '-b:a', '256k', '-shortest', '-map_metadata', '-1', '-movflags', '+faststart', out], check=True)
+for c in chunks: os.remove(c)
 print('done', out, f'{time.time() - t0:.0f}s', flush=True)

@@ -288,3 +288,25 @@ What that build taught:
   keyframes of a timelapse, and the storyboard of an earlier version was left out because it was not clear whose face
   it showed.
 - Push the phone in until the text is readable at phone size (about 1.6 times): at 1.0 the app text was too small.
+
+His notes on the second cut (15 Dec 2026): a line he had fed her ("how do I do this, what do I need to get") had gone in as
+hers, "cut that part out and make her say it instead"; "the reaction needs to be a little bit better"; "when the video is
+playing, I think there should be a split screen", her reacting "in real time" on the top half and the video on the bottom;
+a caption read "I don't know you" where the man says "I don't know English"; and the hooks he wants: talk to camera, her
+reaction, her objection with no text, and "something funny and very stop the scroll". Then: one more, "a longer version"
+with "extra moments".
+
+The split screen is `D['split'] = [dict(s, e, t0)]` in `gfx_<spec>.py` (see `chunk_build.py`). Frame the reaction piece so
+she sits in rows 0 to 960 (`focus` y = (top + 960 / 2 / z) / 1920 on a 1080x1920 source), set `PIP_SRC` to the finished
+video, `SPLIT_VF` for its crop, `SPLIT_LABEL` and `LABEL_FONT` (a .ttf) for the label, and `D['capTop']` puts the captions
+on the seam for those stretches (`[[s, e, 800]]`, the page reads it). The video's own sound goes under her voice.
+
+What that taught:
+
+- Whose words a line is: look at the mouths at eight frames a second before captioning a line as hers. Her own question
+  came a few seconds after his, in her words ("How it's called?"), and that is the one that goes in.
+- The phone's sound could not be found in the street sound by correlation (no peak stood out), so the video under her is
+  lined up by eye: her words on what she sees ("there's the balloons" on the balloons), her biggest reaction on a
+  strong shot, and a smeared stretch of the video left out by mapping each split piece to its own part of the video.
+- A funny exchange from the wait (a local drink called "disgusting", his "don't say that too loud") is the scroll stopper.
+  Search the transcript of the waiting for it: the jokes are in the small talk, not the pitch.

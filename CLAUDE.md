@@ -238,6 +238,10 @@ His notes on a direct response app ad (15 Dec 2026), to repeat on the next one (
 - The process is the proof: the photo being taken, the prompt going in and the app's screens, then the result with its own
   sound. Screens go in a phone on the brand colour, pushed in until the text reads at phone size.
 - One hook with no text over the opening at all, for the test against the hooks with a pill.
+- A line he feeds the stranger is never captioned as hers. Read the mouths; use her own words when she asks it herself.
+- Her reaction plays as a split screen while the video plays: her live on the top half, the video under her, lined up by eye
+  on her words (say so in the reply). The hook set he asked for: talk to camera, her reaction, her objection with no text,
+  something funny, plus a longer cut with the extra moments (small talk from the wait is where the jokes are).
 
 ## Long form (a vlog from a trip raw)
 

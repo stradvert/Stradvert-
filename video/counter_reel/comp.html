@@ -197,6 +197,7 @@ window.render=async function(f){
   else pw.style.opacity=0;});
  // ---- captions ----
  const cap=$('cap');let gi=-1;for(let i=0;i<D.caps.length;i++)if(t>=D.caps[i][0][1]-0.05)gi=i;
+ {const ct=(D.capTop||[]).find(c=>t>=c[0]&&t<c[1]);cap.style.top=ct?ct[2]+'px':'';}   // a stretch with its own caption height (a split screen)
  let show=gi>=0;if(show&&D.capEnd[gi]!==null&&t>D.capEnd[gi])show=false;
  if(show&&D.capEnd[gi]===null&&gi<D.caps.length-1){const nx=D.caps[gi+1][0][1],lw=D.caps[gi][D.caps[gi].length-1][1];if(nx-lw>1.3&&t>lw+0.9)show=false;}
  if(!show){cap.style.opacity=0;}else{const gg=D.caps[gi];if(cap.dataset.g!=gi){cap.dataset.g=gi;cap.innerHTML=gg.map(w=>`<span>${w[0]}</span>`).join('');cap.dataset.fit=Math.min(1,920/cap.offsetWidth);}
