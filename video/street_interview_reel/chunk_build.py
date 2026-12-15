@@ -1,0 +1,92 @@
+# chunk_build.py <spec> <hook> <outdir> [all|audio|stills t,t,...]
+# The street interview engine's clean frames, given his look by counter_reel/comp.html, rendered in chunks so the
+# disk never holds more than one chunk of frames. Then the voice mix, the look's effects, and the finished file.
+import sys, os, json, importlib, subprocess, shutil, time, glob
+E = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, E)
+import eng
+from PIL import Image
+REPO = os.path.dirname(E)
+name, hook, od = sys.argv[1:4]
+mode = sys.argv[4] if len(sys.argv) > 4 else 'all'
+spec = importlib.import_module(name).SPEC
+gfx = importlib.import_module('gfx_' + name)  # gfx_<spec>.py: fill(D, plan, hook) adds pills, stickers, cards, cues
+plan = eng.make_plan(spec, hook, log=lambda *a: None)
+FPS = eng.FPS; N = int(round(plan['total'] * FPS))
+os.makedirs(od, exist_ok=True)
+C = od + '/comp'; os.makedirs(C + '/frames', exist_ok=True); os.makedirs(C + '/fonts', exist_ok=True); os.makedirs(C + '/img', exist_ok=True)
+for f in ['comp.html', 'render.js']: shutil.copy(f'{REPO}/counter_reel/{f}', C)
+for f in glob.glob(f'{REPO}/minimal_portrait_reel/fonts/*.woff2'): shutil.copy(f, C + '/fonts')
+# images the job's graphics use (cards, icons): gfx_<spec>.ASSETS lists file names in <job>/assets
+A = eng.C + '/assets'
+for f in getattr(gfx, 'ASSETS', []): shutil.copy(f'{A}/{f}', C + '/img')
+pic = eng.Picture(plan); pcs = plan['pieces']
+shots, caps, cap_end, who = [], [], [], []
+prev = 0.0
+for i, p in enumerate(pcs):
+    shots.append(dict(k=p['id'], t0=round(prev, 3), t1=round(p['pic_end'], 3), f0=1, z0=1.0, z1=1.0, fx=0.5, fy=0.5, sx=0.5, sy=0.5,
+                      freeze=False, pop=False, grey=False, bright=False))
+    prev = p['pic_end']
+    if p.get('nocap'): continue
+    phs, _ = pic.caps[i]
+    for ph in phs:
+        caps.append([[tk['disp'], round(tk['os'], 3)] for tk in ph['toks']])
+        cap_end.append(round(ph['t1'], 3)); who.append(str(p.get('who', 'r')).upper())
+nos = [s for s in plan['stamps'] if s['kind'] == 'no']
+D = dict(nf=N, total=N, shots=shots, caps=caps, capEnd=cap_end, who=who, xs=[round(s['t'], 3) for s in nos], xPos=[],
+         noTiles=True, xScale=0.8, xHold=0.30, q=[], check=9999, checkEnd=9999, fz=None, zeroText='', winText='',
+         stripOn=None, pills=[], stickers=[], whips=[], snd={}, link='', badge=None, card=None, cues=[], overlays=[])
+D = gfx.fill(D, plan, hook)
+json.dump(D, open(C + '/data.json', 'w'), indent=1, ensure_ascii=False)
+json.dump(dict(pieces=[dict(id=p['id'], src=p['src'], a=round(p['a'], 3), b=round(p['b'], 3), o0=round(p['o0'], 3), pic_end=round(p['pic_end'], 3)) for p in pcs],
+               total=plan['total']), open(od + '/cutlist.json', 'w'), indent=1)
+print(f'{hook}: {N} frames, {plan["total"]:.2f} s, {len(pcs)} pieces, {len(caps)} caption phrases, X at {D["xs"]}', flush=True)
+
+def eng_frames(ns, q=90):
+    for n in ns: Image.fromarray(pic.frame(n, clean=True)).save(f'{C}/frames/{n + 1:05d}.jpg', quality=q)
+
+def node(ns, out):
+    subprocess.run(['node', 'render.js', ','.join(map(str, ns)), out, '4'], cwd=C, check=True, capture_output=True)
+
+if mode == 'stills':
+    ts = [float(x) for x in sys.argv[5].split(',')]
+    ns = sorted(set(min(N - 1, int(round(t * FPS))) for t in ts))
+    eng_frames(ns); node(ns, 'st')
+    ims = [Image.open(f'{C}/st/{n:05d}.jpg').resize((270, 480)) for n in ns]
+    cols = 8; rows = (len(ims) + cols - 1) // cols
+    sh = Image.new('RGB', (270 * cols, 480 * rows))
+    from PIL import ImageDraw
+    for k, (n, im) in enumerate(zip(ns, ims)):
+        ImageDraw.Draw(im).text((6, 6), f'{n / FPS:.2f}', fill=(255, 255, 0)); sh.paste(im, ((k % cols) * 270, (k // cols) * 480))
+    sh.save(f'{od}/stills_{hook}.jpg', quality=86); print('stills', f'{od}/stills_{hook}.jpg'); pic.close(); sys.exit()
+
+if mode in ('all', 'audio'):
+    wav = od + '/voice.wav'; eng.build_audio(plan, wav)
+    subprocess.run(['python3', f'{REPO}/counter_reel/snd_cues.py', C + '/data.json', od + '/music.wav', od + '/sfx.wav'], check=True, capture_output=True)
+    # effects about 8 dB under the voice, then the whole to -14 LUFS with a limiter
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav, '-i', od + '/sfx.wav', '-filter_complex',
+                    '[0]aresample=48000,pan=stereo|c0=c0|c1=c0[v];[1]aresample=48000,volume=-8dB[s];[v][s]amix=inputs=2:normalize=0:duration=first,'
+                    'loudnorm=I=-14:TP=-1.5:LRA=11:linear=true', '-ar', '48000', od + '/mix.wav'], check=True)
+    print('mix', subprocess.run(['ffmpeg', '-hide_banner', '-i', od + '/mix.wav', '-af', 'ebur128=peak=true', '-f', 'null', '-'],
+                               capture_output=True, text=True).stderr.strip().splitlines()[-8:], flush=True)
+    if mode == 'audio': pic.close(); sys.exit()
+
+CH = 240; chunks = []; t0 = time.time()
+for k, a in enumerate(range(0, N, CH)):
+    b = min(N, a + CH); ns = list(range(a, b))
+    eng_frames(ns); node(ns, 'out')
+    cp = f'{od}/chunk_{k:03d}.mp4'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-start_number', str(a), '-i', f'{C}/out/%05d.jpg', '-frames:v', str(b - a),
+                    '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-pix_fmt', 'yuv420p', '-g', '60', cp], check=True)
+    for n in ns:
+        for f in (f'{C}/frames/{n + 1:05d}.jpg', f'{C}/out/{n:05d}.jpg'):
+            if os.path.exists(f): os.remove(f)
+    chunks.append(cp); print(f'  chunk {k} frames {a}-{b} {time.time() - t0:.0f}s', flush=True)
+pic.close()
+with open(od + '/chunks.txt', 'w') as fh: fh.writelines(f"file '{c}'\n" for c in chunks)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', od + '/chunks.txt', '-c', 'copy', od + '/video.mp4'], check=True)
+for c in chunks: os.remove(c)
+out = f'{od}/{spec["name"]}_{hook}.mp4'
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', od + '/video.mp4', '-i', od + '/mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+                '-c:a', 'aac', '-b:a', '256k', '-shortest', '-map_metadata', '-1', '-movflags', '+faststart', out], check=True)
+os.remove(od + '/video.mp4')
+print('done', out, f'{time.time() - t0:.0f}s', flush=True)

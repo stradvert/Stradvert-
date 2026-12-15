@@ -226,3 +226,34 @@ still shows everything necessary. The third version (39 seconds against 75, sent
   at the same loudness. Compare a finished file with the last finished file, not with the mixer's line.
 - After the render: `check.py`, the sheets, `cutpairs.py` on every cut, `rb.py` with two models.
 - If only the picture changes after that, the sound stream's checksum says whether the sound checks still stand.
+
+## A client ad in his look, rendered in chunks (`chunk_build.py`)
+
+For a street ad with several hooks when the disk is short. It takes the engine's clean frames, gives them his look with
+`counter_reel/comp.html` (pill, bracket line, X, stickers, plate captions) and renders 240 frames at a time, so the disk
+never holds more than one chunk of frames.
+
+```
+python3 -I chunk_build.py <spec> <hook> <outdir> stills 0.5,3,12.4   # a sheet of stills with the look
+python3 -I chunk_build.py <spec> <hook> <outdir> audio                # voice, effects and the mix only
+python3 -I chunk_build.py <spec> <hook> <outdir> all                  # the finished file
+```
+
+Beside the spec sits `gfx_<spec>.py` with `fill(D, plan, hook)`: the pill and bracket line for each hook, stickers on
+words, cards (a photo, the app's own art, a waiting card for a file that has not arrived) and their cues. `ASSETS` lists
+the images it uses from `<job>/assets`. Effects come from `counter_reel/snd_cues.py` about 8 dB under the voice, then the
+whole mix goes to -14 LUFS with a limiter at -1.5 dBTP. No music.
+
+What the first job with it taught (a direct response ad, four hooks on one body, 15 Dec 2026):
+
+- A hook that opens on his back with the other person half out of frame starts on the next words where both are in
+  frame. A sticker that lands on the pill in one hook moves for that hook only.
+- Read every piece back with two models after the render. Two edges were heard only then: the hiss of the end of a word
+  before a line ("-cause I need to"), and half a word at the start of a reaction that one model heard as "It's" and the
+  other as "yeah". Each cut moved to the measured dip before the first clean word (`fa`), and the caption follows the
+  words both models agree on.
+- A quiet word that one model hears and one does not (a "No." 17 dB under his voice) is checked on the level trace. If it
+  is there, the caption carries it.
+- Picture and sound within a frame, loudness and true peak are read on the finished file (`check.py`, ebur128). The
+  sample peak in `check.py` folds two equal channels to one and reads 3 dB high.
+- Client copies get the moving watermark (`street_ad_reel/watermark.py`) only after the last render is checked.
