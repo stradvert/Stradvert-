@@ -141,7 +141,7 @@ I went to one. On my birthday.
 
 ### 3. THE COLLARBONE (4:30 to 6:30)
 
-Then I broke my collarbone. [CONFIRM: one line on how]
+Then I crashed my bike and broke my collarbone.
 
 And for the first time since I started this business, I didn't open my laptop for two weeks.
 
@@ -163,9 +163,11 @@ I filmed the ads myself. On a beach. In a sling.
 
 [EDITOR: sling beach shoot footage, raw street audio, no music for 3 seconds]
 
-And the ad worked. [CONFIRM: one number you can screenshot, or cut this sentence to "And it worked."]
+And it worked.
 
-It locked in another retainer, with a brand whose product I actually use and love making content for. [CONFIRM: can the brand be named?]
+It locked in another retainer, with a brand whose product I actually use and love making content for. Months later, I'm still working with them.
+
+[CONFIRM BEFORE FILMING: Marblism is not on the proof page. Ask them if they can be named on camera. If yes, say "Marblism". If no, keep it unnamed. If Marblism sells AI products, add this line either way: "And here's the funny part. They're an AI company. Even they wanted a human face in their ads."]
 
 [EDITOR: slow push-in on Ryan]
 
@@ -205,7 +207,9 @@ I tried meeting people in Bali. Some great people. A lot of people pretending.
 
 Thailand, same again. We didn't go out once.
 
-Then Istanbul. Ten days. I filmed a couple of videos, took a load of calls, and closed a few deals. [CONFIRM: number of deals]
+Then Istanbul. Ten days. I filmed a couple of videos, took a load of calls, and closed three deals.
+
+[CONFIRM: check "three" against signed contracts or invoices before filming. If you can't screenshot it, say "closed a few deals".]
 
 I'm more motivated around her than anywhere else.
 
