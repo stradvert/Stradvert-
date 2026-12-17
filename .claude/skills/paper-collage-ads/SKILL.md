@@ -10,7 +10,7 @@ The format: a 35 to 50 second vertical video that teaches a piece of history, an
 parchment with one narrator. It reads as a mini documentary, so people do not scroll past it by habit, and the
 offer only shows up after they already believe.
 
-Working examples: `ads/stradvert-vox-01` (street interviews in advertising since 1932, then Meta's 290x
+Working examples (five angles, `ads/stradvert-vox-01` to `-05`, each with an `AD.md`): `ads/stradvert-vox-01` (street interviews in advertising since 1932, then Meta's 290x
 allocation) and `ads/stradvert-vox-02` (street interviews in the press since 1921, then two 2025 ads still on top
 on Black Friday 2026). Each is one angle with three hooks (folders `a`, `b`, `c`). Copy an angle folder to start a
 new one.
@@ -173,7 +173,8 @@ word whichever hook is in front. `B('word', 2)` is the second time. Matching is 
 `ads/stradvert.py` holds what every Stradvert ad shares: the product page and the offer page. Change the offer
 there once.
 Sprites come from `ads/engine/collage.py` (paper, torn clippings, polaroids, stamps, ransom letters, typed
-slips) and `ads/engine/props.py` (radio, microphone, newspaper, press camera, TV, calendar, phone and so on, all
+slips) and `ads/engine/props.py` (radio, microphone, newspaper, press camera, TV, calendar, phone, ox, guess ticket, magnifier, DSLR, clock, tick
+and so on, all
 drawn in code).
 
 Report these checks to Ryan every time, with the result of each:
@@ -193,6 +194,10 @@ Report these checks to Ryan every time, with the result of each:
   and let Meta pick: add an entry under `"hooks"` in `script.json`, a `hook_x` function in `build.py`, run
   `variants.py`, and only the new hook line is recorded. Use `triple-hook-scripting` for the alternates, and give
   each hook a different pull (the multiplier, the two raw figures, a contradiction, a famous name).
+- Organic test before spend: finished reels go out as Instagram trial reels through Upload-Post, on a grid
+  where each angle keeps one time of day and the hooks rotate across days. The schedule, captions, settings and
+  how to read the result live in `ads/TRIAL_QUEUE.md` and `ads/trial_queue.json`. Scheduling is only done when
+  Ryan asks for it. The AI label goes on while the narrator is synthetic.
 - Every ad folder keeps an `AD.md`: the five decisions, the hook options and the pick, the script, the facts with
   sources, the proof used, and anything Ryan still has to decide.
 
@@ -209,5 +214,15 @@ Report these checks to Ryan every time, with the result of each:
 - A speech-to-text model fed a whole 50 second ad can lose its place where its windows meet and invent a phrase.
   `vo.py` and `check.py` therefore listen line by line. If a check fails on words nobody could have said, suspect
   the listener before the voice.
+- The narrator says "Stradvert" cleanly before an "f" word ("Stradvert films", "Stradvert found another
+  way") and slurs it before "published", "did" or "fixed", or after "at". Give the product sentence its own
+  short line so a bad take costs five seconds to redo, and try three takes of any new phrasing before locking it.
+- Years are read "nineteen oh seven", and the listener writes "nine pounds" as a pound sign and a 9. `vo.py`
+  handles both. If a line fails on a homophone ("guess" heard as "guest"), reword the line, do not alias it.
+- Lettering near a ringed polaroid must end left of the ring, and a stamp needs a colour that contrasts with
+  the page under it (a blue stamp on a blue sheet disappears).
+- The face goes on screen from frame 0 in every hook. A hook that opens on props alone loses the scroll.
+- The contact sheet samples just after each line ends, so it sometimes catches the next page sliding in. Check
+  the `still_<scene>.jpg` files before calling it a layout fault.
 - The listener cannot spell "Stradvert" (it hears Str advert, Stradverd, Stradford). Those spellings are accepted
   through `heard_as` in `script.json`. Do not add an alias for anything that would sound wrong out loud.

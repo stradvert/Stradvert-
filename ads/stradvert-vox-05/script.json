@@ -1,0 +1,108 @@
+{
+ "engine": "chatterbox",
+ "ref": "ads/voice/storyteller.wav",
+ "tempo": 1.08,
+ "gap": 0.24,
+ "voice_fx": {
+  "radio": 0.7
+ },
+ "music": [
+  {
+   "file": "ads/music/pd/odjb_clarinet_marmalade_blues_1918.mp3",
+   "from": "hook",
+   "start": "auto"
+  },
+  {
+   "file": "ads/music/cc0/holiznacc0_make_funk.mp3",
+   "from": "hist1",
+   "start": "auto"
+  },
+  {
+   "file": "ads/music/cc0/holiznacc0_advertisements.mp3",
+   "from": "villain",
+   "start": "auto",
+   "tone": "wall"
+  },
+  {
+   "file": "ads/music/pd/odjb_clarinet_marmalade_blues_1918.mp3",
+   "from": "product",
+   "start": "resume"
+  }
+ ],
+ "hooks": {
+  "a": {
+   "pull": "contradiction (agencies hide, we publish)",
+   "say": "Why would an ad agency publish its own clients' ad accounts for anyone to check?",
+   "show": "Why would an ad agency publish its own clients' ad accounts for anyone to check?"
+  },
+  "b": {
+   "pull": "dark (nobody checks the numbers)",
+   "say": "Why couldn't the writers who ranked street interview agencies verify most of the numbers they were given?",
+   "show": "Why couldn't the writers who ranked street interview agencies verify most of the numbers they were given?"
+  },
+  "c": {
+   "pull": "contradiction (old explains new)",
+   "say": "Could a taste test from nineteen seventy-five explain why we publish our clients' ad accounts?",
+   "show": "Could a taste test from 1975 explain why we publish our clients' ad accounts?"
+  }
+ },
+ "heard_as": {
+  "str advert": "stradvert",
+  "strad vert": "stradvert",
+  "stratavert": "stradvert",
+  "stradavert": "stradvert",
+  "won clients'": "one client's",
+  "won client's": "one client's",
+  "one clients'": "one client's",
+  "jacky": "jackie",
+  "stradverd": "stradvert",
+  "stradford": "stradvert",
+  "stratford": "stradvert",
+  "call will send": "call we'll send",
+  "call, will send": "call we'll send",
+  "won client": "one client",
+  "two point eight four": "2.84",
+  "2 .84": "2.84",
+  "oxe": "ox",
+  "client's ad accounts": "clients' ad accounts",
+  "hours included": "ours included",
+  "clients ad accounts": "clients' ad accounts"
+ },
+ "lines": [
+  {
+   "id": "hist1",
+   "say": "Back in nineteen seventy-five, Pepsi was far behind in Dallas, so instead of claiming it tasted better, it set up tables where strangers could find out for themselves.",
+   "show": "Back in 1975, Pepsi was far behind in Dallas, so instead of claiming it tasted better, it set up tables where strangers could find out for themselves."
+  },
+  {
+   "id": "hist2",
+   "say": "Then it put their reactions on television, and the campaign ran for eight years.",
+   "show": "Then it put their reactions on television, and the campaign ran for eight years."
+  },
+  {
+   "id": "villain",
+   "say": "Most agency numbers are still taken on trust. When writers reviewed street interview agencies, they couldn't verify most of the figures they were given, ours included.",
+   "show": "Most agency numbers are still taken on trust. When writers reviewed street interview agencies, they couldn't verify most of the figures they were given, ours included."
+  },
+  {
+   "id": "product",
+   "say": "So Stradvert found another way.",
+   "show": "So Stradvert found another way."
+  },
+  {
+   "id": "proof",
+   "say": "We published the accounts instead: real screenshots from two clients, showing the spend, the return, and the ads that got switched off.",
+   "show": "We published the accounts instead: real screenshots from two clients, showing the spend, the return, and the ads that got switched off."
+  },
+  {
+   "id": "proof2",
+   "say": "Every agency gives you a number. We give you the account.",
+   "show": "Every agency gives you a number. We give you the account."
+  },
+  {
+   "id": "offer",
+   "say": "Apply below, and after a quick call we'll send you a free written concept within two working days.",
+   "show": "Apply below, and after a quick call we'll send you a free written concept within two working days."
+  }
+ ]
+}

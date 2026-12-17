@@ -50,15 +50,15 @@ def microphone(w=250, seed=2):
     return finish(im, s, 9, seed)
 
 
-def texas(w=460, seed=3):
-    """The outline of Texas, simplified by hand, with a pin on Houston."""
+def texas(w=460, seed=3, pin=(.80, .70)):
+    """The outline of Texas, simplified by hand, with a pin on Houston (pin=(.69, .40) puts it on Dallas)."""
     pts = [(.33, .02), (.52, .02), (.52, .27), (.60, .30), (.70, .33), (.82, .34), (.93, .37), (.97, .46), (.98, .60), (.93, .66), (.84, .72), (.75, .80), (.69, .92), (.66, 1.0),
            (.58, .97), (.53, .86), (.47, .74), (.40, .66), (.33, .68), (.28, .74), (.20, .66), (.14, .56), (.03, .44), (.33, .44)]
     h = int(w * .98); im, d, s = canvas(w, h)
     P = [(12 * s + x * (w - 24) * s, 12 * s + y * (h - 24) * s) for x, y in pts]
     d.polygon(P, fill=_c('mustard')); d.line(P + [P[0]], fill=INK, width=6 * s, joint='curve')
     hatch(im, (0, 0, w, h), s, 13, (34, 28, 23, 46))
-    hx, hy = 12 * s + .80 * (w - 24) * s, 12 * s + .70 * (h - 24) * s
+    hx, hy = 12 * s + pin[0] * (w - 24) * s, 12 * s + pin[1] * (h - 24) * s
     d.line([(hx, hy), (hx, hy - 70 * s)], fill=INK, width=5 * s); d.ellipse([hx - 24 * s, hy - 110 * s, hx + 24 * s, hy - 62 * s], fill=_c('red'), outline=INK, width=5 * s)
     d.ellipse([hx - 7 * s, hy - 7 * s, hx + 7 * s, hy + 7 * s], fill=INK); return finish(im, s, 10, seed)
 
@@ -417,3 +417,73 @@ def star(w=170, seed=42, color='mustard'):
     im, d, s = canvas(w, w); c = w * s / 2
     P = [(c + math.sin(math.radians(k * 36)) * (c - 8 * s) * (1 if k % 2 == 0 else .42), c - math.cos(math.radians(k * 36)) * (c - 8 * s) * (1 if k % 2 == 0 else .42)) for k in range(10)]
     d.polygon(P, fill=_c(color)); d.line(P + [P[0], P[1]], fill=INK, width=5 * s, joint='curve'); hatch(im, (w * .5, 0, w, w), s, 10, (34, 28, 23, 50)); return finish(im, s, 7, seed)
+
+
+# ---- more props (ads 03 to 05: the ox contest, the candid microphone, the published accounts) ---------------------------
+def ox(w=460, seed=43, color=(150, 96, 52), flip=False):
+    """A fat ox in profile: the animal at the Plymouth weight-judging contest Galton wrote up in 1907."""
+    h = int(w * .74); im, d, s = canvas(w, h); c = _c(color); X = lambda v: v * w * s; Y = lambda v: v * h * s
+    d.line([(X(.135), Y(.30)), (X(.07), Y(.40)), (X(.075), Y(.66))], fill=INK, width=7 * s, joint='curve'); d.ellipse([X(.05), Y(.63), X(.10), Y(.76)], fill=INK)   # tail
+    for x in (.19, .30, .60, .71):                                                                                                                                  # legs and hooves
+        d.rectangle([X(x), Y(.58), X(x + .07), Y(.93)], fill=c, outline=INK, width=4 * s); d.rectangle([X(x) - 3 * s, Y(.89), X(x + .07) + 3 * s, Y(.95)], fill=INK)
+    d.rounded_rectangle([X(.12), Y(.22), X(.81), Y(.72)], radius=int(h * s * .19), fill=c, outline=INK, width=5 * s)                                                 # the barrel
+    d.polygon([(X(.64), Y(.235)), (X(.84), Y(.20)), (X(.88), Y(.50)), (X(.74), Y(.66))], fill=c)                                                                      # shoulder into neck
+    d.ellipse([X(.30), Y(.27), X(.52), Y(.52)], fill=_c('card')); d.ellipse([X(.18), Y(.44), X(.30), Y(.62)], fill=_c('card'))                                       # two pale patches
+    for x0, x1, tip in ((.80, .84, .755), (.93, .89, .975)): d.polygon([(X(x0), Y(.20)), (X(tip), Y(.03)), (X(x1), Y(.19))], fill=_c('card'), outline=INK, width=4 * s)   # horns
+    d.rounded_rectangle([X(.775), Y(.17), X(.965), Y(.50)], radius=int(h * s * .08), fill=c, outline=INK, width=5 * s)                                               # head
+    d.rounded_rectangle([X(.855), Y(.37), X(.99), Y(.56)], radius=int(h * s * .07), fill=_c('card'), outline=INK, width=4 * s)                                       # muzzle
+    d.ellipse([X(.955) - 4 * s, Y(.44) - 4 * s, X(.955) + 4 * s, Y(.44) + 4 * s], fill=INK); d.ellipse([X(.86) - 6 * s, Y(.27) - 6 * s, X(.86) + 6 * s, Y(.27) + 6 * s], fill=INK)
+    d.polygon([(X(.775), Y(.22)), (X(.71), Y(.17)), (X(.765), Y(.30))], fill=c, outline=INK, width=4 * s)                                                             # ear
+    hatch(im, (w * .12, h * .47, w * .82, h * .74), s, 10, (34, 28, 23, 64)); out = finish(im, s, 9, seed)
+    return out.transpose(Image.FLIP_LEFT_RIGHT) if flip else out
+
+
+def ticket(text='1,207 lb', w=300, seed=44, color='card', head='MY GUESS', ink='ink'):
+    """A numbered guess card with a tear line: one entry in the contest."""
+    h = int(w * .58); im, d, s = canvas(w, h)
+    d.rounded_rectangle([5 * s, 5 * s, (w - 5) * s, (h - 5) * s], radius=12 * s, fill=_c(color), outline=INK, width=5 * s)
+    for x in (0, w): d.ellipse([(x - 16) * s, (h / 2 - 16) * s, (x + 16) * s, (h / 2 + 16) * s], fill=(0, 0, 0, 0), outline=INK, width=5 * s)                       # the punched notches
+    d.rectangle([-20 * s, 0, 4 * s, h * s], fill=(0, 0, 0, 0)); d.rectangle([(w - 4) * s, 0, (w + 20) * s, h * s], fill=(0, 0, 0, 0))
+    for k in range(26, w - 26, 16): d.line([(k * s, h * s * .34), ((k + 8) * s, h * s * .34)], fill=INK, width=2 * s)
+    f = font('typeb', h * s * .15); tw = d.textlength(head, font=f); d.text((w * s / 2 - tw / 2, h * s * .12), head, font=f, fill=INK)
+    fs = h * s * .40; f = font('poster', fs)
+    while d.textlength(text, font=f) > (w - 60) * s: fs *= .94; f = font('poster', fs)
+    l, t, r, b = d.textbbox((0, 0), text, font=f); d.text((w * s / 2 - (r - l) / 2 - l, h * s * .64 - (b - t) / 2 - t), text, font=f, fill=_c(ink))
+    return finish(im, s, 6, seed)
+
+
+def magnifier(w=300, seed=45, glass='sky'):
+    """A magnifying glass: checking the figures."""
+    im, d, s = canvas(w, w); r = w * s * .31; cx = cy = w * s * .37; k = math.sqrt(.5)
+    d.line([(cx + r * k, cy + r * k), (w * s * .90, w * s * .90)], fill=INK, width=44 * s); d.line([(cx + r * k + 16 * s, cy + r * k + 16 * s), (w * s * .885, w * s * .885)], fill=_c((150, 96, 52)), width=30 * s)
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=_c(glass, 215), outline=INK, width=14 * s)
+    d.arc([cx - r * .68, cy - r * .68, cx + r * .68, cy + r * .68], 195, 265, fill=_c('white'), width=9 * s); return finish(im, s, 8, seed)
+
+
+def dslr(w=330, seed=46):
+    """A modern camera: a plain black body, a prism hump, one big lens. No maker's mark."""
+    h = int(w * .74); im, d, s = canvas(w, h); cx = w * s * .5
+    d.polygon([(w * s * .34, h * s * .22), (w * s * .42, h * s * .06), (w * s * .60, h * s * .06), (w * s * .68, h * s * .22)], fill=_c('coal'), outline=INK)
+    d.rounded_rectangle([w * s * .70, h * s * .12, w * s * .84, h * s * .24], radius=5 * s, fill=_c('red'), outline=INK, width=4 * s)                                 # the shutter button
+    d.rounded_rectangle([8 * s, h * s * .20, (w - 8) * s, (h - 8) * s], radius=22 * s, fill=_c('coal'), outline=INK, width=6 * s)
+    d.rounded_rectangle([8 * s, h * s * .20, w * s * .22, (h - 8) * s], radius=22 * s, fill=_c((64, 58, 52)), outline=INK, width=6 * s)                               # the grip
+    R = h * s * .31; cy = h * s * .60
+    d.ellipse([cx - R, cy - R, cx + R, cy + R], fill=_c('grey'), outline=INK, width=6 * s); d.ellipse([cx - R * .74, cy - R * .74, cx + R * .74, cy + R * .74], fill=_c('ink'), outline=INK, width=4 * s)
+    d.ellipse([cx - R * .46, cy - R * .46, cx + R * .46, cy + R * .46], fill=_c('blue')); d.ellipse([cx - R * .36, cy - R * .40, cx - R * .08, cy - R * .12], fill=_c('white', 220))
+    hatch(im, (w * .62, h * .2, w, h), s, 10, (250, 247, 240, 40)); return finish(im, s, 8, seed)
+
+
+def clock(w=260, seed=47, minutes=60, color='red'):
+    """A clock face with a wedge shaded for the minutes that passed (60 = the whole face: one hour)."""
+    im, d, s = canvas(w, w); c = w * s / 2; R = c - 10 * s
+    d.ellipse([c - R, c - R, c + R, c + R], fill=_c('white'), outline=INK, width=8 * s)
+    if minutes: d.pieslice([c - R + 16 * s, c - R + 16 * s, c + R - 16 * s, c + R - 16 * s], -90, -90 + 360 * min(minutes, 60) / 60, fill=_c(color, 200))
+    for k in range(12): a = math.radians(k * 30); d.line([(c + math.sin(a) * R * .80, c - math.cos(a) * R * .80), (c + math.sin(a) * R * .93, c - math.cos(a) * R * .93)], fill=INK, width=(7 if k % 3 == 0 else 4) * s)
+    d.line([(c, c), (c, c - R * .70)], fill=INK, width=9 * s); d.line([(c, c), (c + R * .44, c)], fill=INK, width=11 * s); d.ellipse([c - 11 * s, c - 11 * s, c + 11 * s, c + 11 * s], fill=INK)
+    return finish(im, s, 8, seed)
+
+
+def tick(w=200, seed=48, color='green'):
+    """A hand-drawn tick."""
+    im = Image.new('RGBA', (w * 2, w * 2), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.line([(30, w * 1.1), (w * .74, w * 2 - 40), (w * 2 - 30, 40)], fill=_c(color, 240), width=36, joint='curve'); return im.resize((w, w), Image.LANCZOS)

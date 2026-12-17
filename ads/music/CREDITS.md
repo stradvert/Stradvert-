@@ -78,4 +78,21 @@ Angle 2 (stradvert-vox-02):
 - 0:21 to 0:26 "Ad styles have come and gone": HoliznaCC0 "Make Funk".
 - 0:26 to end, proof and offer: HoliznaCC0 "Life On Cassette" from 0:15 of the track.
 
+Angle 3 (stradvert-vox-03):
+- 0:00 to 0:22 hook, 1907 and the ox: ODJB "Clarinet Marmalade Blues" (1918) from the top of the track.
+- 0:22 to 0:27 "Ads are the same": HoliznaCC0 "Make Funk".
+- 0:27 to end, product, proof and offer: ODJB again, picked up where it would have been.
+
+Angle 4 (stradvert-vox-04):
+- 0:00 to 0:05 hook: ODJB "Clarinet Marmalade Blues" (1918) from the top of the track.
+- 0:05 to 0:14 "Back in 1947": HoliznaCC0 "Swingin' Richards" from 0:13 of the track.
+- 0:14 to 0:25 "And in 2010" and the bridge: HoliznaCC0 "Make Funk".
+- 0:25 to end, product, proof and offer: ODJB again, picked up where it would have been.
+
+Angle 5 (stradvert-vox-05):
+- 0:00 to 0:04 hook: ODJB "Clarinet Marmalade Blues" (1918) from the top of the track.
+- 0:04 to 0:18 "Back in 1975" and the television years: HoliznaCC0 "Make Funk".
+- 0:18 to 0:26 villain: HoliznaCC0 "Advertisements", low-passed so it sounds like next door's radio.
+- 0:26 to end, from "So Stradvert found another way": ODJB again, picked up where it would have been.
+
 Every change of track is covered by a quarter second of dial static (synthesised noise, not music).

@@ -5,13 +5,18 @@ The method, the rules and the Stradvert rails are in `.claude/skills/paper-colla
 
 ## What is here
 
-Two angles, three hooks each: six ads. Every angle tells the history of street interviews, then lands on one
-client's ad account.
+Five angles, three hooks each: fifteen ads. Every angle opens on a true piece of history about asking ordinary
+people, then lands on a client's ad account. All fifteen are scheduled as Instagram trial reels: see
+`TRIAL_QUEUE.md`.
 
 | Path | What it is |
 |---|---|
 | `stradvert-vox-01/` | Angle 1. Street interviews in advertising: a 1932 radio stunt, the Pepsi Challenge, New Coke, then Meta putting roughly 290 times more budget behind our street ad in Real Mad Honey's account |
 | `stradvert-vox-02/` | Angle 2. Street interviews in the press: a 1921 newspaper column, Jackie Kennedy's first job, then two ads filmed in 2025 still on top in Pulse of Potential's account on Black Friday 2026 |
+| `stradvert-vox-03/` | Angle 3. Twelve in an hour: the crowd guessing the weight of an ox in 1907, then twelve street ads filmed in one hour for Pulse of Potential, seven switched off, five survived |
+| `stradvert-vox-04/` | Angle 4. A third of the account: a hidden microphone on radio in 1947, Humans of New York, then five street ads carrying a third of Real Mad Honey's spend for a year |
+| `stradvert-vox-05/` | Angle 5. We give you the account: the Pepsi taste test of 1975, agency numbers nobody can verify, then the published client ad accounts |
+| `TRIAL_QUEUE.md`, `trial_queue.json` | What is scheduled on Instagram as trial reels, when, with which caption, and how to read the result |
 | `*/a`, `*/b`, `*/c` | One folder per hook. Same body, different opening |
 | `*/*/out/*_share.mp4` | The file to watch and upload (1080x1920, 30 fps) |
 | `*/*/out/*_sheet.jpg` | One frame per scene, for a ten second visual check |
@@ -35,7 +40,8 @@ cp -r ads/stradvert-vox-02 ads/<new-angle> && rm -rf ads/<new-angle>/{a,b,c,take
 ```
 
 1. Lock the five decisions with Ryan (buyer, hero product, history, villain, offer). Write them in `AD.md`.
-   The history is always street interviews through history.
+   The history is street interviews through history by default. Angles 03 and 05 use a crowd guess and a public
+   taste test: still strangers being asked, and still true and sourced.
 2. Edit `script.json`. Each line is one or two full spoken sentences (`show` is the caption, `say` is how the
    voice should read it when numbers or symbols need spelling out). Three hooks under `"hooks"`.
 3. `python ads/engine/variants.py ads/<new-angle>` writes `a/`, `b/`, `c/`.
@@ -46,6 +52,13 @@ cp -r ads/stradvert-vox-02 ads/<new-angle> && rm -rf ads/<new-angle>/{a,b,c,take
    `python ads/engine/mix.py ads/<new-angle>/a <name>`.
 7. `python ads/engine/check.py ads/<new-angle>/a ads/<new-angle>/a/out/<name>.mp4`. Format, loudness and words
    must all pass before it goes to Ryan.
+
+## Put them in the trial queue
+
+Ryan tests organically before spending: every finished reel goes out as an Instagram trial reel through
+Upload-Post. The grid, the captions, the job ids, the settings and how to judge the result are in
+`TRIAL_QUEUE.md`. Caption style: the hook as a statement, two lines of detail, one question, then the apply and
+proof links and `#explore`. No client names, no prices, every number one that is on the proof page.
 
 ## New hook on an existing angle
 

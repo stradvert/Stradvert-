@@ -71,6 +71,7 @@ def norm(s, alias=None):
     s = s.lower()
     for k, v in (alias or {}).items(): s = s.replace(k.lower(), v.lower())
     s = re.sub(r'€\s?(\d[\d,]*)(?:\.\d+)?', r'\1 euros', s)                                                      # €372 is said "372 euros"
+    s = re.sub(r'£\s?(\d[\d,]*)(?:\.\d+)?', r'\1 pounds', s)                                                     # the speech-to-text writes "nine pounds" as £9
     s = re.sub(r'\d+(?:,\d{3})*', lambda m: spell(int(m.group(0).replace(',', '')), year=',' not in m.group(0)), s)
     return [w for w in re.sub(r"[^a-z' ]", ' ', s.replace('-', ' ')).split() if w != 'and']
 

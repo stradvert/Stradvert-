@@ -1,0 +1,88 @@
+{
+ "engine": "chatterbox",
+ "ref": "ads/voice/storyteller.wav",
+ "tempo": 1.08,
+ "gap": 0.24,
+ "voice_fx": {
+  "radio": 0.7
+ },
+ "music": [
+  {
+   "file": "ads/music/pd/odjb_clarinet_marmalade_blues_1918.mp3",
+   "from": "hook",
+   "start": "auto"
+  },
+  {
+   "file": "ads/music/cc0/holiznacc0_swingin_richards.mp3",
+   "from": "hist1",
+   "start": 13.0
+  },
+  {
+   "file": "ads/music/cc0/holiznacc0_make_funk.mp3",
+   "from": "hist2",
+   "start": "auto"
+  },
+  {
+   "file": "ads/music/pd/odjb_clarinet_marmalade_blues_1918.mp3",
+   "from": "proof",
+   "start": "resume"
+  }
+ ],
+ "heard_as": {
+  "str advert": "stradvert",
+  "strad vert": "stradvert",
+  "stratavert": "stradvert",
+  "stradavert": "stradvert",
+  "won clients'": "one client's",
+  "won client's": "one client's",
+  "one clients'": "one client's",
+  "jacky": "jackie",
+  "stradverd": "stradvert",
+  "stradford": "stradvert",
+  "stratford": "stradvert",
+  "call will send": "call we'll send",
+  "call, will send": "call we'll send",
+  "won client": "one client",
+  "two point eight four": "2.84",
+  "2 .84": "2.84",
+  "oxe": "ox"
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "say": "How did five street interviews end up carrying a third of one brand's ad spend for a whole year?",
+   "show": "How did five street interviews end up carrying a third of one brand's ad spend for a whole year?"
+  },
+  {
+   "id": "hist1",
+   "say": "Back in nineteen forty-seven, a radio show hid a microphone to record ordinary people, and a year later it moved to television and kept coming back for decades.",
+   "show": "Back in 1947, a radio show hid a microphone to record ordinary people, and a year later it moved to television and kept coming back for decades."
+  },
+  {
+   "id": "hist2",
+   "say": "And in twenty ten, a photographer began stopping strangers in New York, and his project has around thirty million followers today.",
+   "show": "And in 2010, a photographer began stopping strangers in New York, and his project has around thirty million followers today."
+  },
+  {
+   "id": "bridge",
+   "say": "Nobody planned any of that. Audiences just kept choosing ordinary people.",
+   "show": "Nobody planned any of that. Audiences just kept choosing ordinary people."
+  },
+  {
+   "id": "proof",
+   "say": "That's what Stradvert films. In one client's account, five of our street ads carried a third of a year's spend, and the client had to raise the budget so the others got any.",
+   "show": "That's what Stradvert films. In one client's account, five of our street ads carried a third of a year's spend, and the client had to raise the budget so the others got any."
+  },
+  {
+   "id": "proof2",
+   "say": "Nobody chose that. Meta moved the money on its own.",
+   "show": "Nobody chose that. Meta moved the money on its own."
+  },
+  {
+   "id": "offer",
+   "say": "Apply below, and after a quick call we'll send you a free written concept within two working days.",
+   "show": "Apply below, and after a quick call we'll send you a free written concept within two working days."
+  }
+ ],
+ "takes": "../takes"
+}

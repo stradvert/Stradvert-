@@ -1,0 +1,83 @@
+{
+ "engine": "chatterbox",
+ "ref": "ads/voice/storyteller.wav",
+ "tempo": 1.08,
+ "gap": 0.24,
+ "voice_fx": {
+  "radio": 0.7
+ },
+ "music": [
+  {
+   "file": "ads/music/pd/odjb_clarinet_marmalade_blues_1918.mp3",
+   "from": "hook",
+   "start": "auto"
+  },
+  {
+   "file": "ads/music/cc0/holiznacc0_make_funk.mp3",
+   "from": "bridge",
+   "start": "auto"
+  },
+  {
+   "file": "ads/music/pd/odjb_clarinet_marmalade_blues_1918.mp3",
+   "from": "proof",
+   "start": "resume"
+  }
+ ],
+ "heard_as": {
+  "str advert": "stradvert",
+  "strad vert": "stradvert",
+  "stratavert": "stradvert",
+  "stradavert": "stradvert",
+  "won clients'": "one client's",
+  "won client's": "one client's",
+  "one clients'": "one client's",
+  "jacky": "jackie",
+  "stradverd": "stradvert",
+  "stradford": "stradvert",
+  "stratford": "stradvert",
+  "call will send": "call we'll send",
+  "call, will send": "call we'll send",
+  "won client": "one client",
+  "two point eight four": "2.84",
+  "2 .84": "2.84",
+  "oxe": "ox"
+ },
+ "lines": [
+  {
+   "id": "hook",
+   "say": "Could a crowd guessing the weight of an ox explain why seven of our twelve ads were switched off?",
+   "show": "Could a crowd guessing the weight of an ox explain why seven of our twelve ads were switched off?"
+  },
+  {
+   "id": "hist1",
+   "say": "Back in nineteen oh seven, a scientist studied a contest in Plymouth, where nearly eight hundred people had paid to guess the weight of an ox.",
+   "show": "Back in 1907, a scientist studied a contest in Plymouth, where nearly eight hundred people had paid to guess the weight of an ox."
+  },
+  {
+   "id": "hist2",
+   "say": "Nobody knew which answer was right, but when he lined them all up, the middle one was only nine pounds out.",
+   "show": "Nobody knew which answer was right, but when he lined them all up, the middle one was only nine pounds out."
+  },
+  {
+   "id": "bridge",
+   "say": "Ads are the same. Nobody can pick the winner, so you film a batch and let the audience decide.",
+   "show": "Ads are the same. Nobody can pick the winner, so you film a batch and let the audience decide."
+  },
+  {
+   "id": "proof",
+   "say": "That's how Stradvert films. For one client, we filmed twelve street ads in one hour in Manchester.",
+   "show": "That's how Stradvert films. For one client, we filmed twelve street ads in one hour in Manchester."
+  },
+  {
+   "id": "proof2",
+   "say": "Seven were switched off, and the five that survived took fifty-three thousand euros of spend at a two point eight four return.",
+   "show": "Seven were switched off, and the five that survived took €53,000 of spend at a 2.84 return."
+  },
+  {
+   "id": "offer",
+   "say": "Apply below, and after a quick call we'll send you a free written concept within two working days.",
+   "show": "Apply below, and after a quick call we'll send you a free written concept within two working days."
+  }
+ ],
+ "takes": "../takes"
+}
