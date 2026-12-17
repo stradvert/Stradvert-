@@ -6,13 +6,13 @@ recordings underneath that change with the year being talked about.
 
 script.json:
   "music": [ {"file": "ads/music/pd/x.mp3", "from": "hook",  "start": 12.0},      one entry per stretch of the ad
-             {"file": "ads/music/cc0/y.mp3", "from": "hist2", "start": "auto"},    from = a line id, or seconds
+             {"file": "ads/music/cc0/y.mp3", "from": "hist2", "start": "auto"},    from = a line id, a mark saved by build.py, or seconds
              {"file": "ads/music/cc0/z.mp3", "from": "villain", "tone": "wall"},   tone: wall = heard through a wall
              {"file": "ads/music/pd/x.mp3", "from": "why1",  "start": "resume"} ]  resume = where it would be by now
      start = seconds into the track, or "auto" (where the track gets going). gain = level trim for one entry.
      Each change is covered by a quarter second of dial static (set "tune": false to switch it off).
      A single {"file": ...} still works: one track for the whole ad.
-  "voice_fx": {"radio": 0.85}     0 = clean studio voice, 1 = a 1930s wireless set (narrow band, valve grit, crackle)
+  "voice_fx": {"radio": 0.7}    0 = clean studio voice, 1 = a 1930s wireless set (narrow band, valve grit, crackle)
 
 Foley is synthesised here. Music is never synthesised: every bed is a real recording (see ads/music/CREDITS.md).
 The voice sits about 16 dB over the music while it speaks, and foley and music dip further on the first word of every
@@ -83,7 +83,7 @@ def beds(entries, dur, marks, line_t):
     """The music for the whole ad: one real recording per entry, each from its cue to the next one's, all brought to the
     same level, with short crossfades. Returns (stereo array, [(time, file, offset)], [switch times])."""
     n = int((dur + 1) * SR); out = np.zeros((n, 2)); t = np.arange(n) / SR; cache = {}; log = []
-    when = lambda e: float(line_t[e['from']]) if e.get('from') in line_t else float(e.get('from', 0) or 0)
+    when = lambda e: float(line_t[e['from']]) if e.get('from') in line_t else float(marks[e['from']]) if e.get('from') in marks else float(e.get('from', 0) or 0)
     seq = sorted(entries, key=when); last = {}
     for i, e in enumerate(seq):
         t0 = 0.0 if i == 0 else when(e); t1 = when(seq[i + 1]) if i + 1 < len(seq) else dur + 1

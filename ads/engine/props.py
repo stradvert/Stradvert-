@@ -347,3 +347,73 @@ def flame(w=150, seed=37):
         d.polygon(P, fill=_c(col)); return P
     c = w * s / 2; P = drop(c, h * s * .5, w * s * .47, h * s * .47, 'ochre', .25); d.line(P + [P[0]], fill=INK, width=5 * s)
     drop(c, h * s * .60, w * s * .31, h * s * .33, 'mustard', -.2); drop(c, h * s * .70, w * s * .16, h * s * .19, 'yellow'); return finish(im, s, 7, seed)
+
+
+def newspaper(w=460, seed=38, masthead='THE DAILY PAPER', headline='THE QUESTION', color='card'):
+    """A folded newspaper front page: a made-up masthead, a headline, columns of grey lines and a picture box.
+    The masthead is generic on purpose: the real paper is named on a typed slip beside it."""
+    h = int(w * 1.28); im, d, s = canvas(w, h); L = 5 * s
+    d.polygon([(10 * s, 16 * s), ((w - 10) * s, 8 * s), ((w - 6) * s, (h - 14) * s), (14 * s, (h - 8) * s)], fill=_c(color), outline=INK)
+    d.line([(10 * s, 16 * s), ((w - 10) * s, 8 * s), ((w - 6) * s, (h - 14) * s), (14 * s, (h - 8) * s), (10 * s, 16 * s)], fill=INK, width=L)
+    fs = h * s * .085; f = font('fell', fs)
+    while d.textlength(masthead, font=f) > (w - 70) * s: fs *= .95; f = font('fell', fs)
+    tw = d.textlength(masthead, font=f); d.text((w * s / 2 - tw / 2, 30 * s), masthead, font=f, fill=INK)
+    y = 30 * s + fs * 1.25; d.line([(30 * s, y), ((w - 30) * s, y)], fill=INK, width=4 * s); d.line([(30 * s, y + 9 * s), ((w - 30) * s, y + 9 * s)], fill=INK, width=2 * s)
+    fs = h * s * .11; f = font('poster', fs)
+    while d.textlength(headline, font=f) > (w - 76) * s: fs *= .95; f = font('poster', fs)
+    tw = d.textlength(headline, font=f); l, t, r, b = d.textbbox((0, 0), headline, font=f); y += 24 * s; d.text((w * s / 2 - tw / 2, y - t), headline, font=f, fill=INK); y += (b - t) + 26 * s
+    bx = [36 * s, y, w * s * .52, y + h * s * .27]; d.rectangle(bx, fill=_c('grey'), outline=INK, width=4 * s)                  # the picture: two heads, nobody in particular
+    for kx in (.34, .66):
+        cx = bx[0] + (bx[2] - bx[0]) * kx; cy = bx[1] + (bx[3] - bx[1]) * .44; r = (bx[2] - bx[0]) * .13
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=_c('ink')); d.pieslice([cx - r * 1.7, cy + r * .9, cx + r * 1.7, cy + r * 4.2], 180, 360, fill=_c('ink'))
+    rg = np.random.default_rng(seed)
+    def lines(x0, x1, y0, y1):
+        yy = y0
+        while yy < y1: d.line([(x0, yy), (x1 - rg.uniform(0, (x1 - x0) * .25) * (rg.random() < .25), yy)], fill=_c('ink', 150), width=3 * s); yy += 13 * s
+    lines(w * s * .56, (w - 36) * s, y + 4 * s, y + h * s * .27); cy = y + h * s * .27 + 26 * s; cw = (w - 72 - 2 * 18) * s / 3
+    for k in range(3): lines(36 * s + k * (cw + 18 * s), 36 * s + k * (cw + 18 * s) + cw, cy, (h - 40) * s)
+    hatch(im, (w * .62, h * .5, w, h), s, 12, (34, 28, 23, 34)); return finish(im, s, 9, seed)
+
+
+def presscam(w=330, seed=39):
+    """A press photographer's camera of the 1920s to 1950s: a box with a lens board, a side flash gun and its reflector."""
+    h = int(w * 1.0); im, d, s = canvas(w, h); L = 6 * s; g = (70, 66, 62)
+    d.rounded_rectangle([w * s * .06, h * s * .34, w * s * .66, h * s * .94], radius=12 * s, fill=_c(g), outline=INK, width=L)                 # the body
+    d.rectangle([w * s * .16, h * s * .44, w * s * .56, h * s * .84], fill=_c('ink'), outline=INK, width=4 * s)                                # bellows board
+    cx, cy, r = w * s * .36, h * s * .64, w * s * .13
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=_c('grey'), outline=_c('card'), width=5 * s); d.ellipse([cx - r * .5, cy - r * .5, cx + r * .5, cy + r * .5], fill=_c('blue'), outline=INK, width=3 * s)
+    d.rectangle([w * s * .22, h * s * .24, w * s * .46, h * s * .34], fill=_c(g), outline=INK, width=4 * s)                                    # the viewfinder
+    d.rectangle([w * s * .70, h * s * .40, w * s * .78, h * s * .96], fill=_c('grey'), outline=INK, width=4 * s)                               # the flash handle
+    fx, fy, fr = w * s * .74, h * s * .22, w * s * .21
+    d.ellipse([fx - fr, fy - fr, fx + fr, fy + fr], fill=_c('card'), outline=INK, width=L); d.ellipse([fx - fr * .62, fy - fr * .62, fx + fr * .62, fy + fr * .62], outline=_c('grey'), width=3 * s)
+    d.ellipse([fx - fr * .3, fy - fr * .3, fx + fr * .3, fy + fr * .3], fill=_c('yellow'), outline=INK, width=3 * s)                           # the bulb
+    hatch(im, (w * .06, h * .34, w * .66, h * .94), s, 12, (20, 20, 20, 70)); return finish(im, s, 9, seed)
+
+
+def reporter(color='coal', w=300, flip=False, seed=40, pad='card'):
+    """A young reporter of the 1950s as a paper silhouette: short waved hair, a collar, a notebook. Nobody's likeness."""
+    h = int(w * 1.25); im, d, s = canvas(w, h); cx = w * s / 2
+    d.polygon([(10 * s, h * s), (30 * s, h * s * .68), (cx - 44 * s, h * s * .58), (cx + 44 * s, h * s * .58), ((w - 30) * s, h * s * .68), ((w - 10) * s, h * s)], fill=_c(color))
+    d.rectangle([cx - 20 * s, h * s * .46, cx + 20 * s, h * s * .62], fill=_c(color))                                                          # neck
+    d.ellipse([cx - 58 * s, h * s * .13, cx + 58 * s, h * s * .52], fill=_c(color))                                                            # head
+    for dx, dy, r in ((-52, .22, 40), (52, .22, 40), (-64, .34, 34), (64, .34, 34), (0, .13, 52), (-34, .14, 44), (34, .14, 44), (-58, .44, 26), (58, .44, 26)):
+        d.ellipse([cx + (dx - r) * s, h * s * dy - r * s, cx + (dx + r) * s, h * s * dy + r * s], fill=_c(color))                               # the hair: a set wave to the jaw
+    d.polygon([(cx - 44 * s, h * s * .585), (cx, h * s * .70), (cx - 60 * s, h * s * .72)], fill=_c('card')); d.polygon([(cx + 44 * s, h * s * .585), (cx, h * s * .70), (cx + 60 * s, h * s * .72)], fill=_c('card'))
+    d.rounded_rectangle([cx + 30 * s, h * s * .74, cx + 118 * s, h * s * .97], radius=6 * s, fill=_c(pad), outline=INK, width=4 * s)             # the notebook
+    for k in range(4): d.line([(cx + 42 * s, h * s * (.79 + k * .04)), (cx + 106 * s, h * s * (.79 + k * .04))], fill=INK, width=2 * s)
+    out = finish(im, s, 8, seed); return out.transpose(Image.FLIP_LEFT_RIGHT) if flip else out
+
+
+def note(w=150, seed=41, color='ink'):
+    """A pair of quavers: the jingle."""
+    h = int(w * 1.1); im, d, s = canvas(w, h); c = _c(color)
+    for x in (.18, .70):
+        d.ellipse([w * s * x - 4 * s, h * s * .70, w * s * x + w * s * .22, h * s * .92], fill=c); d.rectangle([w * s * x + w * s * .17, h * s * .14, w * s * x + w * s * .22, h * s * .82], fill=c)
+    d.polygon([(w * s * .35, h * s * .08), (w * s * .92, h * s * .08), (w * s * .92, h * s * .26), (w * s * .35, h * s * .26)], fill=c); return finish(im, s, 7, seed)
+
+
+def star(w=170, seed=42, color='mustard'):
+    """A five-point star: the celebrity."""
+    im, d, s = canvas(w, w); c = w * s / 2
+    P = [(c + math.sin(math.radians(k * 36)) * (c - 8 * s) * (1 if k % 2 == 0 else .42), c - math.cos(math.radians(k * 36)) * (c - 8 * s) * (1 if k % 2 == 0 else .42)) for k in range(10)]
+    d.polygon(P, fill=_c(color)); d.line(P + [P[0], P[1]], fill=INK, width=5 * s, joint='curve'); hatch(im, (w * .5, 0, w, w), s, 10, (34, 28, 23, 50)); return finish(im, s, 7, seed)

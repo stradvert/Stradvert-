@@ -35,3 +35,7 @@ ads/*/out/*
 !ads/*/out/*_sheet.jpg
 ads/*/vo/test_*.wav
 ads/*/vo/*_check.wav
+# Hook variants (ads/<angle>/<hook>): same rule one level down
+ads/*/*/out/*
+!ads/*/*/out/*_share.mp4
+!ads/*/*/out/*_sheet.jpg

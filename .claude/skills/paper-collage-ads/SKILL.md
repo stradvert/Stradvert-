@@ -1,6 +1,6 @@
 ---
 name: paper-collage-ads
-description: Make a "Vox style" paper-collage documentary ad (hook, history, villain, product, offer) for Stradvert or a client, start to finish in code. Use when Ryan asks for an AI ad, a paper ad, a Vox ad, a documentary style ad, a new hook variant of one of the existing collage ads, or wants an ad built from a case study, a dashboard screenshot or old street footage. Covers the 5 decisions, the script rules, the Stradvert rails, the old-radio voice, era-switching real music with a rights gate, and the render and check pipeline in ads/engine.
+description: Make a "Vox style" paper-collage documentary ad (hook, history, villain, product, offer) for Stradvert or a client, start to finish in code. Use when Ryan asks for an AI ad, a paper ad, a Vox ad, a documentary style ad, a new angle, new hook variants of one of the existing collage ads, or wants an ad built from a case study, a dashboard screenshot or old street footage. Covers the 5 decisions, the spoken-script rules, the Stradvert rails, the human-sounding old-radio narrator, era-switching real music with a rights gate, hook variants on one body, and the render and check pipeline in ads/engine.
 ---
 
 # Paper-collage explainer ads
@@ -10,8 +10,14 @@ The format: a 35 to 50 second vertical video that teaches a piece of history, an
 parchment with one narrator. It reads as a mini documentary, so people do not scroll past it by habit, and the
 offer only shows up after they already believe.
 
-Working examples live in `ads/stradvert-vox-01` (the 290x allocation story) and `ads/stradvert-vox-02`
-(the Black Friday longevity story). Copy one of those folders to start a new ad.
+Working examples: `ads/stradvert-vox-01` (street interviews in advertising since 1932, then Meta's 290x
+allocation) and `ads/stradvert-vox-02` (street interviews in the press since 1921, then two 2025 ads still on top
+on Black Friday 2026). Each is one angle with three hooks (folders `a`, `b`, `c`). Copy an angle folder to start a
+new one.
+
+Ryan's standing notes (17 Dec 2026): the history must be examples of STREET INTERVIEWS through history, in every
+angle. He preferred that to the "ad fatigue" history (long-running TV ads), which was dropped. Ship angles in
+sets: 2 angles, 3 hook variations each.
 
 ## 1. The five decisions come first. No script until they are locked.
 
@@ -22,9 +28,9 @@ however good it looks.
 |---|---|---|
 | Buyer | Who is it for, and what problem are they living with? Be specific. | A DTC brand or app spending £10,000+ a month on Meta whose creative burns out in about three weeks and whose UGC all looks the same |
 | Hero product | Which ONE thing is the ad about? Never the whole range. | Street interview ads. Not "content", not the packages |
-| History | What true, surprising story sits behind it? Three fast facts from different times or places. | Asking strangers on the street is older than TV (Vox Pop radio 1932, the Pepsi Challenge 1975, New Coke 1985), or ads that outlived everyone's expectations (Tootsie Pop 1970, the Discount Tire ad 1975) |
-| Villain | What changed, so people forgot? A what, not a who, where possible. | Ads moved indoors: a phone, a ring light, a discount code, anyone can make it so everyone did. Or: online ads burn out in weeks |
-| Offer | The exact deal, word for word, and what it covers. | A free written concept in two working days (the question, four hooks, the angle) at stradvert.org/apply |
+| History | What true, surprising story sits behind it? Two or three fast facts from different times or places. | Street interviews through history, always. In advertising: Vox Pop radio 1932, the Pepsi Challenge 1975, New Coke 1985. In the press: the New York Daily News "Inquiring Fotographer" from 1921, Jacqueline Bouvier as the Washington Times-Herald's "Inquiring Camera Girl" by 1952. Still unused: TV vox pops, election night street polls |
+| Villain | What changed, so people forgot? A what, not a who, where possible. | Ads moved indoors: a phone and a discount code, so everybody made the same one. Or the softer bridge: ad styles have come and gone, a stranger answering a question never looks dated |
+| Offer | The exact deal, word for word, and what it covers. | Apply at stradvert.org/apply, and after a 30 minute call you get a free written concept within two working days, whether we work together or not (the apply page's own words) |
 
 Tell Ryan which answers are weak before building. Do not quietly fix a weak one and move on.
 
@@ -44,7 +50,13 @@ with the reason it happens.
 
 Rules to hold:
 
-- 35 to 50 seconds. 110 to 140 words. About 3 words a second.
+- Write it to be SPOKEN. Ryan's note on the first drafts: "the speech isn't very human and needs to be said like
+  spoke. Sentences instead of choppy." So no fragments ("Houston. Two ad salesmen..."), no one-word sentences, no
+  colon lists. Each script line is one or two full sentences joined the way a person talks ("Back in 1932, ...",
+  "By 1975, ...", "and ten years later ..."). Read it out loud before recording: if you would not say it to a
+  friend in that order, rewrite it.
+- 35 to 50 seconds. 125 to 137 words is what fits at a human pace (about 2.9 words a second). Numbers cost more
+  than they look: "€107,000" is seven spoken words. A hook made of two big figures runs about 7.5 seconds.
 - Something new on screen every 1 to 2 seconds, each piece landing on the word it illustrates.
 - Product (or logo, or a real street frame) small in the hook, big near the end.
 - Offer once, at the end. No fake urgency. A deadline only if it is real.
@@ -91,28 +103,42 @@ face would sell it better. For Stradvert the last point matters: the real street
   €34,782.75 together). "Nobody briefed them for the sale. Meta chose them."
 - Only two URLs may appear: stradvert.org/proof and stradvert.org/apply. Verify /apply loads before shipping.
 - History facts need a source in the ad's notes file. If a fact cannot be sourced, cut it.
-- Brand names in the voice (Pepsi, Coca-Cola, Meta, Tootsie Pop, Guinness) are Ryan's call. Flag them each time.
+- Brand and personal names in the voice (Pepsi, Coca-Cola, Meta, Jackie Kennedy) are Ryan's call. Flag them each
+  time. A real person from history is named in words only: no photo, no likeness, a generic drawn silhouette.
+- The offer on screen is only what the apply page says. The old "question, four hooks, angle" list was my wording
+  and is gone.
 
 ## 5. Voice
 
-Ryan's direction (17 Dec 2026): an old man, close to an old wireless announcer, to match the old-fashioned
-material.
+Ryan's direction: an old man, close to an old wireless announcer (17 Dec 2026), and it has to sound human, said
+the way someone speaks, not line by line (same day, after hearing the first voice).
 
-- Scratch voice: Kokoro (offline). Current setting in `script.json`: `"voice": "bm_lewis*0.6+am_santa*0.4"`,
-  `"pitch": -1.0`, speed about 1.22, and `"voice_fx": {"radio": 0.85}` which the mixer turns into a narrow band,
-  valve grit, slow AM flutter, hiss and crackle.
-- This is a stand-in. The real upgrade is Ryan (or a hired older voice) reading the script into a phone:
-  `python ads/engine/vo.py align <ad_dir> <recording.wav>` re-times every piece to the new take.
-- One flowing take, no pauses between sentences. Transcribe the take and compare to the script word for word.
-- Kokoro traps: speed is not linear (1.27 dropped words where 1.25 was fine), and a line that opens with a small
-  word ("A", "In", "Then") can lose it. Slow that one line with a per-line `"speed"`.
+- Narrator: Chatterbox Turbo (Resemble AI, MIT licence) run offline in `ads/engine/voice.py`. It reads a whole
+  script line (one or two sentences) in one breath, so the sentences run into each other naturally.
+  `script.json`: `"engine": "chatterbox"`, `"ref": "ads/voice/storyteller.wav"`, `"tempo": 1.08`, `"gap": 0.24`,
+  `"voice_fx": {"radio": 0.7}`.
+- The narrator takes its tone from the `ref` clip. Ours is itself synthetic (Kokoro, two British voices blended
+  and pitched down 1.5 semitones: `python ads/engine/vo.py ref <out.wav>`), so nobody's real voice is copied.
+  Never point `ref` at a recording of a real person without that person's say-so. For Ryan's own voice, ask him.
+- Every line is listened back to by a speech-to-text model and compared word for word. A take that drops,
+  changes or adds a word is thrown away and read again. This matters: about one take in fifteen drifts (it once
+  started reciting the reference clip instead of the hook). Clean takes are kept in `<angle>/takes`, so the body
+  is read once and all hooks share the very same read.
+- Pace: the natural read is about 2.7 words a second. `tempo` up to 1.08 is safe; past that, cut words instead.
+- The radio effect is at 0.7 (was 0.85) so the more natural voice is not buried. 0 gives a clean studio voice.
+- Still the upgrade: Ryan (or a hired older voice) reads the script into a phone, then
+  `python ads/engine/vo.py align <ad_dir> <recording.wav>` re-times every piece to the take.
+- Claude cannot hear. Voice checks are measurements (words heard, pace, pitch), so say that every time and ask
+  Ryan to listen for two things in particular: how it says "Stradvert", and whether it sounds old enough.
+- `"engine": "kokoro"` is the old line-by-line reader, kept for quick scratch tests only.
 
 ## 6. Music
 
 Ryan's direction: music switches to the year being talked about, and nothing AI-generated.
 
 - Real recordings only, listed with rights in `ads/music/CREDITS.md`. The mixer never synthesises music.
-- `script.json` takes a list: one entry per stretch, each starting on a line id. `"start": "auto"` skips a quiet
+- `script.json` takes a list: one entry per stretch, each starting on a line id or on a mark that `build.py` saves
+  (`"from": "y1985"` switches mid-sentence, on the word). `"start": "auto"` skips a quiet
   intro, `"resume"` picks a track back up as if it never stopped, `"tone": "wall"` muffles it for the villain.
   A quarter second of dial static covers each change.
 - Clearance gate for paid ads: the composition AND the recording must both be provably free, or licensed.
@@ -127,20 +153,28 @@ Ryan's direction: music switches to the year being talked about, and nothing AI-
 
 ## 7. Build pipeline
 
+One angle = one folder with `script.json` (the body once, the openings under `"hooks"`), `build.py`, `assets/`.
+
 ```bash
-bash ads/setup.sh                                   # once per machine: models, fonts, python packages
-python ads/engine/vo.py full ads/<ad>               # voiceover + word timestamps, checked against the script
-python ads/<ad>/build.py stills full                # one frame per scene, look at every one before rendering
-python ads/<ad>/build.py                            # full render, about 2.5 minutes
-python ads/<ad>/build.py marks                      # scene and cue times for the mixer and the checker
-python ads/engine/mix.py ads/<ad> <name>            # voice + foley + era music, mastered to -14 LUFS
-python ads/engine/check.py ads/<ad> ads/<ad>/out/<name>.mp4
+bash ads/setup.sh                                       # once per machine: models (about 3.8 GB), fonts, python packages
+python ads/engine/variants.py ads/<angle>               # script.json -> a/ b/ c/, one ad folder per hook
+python ads/engine/vo.py full ads/<angle>/a              # the voice: each line read whole, checked, kept
+python ads/<angle>/build.py a stills                    # one frame per scene, look at every one before rendering
+python ads/<angle>/build.py a                           # full render, about 3 minutes
+python ads/<angle>/build.py a marks                     # scene and cue times for the mixer and the checker
+python ads/engine/mix.py ads/<angle>/a <name>           # voice + foley + era music, mastered to -14 LUFS
+python ads/engine/check.py ads/<angle>/a ads/<angle>/a/out/<name>.mp4
 ```
 
-`build.py` is a list of pieces, each cued to a spoken word: `ad.add(sprite, x, y, T('word'), 'slap')`.
-`T('word', 2)` is the second time the word is said. Matching is "starts with", so "ad" also hits "ads".
+`build.py` is a list of pieces, each cued to a spoken word: `ad.add(sprite, x, y, B('word'), 'slap')`.
+`T('word')` listens to the whole ad, `B('word')` only to the body after the hook, so body cues land on the same
+word whichever hook is in front. `B('word', 2)` is the second time. Matching is "starts with", so "ad" also hits
+"ads". Each hook is one small function (`hook_a`, `hook_b`, `hook_c`) in the same file.
+`ads/stradvert.py` holds what every Stradvert ad shares: the product page and the offer page. Change the offer
+there once.
 Sprites come from `ads/engine/collage.py` (paper, torn clippings, polaroids, stamps, ransom letters, typed
-slips) and `ads/engine/props.py` (radio, microphone, TV, calendar, phone, shopfront and so on, all drawn in code).
+slips) and `ads/engine/props.py` (radio, microphone, newspaper, press camera, TV, calendar, phone and so on, all
+drawn in code).
 
 Report these checks to Ryan every time, with the result of each:
 
@@ -155,8 +189,10 @@ Report these checks to Ryan every time, with the result of each:
 - Ryan watches on his phone, with sound, twice, and gives notes with timestamps ("at 0:12 the stamp is too
   small"). Change only what the notes name and re-render only the affected scenes.
 - Speed changes in small steps: 5 percent, not 10.
-- A second hook on the same body is a new ad. So is flipping history and benefits. Ship two or three hooks per
-  body and let Meta pick. Use `triple-hook-scripting` for the alternates.
+- A second hook on the same body is a new ad. So is flipping history and benefits. Ship three hooks per body
+  and let Meta pick: add an entry under `"hooks"` in `script.json`, a `hook_x` function in `build.py`, run
+  `variants.py`, and only the new hook line is recorded. Use `triple-hook-scripting` for the alternates, and give
+  each hook a different pull (the multiplier, the two raw figures, a contradiction, a famous name).
 - Every ad folder keeps an `AD.md`: the five decisions, the hook options and the pick, the script, the facts with
   sources, the proof used, and anything Ryan still has to decide.
 
@@ -166,5 +202,12 @@ Report these checks to Ryan every time, with the result of each:
 - A dashboard thumbnail blown up looks cheap. Ask for a real frame of the ad and drop it in `assets/`.
 - Small line-opening words get buried by page-turn sounds. The mixer dips foley and music for a third of a
   second at each line start; keep that in if the mixer is changed.
-- Brand colours for Stradvert: black, yellow, white. Offer scene shows the logo, FREE, "written concept",
-  "2 WORKING DAYS", the three deliverables and stradvert.org/apply.
+- Brand colours for Stradvert: black, yellow, white. Offer scene shows the logo, "after a 30 minute call", FREE,
+  "written concept", "2 WORKING DAYS", "whether we work together or not" and stradvert.org/apply.
+- A cue word that is also a line id returns the line's time: `T('why')` in an ad with a line called "why" lands
+  thirty seconds late. Cue the next word instead.
+- A speech-to-text model fed a whole 50 second ad can lose its place where its windows meet and invent a phrase.
+  `vo.py` and `check.py` therefore listen line by line. If a check fails on words nobody could have said, suspect
+  the listener before the voice.
+- The listener cannot spell "Stradvert" (it hears Str advert, Stradverd, Stradford). Those spellings are accepted
+  through `heard_as` in `script.json`. Do not add an alias for anything that would sound wrong out loud.

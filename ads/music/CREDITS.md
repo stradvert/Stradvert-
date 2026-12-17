@@ -3,7 +3,7 @@
 Rule for this folder: real recordings only. Nothing here is generated, and nothing goes in a paid ad unless the
 composition AND the recording are both provably free to use. A blank rights field is not clearance.
 
-All five files were pulled from the Hugging Face dataset `SoundSafari/Public-Domain-Music`
+All six files were pulled from the Hugging Face dataset `SoundSafari/Public-Domain-Music`
 (dataset licence field: `cc0-1.0`), which mirrors the public domain and CC0 section of the Free Music Archive.
 Direct file URL pattern: `https://huggingface.co/datasets/SoundSafari/Public-Domain-Music/resolve/main/<file name>`
 
@@ -41,6 +41,17 @@ Direct file URL pattern: `https://huggingface.co/datasets/SoundSafari/Public-Dom
 - Verdict: fine for a test. Before real spend goes behind the ad, open the four track pages, screenshot the licence
   line and drop the screenshots in this folder. Two minutes. If any page says something other than CC0, swap the track.
 
+## cc0/holiznacc0_swingin_richards.mp3
+
+- Identifier: `HoliznaCC0 - Swingin' Richards.mp3` in the dataset above. Same artist page as the four above.
+- Year: modern recording by the same musician (the file carries no date tag). **unverified**: exact release date.
+- What it is: an upbeat swing instrumental, brass and a walking rhythm section, no vocals. It takes about 12
+  seconds to get going, so the ad starts it 13 seconds in. 2 min 14. Used for 1952.
+  Checked by a sound classifier (tags: swing music, jazz, brass instrument; no singing found), not by ear.
+- Rights: same position as the four tracks above. CC0 per the artist's catalogue and the dataset licence field.
+  **unverified**: the track page was not opened and the MP3 has no rights tag.
+- Verdict: fine for a test. Screenshot the licence line on its track page before real spend, as above.
+
 ## What is NOT possible, so nobody goes looking
 
 - A real 1932 recording: still in copyright. US recordings from 1923 onward clear on a rolling schedule
@@ -51,18 +62,20 @@ Direct file URL pattern: `https://huggingface.co/datasets/SoundSafari/Public-Dom
 
 ## Editor brief, one line per clip
 
-Ad 1 (stradvert-vox-01):
-- 0:00 to 0:12 hook and 1932: ODJB "Clarinet Marmalade Blues" (1918) from 0:00 of the track.
-- 0:12 to 0:17 "1975. Pepsi": HoliznaCC0 "Make Funk".
-- 0:17 to 0:21 "Ten years later" (1985): HoliznaCC0 "Back In The 80s" from 0:07 of the track.
-- 0:21 to 0:27 villain: HoliznaCC0 "Advertisements", low-passed at 700 Hz so it sounds like next door's radio.
-- 0:27 to end: ODJB again, picked up where it would have been if it had never stopped.
+Times are for hook a of each angle. Hooks b and c shift everything after the hook by a second or two; the music
+follows the script lines, not the clock.
 
-Ad 2 (stradvert-vox-02):
-- 0:00 to 0:06 hook: HoliznaCC0 "Make Funk".
-- 0:06 to 0:13 "1970" and "Fifty years later": HoliznaCC0 "Life On Cassette" from 0:15 of the track.
-- 0:13 to 0:20 "1975": "Make Funk", resumed.
-- 0:20 to 0:25 villain: "Advertisements", low-passed.
-- 0:25 to end: "Make Funk", resumed.
+Angle 1 (stradvert-vox-01):
+- 0:00 to 0:14 hook and 1932: ODJB "Clarinet Marmalade Blues" (1918) from the top of the track.
+- 0:14 to 0:19 "By 1975, Pepsi": HoliznaCC0 "Make Funk".
+- 0:19 to 0:23 "ten years later" (1985): HoliznaCC0 "Back In The 80s", skipping its quiet intro.
+- 0:23 to 0:28 villain: HoliznaCC0 "Advertisements", low-passed so it sounds like next door's radio.
+- 0:28 to end: ODJB again, picked up where it would have been if it had never stopped.
+
+Angle 2 (stradvert-vox-02):
+- 0:00 to 0:15 hook and 1921: ODJB "Clarinet Marmalade Blues" (1918) from the top of the track.
+- 0:15 to 0:21 "By 1952": HoliznaCC0 "Swingin' Richards" from 0:13 of the track.
+- 0:21 to 0:26 "Ad styles have come and gone": HoliznaCC0 "Make Funk".
+- 0:26 to end, proof and offer: HoliznaCC0 "Life On Cassette" from 0:15 of the track.
 
 Every change of track is covered by a quarter second of dial static (synthesised noise, not music).

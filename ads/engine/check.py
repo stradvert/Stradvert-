@@ -42,9 +42,14 @@ def main():
     p = probe(mp4); fmt = p['w'] == 1080 and p['h'] == 1920 and p['fps'] == '30/1' and p['sr'] == 48000; ok &= fmt
     print(f"format   {'OK ' if fmt else 'BAD'} {p['w']}x{p['h']} {p['fps']} {p['vcodec']}/{p['acodec']} {p['sr']} Hz x{p['ch']}  {p['dur']:.2f}s  {p['mb']:.1f} MB")
     I, pk = loudness(mp4); print(f"loudness {'OK ' if -15 <= I <= -13 else 'OFF'} {I} LUFS, peak {pk} dBFS (target -14)")
-    wav = os.path.join(ad, 'out', '_check.wav'); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', mp4, '-vn', '-ac', '1', '-ar', '16000', wav], check=True)
-    heard = vo.whisper_words(wav); os.remove(wav); alias = script.get('heard_as', {})
-    want = [t for L in script['lines'] for t in vo.norm(L['show'], alias)]; got = vo.norm(' '.join(w['w'] for w in heard), alias)   # joined first: an alias can span two heard words
+    import numpy as np
+    pcm = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', mp4, '-vn', '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], check=True, capture_output=True).stdout, np.float32)
+    lines = json.load(open(os.path.join(ad, 'vo', 'words.json'))).get('lines') or []; lead = marks.get('lead', 0.0); heard = []
+    for L in lines:   # the finished audio, listened to one script line at a time (a whole ad in one pass can make the model lose its place)
+        heard += vo.whisper_words(pcm[max(0, int((L['t0'] + lead - .12) * 16000)):int((L['t1'] + lead + .2) * 16000)].copy())
+    if not lines: heard = vo.whisper_words(pcm)
+    alias = script.get('heard_as', {})
+    want = [t for L in script['lines'] for t in vo.norm(L['show'], alias)]; got = vo.norm(vo.joined(heard), alias)   # joined first: an alias can span two heard words
     diffs = [(tag, ' '.join(want[i1:i2]), ' '.join(got[j1:j2])) for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, want, got, autojunk=False).get_opcodes() if tag != 'equal']
     words = sum(len(L['show'].split()) for L in script['lines'])
     print(f"words    {'MATCH' if not diffs else 'DIFF '} {words} words in the script, {len(got)} tokens heard in the final audio"); ok &= not diffs
