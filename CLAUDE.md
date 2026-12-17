@@ -253,6 +253,19 @@ His notes on a direct response app ad (15 Dec 2026), to repeat on the next one (
   on her words (say so in the reply). The hook set he asked for: talk to camera, her reaction, her objection with no text,
   something funny, plus a longer cut with the extra moments (small talk from the wait is where the jokes are).
 
+The same client sent a new brand page (17 Dec 2026, "just brand is off", "this is our new brand"). His notes while it was redone:
+
+- "It looks exactly same", "copy exactly what he sent": a restyle has to be the brand page's own examples, not the old look in new
+  colours. Their palette, type, flat surfaces, logo file and character art as supplied, their card and end card layouts. Send him a
+  before and after from the real files, side by side, before rendering five.
+- The opening title stays plain: one line on the same card as the captions, one yellow word, no logo, no labels, no place name,
+  no sub line. The slide-style title card "looks way too like an ad. It doesn't look organic at all... Make it more minimalist".
+  The brand's look belongs in the captions, the product screens and the end card, not over the street.
+- The logo on "It's called" goes in as a speech bubble right above the stranger's head, with no box behind it ("in speech bubble
+  tighter at her than have it in a black box"). That brand's logo file is already a bubble, so it was used bare, tail on her hair.
+- "Give drive link when finished": the folder link, with the files sent in chat for him to drop in, because the connector cannot
+  carry a video. Check the folder's link sharing first and say what it is.
+
 ## Long form (a vlog from a trip raw)
 
 His brief for the first one (28 Nov 2026, a two hour raw of a filming trip): "Don't go straight into anything", "think
