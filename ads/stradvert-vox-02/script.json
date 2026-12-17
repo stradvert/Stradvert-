@@ -1,0 +1,102 @@
+{
+ "voice": "bm_lewis*0.6+am_santa*0.4",
+ "pitch": -1.0,
+ "speed": 1.25,
+ "gap": 0.12,
+ "voice_fx": {
+  "radio": 0.85
+ },
+ "music": [
+  {
+   "file": "ads/music/cc0/holiznacc0_make_funk.mp3",
+   "from": "hook",
+   "start": "auto"
+  },
+  {
+   "file": "ads/music/cc0/holiznacc0_life_on_cassette.mp3",
+   "from": "hist1",
+   "start": 15.0
+  },
+  {
+   "file": "ads/music/cc0/holiznacc0_make_funk.mp3",
+   "from": "hist3",
+   "start": "resume"
+  },
+  {
+   "file": "ads/music/cc0/holiznacc0_advertisements.mp3",
+   "from": "villain",
+   "start": "auto",
+   "tone": "wall"
+  },
+  {
+   "file": "ads/music/cc0/holiznacc0_make_funk.mp3",
+   "from": "why",
+   "start": "resume"
+  }
+ ],
+ "lines": [
+  {
+   "id": "hook",
+   "say": "Could an ad filmed in June twenty twenty-five still be a brand's biggest ad on Black Friday twenty twenty-six?",
+   "show": "Could an ad filmed in June 2025 still be a brand's biggest ad on Black Friday 2026?"
+  },
+  {
+   "id": "hist1",
+   "say": "Nineteen seventy. Tootsie Pop airs a cartoon asking one question: how many licks?",
+   "show": "1970. Tootsie Pop airs a cartoon asking one question: how many licks?"
+  },
+  {
+   "id": "hist2",
+   "say": "Fifty years later, still on air.",
+   "show": "Fifty years later, still on air."
+  },
+  {
+   "id": "hist3",
+   "say": "Nineteen seventy-five. A tyre shop films a tyre going through its window. Guinness lists it as the longest-running TV ad.",
+   "show": "1975. A tyre shop films a tyre going through its window. Guinness lists it as the longest-running TV ad."
+  },
+  {
+   "id": "villain",
+   "say": "Online, most ads burn out in weeks. Every Black Friday, brands scramble for new ones.",
+   "show": "Online, most ads burn out in weeks. Every Black Friday, brands scramble for new ones."
+  },
+  {
+   "id": "why",
+   "say": "A street interview is a question and a stranger's answer, so it doesn't date.",
+   "show": "A street interview is a question and a stranger's answer, so it doesn't date.",
+   "speed": 1.12
+  },
+  {
+   "id": "product",
+   "say": "That's what Stradvert films.",
+   "show": "That's what Stradvert films."
+  },
+  {
+   "id": "proof",
+   "say": "For one client, two ads we filmed in twenty twenty-five were still the top two by spend in November twenty twenty-six, and again over Black Friday weekend.",
+   "show": "For one client, two ads we filmed in 2025 were still the top two by spend in November 2026, and again over Black Friday weekend."
+  },
+  {
+   "id": "proof2",
+   "say": "Nobody briefed them for the sale. Meta chose them.",
+   "show": "Nobody briefed them for the sale. Meta chose them."
+  },
+  {
+   "id": "offer",
+   "say": "Apply below for a free written concept in two working days: the question, four hooks and the angle.",
+   "show": "Apply below for a free written concept in two working days: the question, four hooks and the angle."
+  }
+ ],
+ "heard_as": {
+  "str advert": "stradvert",
+  "strad vert": "stradvert",
+  "stratavert": "stradvert",
+  "stradavert": "stradvert",
+  "tootsie pop": "tootsie pop",
+  "tutsi pop": "tootsie pop",
+  "tootsiepop": "tootsie pop",
+  "tootsy pop": "tootsie pop",
+  "tire": "tyre",
+  "tyre": "tyre"
+ }
+}

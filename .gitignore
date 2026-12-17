@@ -28,3 +28,10 @@ output/*.docx
 # OS
 .DS_Store
 Thumbs.db
+
+# Collage ads: keep the share MP4 and the contact sheet, ignore everything else the engine writes
+ads/*/out/*
+!ads/*/out/*_share.mp4
+!ads/*/out/*_sheet.jpg
+ads/*/vo/test_*.wav
+ads/*/vo/*_check.wav

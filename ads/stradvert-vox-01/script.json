@@ -1,0 +1,99 @@
+{
+  "voice": "bm_lewis*0.6+am_santa*0.4",
+  "pitch": -1.0,
+  "speed": 1.22,
+  "gap": 0.12,
+  "voice_fx": {
+    "radio": 0.85
+  },
+  "music": [
+    {
+      "file": "ads/music/pd/odjb_clarinet_marmalade_blues_1918.mp3",
+      "from": "hook",
+      "start": "auto"
+    },
+    {
+      "file": "ads/music/cc0/holiznacc0_make_funk.mp3",
+      "from": "hist2",
+      "start": "auto"
+    },
+    {
+      "file": "ads/music/cc0/holiznacc0_back_in_the_80s.mp3",
+      "from": "hist3",
+      "start": "auto"
+    },
+    {
+      "file": "ads/music/cc0/holiznacc0_advertisements.mp3",
+      "from": "villain",
+      "start": "auto",
+      "tone": "wall"
+    },
+    {
+      "file": "ads/music/pd/odjb_clarinet_marmalade_blues_1918.mp3",
+      "from": "why1",
+      "start": "resume"
+    }
+  ],
+  "lines": [
+    {
+      "id": "hook",
+      "say": "Could a radio stunt from nineteen thirty-two explain why Meta put two hundred and ninety times more budget behind one ad?",
+      "show": "Could a radio stunt from 1932 explain why Meta put 290 times more budget behind one ad?"
+    },
+    {
+      "id": "hist1",
+      "say": "Houston. Two ad salesmen take a microphone onto the pavement and ask strangers what they think.",
+      "show": "Houston. Two ad salesmen take a microphone onto the pavement and ask strangers what they think."
+    },
+    {
+      "id": "hist2",
+      "say": "Nineteen seventy-five. Pepsi films shoppers taking a blind taste test.",
+      "show": "1975. Pepsi films shoppers taking a blind taste test."
+    },
+    {
+      "id": "hist3",
+      "say": "Ten years later, Coca-Cola changes a ninety-nine-year-old recipe.",
+      "show": "Ten years later, Coca-Cola changes a 99-year-old recipe."
+    },
+    {
+      "id": "villain",
+      "say": "Then ads moved indoors. A phone, a ring light, a discount code. Anyone could make it, so everyone did.",
+      "show": "Then ads moved indoors. A phone, a ring light, a discount code. Anyone could make it, so everyone did."
+    },
+    {
+      "id": "why1",
+      "say": "A street interview doesn't look like an ad, so people stop.",
+      "show": "A street interview doesn't look like an ad, so people stop.",
+      "speed": 1.12
+    },
+    {
+      "id": "why2",
+      "say": "Nobody else has your stranger on your street, so nobody can copy it.",
+      "show": "Nobody else has your stranger on your street, so nobody can copy it."
+    },
+    {
+      "id": "product",
+      "say": "That's what Stradvert films.",
+      "show": "That's what Stradvert films."
+    },
+    {
+      "id": "proof",
+      "say": "One client's account: Meta put roughly two hundred and ninety times more budget behind our street ad than behind their other video ads.",
+      "show": "One client's account: Meta put roughly 290 times more budget behind our street ad than behind their other video ads."
+    },
+    {
+      "id": "offer",
+      "say": "Apply below for a free written concept in two working days: the question, four hooks and the angle.",
+      "show": "Apply below for a free written concept in two working days: the question, four hooks and the angle."
+    }
+  ],
+  "heard_as": {
+    "str advert": "stradvert",
+    "strad vert": "stradvert",
+    "stratavert": "stradvert",
+    "stradavert": "stradvert",
+    "won clients'": "one client's",
+    "won client's": "one client's",
+    "one clients'": "one client's"
+  }
+}
