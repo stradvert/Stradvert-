@@ -16,30 +16,29 @@ Goal of every ad here: a booked call (calendly.com/ryantrevis/30min) or a visit 
 3. **Winners go paid.** The top 2 to 3 go into one Meta test campaign (Advantage+ placements, one ad set, broad UK/US targeting, about £20/day each) aimed at the Calendly booking page.
 4. **Iterate the winner, not the losers.** Take the winning body and cut 3 new hooks onto it. That's the same method as Hook A/B/C below. Kill anything with a hook rate under 25% after 1,000 views.
 
-## Queued: Trial Reels (all Europe/London time, share to followers if liked)
+## Queue (repacked 17 Dec to max 6 a day: 10:05, 12:05, 14:05, 16:05, 18:05, 20:05 London)
 
-| When | Asset | Source | Angle |
-|---|---|---|---|
-| 21 Dec 12:05 | Hook A, "Why not?" | going-human/hook-A-why-not.mp4 | Trust in ads, reasons, motion graphics |
-| 21 Dec 17:05 | Self ad, original edit ("Do you trust social media ads?") | Drive ad set q4 (1) / Ryan Self Ads Video 2 Hook 1 | Same footage, original edit |
-| 21 Dec 20:05 | Bali, "What do you do for a living?" | ad set q4 (1) / ad 1 beach bali wdyd hook | Ryan explains the job |
-| 22 Dec 12:05 | Hook B, "People just lie" | going-human/hook-B-people-lie.mp4 | Trust in ads, quote cold open |
-| 22 Dec 17:05 | Self ad, "Do you lads trust ads anymore?" | ad set q4 (1) / Hook v2 | Alt opening question |
-| 22 Dec 20:05 | Bali, CPA hook | ad set q4 (1) / ad 2 beach bali cpa hook | Ryan explains the job |
-| 23 Dec 12:05 | Hook C, "What about street interview ads?" | going-human/hook-C-what-about-street.mp4 | Trust, then the flip |
-| 23 Dec 17:05 | Self ad, "People just lie" cold open | ad set q4 (1) / Hook v4 | Quote cold open, original edit |
-| 23 Dec 20:05 | Bali, beach opener | ad set q4 (1) / ad 1 beach bali french hook | Ryan explains the job |
-| 24 Dec 12:05 | Proof ad 15s (honey, €107,958) | ad set q4 (1) / Stradvert_Proof_Ad_15s_9x16 | Results proof |
-| 24 Dec 17:05 | Street interview + proof CTA | ad set q4 (1) / street inter + apple cta | Ryan explains the job, then proof |
-| 24 Dec 20:05 | Bali short, "another man with a microphone" | ad set q4 (1) / ad 1 beach bali sshort version | Ryan explains the job |
+All Trial Reels, shared to followers only if they perform. Same-footage cuts never share a day.
 
-**Built-in hook test:** Hooks A, B and C use the same body and go out at the same time on consecutive days. The winner shows which opening to use on everything else.
+| Day | 10:05 | 12:05 | 14:05 | 16:05 | 18:05 | 20:05 |
+|---|---|---|---|---|---|---|
+| Thu 18 | Super Miami 01 | **Hook A** | Miami rejected (street) | Super Miami 03 | Bali wdyd | One Shoot |
+| Fri 19 | Super Miami 05 | **Hook B** | Proof ad 15s | Super Miami 06 | Bali CPA | Miami outtake |
+| Sat 20 | Super Miami 07 | **Hook C** | Street interview + proof CTA | Super Miami 08 | Bali beach opener | 12 Ads |
+| Sun 21 | Miami rejected (cafe) | Self ad Hook 1 | Marblism A | Bali short | Process ad 27s (fixed) | |
+| Mon 22 | Stradvert Ad 15s (fixed) | Self ad v2 | Marblism B | | | |
+| Tue 23 | | Self ad v4 | Marblism C | | | |
 
-**Second test:** the motion graphics edits (Hooks A to C) against Ryan's original edits of the same footage (self ads). This shows whether the animated style earns its cost.
+Hook A/B/C test: same body, 12:05 on consecutive days. Read on 21 Dec.
 
-## Already queued before today (16 posts, 17 to 20 Dec)
+## Daily loop (scheduled task, 09:47 London every day)
 
-These are the Super Miami AI series, the Miami rejected ad cuts, Bali ep3, the One Shoot / 12 Ads explainers and three Marblism cuts. Those three name Marblism in the caption ("An ad we filmed for Marblism") and are scheduled for 20 Dec 12:06, 17:06 and 19:06. **Confirm Marblism permission before 20 Dec or pull them.**
+1. Pull metrics, find winners (skip rate under 40%, or 3x the 14-day median views).
+2. Re-cut each winner 2 to 3 ways: new hook from another moment, reordered body, new proof ending.
+3. Check against the rails, queue into empty slots, keep 3+ days of runway.
+4. Update this file and report in 5 lines.
+
+Only queues content that can win work (ads, proof, process, offer) or is already proven for views.
 
 ## Blocked: do not run until fixed
 
@@ -48,8 +47,6 @@ These are the Super Miami AI series, the Miami rejected ad cuts, Bali ep3, the O
 | street ad pee up wall (39s) | Ryan says "usually £10 a sale, with mine £2, I can lower the CPA by 5 times". That's a guarantee-style claim with no screenshot behind it. | Cut before the £ line and end on the proof card. "street inter + apple cta" already does this, so this one is replaced. |
 | ad short 2 (46s) | Same £10 to £2 claim. | Same as above. Replaced. |
 | Edit-1 (71s) | Same claim, plus wrong links (ryantrevis.com, crmpts.com), plus the "free video if you're a good looking woman" line. | Do not use. |
-| Stradvert_Process_Ad_27s | On-screen text says "no actors" (banned phrase). Everything else is clean. | Mask that one subtitle line, then queue. Quick fix. |
-| Stradvert_Ad_15s | On-screen "Unscripted" tag (banned). "$164K revenue in 30 days" for Pulse without the "5 of 12 ads" context. Two different spend figures (€103,040 and €107,958). | Remove the tag, add "five of twelve ads" to the Pulse card, and use one spend figure. |
 | Static: "Creative fatigue? Meet 40 fresh ads" | Says "REAL REACTIONS" (banned). | Change the label to "REAL STREETS" or "REAL STRANGERS". |
 
 ## Static images (paid only)
@@ -73,5 +70,4 @@ Files: Drive, ad set q4 (1), "ChatGPT Image Sep 23" PNGs.
 - [ ] 20 Dec: confirm Marblism permission or pull the 3 posts
 - [ ] 24 Dec: read Hook A/B/C results, then pick the hook for the paid test
 - [ ] 27 Dec: read everything queued 21 to 24 Dec, and put the top 2 to 3 plus statics 1 to 3 into the Meta test
-- [ ] Fix and queue Process Ad 27s and Stradvert Ad 15s
 - [ ] Swap the unlicensed SFX (pop, keyboard) in Hooks A to C before they run as paid
