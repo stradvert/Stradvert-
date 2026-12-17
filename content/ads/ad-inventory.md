@@ -4,6 +4,18 @@ Last updated 17 Dec 2026. One list of every asset that could run as an ad to boo
 
 Goal of every ad here: a booked call (calendly.com/ryantrevis/30min) or a visit to stradvert.org/proof.
 
+## Naming rule (17 Dec)
+
+Any client brand can be named, Marblism included. **DOT Trading is never named or shown**: not in captions, on-screen text, labels or end cards. Its numbers can run unnamed ("Trading client").
+
+Fixed and re-queued 17 Dec:
+- Hooks A, B, C: results row now reads "Trading client · one day of filming". Same times, same captions.
+- Stradvert Ad 15s: "Case 03 / DOT Trading" is now "Case 03 / Trading client".
+- Proof ad 15s and Street interview + proof CTA: the "DOT Trading" chip on the phone-fan end card now reads "Trading".
+- OCR checked across all 29 queued videos. Nothing else shows DOT.
+- Drive "ad set q1" still holds the old hook copies with the DOT row. Replace them before using them for paid.
+- Check stradvert.org/proof for any DOT Trading mention.
+
 ## How the test works
 
 1. **Organic first.** Every video goes out as an Instagram Trial Reel on @trevscaled (shown to non-followers first; shared to followers only if it performs). It costs nothing, and it tells us which hook and angle stops strangers.
@@ -67,7 +79,29 @@ Files: Drive, ad set q4 (1), "ChatGPT Image Sep 23" PNGs.
 
 ## Next actions
 
-- [ ] 20 Dec: confirm Marblism permission or pull the 3 posts
 - [ ] 24 Dec: read Hook A/B/C results, then pick the hook for the paid test
 - [ ] 27 Dec: read everything queued 21 to 24 Dec, and put the top 2 to 3 plus statics 1 to 3 into the Meta test
 - [ ] Swap the unlicensed SFX (pop, keyboard) in Hooks A to C before they run as paid
+
+## All-time top reels on @trevscaled (Virlo pull, 17 Dec, 720 reels back to Jan 2026 plus pins)
+
+The median reel gets about 1.6k views. Re-cut these instead of making new ones.
+
+**Proven for work (re-cut as ads):**
+- DXzttZIMfWI "2 years doing videos for this company..." 913k
+- Dge1vjdymW2 colon.broom "bloated or pregnant" 226k
+- Df1qtROBHl2 "He walked over and asked if he could be in it... it was an advert" 98k
+- DWjYobvDOtY "Mad little job this is" 52k
+- DGKdAL-hor- (pinned) "Regular UGC is boring" 41k
+
+**Proven for reach:**
+- DDCYQS2oNnp "Did I do anything wrong?" 3.89M
+- DXPXPV8jEan "Wait for the second pov" 2.58M
+- DVqw-F5DCEG "What a woman" 1.50M
+- DUk5nd5DGUu 840k
+- DUixFe1jGdm 559k
+- DYMi8oxsD_D 350k
+
+**What the winners have in common:**
+- Captions are 2 to 8 words and hold back the payoff.
+- Sales captions ("book a call", CPA, ROAS) mostly land at 200 to 2.7k views. Keep the sell in the video's end card, not the caption.
