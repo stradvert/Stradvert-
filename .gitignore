@@ -28,3 +28,5 @@ output/*.docx
 # OS
 .DS_Store
 Thumbs.db
+# Rendered previews that contain client footage stay out of git
+content/youtube/**/*.mp4
