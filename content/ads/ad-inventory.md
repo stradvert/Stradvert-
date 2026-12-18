@@ -112,10 +112,12 @@ Winners (8 to 18 Dec, under 40% skip): the eye-reveal series. "She didn't believ
 
 New cuts made from the Birmingham Eye Pick finals in Drive (eyepic 1, 4, 6, 7 final, plus Eyepic 6 phone for the eye close-up). All three are Trial Reels, OCR-clean and end on stradvert.org/proof:
 
+Rebuilt the same day (v2): every reveal now cuts to that person's own eye close-up full screen, the montage opens on the Eye Pick app turning a real eye into the art, and every cut ends on a 3.5s full-screen brand-owner card ("BRAND OWNERS / This is what a street ad looks like. / Results at stradvert.org/proof" plus logo). Gertrude dropped (no close-up exists). v1 jobs cancelled.
+
 | Cut | Length | Hook | Queued (London) | Job |
 |---|---|---|---|---|
-| eye_montage (4 reveals, heterochromia first) | 45s | 4 strangers see their own eye up close | 21 Dec 20:05 | 4560193009cc4debaf5bc0c6ed16cf11 |
-| eye_mars (reordered, Mars first) | 34s | Her eye looks like a planet | 22 Dec 16:05 | c1a02346e35e41f8ac26f37fc61ef93c |
-| eye_personality (one person, full arc) | 25s | Does your eye colour match your personality? | 23 Dec 16:05 | f7f548ffe38442c69a2bc8cbae5a0156 |
+| eye_montage_v2 (3 reveals + app art opener) | 40s | 3 strangers see their own eye up close | 21 Dec 20:05 | 66281d75d8b543bd861386d70595cf5e |
+| eye_brown_v2 (person 7, full arc) | 30s | She thinks her eyes are just brown | 22 Dec 16:05 | 0a6dbc207d2a40d1b696ea2b42054bc9 |
+| eye_personality_v2 (person 4, full arc) | 31s | Does your eye colour match your personality? | 23 Dec 16:05 | f793d4bc9eff418eb923a8b5d337f5a6 |
 
 Next: the Bitcoin step-one re-cut (source: "bitcoin raws.mp4" in Drive). The Instagram CDN is blocked from this environment, so re-cuts must come from Drive sources.
