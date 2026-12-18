@@ -1776,15 +1776,26 @@ The ramp, Claude's reading of "gradually": three a day in the first week, at abo
 hour; four a day from the second week and five from the third, only if nothing failed and Instagram sent no warning; never more than
 five a day on top of his own posts. A failure or a warning stops the queue and opens the next reply.
 
+The ramp is lifted (18 Dec 2026). Another of his sessions had put the queue on an hourly grid (eight to twelve trials a day), and Claude
+asked whether to thin it to five a day and pull a client's five cuts booked on one day. His answer: "No I wanna keep posting more and
+constantly push content especially my work for brands and ads for my own service". Claude's readings, to repeat:
+
+- No daily cap. Keep the queue at least three days ahead at the pace already in it (about eight to eleven a day), filled from the backlog.
+- First in line: his work for brands (finished ads, client or spec) and ads for his own service. Client work goes in on his word; the
+  client's name stays in the caption only where it is already on screen.
+- The hooks of one video may share a day. Spread them where the queue allows, so the test still compares like with like.
+- Still true: a failure or a warning from Instagram stops new bookings and opens the next reply. Never a reel already posted, never the
+  same file twice, every file checked before it is queued.
+
 What goes in:
 
 - Finished cuts he has been sent. Never a reel he has already posted: read his recent posts (`get_media`) and match by caption and
   length. He posts most days, so check the last few weeks, not only the last post.
-- Never the same file twice, and never two cuts of one video on the same day. The hooks of one video go out on different days,
-  in the same slot where the queue allows it, so their numbers compare like with like.
+- Never the same file twice. The hooks of one video go out on different days where the queue allows it (a shared day is fine
+  since 18 Dec), in the same slot, so their numbers compare like with like.
 - The caption is the job's caption with its first line matched to the hook, ending "#explore" as his own posts do. Nothing goes in
   it that the caption file does not say.
-- Out: client work without the client's OK, cuts he called weak, older versions, anything held for his word. A folder of finished
+- Out: cuts he called weak, older versions, anything held for his word (client work goes in since 18 Dec, see above). A folder of finished
   videos is checked file by file (his posts, frames, a transcript against the private word list, links) before anything from it is
   queued. Files in his Drive go a few a day, never whole folders (the download allowance).
 - A reel Claude makes for the queue is sent in chat first and waits a day before its slot, so he can say hold.
