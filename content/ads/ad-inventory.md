@@ -105,3 +105,17 @@ The median reel gets about 1.6k views. Re-cut these instead of making new ones.
 **What the winners have in common:**
 - Captions are 2 to 8 words and hold back the payoff.
 - Sales captions ("book a call", CPA, ROAS) mostly land at 200 to 2.7k views. Keep the sell in the video's end card, not the caption.
+
+## Daily loop, 18 Dec 2026
+
+Winners (8 to 18 Dec, under 40% skip): the eye-reveal series. "She didn't believe it was her eye" 32.4%, "royalties for her eye" 34.9%, "happiest country on earth" 35.5%, "told her she'd go viral" 39.5%. The Bitcoin "step one" reel hit 39.7% with 2 saves. Talking-head and proof-caption posts sat at 75 to 97% skip.
+
+New cuts made from the Birmingham Eye Pick finals in Drive (eyepic 1, 4, 6, 7 final, plus Eyepic 6 phone for the eye close-up). All three are Trial Reels, OCR-clean and end on stradvert.org/proof:
+
+| Cut | Length | Hook | Queued (London) | Job |
+|---|---|---|---|---|
+| eye_montage (4 reveals, heterochromia first) | 45s | 4 strangers see their own eye up close | 21 Dec 20:05 | 4560193009cc4debaf5bc0c6ed16cf11 |
+| eye_mars (reordered, Mars first) | 34s | Her eye looks like a planet | 22 Dec 16:05 | c1a02346e35e41f8ac26f37fc61ef93c |
+| eye_personality (one person, full arc) | 25s | Does your eye colour match your personality? | 23 Dec 16:05 | f7f548ffe38442c69a2bc8cbae5a0156 |
+
+Next: the Bitcoin step-one re-cut (source: "bitcoin raws.mp4" in Drive). The Instagram CDN is blocked from this environment, so re-cuts must come from Drive sources.
