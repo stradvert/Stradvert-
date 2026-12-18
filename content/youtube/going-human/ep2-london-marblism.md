@@ -50,7 +50,7 @@ Ryan wants Episode 2 to be a collab video. Daniela was briefed by email on 18 De
 - LinkedIn: Ulric uploads a 60 to 90 second clip directly, with the YouTube link in the first comment.
 - Ask for one line in their customer email. Their site says 60,000 businesses use them.
 
-**Not decided:** whether the founder ads are a paid add-on or part of the retainer. The pitch names no price. Settle it before the call with Ulric.
+**Decided by Ryan, 18 Dec 2026:** the founder ads with Ulric are included free for this collab. Daniela has been told. Treat it as a one-off for the episode, not a change to the retainer scope.
 
 ## The interview: 8 questions, in this order
 
