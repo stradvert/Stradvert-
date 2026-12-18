@@ -240,6 +240,22 @@ used the way the brand says it is used, and never call it something it is not (a
 - A render log stays empty until the render ends (its output is buffered), and a long piece takes about seven minutes. An empty
   log is not a hang: Claude stopped one by mistake that day.
 
+The client's last requests on that batch (18 Dec 2026), passed on with "action it all and give them the final 20 videos all in
+one place": every video 20 to 30 seconds, fewer openings on a rejection, CTA clips as separate files, all 20 in one Drive folder,
+and seven more videos from another editor on a Frame.io link. Claude's readings, to repeat (`recut.py`, `recut_joins.py`):
+
+- Shorter versions of approved ads are made by dropping whole pieces, never by trimming one. A graphic whose `until` names a
+  dropped piece falls back to its own piece without a word (a panel flashed for a second): scan every spec for it.
+- A no after a hook starts on the answer. An old piece began inside the question ("...to have a shave?"): start it in the dip
+  before the reply, and caption the host's echo if it is heard.
+- Another editor's finished files are shortened by whole spoken blocks, each sound edge in a dip and each picture edge on his
+  own shot change. His watermark and inserts stay: say that clean finals need his clean exports.
+- A line the brand took off its product (an ingredient) comes out of the other editor's files too.
+- No spoken CTA exists unless one was filmed. Graphic end cards as separate clips fill the gap, the reply says so, and the
+  lines to record go to him. A card names a platform in words, never its logo.
+- The Drive connector carried the index and the small CTA clips (under 2 MB each). The videos went in chat for him to drop in.
+- One render at a time means nothing heavy beside it either: a speech model next to an encode got the encode killed.
+
 His notes on a direct response app ad (15 Dec 2026), to repeat on the next one (tools: `brand_comp.py`, `phone_mock.py`):
 
 - About 45 seconds, fast. The question is asked once; every no after it starts on the answer.

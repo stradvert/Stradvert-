@@ -80,3 +80,19 @@ The name first lands at 45 percent of the runtime. Everything after it is reacti
   piece and the full pass.
 - **Guests are quiet next to the host.** Level each person's lines separately, and split two lines by the same person
   if one is much quieter.
+
+## Shortening someone else's finished video (`recut.py`, `recut_joins.py`)
+
+For a client who wants every ad at 20 to 30 seconds when some of the set came from another editor as finished files
+(18 Dec 2026). There is no project file, so the cut keeps whole spoken blocks of the finished video:
+
+- Transcribe the file, pick the blocks to keep as whole sentences, and give `recut.py` each block's first and last word time.
+  The words only say where to look: each sound edge goes to the quietest 20 ms near it.
+- The picture starts or ends on the editor's own shot change when one sits just inside the sound edge, and a cloned frame
+  holds the difference, so sync is kept and no frame of the shot before flashes.
+- `plan` prints every edge with its level. `render` writes the file. `recut_joins.py` makes a sheet of the two frames
+  either side of every join, plus the first and last frame.
+- Read every result back with two speech models: each piece starts and ends on a whole sentence, and the lines that had to
+  go (a claim the brand took off its product) are gone from every file.
+- The other editor's graphics, inserts and watermark are his: they stay as they are, and the reply says clean finals need
+  his clean exports. The same cut list reruns on those in minutes if they are the same edit.
