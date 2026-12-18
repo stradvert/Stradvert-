@@ -72,6 +72,30 @@ Lines marked **[ON SCREEN]** tell the edit what to show. Say everything else to 
 > And they pay me, a human, to make their ads.
 > By the end of this video you'll know why.
 
+### Opening B (film this as well, 5 extra minutes)
+
+Your own hit video opened on the result as a number in the first sentence. This opening does the same. Film both, and the edit picks the stronger take. Everything from "One more thing before we start" onwards stays the same.
+
+**[ON SCREEN from the first frame: screenshot 1. No name, no logo.]**
+
+> You're looking at 15,071 purchases. One euro forty-one each.
+> From one day of filming strangers on the street.
+> No studio. No influencers. No AI in front of the camera.
+
+> And no, I'm not about to show you one lucky ad.
+> On another shoot we made twelve ads, and seven of them did nothing. You'll see that as well.
+
+> So in this video you'll get the three things AI still can't do for your ads. With the numbers.
+
+**Thumbnail to pair with Opening B:** same photo, three words: **€1.41 A SALE**.
+
+### How to say it (from the study of your own videos)
+
+- Say it your way. Start thoughts with "So," or "Look,". Swap in "quid", "fella", "flipping heck" where they come naturally. Don't tidy your grammar.
+- Long sentence, then a short stop. "Easy as."
+- Point at the screen before you explain it: "Look." "There you go."
+- Cut from every take: "stay till the end", "this video isn't for you", and saying the same point twice.
+
 ### 0:55 to 2:30. Thing one
 
 > So. The first thing AI can't do for your ads.
@@ -621,5 +645,5 @@ End on the last guest's best line. Then:
 # WHAT THIS IS BUILT ON, AND WHAT IT ISN'T
 
 - Built from transcripts and title data of about 20 top videos across four channels. The camera work, zooms and sound in those videos were not seen.
-- Your own channel study (why your $5,000/week video hit when the rest sat near 350 views) hasn't finished. Its findings may change the Ep1 title.
+- Your own channel study is done (content/youtube/study/ryan-own-channel.md). Best read, at about 70% confidence: your $5,000/week video won on a huge audience and a first minute that was all about the viewer, with the result as a number in line one. Editing and delivery were the same as your 62-view video. It is one hit in 17, so some of it is luck. Opening B in Episode 1 comes from it.
 - The hook and title scores are rough word-pattern checks. They catch weak openings. They don't predict views.

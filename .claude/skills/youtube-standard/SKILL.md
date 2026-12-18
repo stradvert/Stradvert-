@@ -107,6 +107,20 @@ Write five hooks, run `tools/youtube/hookscore.py`, show Ryan the top two.
 - Links: stradvert.org/proof and calendly.com/ryantrevis/30min only.
 - No em dashes or en dashes in anything written for Ryan.
 
-## 10. Limits of this standard
+## 10. Ryan's own channel (content/youtube/study/ryan-own-channel.md)
+
+His one hit (48,000 views against a 350 median) had the same pace and delivery as his 62-view video. What differed: a broad audience, the result as a number in line one, the same number in the title, and a first minute about the viewer. That breadth is also why it brought one client, so carry over the structure, never the audience.
+
+- Open on one approved figure inside seven seconds, with "you" in the sentence and the screenshot on screen. Always film this as an alternative opening.
+- Rule out what the buyer distrusts in the same breath (no studio, no influencers).
+- Say the sceptic's line by 0:30.
+- One promise, paid off inside five seconds. Never "stay till the end", never "this video is not for you".
+- Named proof with the ad account on screen before 2:00. One figure per screen, one currency, no converting out loud.
+- Ryan's own story stays under 25 seconds per beat and sits after the first proof.
+- Voice: "So," and "Look," openers, 15 to 17 word sentences then a short stop ("Easy as."), northern British as spoken ("quid", "fella", "flipping heck"), show then tell, own mistake then the fix, dry asides, mild swearing only.
+- "$164K in 30 days" is unverified. Do not use it until Ryan confirms the client and a screenshot.
+- Expect hundreds to low thousands of views from buyers, and judge a video on calls booked.
+
+## 11. Limits of this standard
 
 It was built from transcripts and title data only. Camera work, zoom timing, colour and sound design in the reference videos were not seen. When Ryan supplies reference video files, study them frame by frame and extend section 7.
