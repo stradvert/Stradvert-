@@ -26,6 +26,32 @@
 
 Get the date first, then lock the Ep1 ending (see below).
 
+## Collab plan (added 18 Dec 2026)
+
+Ryan wants Episode 2 to be a collab video. Daniela was briefed by email on 18 Dec to send the pitch to Jesus on LinkedIn, for him to float with Ulric.
+
+**What Marblism get from one day:** the London street ads (as planned), a few founder ads with Ulric, and the full sit-down plus short cuts for their own channels. They sign off the cut.
+
+**What Ryan asks for:** 20 to 30 minutes with Ulric on camera, and one clip posted on Ulric's LinkedIn the week the episode goes out.
+
+**Where their audience is (checked 18 Dec 2026):**
+
+| Account | Following |
+|---|---|
+| Marblism YouTube (@marblism) | 40,700 subscribers |
+| Marblism Instagram (@marblism.ai, verified) | 27,650 followers |
+| Ulric's LinkedIn | About 14,000 followers (search snapshot) |
+| Marblism LinkedIn page | About 1,300 |
+
+**How to make it a collab on each platform:**
+
+- YouTube: publish on Ryan's channel and invite @marblism as a collaborator (YouTube Studio, "Invite collaborators"). Their name and a subscribe button show on the video, and YouTube aims to recommend it to both audiences. Revenue stays with the posting channel. Check the option exists on Ryan's account before promising it.
+- Instagram: post a reel cut as a Collab post with @marblism.ai.
+- LinkedIn: Ulric uploads a 60 to 90 second clip directly, with the YouTube link in the first comment.
+- Ask for one line in their customer email. Their site says 60,000 businesses use them.
+
+**Not decided:** whether the founder ads are a paid add-on or part of the retainer. The pitch names no price. Settle it before the call with Ulric.
+
 ## The interview: 8 questions, in this order
 
 1. You sell AI employees. Why does your marketing still have humans in it?
