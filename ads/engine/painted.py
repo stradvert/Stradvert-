@@ -12,7 +12,8 @@
 What Ryan has ruled on (18 Dec 2026), and what the engine does about it:
   no post header   "It looks like an ad inside an ad." The tweet-style card on top of the reference works for a faceless
                    quote page. With a brand logo and a URL in it, it reads as a sponsored link card. So the picture is
-                   full screen and the context line is a plain text overlay on the hook.
+                   full screen. The two-line text overlay we put on the hook instead went as well ("take off the
+                   text overlay in the hook"): no "title" unless he asks.
   transitions      Version one dissolved ("the transitions were really shit"). Version two morphed, pushed and whip panned
                    ("the transitions are even worse just make them simple"). So the default is a straight cut, on the
                    word the narrator says. No effect at all. The morph, push and whip code is still here, but a reel
@@ -25,7 +26,9 @@ What Ryan has ruled on (18 Dec 2026), and what the engine does about it:
                    through a model. A page inside a phone is on from the first frame after the cut ("on": -0.4).
 
 script.json (on top of what vo.py reads):
-  "title": {"text": ["line", "(line)"], "until": "name"}            text overlay for the hook, gone when that line starts
+  "root": ".."                                                      where keys/, assets/ and out/cache live, if not in this folder.
+                                                                    variants.py sets it: one body, three hooks, one set of paintings
+  "title": {"text": ["line", "(line)"], "until": "name"}            optional text overlay for the hook. Ryan took it off: leave it out
   "keys":  [{"id": "k02", "img": "keys/k02.png", "p": "what the painting shows",
              "line": "hook1", "word": "and", "nth": 1,              when it arrives: the start of a line, or a word inside it
              "cam": {"from": [.5, .52, 1.04], "to": [.5, .47, 1.16]},   centre x, centre y (fractions of the painting), zoom
@@ -192,13 +195,13 @@ class Paste:
         s.mask = m[..., None]; s.shade = (1 - sh + sh * light)[..., None].astype(np.float32); s.gen = p.get('gen'); s.alpha = float(p.get('alpha', 1.0))
         s.bg = tuple(p.get('bg', (255, 255, 255))); s.anchor = p.get('anchor', 'center'); s.fit = p.get('fit', 'contain' if p.get('img') else 'cover'); s.scroll = p.get('scroll')
         if p.get('img'):
-            src = Image.open(os.path.join(reel.ad, p['img'])).convert('RGB')
+            src = Image.open(os.path.join(reel.root, p['img'])).convert('RGB')
             if p.get('crop'): src = src.crop(tuple(p['crop']))
         else: src = Image.new('RGB', (8, 8), s.bg)
         if s.scroll:                                                         # as wide as the card: the rest runs off the bottom
             s.tall = np.asarray(src.resize((s.tw, max(s.th, int(src.height * s.tw / src.width))), Image.LANCZOS)); s.head = None; s.place = (0, 0, s.tw, s.tall.shape[0])
             if p.get('head'):                                                # the site's own top bar stays put while the page moves under it
-                hd = Image.open(os.path.join(reel.ad, p['head']['img'])).convert('RGB'); hd = hd.crop((0, 0, hd.width, int(p['head']['rows']))); s.head = np.asarray(hd.resize((s.tw, max(1, int(hd.height * s.tw / hd.width))), Image.LANCZOS))
+                hd = Image.open(os.path.join(reel.root, p['head']['img'])).convert('RGB'); hd = hd.crop((0, 0, hd.width, int(p['head']['rows']))); s.head = np.asarray(hd.resize((s.tw, max(1, int(hd.height * s.tw / hd.width))), Image.LANCZOS))
         else:
             k = (max if s.fit == 'cover' else min)(s.tw / src.width, s.th / src.height); src = src.resize((max(1, int(src.width * k)), max(1, int(src.height * k))), Image.LANCZOS)
             ox, oy = (s.tw - src.width) // 2, 0 if s.anchor == 'top' else (s.th - src.height) // 2; s.place = (ox, oy, src.width, src.height)
@@ -273,7 +276,7 @@ def star(r):
 class Key:
     def __init__(s, reel, i):
         import cv2
-        k = reel.keys[i]; ad = reel.ad; s.id = k['id']; s.k = k; s.i = i
+        k = reel.keys[i]; ad = reel.root; s.id = k['id']; s.k = k; s.i = i
         raw = np.asarray(Image.open(os.path.join(ad, k['img'])).convert('RGB')); h0, w0 = raw.shape[:2]; big = enlarged(ad, k['img']); s.Hw, s.Ww = big.shape[:2]
         d = cv2.resize(depth(raw), (w0, h0), interpolation=cv2.INTER_CUBIC); fgp = os.path.join(ad, 'keys', s.id + '_fg.png'); s.fg = None; dp = d; hole = np.zeros((h0, w0), np.uint8); sp = k.get('fg') or {}
         if sp and os.path.exists(fgp):                                       # the object comes off the plate, and the gap behind it is painted in
@@ -391,7 +394,7 @@ class Morph:
         s.reel = reel; s.i = i; s.ta = reel.t[i] - reel.d[i] / 2; s.tb = reel.t[i] + reel.d[i] / 2; A, B = reel.key(i - 1), reel.key(i)
         s.a = np.clip(A.view(s.ta, False), 0, 255).astype(np.uint8); s.b = np.clip(B.view(s.tb, False), 0, 255).astype(np.uint8); s.sa = small(s.a); s.sb = small(s.b)
         s.tag = hashlib.md5(np.concatenate([np.asarray(Image.fromarray(x).resize((45, 80), Image.BILINEAR)) // 10 for x in (s.sa, s.sb)]).tobytes()).hexdigest()[:8]
-        s.files = [os.path.join(reel.ad, 'out', 'cache', 'morph', f'{A.id}_{B.id}_{s.tag}_{j}.jpg') for j in range(len(MT))]; s.seq = None; s.flow = {}
+        s.files = [os.path.join(reel.root, 'out', 'cache', 'morph', f'{A.id}_{B.id}_{s.tag}_{j}.jpg') for j in range(len(MT))]; s.seq = None; s.flow = {}
 
     def found(s):
         """The in-between paintings for this change. `hybrids` is strict about them being current; a render worker takes the set that is there."""
@@ -534,7 +537,7 @@ def title(lines):
 # ---- the reel ----------------------------------------------------------------------------------------------------------
 class Reel:
     def __init__(s, ad):
-        s.ad = ad; s.cfg = json.load(open(os.path.join(ad, 'script.json'))); vo = json.load(open(os.path.join(ad, 'vo', 'words.json')))
+        s.ad = ad; s.cfg = json.load(open(os.path.join(ad, 'script.json'))); s.root = os.path.normpath(os.path.join(ad, s.cfg.get('root', '.'))); vo = json.load(open(os.path.join(ad, 'vo', 'words.json')))
         s.lead = float(s.cfg.get('lead', .12)); s.dur = vo['duration'] + s.lead + float(s.cfg.get('tail', 1.3)); s.words = vo['words']; s.lines = {l['id']: l for l in vo['lines']}
         s.idx = {}; k = 0
         for L in s.cfg['lines']: n = len(L['show'].split()); s.idx[L['id']] = s.words[k:k + n]; k += n
@@ -665,8 +668,9 @@ def main():
         q = find_quad(np.asarray(Image.open(sys.argv[2]).convert('RGB')), sys.argv[3] if len(sys.argv) > 3 else None); print(json.dumps(q)); return
     ad = sys.argv[2]
     if mode == 'matte':
-        for k in json.load(open(os.path.join(ad, 'script.json')))['keys']:
-            if k.get('fg'): print(matte(ad, k, '--force' in sys.argv))
+        cfg = json.load(open(os.path.join(ad, 'script.json'))); root = os.path.normpath(os.path.join(ad, cfg.get('root', '.')))
+        for k in cfg['keys'] + [k for h in cfg.get('hooks', {}).values() for k in h.get('keys', [])]:
+            if k.get('fg'): print(matte(root, k, '--force' in sys.argv))
         return
     reel = Reel(ad)
     if mode == 'part':                                                       # one worker's share of the frames

@@ -19,16 +19,6 @@
  },
  "lines": [
   {
-   "id": "hook1",
-   "say": "Ask a man what he wants, and he'll lie to you.",
-   "show": "Ask a man what he wants, and he'll lie to you."
-  },
-  {
-   "id": "hook2",
-   "say": "Watch where his money goes, and he can't.",
-   "show": "Watch where his money goes, and he can't."
-  },
-  {
    "id": "name",
    "say": "Economists call this revealed preference.",
    "show": "Economists call this revealed preference."
@@ -102,139 +92,6 @@
  "lead": 0.12,
  "tail": 1.4,
  "keys": [
-  {
-   "id": "k01",
-   "img": "keys/k01.png",
-   "line": "hook1",
-   "p": "a tall dark robed figure standing in the desert facing a red rock spire, pale sun",
-   "fg": {
-    "sal": 0.5,
-    "box": [
-     0,
-     0.15,
-     0.45,
-     1
-    ],
-    "par": 1.6
-   },
-   "cam": {
-    "from": [
-     0.5,
-     0.5,
-     1.03
-    ],
-    "to": [
-     0.47,
-     0.48,
-     1.13
-    ]
-   },
-   "glow": [
-    {
-     "at": [
-      0.345,
-      0.115
-     ],
-     "r": 0.09,
-     "rgb": [
-      255,
-      236,
-      170
-     ],
-     "amp": 0.16
-    }
-   ],
-   "sand": 1
-  },
-  {
-   "id": "k02",
-   "img": "keys/k02.png",
-   "line": "hook1",
-   "word": "and",
-   "p": "a hand holding up a white porcelain theatre mask in front of a desert mountain",
-   "fg": {
-    "sal": 0.5,
-    "depth": 0.55,
-    "anim": {
-     "move": {
-      "from": [
-       0,
-       0.035
-      ],
-      "to": [
-       0,
-       -0.02
-      ],
-      "ease": "out"
-     },
-     "sway": {
-      "deg": 0.5,
-      "period": 4.5,
-      "pivot": [
-       0.5,
-       1.0
-      ]
-     }
-    }
-   },
-   "cam": {
-    "from": [
-     0.5,
-     0.5,
-     1.05
-    ],
-    "to": [
-     0.5,
-     0.46,
-     1.16
-    ]
-   }
-  },
-  {
-   "id": "k03",
-   "img": "keys/k03.png",
-   "line": "hook2",
-   "p": "a trail of large gold coins lying on desert sand leading to the horizon",
-   "cam": {
-    "from": [
-     0.52,
-     0.62,
-     1.32
-    ],
-    "to": [
-     0.5,
-     0.42,
-     1.18
-    ]
-   },
-   "glints": 9,
-   "sand": 1
-  },
-  {
-   "id": "k04",
-   "img": "keys/k04.png",
-   "line": "hook2",
-   "word": "and",
-   "p": "a cracked white porcelain mask lying on the sand beside gold coins",
-   "fg": {
-    "sal": 0.5,
-    "par": 0.6
-   },
-   "cam": {
-    "from": [
-     0.5,
-     0.5,
-     1.04
-    ],
-    "to": [
-     0.56,
-     0.52,
-     1.2
-    ]
-   },
-   "glints": 6,
-   "sand": 1
-  },
   {
    "id": "k05a",
    "img": "keys/k05a.png",
@@ -1674,11 +1531,554 @@
   "duck": 8
  },
  "endcard": "stradvert.org/proof",
- "title": {
-  "text": [
-   "Every agency says its ads work.",
-   "(this is how you check)"
-  ],
-  "until": "name"
+ "hooks": {
+  "a": {
+   "pull": "contradiction",
+   "lines": [
+    {
+     "id": "hook1",
+     "say": "Ask a man what he wants, and he'll lie to you.",
+     "show": "Ask a man what he wants, and he'll lie to you."
+    },
+    {
+     "id": "hook2",
+     "say": "Watch where his money goes, and he can't.",
+     "show": "Watch where his money goes, and he can't."
+    }
+   ],
+   "keys": [
+    {
+     "id": "k01",
+     "img": "keys/k01.png",
+     "line": "hook1",
+     "p": "a tall dark robed figure standing in the desert facing a red rock spire, pale sun",
+     "fg": {
+      "sal": 0.5,
+      "box": [
+       0,
+       0.15,
+       0.45,
+       1
+      ],
+      "par": 1.6
+     },
+     "cam": {
+      "from": [
+       0.5,
+       0.5,
+       1.03
+      ],
+      "to": [
+       0.47,
+       0.48,
+       1.13
+      ]
+     },
+     "glow": [
+      {
+       "at": [
+        0.345,
+        0.115
+       ],
+       "r": 0.09,
+       "rgb": [
+        255,
+        236,
+        170
+       ],
+       "amp": 0.16
+      }
+     ],
+     "sand": 1
+    },
+    {
+     "id": "k02",
+     "img": "keys/k02.png",
+     "line": "hook1",
+     "word": "and",
+     "p": "a hand holding up a white porcelain theatre mask in front of a desert mountain",
+     "fg": {
+      "sal": 0.5,
+      "depth": 0.55,
+      "anim": {
+       "move": {
+        "from": [
+         0,
+         0.035
+        ],
+        "to": [
+         0,
+         -0.02
+        ],
+        "ease": "out"
+       },
+       "sway": {
+        "deg": 0.5,
+        "period": 4.5,
+        "pivot": [
+         0.5,
+         1.0
+        ]
+       }
+      }
+     },
+     "cam": {
+      "from": [
+       0.5,
+       0.5,
+       1.05
+      ],
+      "to": [
+       0.5,
+       0.46,
+       1.16
+      ]
+     }
+    },
+    {
+     "id": "k03",
+     "img": "keys/k03.png",
+     "line": "hook2",
+     "p": "a trail of large gold coins lying on desert sand leading to the horizon",
+     "cam": {
+      "from": [
+       0.52,
+       0.62,
+       1.32
+      ],
+      "to": [
+       0.5,
+       0.42,
+       1.18
+      ]
+     },
+     "glints": 9,
+     "sand": 1
+    },
+    {
+     "id": "k04",
+     "img": "keys/k04.png",
+     "line": "hook2",
+     "word": "and",
+     "p": "a cracked white porcelain mask lying on the sand beside gold coins",
+     "fg": {
+      "sal": 0.5,
+      "par": 0.6
+     },
+     "cam": {
+      "from": [
+       0.5,
+       0.5,
+       1.04
+      ],
+      "to": [
+       0.56,
+       0.52,
+       1.2
+      ]
+     },
+     "glints": 6,
+     "sand": 1
+    }
+   ]
+  },
+  "b": {
+   "pull": "proof",
+   "lines": [
+    {
+     "id": "hb1",
+     "say": "Same account. Same year.",
+     "show": "Same account. Same year."
+    },
+    {
+     "id": "hb2",
+     "say": "One ad got three hundred and seventy-two euros.",
+     "show": "One ad got €372."
+    },
+    {
+     "id": "hb3",
+     "say": "Another got one hundred and seven thousand, nine hundred and fifty-eight euros.",
+     "show": "Another got €107,958."
+    },
+    {
+     "id": "hb4",
+     "say": "Nobody chose that.",
+     "show": "Nobody chose that."
+    }
+   ],
+   "keys": [
+    {
+     "id": "kb1",
+     "img": "keys/kb1.png",
+     "line": "hb1",
+     "p": "a heavy arched steel vault door standing alone in the desert",
+     "fg": {
+      "sal": 0.5,
+      "par": 1.4
+     },
+     "cam": {
+      "from": [
+       0.5,
+       0.52,
+       1.03
+      ],
+      "to": [
+       0.5,
+       0.5,
+       1.15
+      ]
+     },
+     "sand": 1
+    },
+    {
+     "id": "kb2",
+     "img": "keys/kb2.png",
+     "line": "hb1",
+     "word": "same",
+     "nth": 2,
+     "p": "a giant glass hourglass standing in the desert, tiny figures at its base",
+     "fg": {
+      "sal": 0.5,
+      "par": 1.5
+     },
+     "cam": {
+      "from": [
+       0.5,
+       0.46,
+       1.22
+      ],
+      "to": [
+       0.5,
+       0.5,
+       1.08
+      ]
+     },
+     "sand": 1
+    },
+    {
+     "id": "kb3",
+     "img": "keys/kb3.png",
+     "line": "hb2",
+     "parallax": 0.5,
+     "p": "a small blank white card nailed to a weathered wooden post in an empty desert",
+     "fg": {
+      "sal": 0.3,
+      "fill": true
+     },
+     "cam": {
+      "from": [
+       0.5,
+       0.47,
+       1.06
+      ],
+      "to": [
+       0.5,
+       0.43,
+       1.3
+      ]
+     },
+     "paste": [
+      {
+       "img": "assets/others_1.jpg",
+       "quad": [
+        [
+         0.28,
+         0.36
+        ],
+        [
+         0.72,
+         0.36
+        ],
+        [
+         0.72,
+         0.4827
+        ],
+        [
+         0.28,
+         0.4827
+        ]
+       ],
+       "fit": "contain",
+       "inset": 0,
+       "shade": 0.5,
+       "appear": "pop",
+       "ring": [
+        {
+         "box": [
+          0.7,
+          0.71,
+          0.94,
+          0.97
+         ],
+         "on": {
+          "word": "€372"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "kb4",
+     "img": "keys/kb4.png",
+     "line": "hb3",
+     "parallax": 0.5,
+     "p": "a colossal blank white monolith towering over the desert, one tiny figure below",
+     "fg": {
+      "sal": 0.3,
+      "fill": true
+     },
+     "cam": {
+      "from": [
+       0.5,
+       0.5,
+       1.02
+      ],
+      "to": [
+       0.46,
+       0.4,
+       1.42
+      ]
+     },
+     "paste": [
+      {
+       "img": "assets/rmh603_spend.jpg",
+       "quad": [
+        [
+         0.235,
+         0.3
+        ],
+        [
+         0.67,
+         0.3
+        ],
+        [
+         0.67,
+         0.421
+        ],
+        [
+         0.235,
+         0.421
+        ]
+       ],
+       "fit": "contain",
+       "bg": [
+        255,
+        255,
+        255
+       ],
+       "inset": 0,
+       "shade": 0.4,
+       "appear": "pop",
+       "ring": [
+        {
+         "box": [
+          0.59,
+          0.7,
+          0.95,
+          0.97
+         ],
+         "on": {
+          "word": "€107,958",
+          "shift": 0.5
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "kb5",
+     "img": "keys/kb5.png",
+     "line": "hb4",
+     "p": "one empty green leather armchair alone in a vast empty desert",
+     "fg": {
+      "sal": 0.5,
+      "par": 1.5
+     },
+     "cam": {
+      "from": [
+       0.5,
+       0.52,
+       1.25
+      ],
+      "to": [
+       0.5,
+       0.5,
+       1.1
+      ]
+     },
+     "sand": 1
+    }
+   ]
+  },
+  "c": {
+   "pull": "dark",
+   "lines": [
+    {
+     "id": "hc1",
+     "say": "Every agency you've hired showed you a number you had no way to check.",
+     "show": "Every agency you've hired showed you a number you had no way to check."
+    },
+    {
+     "id": "hc2",
+     "say": "The number that matters is one they never show you: where the budget went.",
+     "show": "The number that matters is one they never show you: where the budget went."
+    }
+   ],
+   "keys": [
+    {
+     "id": "kc1",
+     "img": "keys/kc1.png",
+     "line": "hc1",
+     "p": "a row of identical empty grey suits hanging on a clothes rail in the desert, nobody in them",
+     "fg": {
+      "sal": 0.5,
+      "par": 1.4,
+      "anim": {
+       "sway": {
+        "deg": 0.6,
+        "period": 3.2,
+        "pivot": [
+         0.5,
+         0.08
+        ]
+       }
+      }
+     },
+     "cam": {
+      "from": [
+       0.5,
+       0.5,
+       1.04
+      ],
+      "to": [
+       0.52,
+       0.48,
+       1.16
+      ]
+     },
+     "sand": 1
+    },
+    {
+     "id": "kc2",
+     "img": "keys/kc2.png",
+     "line": "hc1",
+     "word": "showed",
+     "p": "a hand holding up a sealed cream envelope with red wax seals, desert behind",
+     "fg": {
+      "sal": 0.5,
+      "par": 1.5,
+      "anim": {
+       "move": {
+        "from": [
+         0,
+         0.04
+        ],
+        "to": [
+         0,
+         0
+        ],
+        "ease": "out"
+       }
+      }
+     },
+     "cam": {
+      "from": [
+       0.5,
+       0.5,
+       1.05
+      ],
+      "to": [
+       0.48,
+       0.47,
+       1.18
+      ]
+     }
+    },
+    {
+     "id": "kc3",
+     "img": "keys/kc3.png",
+     "line": "hc1",
+     "word": "no",
+     "p": "a thick leather ledger wrapped in iron chains with a brass padlock, lying on a rock in the desert",
+     "fg": {
+      "sal": 0.5,
+      "par": 1.4
+     },
+     "cam": {
+      "from": [
+       0.5,
+       0.5,
+       1.24
+      ],
+      "to": [
+       0.5,
+       0.48,
+       1.08
+      ]
+     },
+     "glints": 4
+    },
+    {
+     "id": "kc4",
+     "img": "keys/kc4.png",
+     "line": "hc2",
+     "p": "a closed teal iron safe standing under a red rock arch in the desert",
+     "fg": {
+      "sal": 0.5,
+      "par": 1.4
+     },
+     "cam": {
+      "from": [
+       0.5,
+       0.5,
+       1.03
+      ],
+      "to": [
+       0.52,
+       0.56,
+       1.32
+      ]
+     },
+     "sand": 1
+    },
+    {
+     "id": "kc5",
+     "img": "keys/kc5.png",
+     "line": "hc2",
+     "word": "where",
+     "p": "a glowing golden path winding away through a red rock canyon toward a low sun",
+     "cam": {
+      "from": [
+       0.5,
+       0.64,
+       1.28
+      ],
+      "to": [
+       0.5,
+       0.44,
+       1.1
+      ]
+     },
+     "glints": 8,
+     "glow": [
+      {
+       "at": [
+        0.27,
+        0.09
+       ],
+       "r": 0.08,
+       "rgb": [
+        255,
+        222,
+        160
+       ],
+       "amp": 0.16
+      }
+     ]
+    }
+   ]
+  }
  }
 }

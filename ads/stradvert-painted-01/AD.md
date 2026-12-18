@@ -1,30 +1,37 @@
 # Stradvert Painted 01: where the money went (stradvert.org)
 
-One reel that sends people to the website, in the style of the Deepstash reel
+Three reels (one body, three hooks) that send people to the website, in the style of the Deepstash reel
 (instagram.com/reel/DcdDBWsgtJG). The full frame-by-frame analysis of that reel is in `ads/PAINTED_STYLE.md`.
 
-**This is version three (18 December 2026).** Same script, same voice, same paintings throughout.
+**This is version five (18 December 2026).** Same body, same voice, same paintings throughout.
 
 | Version | What it did | Ryan |
 |---|---|---|
 | One | Post header with our logo and address on top, soft melts between paintings, still pictures with a slow drift | "It looks like an ad inside an ad", "the transitions were really shit", "it needs to be more animation" |
 | Two | Header gone, movement inside every scene, and every change was a painted morph, a camera push or a whip pan | "The transitions are even worse just make them simple" |
-| Three (this one) | Header gone, movement inside every scene kept, and every change is a straight cut on the spoken word. No effect between paintings at all | |
+| Three | Header gone, movement inside every scene kept, and every change is a straight cut on the spoken word. No effect between paintings at all | "Take off the text overlay in the hook" |
+| Four | Version three with the hook overlay removed. The only words on screen are the captions and the real screenshots | "Yeah make 3 variations and add to trial queue" |
+| Five (this one) | Version four three times: the same body under three hooks, one pull type each, all in the trial queue | |
 
 | File | What it is |
 |---|---|
-| `out/stradvert_painted_01_share.mp4` | The reel. 1080x1920, 30 fps, 63.5 s, 173 words |
-| `out/stradvert_painted_01_share_sheet.jpg` | One frame per painting, for a ten second look |
-| `script.json` | The words, the text overlay for the hook, and for every painting: when it arrives, the camera, what moves, and the real images in it |
-| `keys/` | The 30 paintings, and for 23 of them the cut-out of the main object (`*_fg.png`) |
+| `a/out/stradvert_painted_01a_share.mp4` | Hook A, contradiction. 63.5 s, 173 words |
+| `b/out/stradvert_painted_01b_share.mp4` | Hook B, proof. 68.8 s, 168 words |
+| `c/out/stradvert_painted_01c_share.mp4` | Hook C, dark. 65.5 s, 182 words |
+| `*/out/*_share_sheet.jpg` | One frame per painting, for a ten second look |
+| `script.json` | The master: the body once (`lines`, `keys`) and the three openings under `hooks`, each with its own lines and its own paintings. For every painting: when it arrives, the camera, what moves, and the real images in it |
+| `a/`, `b/`, `c/` | Written by `ads/engine/variants.py` from the master. Each is one hook plus the body, with its own narrator track (`vo/`) and render (`out/`). Do not edit these by hand: change the master and run `variants.py` again |
+| `keys/` | The 40 paintings (26 for the body, 4 for hook A, 5 each for hooks B and C), and for 32 of them the cut-out of the main object (`*_fg.png`) |
 | `assets/` | The real things pasted into them: crops of the published screenshots and two unedited strips of the live stradvert.org/proof page |
-| `vo/` | The narrator's checked read |
+| `vo/takes/` | The narrator's checked reads, one file per line, shared by the three hooks, so the body is the very same read in all three |
+
+All three: 1080x1920, 30 fps, straight cuts, no header, no text overlay.
 
 ## What was copied from the reference, and what was changed
 
 | | Reference | Ours |
 |---|---|---|
-| Header | A borrowed-looking tweet with a tick | None. Full-screen picture. The context line is a two-line text overlay in your style, up for the hook only |
+| Header | A borrowed-looking tweet with a tick | None, and no text overlay either. Full-screen picture, captions only |
 | Picture | About 29 paintings, no cuts, each morphs into the next, figures act inside them | 30 paintings and 29 straight cuts, each on the word that names the next picture. No morphs (your call). Objects, skies and the camera move inside every one |
 | Captions | Capitals, spoken word in #DDF01C, at 63% height | The same, at 70% height so the middle of the frame is free for the proof |
 | Voice | Calm narrator, 158 words a minute | The approved narrator, clean (no radio effect), 168 words a minute |
@@ -46,28 +53,28 @@ One reel that sends people to the website, in the style of the Deepstash reel
 | Villain | Being told. Every agency says its ads work, and what people say costs them nothing |
 | Offer | Go to stradvert.org, tap Proof, read the spend column yourself. No form, no call, in this reel |
 
-## The triple hook
+## The three hooks
 
-| Beat | Where | Words |
-|---|---|---|
-| Context | Text overlay, on screen from frame 0 to 5.6 s | Every agency says its ads work. (this is how you check) |
-| Pull: contradiction | Narrator, 0.0 s | Ask a man what he wants, and he'll lie to you. |
-| Whiplash | Narrator, 3.0 s | Watch where his money goes, and he can't. |
+No Context beat is on screen in any of them (Ryan: "take off the text overlay in the hook"). The post caption
+carries it. Each hook runs straight into "Economists call this revealed preference."
 
-The viewer expects the next line to explain why people lie. It turns to money instead, and money is the
-whole ad.
+| Hook | Pull | Words | Whiplash | Paintings | Length of the hook |
+|---|---|---|---|---|---|
+| A | Contradiction | Ask a man what he wants, and he'll lie to you. | Watch where his money goes, and he can't. | A hooded figure, a hand lifting a mask, a trail of coins, the mask dropped among coins | 5.6 s |
+| B | Proof | Same account. Same year. One ad got €372. Another got €107,958. | Nobody chose that. | A vault door, an hourglass, a small card on a post with the real row on it (Spend € 371,66, ringed), a monolith with the real row on it (Spend € 107.958,82, ringed), an empty armchair | 10.9 s |
+| C | Dark | Every agency you've hired showed you a number you had no way to check. | The number that matters is one they never show you: where the budget went. | Empty suits on a rail, a hand holding a sealed envelope, a ledger in chains, a shut safe, a golden path leading away | 7.7 s |
 
-Two more hooks for the same body, not built yet. Each needs two new lines read and three or four paintings.
+- A: the viewer expects the next line to explain why people lie. It turns to money instead, and money is the
+  whole ad.
+- B: the viewer expects a brag about the bigger ad. "Nobody chose that" takes the credit away from us and gives
+  it to the money, which is the idea the body then names. It is the hook ranked first in the proof vault. It is
+  also the longest, because the big number takes four seconds to say.
+- C: the riskiest, and the most likely to get shared by other agency owners. It names no agency.
 
-| Pull | Words | Whiplash |
-|---|---|---|
-| Proof | Same account. Same year. One ad got 372 euros. Another got 107,958. | Nobody chose that. |
-| Dark | Every agency you've hired showed you a number you had no way to check. | The number that matters is one they never show you: where the budget went. |
+The body repeats hook B's two figures at 47 to 60 seconds with the full screenshots. That is on purpose: the
+hook opens the question, the proof section answers it.
 
-The proof hook is the one already ranked first in the proof vault. The dark hook is the riskiest and the most
-likely to get shared by other agency owners.
-
-## What moves (version three)
+## What moves
 
 | | What it is | Where |
 |---|---|---|
@@ -92,6 +99,9 @@ likely to get shared by other agency owners.
 10. The action: go, tap Proof, read the spend column.
 
 ## The script, word for word
+
+The first two rows are hook A. Times are hook A's: the body starts 5.4 s later in hook B and 2.2 s later in
+hook C.
 
 | Time | Line | Painting |
 |---|---|---|
@@ -124,7 +134,7 @@ Three steps a viewer can do with one thumb before the reel loops.
 
 - One vein: yes. Money is the only honest answer, start to finish.
 - Terms defined: "revealed preference" is defined in the next sentence. "Spend column" is on screen in four paintings before it is said.
-- No filler: 173 words. Nothing can be cut without breaking the chain.
+- No filler: 173 words with hook A, 168 with B, 182 with C. Nothing can be cut without breaking the chain.
 - Reads aloud: the narrator's final audio matches the script word for word on a speech-to-text check.
 - Stranger-proof: no client is named out loud, no jargon before the product arrives.
 - Rails: no "unscripted", "no actors" or "real reactions". No guarantee. No prices. No ranking. No urgency. The claim is about how Meta allocated budget, not a fair test. The home page is never shown, because its headline uses a word you do not say on screen.
@@ -139,9 +149,14 @@ piece of the original, never rearranged inside itself.
 | Purchases 31,809.00, ROAS 2.67, Ad spend €863,979.71 | The Real Mad Honey account overview. The revenue tile is left off on purpose: the page shows it for account size, not as money we made |
 | RMH058M 1.18 € 371,66. RMH762 1.78 € 316,77. RMH070 1.74 € 312,35. RMH625 1.68 € 225,38 | The four other video ads in the same account, same 365 days. Their thumbnails are cropped off so nobody else's face is in our ad |
 | RMH603, ROAS 2.77, Spend € 107.958,82, with its thumbnail | Our street interview ad, the Motion card |
+| Hook B only: the RMH058M row (Spend € 371,66) on the card, then the RMH603 row (Spend € 107.958,82) on the monolith | The same two crops the body uses later, each with its spend figure ringed as the number is said |
 | Two strips of the proof page, scrolled inside the painted phone | Captured from the live site on 18 December 2026, phone layout, unedited. The first is the top of the page. The second starts at the metric rows of the embedded account screenshot (ROAS and spend for our four biggest ads) and runs through "What Meta did with the budget" to the client's two quotes. It starts below the row of ad thumbnails on purpose: one of those thumbnails is a split screen with a famous podcast, and a celebrity's face and show logo do not belong in our own ad |
 
 Spoken claims against the page:
+- Hook B, "One ad got three hundred and seventy-two euros": €371.66, said to the nearest euro, exactly as the
+  proof vault's own hook words it. The screenshot on screen shows € 371,66.
+- Hook B, "Another got one hundred and seven thousand, nine hundred and fifty-eight euros": €107,958.82. Not
+  rounded up.
 - "a few hundred euros of budget each": €225.38 to €371.66.
 - "over one hundred and seven thousand euros": €107,958.82. Not rounded up.
 - "Nobody chose that. Meta moved the money on its own.": the page says "Meta allocated the budget automatically, nobody chose it."
@@ -176,7 +191,12 @@ in euros, the same as the narration. Nothing contradicts, but a sharp viewer wil
 - Loudness: -14.3 LUFS, peak -1.1 dBFS. The music dips 8 dB while the narrator speaks and comes back in the
   pauses, so the brand name stays crisp. With the music held flat, the speech checker misheard "Stradvert" once.
 
-## Caption for the post
+## Captions for the posts
+
+Each ends with the standard three lines (apply link, proof link, `#explore`). The full text is in
+`ads/trial_queue.json`.
+
+Hook A:
 
 ```
 Ask a man what he wants and he'll lie to you. Watch where his money goes and he can't.
@@ -185,11 +205,28 @@ Coca-Cola learned it in 1985. Nearly 200,000 taste tests said yes. 79 days later
 Ad budgets work the same way. The number that matters is where the money went.
 
 When an agency shows you results, do you get a number or the account?
+```
 
-Want street ads for your brand? Apply at stradvert.org/apply
-See the ad accounts: stradvert.org/proof
+Hook B:
 
-#explore
+```
+Same account. Same year. One ad got €372. Another got €107,958.
+
+Nobody chose that. Meta moved the money on its own. Economists have a name for it: revealed preference.
+What people say is free. What they pay for is the truth.
+
+Which of the two would you have backed?
+```
+
+Hook C:
+
+```
+Every agency you've hired showed you a number you had no way to check.
+
+The number that matters is where the budget went. In one client's account, their other videos got a few
+hundred euros each and one of our street ads got over €107,000. The screenshots are on the site.
+
+Has an agency ever shown you the ad account?
 ```
 
 ## Ryan to decide
@@ -213,4 +250,6 @@ See the ad accounts: stradvert.org/proof
    transition looked worse than a cut, and our figures move as cut-outs with the camera travelling through
    layers, but nobody turns their head. Matching theirs properly needs a paid image-to-video tool. I did not
    spend your credits on it.
-7. Not scheduled. Say the word and it goes in the trial queue with the caption above.
+7. All three are in the trial queue (`ads/TRIAL_QUEUE.md`): hook A Mon 21 Dec, hook B Tue 22 Dec, hook C Wed 23
+   Dec, each at 19:05 UK, as trial reels with the AI label on. Each can be edited or cancelled in Upload-Post
+   until the minute it goes out.

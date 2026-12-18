@@ -16,7 +16,7 @@ people, then lands on a client's ad account. All fifteen are scheduled as Instag
 | `stradvert-vox-03/` | Angle 3. Twelve in an hour: the crowd guessing the weight of an ox in 1907, then twelve street ads filmed in one hour for Pulse of Potential, seven switched off, five survived |
 | `stradvert-vox-04/` | Angle 4. A third of the account: a hidden microphone on radio in 1947, Humans of New York, then five street ads carrying a third of Real Mad Honey's spend for a year |
 | `stradvert-vox-05/` | Angle 5. We give you the account: the Pepsi taste test of 1975, agency numbers nobody can verify, then the published client ad accounts |
-| `stradvert-painted-01/` | A different style: the painted explainer reel. Revealed preference and New Coke, then stradvert.org as the place where every number is a screenshot. One reel, not scheduled yet |
+| `stradvert-painted-01/` | A different style: the painted explainer reel. Revealed preference and New Coke, then stradvert.org as the place where every number is a screenshot. One body, three hooks (`a/`, `b/`, `c/`), in the trial queue |
 | `PAINTED_STYLE.md` | The reference reel for that style analysed frame by frame, the measured spec, and how ours is built |
 | `TRIAL_QUEUE.md`, `trial_queue.json` | What is scheduled on Instagram as trial reels, when, with which caption, and how to read the result |
 | `*/a`, `*/b`, `*/c` | One folder per hook. Same body, different opening |
@@ -63,25 +63,30 @@ karaoke captions, a calm narrator who teaches one named idea and only then says 
 Read `PAINTED_STYLE.md` first: it has the template with the share of runtime for each beat. Every `script.json`
 field is listed at the top of `engine/painted.py`.
 
-1. Write `script.json` in a new folder: the lines, the `title` (a two-line text overlay that carries the Context
-   beat through the hook), `lead`, `tail`. No post header.
-2. `python ads/engine/vo.py full ads/<reel>`. Every line must come back word for word.
+1. Write `script.json` in a new folder: the body's lines, `lead`, `tail`. No post header and no `title` overlay
+   over the hook (Ryan took both off). The openings go under `"hooks"`: `a`, `b`, `c`, each with its own `lines`
+   and its own `keys` (three hooks is the standard, one pull type each).
+2. `python ads/engine/variants.py ads/<reel>` writes `ads/<reel>/a`, `b` and `c`: each is that hook plus the body,
+   sharing the paintings, the real images and the narrator's takes. Run it again after any change to the master.
+   Then `python ads/engine/vo.py full ads/<reel>/a` (and `b`, `c`). Every line must come back word for word.
 3. Paint. One picture per clause, three or four seeds each: `python ads/engine/paint.py run jobs.json <dir>`,
    then `paint.py sheet` and copy the best of each to `<reel>/keys/`. No faces.
-4. Add the `keys` list: which painting arrives on which line or word, a `p` (what it shows), a `cam` (from and
+4. Add the `keys` lists (the body's at the top level, each hook's under its hook): which painting arrives on
+   which line or word, a `p` (what it shows), a `cam` (from and
    to), and what moves: `fg` with an `anim` for the main object, `sky`, `glints`, `glow`, `sand`. Every change
    is a straight cut, which is the default, so leave `in` out. No morphs, pushes, whip pans or dissolves: Ryan
    rejected all of them.
-5. `python ads/engine/painted.py matte ads/<reel>` cuts out the object in every key that has an `fg`.
+5. `python ads/engine/painted.py matte ads/<reel>` cuts out the object in every key that has an `fg`, hooks
+   included.
 6. Anything that has to be believed is a real image. `python ads/engine/painted.py grid <painting> <out.jpg>`
    gives a labelled grid: read the four corners of the phone screen or the frame off it and add a `paste`
    entry, timed with `on` to the word that names it. A page can `scroll`, and a spoken number can get a `ring`.
    A page on a phone gets `"on": -0.4` so it is there on the first frame after the cut.
    Keep real numbers out of the caption band (frame rows .68 to .72).
-7. Look before rendering: `python ads/engine/painted.py still ads/<reel> <seconds> out.jpg` for one frame,
-   `python ads/engine/painted.py strip ads/<reel> <t0> <t1> 9 out.jpg` for a move or a cut.
-8. `python ads/engine/painted.py build ads/<reel> <name>`.
-9. `python ads/engine/check.py ads/<reel> ads/<reel>/out/<name>_share.mp4`.
+7. Look before rendering: `python ads/engine/painted.py still ads/<reel>/a <seconds> out.jpg` for one frame,
+   `python ads/engine/painted.py strip ads/<reel>/a <t0> <t1> 9 out.jpg` for a move or a cut.
+8. `python ads/engine/painted.py build ads/<reel>/a <name>a`, and the same for `b` and `c`.
+9. `python ads/engine/check.py ads/<reel>/a ads/<reel>/a/out/<name>a_share.mp4`, and the same for `b` and `c`.
 
 ## Put them in the trial queue
 

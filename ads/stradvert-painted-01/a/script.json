@@ -1,0 +1,1680 @@
+{
+ "engine": "chatterbox",
+ "ref": "ads/voice/storyteller.wav",
+ "tempo": 1.08,
+ "gap": 0.3,
+ "tries": 8,
+ "heard_as": {
+  "str advert": "stradvert",
+  "strad vert": "stradvert",
+  "stratavert": "stradvert",
+  "stradavert": "stradvert",
+  "stradverd": "stradvert",
+  "stradford": "stradvert",
+  "stratford": "stradvert",
+  "stradver ": "stradvert ",
+  "dot org": "org",
+  "coca cola": "coca-cola",
+  "79": "seventy-nine"
+ },
+ "lines": [
+  {
+   "id": "hook1",
+   "say": "Ask a man what he wants, and he'll lie to you.",
+   "show": "Ask a man what he wants, and he'll lie to you."
+  },
+  {
+   "id": "hook2",
+   "say": "Watch where his money goes, and he can't.",
+   "show": "Watch where his money goes, and he can't."
+  },
+  {
+   "id": "name",
+   "say": "Economists call this revealed preference.",
+   "show": "Economists call this revealed preference."
+  },
+  {
+   "id": "define",
+   "say": "What people say is free. What they pay for is the truth.",
+   "show": "What people say is free. What they pay for is the truth."
+  },
+  {
+   "id": "ex1",
+   "say": "In nineteen eighty-five, Coca-Cola ran nearly two hundred thousand taste tests.",
+   "show": "In 1985, Coca-Cola ran nearly 200,000 taste tests."
+  },
+  {
+   "id": "ex2",
+   "say": "People said they preferred a new recipe, so Coke launched it.",
+   "show": "People said they preferred a new recipe, so Coke launched it."
+  },
+  {
+   "id": "ex3",
+   "say": "Seventy-nine days later the old one was back, and it outsold the new one.",
+   "show": "79 days later the old one was back, and it outsold the new one."
+  },
+  {
+   "id": "turn",
+   "say": "Advertising has the same problem. Every agency says its ads work.",
+   "show": "Advertising has the same problem. Every agency says its ads work."
+  },
+  {
+   "id": "bridge",
+   "say": "So don't ask if the ads worked. Ask where the money went.",
+   "show": "So don't ask if the ads worked. Ask where the money went."
+  },
+  {
+   "id": "reveal",
+   "say": "That's what stradvert dot org is for.",
+   "show": "That's what stradvert.org is for."
+  },
+  {
+   "id": "analogy",
+   "say": "It looks like any agency's results page, except every number is a real screenshot from a real client's ad account.",
+   "show": "It looks like any agency's results page, except every number is a real screenshot from a real client's ad account."
+  },
+  {
+   "id": "proof1",
+   "say": "In one account, the client's other videos got a few hundred euros of budget each.",
+   "show": "In one account, the client's other videos got a few hundred euros of budget each."
+  },
+  {
+   "id": "proof2",
+   "say": "One of our street interview ads got over one hundred and seven thousand euros.",
+   "show": "One of our street interview ads got over €107,000."
+  },
+  {
+   "id": "proof3",
+   "say": "Nobody chose that. Meta moved the money on its own.",
+   "show": "Nobody chose that. Meta moved the money on its own."
+  },
+  {
+   "id": "tag",
+   "say": "Every agency gives you a number. We give you the account.",
+   "show": "Every agency gives you a number. We give you the account."
+  },
+  {
+   "id": "cta",
+   "say": "Go to stradvert dot org, tap proof, and read the spend column yourself.",
+   "show": "Go to stradvert.org, tap Proof, and read the spend column yourself."
+  }
+ ],
+ "lead": 0.12,
+ "tail": 1.4,
+ "keys": [
+  {
+   "id": "k01",
+   "img": "keys/k01.png",
+   "line": "hook1",
+   "p": "a tall dark robed figure standing in the desert facing a red rock spire, pale sun",
+   "fg": {
+    "sal": 0.5,
+    "box": [
+     0,
+     0.15,
+     0.45,
+     1
+    ],
+    "par": 1.6
+   },
+   "cam": {
+    "from": [
+     0.5,
+     0.5,
+     1.03
+    ],
+    "to": [
+     0.47,
+     0.48,
+     1.13
+    ]
+   },
+   "glow": [
+    {
+     "at": [
+      0.345,
+      0.115
+     ],
+     "r": 0.09,
+     "rgb": [
+      255,
+      236,
+      170
+     ],
+     "amp": 0.16
+    }
+   ],
+   "sand": 1
+  },
+  {
+   "id": "k02",
+   "img": "keys/k02.png",
+   "line": "hook1",
+   "word": "and",
+   "p": "a hand holding up a white porcelain theatre mask in front of a desert mountain",
+   "fg": {
+    "sal": 0.5,
+    "depth": 0.55,
+    "anim": {
+     "move": {
+      "from": [
+       0,
+       0.035
+      ],
+      "to": [
+       0,
+       -0.02
+      ],
+      "ease": "out"
+     },
+     "sway": {
+      "deg": 0.5,
+      "period": 4.5,
+      "pivot": [
+       0.5,
+       1.0
+      ]
+     }
+    }
+   },
+   "cam": {
+    "from": [
+     0.5,
+     0.5,
+     1.05
+    ],
+    "to": [
+     0.5,
+     0.46,
+     1.16
+    ]
+   }
+  },
+  {
+   "id": "k03",
+   "img": "keys/k03.png",
+   "line": "hook2",
+   "p": "a trail of large gold coins lying on desert sand leading to the horizon",
+   "cam": {
+    "from": [
+     0.52,
+     0.62,
+     1.32
+    ],
+    "to": [
+     0.5,
+     0.42,
+     1.18
+    ]
+   },
+   "glints": 9,
+   "sand": 1
+  },
+  {
+   "id": "k04",
+   "img": "keys/k04.png",
+   "line": "hook2",
+   "word": "and",
+   "p": "a cracked white porcelain mask lying on the sand beside gold coins",
+   "fg": {
+    "sal": 0.5,
+    "par": 0.6
+   },
+   "cam": {
+    "from": [
+     0.5,
+     0.5,
+     1.04
+    ],
+    "to": [
+     0.56,
+     0.52,
+     1.2
+    ]
+   },
+   "glints": 6,
+   "sand": 1
+  },
+  {
+   "id": "k05a",
+   "img": "keys/k05a.png",
+   "line": "name",
+   "p": "old leather ledger books and a brass jug on a desk by a window",
+   "cam": {
+    "from": [
+     0.5,
+     0.52,
+     1.1
+    ],
+    "to": [
+     0.5,
+     0.5,
+     1.2
+    ]
+   }
+  },
+  {
+   "id": "k05",
+   "img": "keys/k05.png",
+   "line": "name",
+   "word": "revealed",
+   "p": "a red velvet curtain pulled aside revealing a desert valley, gold coins below",
+   "fg": {
+    "depth": 0.5,
+    "cut": [
+     [
+      0.3,
+      0.78,
+      1,
+      1
+     ]
+    ],
+    "par": 1.5,
+    "anim": {
+     "move": {
+      "from": [
+       0,
+       0
+      ],
+      "to": [
+       -0.03,
+       -0.03
+      ],
+      "ease": "inout"
+     }
+    }
+   },
+   "cam": {
+    "from": [
+     0.5,
+     0.5,
+     1.22
+    ],
+    "to": [
+     0.5,
+     0.5,
+     1.05
+    ]
+   },
+   "glints": 6,
+   "sky": {
+    "v": 26
+   }
+  },
+  {
+   "id": "k06",
+   "img": "keys/k06.png",
+   "line": "define",
+   "p": "white balloons floating up into the sky above a crowd of tiny robed figures",
+   "fg": {
+    "sal": 0.4,
+    "depth": 0.3,
+    "box": [
+     0,
+     0,
+     1,
+     0.7
+    ],
+    "anim": {
+     "move": {
+      "from": [
+       0,
+       0.03
+      ],
+      "to": [
+       0,
+       -0.06
+      ]
+     },
+     "bob": {
+      "amp": 0.003,
+      "period": 3.4
+     }
+    },
+    "grow": 15
+   },
+   "cam": {
+    "from": [
+     0.5,
+     0.54,
+     1.1
+    ],
+    "to": [
+     0.5,
+     0.46,
+     1.14
+    ]
+   }
+  },
+  {
+   "id": "k07",
+   "img": "keys/k07.png",
+   "line": "define",
+   "word": "What",
+   "nth": 2,
+   "p": "an antique brass balance scale holding a white feather and gold coins",
+   "fg": {
+    "sal": 0.5,
+    "anim": {
+     "sway": {
+      "deg": 0.6,
+      "period": 3.2,
+      "pivot": [
+       0.5,
+       0.93
+      ]
+     }
+    }
+   },
+   "cam": {
+    "from": [
+     0.5,
+     0.5,
+     1.05
+    ],
+    "to": [
+     0.5,
+     0.56,
+     1.22
+    ]
+   },
+   "glints": 8,
+   "sky": {
+    "v": 26
+   }
+  },
+  {
+   "id": "k08a",
+   "img": "keys/k08a.png",
+   "line": "ex1",
+   "p": "an old 1980s television set standing in the desert",
+   "fg": {
+    "sal": 0.5
+   },
+   "cam": {
+    "from": [
+     0.5,
+     0.55,
+     1.06
+    ],
+    "to": [
+     0.52,
+     0.6,
+     1.3
+    ]
+   },
+   "sand": 1,
+   "sky": {
+    "v": 28
+   },
+   "paste": [
+    {
+     "gen": "tv",
+     "quad": [
+      [
+       0.405,
+       0.445
+      ],
+      [
+       0.69,
+       0.455
+      ],
+      [
+       0.69,
+       0.685
+      ],
+      [
+       0.4,
+       0.68
+      ]
+     ],
+     "inset": 0,
+     "alpha": 0.55,
+     "on": 0
+    }
+   ]
+  },
+  {
+   "id": "k08",
+   "img": "keys/k08.png",
+   "line": "ex1",
+   "word": "ran",
+   "p": "a row of pale blue paper cups on a long wooden table in the desert",
+   "fg": {
+    "sal": 0.5
+   },
+   "cam": {
+    "from": [
+     0.42,
+     0.6,
+     1.25
+    ],
+    "to": [
+     0.6,
+     0.64,
+     1.32
+    ]
+   },
+   "sand": 1
+  },
+  {
+   "id": "k09",
+   "img": "keys/k09.png",
+   "line": "ex2",
+   "p": "a hand pointing at a tall blue paper cup on a wooden table",
+   "fg": {
+    "sal": 0.5,
+    "depth": 0.5
+   },
+   "cam": {
+    "from": [
+     0.5,
+     0.5,
+     1.05
+    ],
+    "to": [
+     0.56,
+     0.5,
+     1.2
+    ]
+   }
+  },
+  {
+   "id": "k10",
+   "img": "keys/k10.png",
+   "line": "ex2",
+   "word": "so",
+   "p": "a giant glass cola bottle standing in the desert like a monument, big clouds",
+   "fg": {
+    "sal": 0.5,
+    "grow": 15
+   },
+   "cam": {
+    "from": [
+     0.5,
+     0.6,
+     1.3
+    ],
+    "to": [
+     0.5,
+     0.42,
+     1.22
+    ]
+   },
+   "sky": {
+    "v": 34
+   }
+  },
+  {
+   "id": "k11",
+   "img": "keys/k11.png",
+   "line": "ex3",
+   "p": "an old glass bottle of amber cola on a red velvet cushion by a window",
+   "fg": {
+    "sal": 0.5
+   },
+   "cam": {
+    "from": [
+     0.5,
+     0.5,
+     1.06
+    ],
+    "to": [
+     0.52,
+     0.46,
+     1.24
+    ]
+   }
+  },
+  {
+   "id": "k12",
+   "img": "keys/k12.png",
+   "line": "ex3",
+   "word": "and",
+   "p": "a dark glass bottle on a rock with a heap of gold coins, desert sun",
+   "fg": {
+    "depth": 0.45
+   },
+   "cam": {
+    "from": [
+     0.5,
+     0.52,
+     1.05
+    ],
+    "to": [
+     0.5,
+     0.6,
+     1.25
+    ]
+   },
+   "glints": 12,
+   "glow": [
+    {
+     "at": [
+      0.73,
+      0.165
+     ],
+     "r": 0.1,
+     "rgb": [
+      255,
+      232,
+      160
+     ],
+     "amp": 0.16
+    }
+   ]
+  },
+  {
+   "id": "k13",
+   "img": "keys/k13.png",
+   "line": "turn",
+   "p": "a blank white billboard on tall posts alone in the empty desert",
+   "fg": {
+    "sal": 0.5
+   },
+   "cam": {
+    "from": [
+     0.55,
+     0.5,
+     1.06
+    ],
+    "to": [
+     0.66,
+     0.44,
+     1.3
+    ]
+   },
+   "sand": 1,
+   "sky": {
+    "v": 24
+   }
+  },
+  {
+   "id": "k14",
+   "img": "keys/k14.png",
+   "line": "turn",
+   "word": "Every",
+   "p": "four faceless mannequin figures in grey suits standing in the desert",
+   "fg": {
+    "sal": 0.5,
+    "par": 1.5
+   },
+   "cam": {
+    "from": [
+     0.42,
+     0.5,
+     1.14
+    ],
+    "to": [
+     0.58,
+     0.5,
+     1.2
+    ]
+   },
+   "sky": {
+    "v": 28
+   },
+   "sand": 1
+  },
+  {
+   "id": "k15",
+   "img": "keys/k15.png",
+   "line": "bridge",
+   "p": "an old teal brass megaphone lying half buried in desert sand",
+   "fg": {
+    "sal": 0.5,
+    "anim": {
+     "sway": {
+      "deg": 0.5,
+      "period": 5,
+      "pivot": [
+       0.5,
+       0.8
+      ]
+     }
+    }
+   },
+   "cam": {
+    "from": [
+     0.5,
+     0.5,
+     1.05
+    ],
+    "to": [
+     0.56,
+     0.6,
+     1.26
+    ]
+   },
+   "sand": 1
+  },
+  {
+   "id": "k16",
+   "img": "keys/k16.png",
+   "line": "bridge",
+   "word": "Ask",
+   "nth": 2,
+   "p": "large gold coins scattered across flat desert sand to the horizon",
+   "cam": {
+    "from": [
+     0.5,
+     0.6,
+     1.28
+    ],
+    "to": [
+     0.5,
+     0.42,
+     1.2
+    ]
+   },
+   "glints": 14,
+   "sand": 1
+  },
+  {
+   "id": "k17",
+   "img": "keys/k17.png",
+   "line": "reveal",
+   "parallax": 0.5,
+   "paste": [
+    {
+     "img": "assets/site_proof_page_top.png",
+     "quad": [
+      [
+       0.333,
+       0.056
+      ],
+      [
+       0.722,
+       0.056
+      ],
+      [
+       0.722,
+       0.706
+      ],
+      [
+       0.333,
+       0.706
+      ]
+     ],
+     "shade": 0.1,
+     "inset": 0.004,
+     "scroll": {
+      "from": 0,
+      "to": 0.5,
+      "t": [
+       0.4,
+       2.0
+      ]
+     },
+     "head": {
+      "img": "assets/site_proof_top.png",
+      "rows": 194
+     },
+     "on": -0.4
+    }
+   ],
+   "p": "a hand holding a smartphone upright in the desert",
+   "fg": {
+    "sal": 0.5,
+    "depth": 0.5,
+    "anim": {
+     "move": {
+      "from": [
+       0,
+       0.06
+      ],
+      "to": [
+       0,
+       0
+      ],
+      "ease": "out",
+      "t": [
+       0,
+       0.3
+      ]
+     },
+     "bob": {
+      "amp": 0.0025,
+      "period": 4
+     }
+    }
+   },
+   "cam": {
+    "from": [
+     0.5,
+     0.46,
+     1.06
+    ],
+    "to": [
+     0.5,
+     0.42,
+     1.24
+    ]
+   }
+  },
+  {
+   "id": "k18",
+   "img": "keys/k18.png",
+   "line": "analogy",
+   "p": "a museum gallery hall with gilded picture frames on pale green walls",
+   "cam": {
+    "from": [
+     0.44,
+     0.5,
+     1.1
+    ],
+    "to": [
+     0.56,
+     0.5,
+     1.22
+    ]
+   }
+  },
+  {
+   "id": "k19",
+   "img": "keys/k19.png",
+   "line": "analogy",
+   "word": "except",
+   "parallax": 0.5,
+   "paste": [
+    {
+     "img": "assets/acct_1.jpg",
+     "quad": [
+      [
+       0.24,
+       0.275
+      ],
+      [
+       0.76,
+       0.275
+      ],
+      [
+       0.76,
+       0.37150000000000005
+      ],
+      [
+       0.24,
+       0.37150000000000005
+      ]
+     ],
+     "fit": "contain",
+     "inset": 0,
+     "shade": 0.5,
+     "appear": "pop",
+     "on": {
+      "word": "every"
+     }
+    },
+    {
+     "img": "assets/acct_2.jpg",
+     "quad": [
+      [
+       0.24,
+       0.3865
+      ],
+      [
+       0.76,
+       0.3865
+      ],
+      [
+       0.76,
+       0.483
+      ],
+      [
+       0.24,
+       0.483
+      ]
+     ],
+     "fit": "contain",
+     "inset": 0,
+     "shade": 0.5,
+     "appear": "pop",
+     "on": {
+      "word": "number"
+     }
+    },
+    {
+     "img": "assets/acct_4.jpg",
+     "quad": [
+      [
+       0.24,
+       0.498
+      ],
+      [
+       0.76,
+       0.498
+      ],
+      [
+       0.76,
+       0.5945
+      ],
+      [
+       0.24,
+       0.5945
+      ]
+     ],
+     "fit": "contain",
+     "inset": 0,
+     "shade": 0.5,
+     "appear": "pop",
+     "on": {
+      "word": "real"
+     }
+    }
+   ],
+   "p": "a large blank white billboard in a wooden frame in the desert, clouds",
+   "fg": {
+    "sal": 0.3,
+    "fill": true
+   },
+   "cam": {
+    "from": [
+     0.5,
+     0.48,
+     1.1
+    ],
+    "to": [
+     0.5,
+     0.47,
+     1.25
+    ]
+   },
+   "sky": {
+    "v": 28
+   }
+  },
+  {
+   "id": "k20",
+   "img": "keys/k20.png",
+   "line": "proof1",
+   "parallax": 0.5,
+   "paste": [
+    {
+     "img": "assets/others_1.jpg",
+     "quad": [
+      [
+       0.2775,
+       0.195
+      ],
+      [
+       0.7475,
+       0.195
+      ],
+      [
+       0.7475,
+       0.3261
+      ],
+      [
+       0.2775,
+       0.3261
+      ]
+     ],
+     "fit": "contain",
+     "inset": 0,
+     "shade": 0.5,
+     "appear": "pop",
+     "on": {
+      "word": "one"
+     },
+     "ring": [
+      {
+       "box": [
+        0.7,
+        0.71,
+        0.94,
+        0.97
+       ],
+       "on": {
+        "word": "few",
+        "shift": -0.08
+       }
+      }
+     ]
+    },
+    {
+     "img": "assets/others_2.jpg",
+     "quad": [
+      [
+       0.2775,
+       0.338
+      ],
+      [
+       0.7475,
+       0.338
+      ],
+      [
+       0.7475,
+       0.4691
+      ],
+      [
+       0.2775,
+       0.4691
+      ]
+     ],
+     "fit": "contain",
+     "inset": 0,
+     "shade": 0.5,
+     "appear": "pop",
+     "on": {
+      "word": "client's"
+     },
+     "ring": [
+      {
+       "box": [
+        0.7,
+        0.71,
+        0.94,
+        0.97
+       ],
+       "on": {
+        "word": "few",
+        "shift": 0.03
+       }
+      }
+     ]
+    },
+    {
+     "img": "assets/others_3.jpg",
+     "quad": [
+      [
+       0.2775,
+       0.481
+      ],
+      [
+       0.7475,
+       0.481
+      ],
+      [
+       0.7475,
+       0.6121
+      ],
+      [
+       0.2775,
+       0.6121
+      ]
+     ],
+     "fit": "contain",
+     "inset": 0,
+     "shade": 0.5,
+     "appear": "pop",
+     "on": {
+      "word": "other"
+     },
+     "ring": [
+      {
+       "box": [
+        0.7,
+        0.71,
+        0.94,
+        0.97
+       ],
+       "on": {
+        "word": "few",
+        "shift": 0.14
+       }
+      }
+     ]
+    },
+    {
+     "img": "assets/others_4.jpg",
+     "quad": [
+      [
+       0.2775,
+       0.7
+      ],
+      [
+       0.7475,
+       0.7
+      ],
+      [
+       0.7475,
+       0.8311
+      ],
+      [
+       0.2775,
+       0.8311
+      ]
+     ],
+     "fit": "contain",
+     "inset": 0,
+     "shade": 0.5,
+     "appear": "pop",
+     "on": {
+      "word": "videos"
+     },
+     "ring": [
+      {
+       "box": [
+        0.7,
+        0.71,
+        0.94,
+        0.97
+       ],
+       "on": {
+        "word": "few",
+        "shift": 0.25
+       }
+      }
+     ]
+    }
+   ],
+   "p": "an ornate gilded picture frame with a blank canvas standing in the desert",
+   "fg": {
+    "depth": 0.8,
+    "fill": true
+   },
+   "cam": {
+    "from": [
+     0.5,
+     0.47,
+     1.08
+    ],
+    "to": [
+     0.5,
+     0.47,
+     1.14
+    ]
+   },
+   "sky": {
+    "v": 22
+   }
+  },
+  {
+   "id": "k21",
+   "img": "keys/k21.png",
+   "line": "proof2",
+   "parallax": 0.5,
+   "paste": [
+    {
+     "img": "assets/rmh603_card.jpg",
+     "crop": [
+      0,
+      95,
+      360,
+      773
+     ],
+     "quad": [
+      [
+       0.225,
+       0.195
+      ],
+      [
+       0.79,
+       0.195
+      ],
+      [
+       0.79,
+       0.8
+      ],
+      [
+       0.225,
+       0.8
+      ]
+     ],
+     "fit": "contain",
+     "bg": [
+      236,
+      230,
+      218
+     ],
+     "shade": 0.15,
+     "inset": 0.004,
+     "appear": "wipe",
+     "dur": 0.35
+    }
+   ],
+   "p": "an ornate gilded picture frame standing on a heap of gold coins",
+   "cam": {
+    "from": [
+     0.5,
+     0.47,
+     1.1
+    ],
+    "to": [
+     0.5,
+     0.46,
+     1.2
+    ]
+   },
+   "glints": 10
+  },
+  {
+   "id": "k21b",
+   "img": "keys/k21b.png",
+   "line": "proof2",
+   "word": "over",
+   "parallax": 0.5,
+   "paste": [
+    {
+     "img": "assets/rmh603_spend.jpg",
+     "quad": [
+      [
+       0.205,
+       0.198
+      ],
+      [
+       0.798,
+       0.198
+      ],
+      [
+       0.798,
+       0.438
+      ],
+      [
+       0.205,
+       0.438
+      ]
+     ],
+     "fit": "contain",
+     "bg": [
+      255,
+      255,
+      255
+     ],
+     "shade": 0.4,
+     "inset": 0.02,
+     "appear": "pop",
+     "ring": [
+      {
+       "box": [
+        0.59,
+        0.7,
+        0.95,
+        0.97
+       ],
+       "on": {
+        "word": "€107,000",
+        "shift": 0.28
+       }
+      }
+     ]
+    }
+   ],
+   "p": "a wooden billboard with blank white panels standing in the desert",
+   "fg": {
+    "sal": 0.3,
+    "fill": true
+   },
+   "cam": {
+    "from": [
+     0.5,
+     0.46,
+     1.12
+    ],
+    "to": [
+     0.5,
+     0.4,
+     1.3
+    ]
+   },
+   "sky": {
+    "v": 26
+   }
+  },
+  {
+   "id": "k22",
+   "img": "keys/k22.png",
+   "line": "proof3",
+   "p": "an empty round council table with empty teal chairs in a desert canyon, glowing light",
+   "cam": {
+    "from": [
+     0.5,
+     0.52,
+     1.3
+    ],
+    "to": [
+     0.5,
+     0.5,
+     1.08
+    ]
+   },
+   "glow": [
+    {
+     "at": [
+      0.54,
+      0.165
+     ],
+     "r": 0.11,
+     "rgb": [
+      150,
+      235,
+      215
+     ],
+     "amp": 0.14
+    }
+   ],
+   "sand": 1
+  },
+  {
+   "id": "k23",
+   "img": "keys/k23.png",
+   "line": "proof3",
+   "word": "Meta",
+   "p": "a long curving ribbon of gold flying across the sky above the desert",
+   "fg": {
+    "sal": 0.5,
+    "anim": {
+     "move": {
+      "from": [
+       -0.035,
+       0.02
+      ],
+      "to": [
+       0.035,
+       -0.02
+      ]
+     },
+     "bob": {
+      "amp": 0.005,
+      "period": 3
+     }
+    }
+   },
+   "cam": {
+    "from": [
+     0.5,
+     0.58,
+     1.2
+    ],
+    "to": [
+     0.5,
+     0.44,
+     1.2
+    ]
+   },
+   "glints": 10,
+   "sky": {
+    "v": 34
+   }
+  },
+  {
+   "id": "k24",
+   "img": "keys/k24.png",
+   "line": "tag",
+   "p": "a hand in a suit sleeve holding out a small blank white card, desert mountain",
+   "fg": {
+    "depth": 0.45,
+    "anim": {
+     "move": {
+      "from": [
+       -0.03,
+       0.05
+      ],
+      "to": [
+       0,
+       0
+      ],
+      "ease": "out"
+     },
+     "rot": {
+      "from": 3,
+      "to": -1,
+      "pivot": [
+       0.3,
+       0.95
+      ]
+     }
+    }
+   },
+   "cam": {
+    "from": [
+     0.5,
+     0.5,
+     1.06
+    ],
+    "to": [
+     0.46,
+     0.42,
+     1.26
+    ]
+   }
+  },
+  {
+   "id": "k25",
+   "img": "keys/k25.png",
+   "line": "tag",
+   "word": "We",
+   "parallax": 0.5,
+   "paste": [
+    {
+     "img": "assets/others_1.jpg",
+     "quad": [
+      [
+       0.2395,
+       0.281
+      ],
+      [
+       0.4903,
+       0.3064
+      ],
+      [
+       0.4894,
+       0.3607
+      ],
+      [
+       0.2326,
+       0.337
+      ]
+     ],
+     "fit": "contain",
+     "inset": 0,
+     "shade": 0.5,
+     "appear": "pop",
+     "on": {
+      "word": "We"
+     }
+    },
+    {
+     "img": "assets/others_2.jpg",
+     "quad": [
+      [
+       0.2322,
+       0.3404
+      ],
+      [
+       0.4893,
+       0.364
+      ],
+      [
+       0.4883,
+       0.421
+      ],
+      [
+       0.225,
+       0.3993
+      ]
+     ],
+     "fit": "contain",
+     "inset": 0,
+     "shade": 0.5,
+     "appear": "pop",
+     "on": {
+      "word": "give"
+     }
+    },
+    {
+     "img": "assets/others_3.jpg",
+     "quad": [
+      [
+       0.2246,
+       0.4029
+      ],
+      [
+       0.4883,
+       0.4245
+      ],
+      [
+       0.4873,
+       0.4843
+      ],
+      [
+       0.217,
+       0.4648
+      ]
+     ],
+     "fit": "contain",
+     "inset": 0,
+     "shade": 0.5,
+     "appear": "pop",
+     "on": {
+      "word": "you"
+     }
+    },
+    {
+     "img": "assets/others_4.jpg",
+     "quad": [
+      [
+       0.2165,
+       0.4686
+      ],
+      [
+       0.4872,
+       0.488
+      ],
+      [
+       0.4861,
+       0.5509
+      ],
+      [
+       0.2085,
+       0.5339
+      ]
+     ],
+     "fit": "contain",
+     "inset": 0,
+     "shade": 0.5,
+     "appear": "pop",
+     "on": {
+      "word": "the"
+     }
+    },
+    {
+     "img": "assets/rmh603_spend.jpg",
+     "quad": [
+      [
+       0.5435,
+       0.3267
+      ],
+      [
+       0.784,
+       0.3193
+      ],
+      [
+       0.7891,
+       0.3826
+      ],
+      [
+       0.5436,
+       0.3893
+      ]
+     ],
+     "fit": "contain",
+     "inset": 0,
+     "shade": 0.5,
+     "appear": "pop",
+     "on": {
+      "word": "account",
+      "shift": -0.14
+     },
+     "ring": [
+      {
+       "box": [
+        0.59,
+        0.7,
+        0.95,
+        0.97
+       ],
+       "on": {
+        "word": "account",
+        "shift": -0.02
+       }
+      }
+     ]
+    }
+   ],
+   "p": "a huge open ledger book with blank pages lying on the desert sand, seen from above",
+   "cam": {
+    "from": [
+     0.5,
+     0.48,
+     1.18
+    ],
+    "to": [
+     0.5,
+     0.48,
+     1.3
+    ]
+   },
+   "shift": -0.4
+  },
+  {
+   "id": "k26",
+   "img": "keys/k26.png",
+   "line": "cta",
+   "parallax": 0.5,
+   "paste": [
+    {
+     "img": "assets/site_proof_page_top.png",
+     "quad": [
+      [
+       0.352,
+       0.076
+      ],
+      [
+       0.731,
+       0.076
+      ],
+      [
+       0.731,
+       0.714
+      ],
+      [
+       0.352,
+       0.714
+      ]
+     ],
+     "shade": 0.1,
+     "inset": 0.004,
+     "keep": [
+      0.6,
+      0.325,
+      0.745,
+      0.41
+     ],
+     "scroll": {
+      "from": 0,
+      "to": 0,
+      "t": [
+       0,
+       1
+      ]
+     },
+     "head": {
+      "img": "assets/site_proof_top.png",
+      "rows": 194
+     },
+     "ring": [
+      {
+       "box": [
+        0.195,
+        0.064,
+        0.315,
+        0.081
+       ],
+       "on": {
+        "word": "tap",
+        "shift": -0.2
+       }
+      }
+     ],
+     "on": -0.4
+    }
+   ],
+   "p": "two hands holding a smartphone, a finger touching the screen, desert",
+   "fg": {
+    "sal": 0.5,
+    "depth": 0.5,
+    "anim": {
+     "bob": {
+      "amp": 0.0025,
+      "period": 4
+     }
+    }
+   },
+   "cam": {
+    "from": [
+     0.52,
+     0.44,
+     1.1
+    ],
+    "to": [
+     0.54,
+     0.4,
+     1.26
+    ]
+   }
+  },
+  {
+   "id": "k27",
+   "img": "keys/k27.png",
+   "line": "cta",
+   "word": "read",
+   "parallax": 0.5,
+   "paste": [
+    {
+     "img": "assets/site_proof_page_case.png",
+     "quad": [
+      [
+       0.348,
+       0.16
+      ],
+      [
+       0.703,
+       0.165
+      ],
+      [
+       0.665,
+       0.728
+      ],
+      [
+       0.332,
+       0.722
+      ]
+     ],
+     "shade": 0.1,
+     "inset": 0.004,
+     "scroll": {
+      "from": 0,
+      "to": 0.79,
+      "t": [
+       0.15,
+       2.3
+      ]
+     },
+     "head": {
+      "img": "assets/site_proof_top.png",
+      "rows": 194
+     },
+     "on": -0.4
+    }
+   ],
+   "p": "a hand holding a white smartphone in the desert",
+   "fg": {
+    "sal": 0.5,
+    "depth": 0.5,
+    "anim": {
+     "bob": {
+      "amp": 0.0025,
+      "period": 4
+     }
+    }
+   },
+   "cam": {
+    "from": [
+     0.5,
+     0.47,
+     1.1
+    ],
+    "to": [
+     0.52,
+     0.45,
+     1.22
+    ]
+   }
+  }
+ ],
+ "music": {
+  "file": "ads/music/cc0/johnbartmann_above_the_clouds.mp3",
+  "start": 28,
+  "gain": -11,
+  "lift": {
+   "line": "reveal",
+   "db": 3
+  },
+  "duck": 8
+ },
+ "endcard": "stradvert.org/proof",
+ "root": "..",
+ "takes": "../vo/takes",
+ "pull": "contradiction"
+}

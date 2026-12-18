@@ -14,7 +14,7 @@ measured spec, the beat template and how ours is built. The first reel is `ads/s
 
 | Share of runtime | Beat |
 |---|---|
-| Frame 0 to the end of the hook | The Context beat as a plain two-line text overlay in Ryan's style (a statement, then a bracketed lowercase line). No post header, no logo, no address |
+| Frame 0 | The painting, the narrator and the captions. No post header, no logo, no address, no text overlay |
 | 0 to 10% | Pull, then Whiplash: two short mirrored sentences |
 | about 10% | "[Field] call this [name]." One named, real, sourced idea |
 | to 20% | The idea in plain words |
@@ -25,7 +25,19 @@ measured spec, the beat template and how ours is built. The first reel is `ads/s
 | to 92% | The tagline |
 | to 100% | A call to action a thumb can do in three taps. The address stays on screen after the last word |
 
-About 170 words for a minute. One painting per clause, about 30 in all, each on screen 1.3 to 4 seconds.
+About 170 words for a minute. One painting per clause, about 30 in all, each on screen 1 to 4 seconds.
+
+## Three hooks, every time
+
+A painted reel ships as three reels: one body, three openings, one pull type each (Ryan, 18 December 2026:
+"make 3 variations and add to trial queue"). The master `script.json` holds the body once and the openings
+under `"hooks"` (`a`, `b`, `c`), each with its own lines and its own four or five paintings.
+`python ads/engine/variants.py ads/<reel>` writes `a/`, `b/` and `c/`, which share the paintings, the real
+images and the narrator's takes, so the body is the same read in all three. Then all three go in the trial
+queue (`ads/TRIAL_QUEUE.md`): same time of day on three days running, Instagram's AI label on.
+
+A proof hook says numbers, so its paintings carry the real crops with the figure ringed, same as the proof
+section. Every hook must run straight into the body's first line without a join showing.
 
 ## What Ryan has rejected (18 December 2026), so never again
 
@@ -36,6 +48,9 @@ About 170 words for a minute. One painting per clause, about 30 in all, each on 
   worse just make them simple." So every change is a **straight cut on the word the narrator says**. That is
   the engine's default: a key needs no `in`. The reference never cuts, and we do not copy that. Do not bring a
   morph, a push, a whip pan or a dissolve back unless Ryan asks for one by name.
+- **A text overlay over the hook.** We had a two-line Context overlay in his usual style. "Take off the text
+  overlay in the hook." So no `title` in `script.json` unless he asks for one. The only words on screen are the
+  captions and the real screenshots. The Context beat goes in the post caption.
 - **Still pictures with a slow drift.** "It needs to be more animation." Every scene has a camera that travels,
   an object that moves on its own layer, and something alive in the air (sky, glints, dust, sand). This is
   where the animation lives. Keep it.

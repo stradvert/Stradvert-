@@ -1,4 +1,4 @@
-# Trial queue: the collage reels on Instagram
+# Trial queue: the collage and painted reels on Instagram
 
 Scheduled 17 December 2026 through Upload-Post, profile `default` (Instagram @trevscaled), as Trial Reels:
 shown to non-followers first, shared to followers only if they do well. Times are Europe/London.
@@ -61,6 +61,31 @@ See the ad accounts: stradvert.org/proof
 
 #explore
 ```
+
+## The painted reel: three hooks (added 18 December 2026)
+
+`ads/stradvert-painted-01/`: one body (revealed preference, New Coke, then stradvert.org and the real
+screenshots), three openings. Same slot on three days running, so the only thing that changes is the hook.
+19:05 was free on all three days. Nothing already in the queue was moved or edited.
+
+| Reel | Goes out | Hook | File | First line of the caption | Job id |
+|---|---|---|---|---|---|
+| p01a | Mon 21 Dec, 19:05 | Contradiction | `stradvert-painted-01/a/out/stradvert_painted_01a_share.mp4` | Ask a man what he wants and he'll lie to you. Watch where his money goes and he can't. | `fd44a853269d4f78a8aee741b276fa5b` |
+| p01b | Tue 22 Dec, 19:05 | Proof | `stradvert-painted-01/b/out/stradvert_painted_01b_share.mp4` | Same account. Same year. One ad got €372. Another got €107,958. | `69cbde029dee4a53b1a11920ccd44180` |
+| p01c | Wed 23 Dec, 19:05 | Dark | `stradvert-painted-01/c/out/stradvert_painted_01c_share.mp4` | Every agency you've hired showed you a number you had no way to check. | `1fbe13ef63154dffb9c110390881b0e4` |
+
+Same settings as the collage reels: Instagram only, trial reel, AI label on. Here the label is on for a second
+reason too: the pictures are AI paintings. Checks before they went in: 1080x1920, 30 fps, -14.3 to -14.5 LUFS,
+final audio matches the script word for word, captions checked against the proof page and scanned for dashes.
+The live schedule was read back after scheduling: three found, right times, trial mode on, AI label on, no
+other post in the same minute.
+
+How to read it: this is a hook test, so compare 3 second hold first, then average watch time against length
+(63.5, 68.8 and 65.5 seconds). The winning hook is the one to build the next painted body under. Compare the
+style against the collage reels on shares and saves per 1,000 views, not on views.
+
+Open before these go out (Ryan): listen to each once (nobody has heard the audio), and confirm Martijn's
+permission covers Real Mad Honey's dashboard, his name and his quotes in an ad.
 
 ## Settings used on every post
 

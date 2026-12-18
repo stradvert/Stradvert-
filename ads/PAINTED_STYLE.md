@@ -99,8 +99,11 @@ an image-to-video model run between a first and a last frame. That is a guess.
 
 The reference sits under a fake tweet. That works for a faceless quote page. With our logo and our address in
 it, it read as a sponsored link card: an ad inside an ad. On paid it is worse, because Meta already frames the
-video with the page name and "Sponsored". So ours is full screen, and the Context beat is a plain two-line text
-overlay that stays up for the hook and goes when the idea is named.
+video with the page name and "Sponsored". So ours is full screen.
+
+We then put the Context beat on as a plain two-line text overlay over the hook. Ryan took that off too ("take
+off the text overlay in the hook"). So the hook is the painting, the narrator and the captions, nothing else.
+The engine still has `title` in `script.json` for a reel where he asks for one. Leave it out otherwise.
 
 ## What we do not copy: the morphs (decided 18 December 2026)
 
@@ -135,7 +138,11 @@ Everything runs locally, so a reel costs nothing in credits.
 | Music | One real recording, low, lifted at the reveal | Rights in `ads/music/CREDITS.md` |
 
 ```bash
-python ads/engine/vo.py full ads/<reel>
+python ads/engine/variants.py ads/<reel>
+```
+
+```bash
+python ads/engine/vo.py full ads/<reel>/a
 ```
 
 ```bash
@@ -143,14 +150,20 @@ python ads/engine/painted.py matte ads/<reel>
 ```
 
 ```bash
-python ads/engine/painted.py build ads/<reel>
+python ads/engine/painted.py build ads/<reel>/a <name>a
 ```
 
 ```bash
-python ads/engine/check.py ads/<reel> ads/<reel>/out/<name>_share.mp4
+python ads/engine/check.py ads/<reel>/a ads/<reel>/a/out/<name>a_share.mp4
 ```
 
-`script.json` holds the lines, the `title` overlay, and a `keys` list: one painting per entry, cued to the start
+The last three commands are run for `a`, `b` and `c`.
+
+A reel is one body and three hooks. The master `script.json` holds the body once and the openings under
+`"hooks"`, and `python ads/engine/variants.py ads/<reel>` writes a ready-to-build folder for each (`a/`, `b/`,
+`c/`) that shares the paintings, the real images and the narrator's takes. Build and check each folder.
+
+`script.json` holds the lines and a `keys` list: one painting per entry, cued to the start
 of a line or to a word in it, with a camera, what moves inside it, and any real images pasted
 into a four-corner area. Every field is listed at the top of `ads/engine/painted.py`.
 
