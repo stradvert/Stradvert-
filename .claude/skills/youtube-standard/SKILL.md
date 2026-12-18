@@ -1,0 +1,112 @@
+---
+name: youtube-standard
+description: Ryan's YouTube standard for the Going Human series and any long-form video. Use EVERY time you script, title, package, plan a shoot for, or edit a YouTube video for Ryan. Built from transcript studies of Iman Gadzhi, School of Hard Knocks, Channel 5, Brandon Buckingham and Ryan's own channel (content/youtube/study/). Overrides older scripts in content/youtube/.
+---
+
+# Ryan's YouTube standard
+
+Source studies live in `content/youtube/study/`. Read the one that matches the format before writing. Scoring tools live in `tools/youtube/` (hookscore.py, title.py, deadair.py, retention.py). They are rough word-pattern checks: a low score means look again, a high score proves nothing.
+
+The audience is marketing managers and brand owners. The job is booked calls, not views. Every rule below serves that.
+
+## 1. Pick the format first
+
+| Format | Use for | Model |
+|---|---|---|
+| A. Street episode | Trade shows, business districts, "asking X" videos | School of Hard Knocks + Channel 5 |
+| B. Inside episode | A visit with stakes: an HQ, a client, an event | Brandon Buckingham |
+| C. Talking head with proof | Lessons, results, breakdowns | Iman Gadzhi |
+
+Do not mix formats inside one video. A personal-story vlog is not a format: story only appears as one failure beat inside A, B or C.
+
+## 2. Title and thumbnail (all formats)
+
+- 6 to 8 words, under 45 characters. The subject must survive a 40-character mobile cut.
+- No trade words (UGC, creatives, agency, ROAS, retainer). Iman's trade titles are his worst performers.
+- Format A: one fixed sentence with one changing slot, the group. "Asking [specific, enviable group] [one question]". A vague group loses.
+- Format B: two parts. "Hook with real tension | Inside [named place]".
+- Format C: viewer benefit plus one specific number.
+- Thumbnail: three words maximum, never repeating a word from the title.
+- Write ten titles, run `tools/youtube/title.py`, show Ryan the top three with the issue on each.
+- Known flop on Ryan's channel: "Why Brands Pay Me To Talk to Strangers" (422 views). Do not reuse the "X pays me to Y" shape without a number or a named place.
+
+## 3. The first 90 seconds
+
+**Format C (talking head):**
+- "You" in the first sentence.
+- The title said back as a numbered promise before 0:16.
+- First real value before 0:55, inside 200 words. No "quick context" block, no channel intro.
+- Credential as one clause with a number, undercut within 10 seconds.
+
+**Format A (street):**
+- 0:00 to 0:45: montage of the best answers, mostly numbers, question audible, ending on a cut-off answer. Never open on Ryan talking to camera.
+- 0:45 to 1:15: two-sentence promise to camera.
+- First full interview starts by 1:30.
+
+**Format B (inside):**
+- Open on the ending or a contradiction.
+- Then in order: place, stakes, question, promise. Under 90 seconds, ending on the words of the title.
+- Third-party proof inside 20 seconds. Stakes are numbers, dates and names, and they must be true.
+
+Write five hooks, run `tools/youtube/hookscore.py`, show Ryan the top two.
+
+## 4. Body structure
+
+**Format C:**
+- Three or four numbered sections of 90 to 160 seconds. Repeat the title phrase in every transition.
+- Each section: the rule in 10 words or fewer, "here's what I mean", the common mistake, a story with numbers, the rule again as an instruction.
+- A re-hook about every 60 seconds. One open loop planted before 1:10 that pays off after halfway.
+- One failure story with a number and a feeling at 35 to 45% of runtime, before the win.
+- Every "I" story ends on "you". Target at least as many "you" as "I".
+
+**Format A:**
+- One spine question asked of everyone.
+- Two tiers: 3 or 4 anchor interviews of 60 to 180 seconds, plus 12 to 20 bites of 5 to 20 seconds.
+- A number inside the first 30 seconds of each interview, repeated back.
+- Recap to camera for 15 to 20 seconds after each anchor.
+- Keep one rejection in. Tease the best guest in the intro.
+- Final act in a new location with a shift from funny to sincere. End on an interviewee's line that calls back to the cold open.
+
+**Format B:**
+- Narration is about a fifth of runtime: 5 to 20 seconds every 60 to 90 seconds. Silence at the peak.
+- Introduce each person with name, role and one striking fact.
+- Ryan is the outsider: keep one mistake in.
+- End on reflection.
+
+## 5. Interviewing (formats A and B)
+
+- Question first, pitch second. Then "one quick minute?"
+- Questions under 12 words. Ryan speaks 10 to 16% of the words.
+- Follow-ups: "Why?", their last phrase repeated, "Give me a range", "Break that down", "So what you're saying is...".
+- Stay deadpan and take everyone seriously. Interviewees are prospects, never a spectacle.
+- Leave pauses in.
+- Always finish by taking the business name and contact details to send the clip. That contact is a lead.
+- Standard question list: `content/youtube/study/school-of-hard-knocks.md`, section 7.
+
+## 6. Close
+
+- Under 45 seconds. One destination (stradvert.org/proof, or the Calendly link), one specific question for the comments. No subscribe ask.
+
+## 7. Edit rules
+
+- Talking head is cut to 230 to 250 words a minute. Run `tools/youtube/deadair.py` on the transcript first; trim gaps from the middle so both sides keep a breath.
+- Something new on screen at every re-hook: a number, a screenshot, a street clip. A talking head with nothing to look at is a podcast.
+- Sound effects land on the cut, never before or after it. Check sync by rendering and watching the whole file, not by sampling frames.
+- No motion-graphics template look for formats A and B: raw footage, hard cuts, burned-in captions, one music bridge between acts.
+- Script length check: spoken words divided by 240 equals minutes. A 9-minute video needs about 2,100 words of talking head, or street footage to fill the gap.
+
+## 8. After publishing
+
+- At 48 hours and 7 days, get the retention export from YouTube Studio and run `tools/youtube/retention.py`. Name the single biggest leak and change one thing in the next video.
+
+## 9. Rails (never break)
+
+- Never name or show DOT Trading. Its numbers may appear unnamed ("a trading client").
+- Never say or caption: unscripted, no actors, real reactions, pioneered, guarantee, Fiverr, any price.
+- Every number is screenshot-able. Real Mad Honey figures are spend, in euros. Pulse of Potential is always "five of twelve ads".
+- Links: stradvert.org/proof and calendly.com/ryantrevis/30min only.
+- No em dashes or en dashes in anything written for Ryan.
+
+## 10. Limits of this standard
+
+It was built from transcripts and title data only. Camera work, zoom timing, colour and sound design in the reference videos were not seen. When Ryan supplies reference video files, study them frame by frame and extend section 7.
