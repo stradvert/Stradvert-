@@ -8,7 +8,7 @@ Our first reel in this style is `ads/stradvert-painted-01/`. The renderer is `ad
 
 ## What it is in one line
 
-A calm narrator teaches one named idea over oil paintings that melt into each other with no cuts, under a
+A calm narrator teaches one named idea over oil paintings that turn into each other with no cuts, under a
 fixed tweet-style header, and only at 59% of the runtime says "That's what Deepstash is for."
 
 ## The layout (never changes for 65 seconds)
@@ -95,6 +95,13 @@ answer to the idea, not a change of subject.
 What I could not measure: which tool made the paintings and the morphs. It looks like an image generator plus
 an image-to-video model run between a first and a last frame. That is a guess.
 
+## What we do not copy: the header (decided 18 December 2026)
+
+The reference sits under a fake tweet. That works for a faceless quote page. With our logo and our address in
+it, it read as a sponsored link card: an ad inside an ad. On paid it is worse, because Meta already frames the
+video with the page name and "Sponsored". So ours is full screen, and the Context beat is a plain two-line text
+overlay that stays up for the hook and goes when the idea is named.
+
 ## How we build ours
 
 Everything runs locally, so a reel costs nothing in credits.
@@ -102,15 +109,28 @@ Everything runs locally, so a reel costs nothing in credits.
 | Step | Tool | Notes |
 |---|---|---|
 | Paintings | SDXL Lightning (2 steps, OpenVINO, on the processor), about 13 s each | Licence openrail++. No people's faces: hands, hoods, masks, statues, objects |
-| Depth | Depth Anything V2 small (Apache 2.0) | Gives each still a slow 3D camera move so it is never a frozen picture |
-| Melt | `painted.py` | Both paintings are pushed along the same flowing field while the next one soaks through in patches |
-| Real things | Pasted into a painted phone, frame or billboard | Dashboards and the website are always real screenshots, never painted |
-| Captions | Montserrat ExtraBold capitals, the spoken word in #DDF01C | Timed from the narrator's own word times |
+| Sharpness | Real-ESRGAN general x4v3 (BSD 3) | Each painting is enlarged twice, so the camera can push in without going soft. Paintings only, never a screenshot |
+| Object and plate | IS-Net general use and Depth Anything V2 small (both Apache 2.0) | `painted.py matte` cuts the main object out. The hole behind it is filled, so the object and the background are two layers |
+| Camera | `cam` in `script.json` | Push, pull, pan or tilt, with real parallax: near things slide and grow faster than far ones |
+| Movement inside | `fg.anim`, `sky`, `glints`, `glow`, `sand` | The object moves on its own (a hand lifts, balloons rise, a curtain opens, a ribbon crosses). Skies drift, gold glints, lights pulse, dust and blown sand cross the frame |
+| Transitions | `painted.py morph` | No dissolves. The painter makes six in-between paintings for every change, from a mix of the two pictures, and the frames between them are tweened along optical flow. One painting turns into the next. About 80 s a transition, cached |
+| Change of pace | `in: {"type": "push"}` or `"whip"` | A drive into the next picture, or a fast pan. At the turns in the argument, and wherever a real image has to stay on screen through the change |
+| Real things | Pasted into a painted phone, frame, billboard or ledger | Dashboards and the website are always real screenshots, never painted, never run through a model. They are kept out of the in-between paintings, and they come on only once a painting has landed and fade out before it starts to change, so a real number is never bent or garbled |
+| Proof that moves | `paste` with `on`, `appear`, `scroll`, `head`, `ring` | Tiles arrive on the word that names them, the real page scrolls inside the phone under its own sticky bar, and a red marker rings the number as it is said |
+| Captions | Montserrat ExtraBold capitals, the spoken word in #DDF01C, at 70% of the height | Timed from the narrator's own word times. Lower than the reference, to leave the middle for the proof |
 | Voice | The same narrator as the collage ads, word-checked against the script | `ads/engine/vo.py` |
 | Music | One real recording, low, lifted at the reveal | Rights in `ads/music/CREDITS.md` |
 
 ```bash
 python ads/engine/vo.py full ads/<reel>
+```
+
+```bash
+python ads/engine/painted.py matte ads/<reel>
+```
+
+```bash
+python ads/engine/painted.py morph ads/<reel>
 ```
 
 ```bash
@@ -121,12 +141,23 @@ python ads/engine/painted.py build ads/<reel>
 python ads/engine/check.py ads/<reel> ads/<reel>/out/<name>_share.mp4
 ```
 
-`script.json` holds the lines, the header, and a `keys` list: one painting per entry, cued to the start of a
-line or to a word in it, with a camera move and an optional real image pasted into a four-corner area.
+`script.json` holds the lines, the `title` overlay, and a `keys` list: one painting per entry, cued to the start
+of a line or to a word in it, with a camera, what moves inside it, how it arrives, and any real images pasted
+into a four-corner area. Every field is listed at the top of `ads/engine/painted.py`.
+
+Three things to know before changing a scene:
+
+- A change to a key's camera, object movement or sky changes the two frames its transitions start and end on,
+  so `morph` repaints those two transitions (under three minutes).
+- Captions cover frame rows .68 to .72. In painting coordinates that band is the camera's centre y plus .17 to
+  .23, divided by the zoom. Real numbers stay out of it.
+- A drifting sky only works when nothing with a soft edge floats in it. Leave `sky` off those paintings.
+- A morph takes a real image off screen for the length of the change plus a fifth of a second either side. When
+  the proof has to hold (an ad card into its spend row, a tap into the page), use a push instead.
 
 ## Where ours is weaker than the reference, honestly
 
-- Their paintings move inside the frame (a hand lowers, a crowd jumps). Ours are stills with a 3D camera drift
-  and a liquid melt between them. Real in-scene motion needs a paid image-to-video model.
+- Their figures act (a man shoves a plate away, a crowd jumps). Ours move as cut-outs: a hand lifts, balloons
+  rise, a curtain opens, the camera travels through layers. Acting needs a paid image-to-video model.
 - Their painter is better. Ours is a small free model: good landscapes and objects, weaker hands.
 - Our rule is no generated people, so there are no faces. Theirs leans on faces for emotion.

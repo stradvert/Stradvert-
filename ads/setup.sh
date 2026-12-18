@@ -7,7 +7,7 @@ FONTS="${AD_FONTS:-$HOME/.cache/ad-fonts}"
 mkdir -p "$MODELS" "$FONTS"
 
 pip install -q kokoro-onnx faster-whisper "av<19" soundfile librosa scipy pillow numpy onnxruntime transformers
-# The painted reels (ads/engine/painted.py, paint.py): a depth model for the camera, an image model for the paintings
+# The painted reels (ads/engine/painted.py, paint.py): depth, cut-out and enlarging models for the scenes, an image model for the paintings
 pip install -q opencv-python-headless openvino-genai openvino-tokenizers huggingface_hub
 
 for f in kokoro-v1.0.onnx voices-v1.0.bin; do
@@ -38,7 +38,15 @@ done
 DA="$MODELS/depth-anything-v2-small"; mkdir -p "$DA"
 [ -s "$DA/model.onnx" ] || curl -sSL -o "$DA/model.onnx" "https://huggingface.co/onnx-community/depth-anything-v2-small/resolve/main/onnx/model.onnx"
 
+# IS-Net general use (Apache 2.0, about 170 MB): cuts the main object out of a painting so it can move on its own layer
+IS="$MODELS/isnet"; mkdir -p "$IS"
+[ -s "$IS/isnet-general-use.onnx" ] || curl -sSL -o "$IS/isnet-general-use.onnx" "https://github.com/danielgatis/rembg/releases/download/v0.0.0/isnet-general-use.onnx"
+
+# Real-ESRGAN general x4v3 (BSD 3, about 5 MB): enlarges a painting so the camera can push in. Paintings only, never a screenshot
+RE="$MODELS/realesr"; mkdir -p "$RE"
+[ -s "$RE/realesr-general-x4v3.onnx" ] || curl -sSL -o "$RE/realesr-general-x4v3.onnx" "https://huggingface.co/CoderViking/realesr-general-x4v3-onnx/resolve/main/realesr-general-x4v3.onnx"
+
 command -v ffmpeg >/dev/null || echo "ffmpeg is missing: install it before rendering"
 echo "models: $(ls "$MODELS" | wc -l) entries in $MODELS, narrator: $(du -sh "$CB" | cut -f1) (about 3.4G expected)"
 echo "fonts:  $(ls "$FONTS" | wc -l) files in $FONTS (12 expected)"
-echo "painter: only needed for new paintings. Fetch it once (about 4.5 GB) with: python ads/engine/paint.py get"
+echo "painter: needed for new paintings and for the in-between pictures of every transition. Fetch it once (about 4.5 GB) with: python ads/engine/paint.py get"

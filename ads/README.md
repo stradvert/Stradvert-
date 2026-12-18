@@ -27,7 +27,7 @@ people, then lands on a client's ad account. All fifteen are scheduled as Instag
 | `*/takes/` | The narrator's checked reads, one file per line, shared by the three hooks |
 | `stradvert.py` | What every Stradvert ad shares: the product page and the offer page |
 | `engine/` | The renderer: `collage.py`, `props.py`, `render.py`, the narrator `voice.py` and `vo.py`, `variants.py`, `mix.py`, `check.py` |
-| `engine/painted.py`, `engine/paint.py` | The painted style: the renderer (header, melting paintings, karaoke captions, sound) and the local painter |
+| `engine/painted.py`, `engine/paint.py` | The painted style: the renderer (cameras with parallax, moving objects, painted morphs, timed proof, karaoke captions, sound) and the local painter |
 | `voice/storyteller.wav` | The clip the narrator takes its tone from. Synthetic, nobody's real voice |
 | `music/` | Real recordings only, with rights notes in `music/CREDITS.md` |
 | `setup.sh` | One-time install of the voice models, fonts and python packages |
@@ -58,21 +58,29 @@ cp -r ads/stradvert-vox-02 ads/<new-angle> && rm -rf ads/<new-angle>/{a,b,c,take
 
 ## Make a painted reel
 
-The second style: a fixed post header, oil paintings that melt into each other with no cuts, karaoke captions,
-a calm narrator who teaches one named idea and only then says "That's what stradvert.org is for."
-Read `PAINTED_STYLE.md` first: it has the template with the share of runtime for each beat.
+The second style: full-screen oil paintings that turn into each other with no cuts, movement inside every scene,
+karaoke captions, a calm narrator who teaches one named idea and only then says "That's what stradvert.org is for."
+Read `PAINTED_STYLE.md` first: it has the template with the share of runtime for each beat. Every `script.json`
+field is listed at the top of `engine/painted.py`.
 
-1. Write `script.json` in a new folder: the lines, the `header` (it carries the Context beat), `lead`, `tail`.
+1. Write `script.json` in a new folder: the lines, the `title` (a two-line text overlay that carries the Context
+   beat through the hook), `lead`, `tail`. No post header.
 2. `python ads/engine/vo.py full ads/<reel>`. Every line must come back word for word.
 3. Paint. One picture per clause, three or four seeds each: `python ads/engine/paint.py run jobs.json <dir>`,
    then `paint.py sheet` and copy the best of each to `<reel>/keys/`. No faces.
-4. Anything that has to be believed is a real image. `python ads/engine/painted.py grid <painting> <out.jpg>`
+4. Add the `keys` list: which painting arrives on which line or word, a `p` (what it shows), a `cam` (from and
+   to), and what moves: `fg` with an `anim` for the main object, `sky`, `glints`, `glow`, `sand`. Most changes
+   are morphs. Give two or three an `in` of `push` or `whip`.
+5. `python ads/engine/painted.py matte ads/<reel>` cuts out the object in every key that has an `fg`.
+6. Anything that has to be believed is a real image. `python ads/engine/painted.py grid <painting> <out.jpg>`
    gives a labelled grid: read the four corners of the phone screen or the frame off it and add a `paste`
-   entry. Keep real numbers out of painting rows .505 to .57, where the captions sit.
-5. Add the `keys` list (which painting arrives on which line or word), `music` and `endcard`.
-6. `python ads/engine/painted.py still ads/<reel> <seconds> out.jpg` for a look, then
-   `python ads/engine/painted.py build ads/<reel> <name>`. About seven minutes for a minute of reel.
-7. `python ads/engine/check.py ads/<reel> ads/<reel>/out/<name>_share.mp4`.
+   entry, timed with `on` to the word that names it. A page can `scroll`, and a spoken number can get a `ring`.
+   Keep real numbers out of the caption band (frame rows .68 to .72).
+7. Look before rendering: `python ads/engine/painted.py still ads/<reel> <seconds> out.jpg` for one frame,
+   `python ads/engine/painted.py strip ads/<reel> <t0> <t1> 9 out.jpg` for a move or a transition.
+8. `python ads/engine/painted.py morph ads/<reel>` paints the in-between pictures: about 80 seconds a
+   transition, cached. Then `python ads/engine/painted.py build ads/<reel> <name>`.
+9. `python ads/engine/check.py ads/<reel> ads/<reel>/out/<name>_share.mp4`.
 
 ## Put them in the trial queue
 
