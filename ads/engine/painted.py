@@ -1,32 +1,32 @@
-"""Painted reel: full-screen paintings that turn into each other, with movement inside every scene, and karaoke captions.
+"""Painted reel: full-screen paintings, a straight cut on the spoken word, movement inside every scene, karaoke captions.
 
   python ads/engine/painted.py matte <ad_dir> [--force]             cut the main object out of each painting that asks for it
-  python ads/engine/painted.py morph <ad_dir>                       paint the in-between pictures for every transition (slow, cached)
   python ads/engine/painted.py build <ad_dir> [name] [--draft] [--jobs 4]   -> out/<name>_share.mp4
   python ads/engine/painted.py sound <ad_dir> [name]                only the sound again, over out/picture.mp4
   python ads/engine/painted.py still <ad_dir> <seconds> <out.jpg>   one frame, for a look
-  python ads/engine/painted.py strip <ad_dir> <t0> <t1> <n> <out.jpg>   n frames side by side: how a transition or a move reads
+  python ads/engine/painted.py strip <ad_dir> <t0> <t1> <n> <out.jpg>   n frames side by side: how a cut or a move reads
   python ads/engine/painted.py grid  <painting.png> <out.jpg> [quad json]   a labelled grid, to read corners off by eye
   python ads/engine/painted.py quad  <painting.png> [debug.jpg]     find a blank white area (canvas, phone screen)
+  python ads/engine/painted.py morph <ad_dir>                       only for keys that ask for "in": {"type": "morph"}. Off by default
 
-What changed from the first version, and why (Ryan, 18 Dec 2026: "it looks like an ad inside an ad", "the transitions
-were really shit", "it needs to be more animation"):
-  no post header   The tweet-style card on top of the reference works for a faceless quote page. With a brand logo and a
-                   URL in it, it reads as a sponsored link card, and on paid the platform already frames the video with
-                   the page name. So the picture is full screen and the context line is a plain text overlay on the hook.
-  transitions      No dissolves. The painter itself makes six in-between paintings for every change (image to image from
-                   a mix of the two pictures), and the frames between those are tweened along optical flow. One painting
-                   really turns into the next. `in: {"type": "push"}` or `"whip"` are there for a change of pace.
+What Ryan has ruled on (18 Dec 2026), and what the engine does about it:
+  no post header   "It looks like an ad inside an ad." The tweet-style card on top of the reference works for a faceless
+                   quote page. With a brand logo and a URL in it, it reads as a sponsored link card. So the picture is
+                   full screen and the context line is a plain text overlay on the hook.
+  transitions      Version one dissolved ("the transitions were really shit"). Version two morphed, pushed and whip panned
+                   ("the transitions are even worse just make them simple"). So the default is a straight cut, on the
+                   word the narrator says. No effect at all. The morph, push and whip code is still here, but a reel
+                   only gets one if a key asks for it by name, and nobody should without Ryan asking first.
   movement inside  Every painting is split into the main object and the plate behind it (IS-Net and depth), so the camera
                    has real parallax and the object can move on its own (a hand lifts, balloons rise, a curtain opens).
-                   Skies drift, gold glints, lights pulse, dust and blown sand cross the frame.
+                   Skies drift, gold glints, lights pulse, dust and blown sand cross the frame. This stays.
   proof that moves Real screenshots arrive when the narrator gets to them, tile by tile, the site scrolls inside the
-                   phone, and the number being said gets ringed. They are still unedited crops, never painted, and
-                   never on screen while a morph is running: a morph bends every pixel. Use a push to carry one across.
+                   phone, and the number being said gets ringed. They are unedited crops, never painted, never run
+                   through a model. A page inside a phone is on from the first frame after the cut ("on": -0.4).
 
 script.json (on top of what vo.py reads):
   "title": {"text": ["line", "(line)"], "until": "name"}            text overlay for the hook, gone when that line starts
-  "keys":  [{"id": "k02", "img": "keys/k02.png", "p": "what the painting shows, for the in-betweens",
+  "keys":  [{"id": "k02", "img": "keys/k02.png", "p": "what the painting shows",
              "line": "hook1", "word": "and", "nth": 1,              when it arrives: the start of a line, or a word inside it
              "cam": {"from": [.5, .52, 1.04], "to": [.5, .47, 1.16]},   centre x, centre y (fractions of the painting), zoom
                                                                      (1 = the painting's height fills the frame)
@@ -34,7 +34,7 @@ script.json (on top of what vo.py reads):
                     "anim": {"move": {"from": [0, .03], "to": [0, 0], "ease": "out"}, "sway": {"deg": .8, "period": 3, "pivot": [.5, .9]}}},
              "sky": {"v": 14, "thr": .05, "below": .6},             the sky drifts, working pixels a second
              "glints": 10, "sand": true, "glow": [{"at": [.3, .1], "r": .1, "rgb": [255, 236, 170], "amp": .2}],
-             "in": {"type": "morph" | "push" | "whip", "dur": .6, "at": [.5, .4], "dir": 1},
+             "in": {"type": "cut"},                                 the default. "morph" | "push" | "whip" exist, Ryan rejected them
              "paste": [{"img": "assets/x.jpg", "quad": [[x, y] * 4], "fit": "contain", "bg": [255, 255, 255],
                         "on": {"word": "few"} | 0.4, "appear": "fade" | "pop" | "wipe",
                         "scroll": {"from": 0, "to": .3, "t": [.3, 2.2]}, "head": {"img": "assets/top.png", "rows": 195},
@@ -540,9 +540,9 @@ class Reel:
         for L in s.cfg['lines']: n = len(L['show'].split()); s.idx[L['id']] = s.words[k:k + n]; k += n
         s.keys = s.cfg['keys']; s.t = [s.when({'word': kc['word'], 'nth': kc.get('nth', 1), 'shift': kc.get('shift', -.1)}, i, 0) if kc.get('word') else max(0.0, s.lines[kc['line']]['t0'] + s.lead + float(kc.get('shift', -.1)))
                                        for i, kc in enumerate(s.keys)]
-        s.t[0] = 0.0; n = len(s.t); s.kind = ['cut'] + [kc.get('in', {}).get('type', 'morph') for kc in s.keys[1:]]
+        s.t[0] = 0.0; n = len(s.t); s.kind = ['cut'] + [kc.get('in', {}).get('type', s.cfg.get('change', 'cut')) for kc in s.keys[1:]]
         gap = lambda i: min(s.t[i] - s.t[i - 1], (s.t[i + 1] if i + 1 < n else s.dur) - s.t[i])
-        s.d = [0.0] + [min(float(s.keys[i].get('in', {}).get('dur', s.cfg.get('melt', .7) if s.kind[i] == 'morph' else .45)), .62 * gap(i)) for i in range(1, n)]
+        s.d = [0.0] + [0.0 if s.kind[i] == 'cut' else min(float(s.keys[i].get('in', {}).get('dur', s.cfg.get('melt', .7) if s.kind[i] == 'morph' else .45)), .62 * gap(i)) for i in range(1, n)]
         s.K = [None] * n; s.M = {}; s.warned = False; s.cards = cards(s.cfg, s.words, s.lead)
         if s.cfg.get('endcard'):                                             # the address stays up after the last word
             t = s.cards[-1]['t1'] = s.words[-1]['t1'] + s.lead + .15; s.cards.append(dict(words=[dict(w=x, t0=-9, t1=-9) for x in s.cfg['endcard'].split()], t0=t, t1=s.dur, last=True, all=True))

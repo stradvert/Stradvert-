@@ -3,16 +3,19 @@
 One reel that sends people to the website, in the style of the Deepstash reel
 (instagram.com/reel/DcdDBWsgtJG). The full frame-by-frame analysis of that reel is in `ads/PAINTED_STYLE.md`.
 
-**This is version two (18 December 2026).** Version one had a post header with our logo and address on top, soft
-melts between paintings and still pictures with a slow drift. Ryan: "it looks like an ad inside an ad", "the
-transitions were really shit", "it needs to be more animation". Same script, same voice, same paintings. What
-changed is in "What moves" below.
+**This is version three (18 December 2026).** Same script, same voice, same paintings throughout.
+
+| Version | What it did | Ryan |
+|---|---|---|
+| One | Post header with our logo and address on top, soft melts between paintings, still pictures with a slow drift | "It looks like an ad inside an ad", "the transitions were really shit", "it needs to be more animation" |
+| Two | Header gone, movement inside every scene, and every change was a painted morph, a camera push or a whip pan | "The transitions are even worse just make them simple" |
+| Three (this one) | Header gone, movement inside every scene kept, and every change is a straight cut on the spoken word. No effect between paintings at all | |
 
 | File | What it is |
 |---|---|
 | `out/stradvert_painted_01_share.mp4` | The reel. 1080x1920, 30 fps, 63.5 s, 173 words |
 | `out/stradvert_painted_01_share_sheet.jpg` | One frame per painting, for a ten second look |
-| `script.json` | The words, the text overlay for the hook, and for every painting: when it arrives, the camera, what moves, how it changes into the next, and the real images in it |
+| `script.json` | The words, the text overlay for the hook, and for every painting: when it arrives, the camera, what moves, and the real images in it |
 | `keys/` | The 30 paintings, and for 23 of them the cut-out of the main object (`*_fg.png`) |
 | `assets/` | The real things pasted into them: crops of the published screenshots and two unedited strips of the live stradvert.org/proof page |
 | `vo/` | The narrator's checked read |
@@ -22,7 +25,7 @@ changed is in "What moves" below.
 | | Reference | Ours |
 |---|---|---|
 | Header | A borrowed-looking tweet with a tick | None. Full-screen picture. The context line is a two-line text overlay in your style, up for the hook only |
-| Picture | About 29 paintings, no cuts, each morphs into the next, figures act inside them | 30 paintings, no cuts, 24 painted morphs, 3 camera pushes and 2 whip pans. Objects, skies and the camera move inside every one |
+| Picture | About 29 paintings, no cuts, each morphs into the next, figures act inside them | 30 paintings and 29 straight cuts, each on the word that names the next picture. No morphs (your call). Objects, skies and the camera move inside every one |
 | Captions | Capitals, spoken word in #DDF01C, at 63% height | The same, at 70% height so the middle of the frame is free for the proof |
 | Voice | Calm narrator, 158 words a minute | The approved narrator, clean (no radio effect), 168 words a minute |
 | Idea named | "In psychology they call this the baseline trap" at 12% | "Economists call this revealed preference" at 9% |
@@ -64,18 +67,16 @@ Two more hooks for the same body, not built yet. Each needs two new lines read a
 The proof hook is the one already ranked first in the proof vault. The dark hook is the riskiest and the most
 likely to get shared by other agency owners.
 
-## What moves (version two)
+## What moves (version three)
 
 | | What it is | Where |
 |---|---|---|
-| Transitions | The painter makes six in-between paintings for every change, and the frames between are tweened along the flow of the picture. The hooded figure really becomes the mask | 24 of the 29 changes |
-| Whip pan | A fast pan off one picture onto the next | Into the old television (the story starts) and into the blank billboard (the turn to advertising) |
-| Push | The camera drives into one picture and lands in the next | Coins on the horizon into the phone ("That's what stradvert.org is for"), our ad card into its spend row ("got over €107,000"), and the tap on Proof into the page ("and read the spend column") |
-| Camera | Every painting has a push, pull, pan or tilt with real parallax: the object in front slides and grows faster than what is behind it | All 30 |
+| Transitions | A straight cut, on the word the narrator says. No dissolve, no morph, no push, no whip pan | All 29 changes |
+| Camera | Every painting has a slow move in, out, across or up with real parallax: the object in front slides and grows faster than what is behind it | All 30 |
 | Objects | Cut out onto their own layer. In 10 paintings the object also moves by itself: the mask lifts, the curtain opens, balloons rise, the scale and the megaphone sway, the phone rises into frame and floats, the ribbon of coins crosses the sky, the card is held out | 23 paintings on layers, 10 with their own movement |
 | Air | Skies drift, gold glints, the sun pulses, the old television flickers, dust floats, sand blows across | Most paintings |
-| Proof | Real screenshots are never bent by a morph: they come on once a painting has landed and fade out before it starts to change. Account tiles pop in one by one on "every", "number", "real". The four other ads arrive on "one", "client's", "other", "videos" and each spend figure is ringed in red on "a few hundred euros". Our ad card wipes in, then its spend row pops and gets ringed on "107,000" | The proof section |
-| The site | The real proof page scrolls inside the painted phone under its own sticky bar. In the call to action "Proof" is ringed on "tap", the camera pushes in, and the page scrolls from the account screenshot's spend rows to "What Meta did with the budget" and the client's own words | Three phone scenes |
+| Proof | Account tiles pop in one by one on "every", "number", "real". The four other ads arrive on "one", "client's", "other", "videos" and each spend figure is ringed in red on "a few hundred euros". Our ad card wipes in, then on the cut its spend row pops and gets ringed on "107,000" | The proof section |
+| The site | The real proof page is on the painted phone from the first frame and scrolls under its own sticky bar. In the call to action "Proof" is ringed on "tap", then a cut to the screen close up, where the page scrolls from the account screenshot's spend rows to "What Meta did with the budget" and the client's own words | Three phone scenes |
 
 ## Logic chain
 
@@ -103,13 +104,13 @@ likely to get shared by other agency owners.
 | 20.7 | 79 days later the old one was back, and it outsold the new one. | An old bottle on a red cushion, then a bottle on a rock heaped with coins |
 | 25.5 | Advertising has the same problem. Every agency says its ads work. | A blank billboard in the desert, then four masked figures in suits |
 | 29.5 | So don't ask if the ads worked. Ask where the money went. | A megaphone half buried in sand, then coins leading away to the horizon |
-| 33.1 | That's what stradvert.org is for. | The camera drives into the horizon and lands on a hand holding a phone. The real proof page comes on and scrolls |
+| 33.1 | That's what stradvert.org is for. | A hand holding a phone. The real proof page is on it and scrolls |
 | 35.8 | It looks like any agency's results page, except every number is a real screenshot from a real client's ad account. | A gallery of gilt frames, then a board in the desert where the three real account tiles pop in one by one |
 | 42.4 | In one account, the client's other videos got a few hundred euros of budget each. | A gilt frame. The four real rows arrive one by one (€371.66, €316.77, €312.35, €225.38), then each spend figure is ringed in red |
-| 47.2 | One of our street interview ads got over €107,000. | A frame on a pile of coins where the real ad card wipes in, then the camera pushes through it to a billboard where the real row pops in and is ringed: Spend € 107.958,82 |
+| 47.2 | One of our street interview ads got over €107,000. | A frame on a pile of coins where the real ad card wipes in, then a cut to a billboard where the real row pops in and is ringed: Spend € 107.958,82 |
 | 51.2 | Nobody chose that. Meta moved the money on its own. | An empty boardroom in the desert, then a ribbon of gold coins crossing the sky by itself |
 | 54.2 | Every agency gives you a number. We give you the account. | A hand holding out one small card, then an open ledger: the four small rows land on the left page, our row on the right, ringed |
-| 57.7 | Go to stradvert.org, tap Proof, and read the spend column yourself. | A phone with a finger about to tap, "Proof" ringed on the real page. The camera pushes into the screen, and the page scrolls from the spend rows of the account screenshot to "What Meta did with the budget" and the client's quote. "STRADVERT.ORG/PROOF" stays up to the end |
+| 57.7 | Go to stradvert.org, tap Proof, and read the spend column yourself. | A phone with a finger about to tap, "Proof" ringed on the real page. Then the screen close up, where the page scrolls from the spend rows of the account screenshot to "What Meta did with the budget" and the client's quote. "STRADVERT.ORG/PROOF" stays up to the end |
 
 ## Operationalised takeaway
 
@@ -207,7 +208,9 @@ See the ad accounts: stradvert.org/proof
    interviewed) on the ad card, and on the last phone the words "Real Mad Honey", "Martijn" and his two quotes.
    Covered by the same permission question as point 4. The thumbnail row with the podcast split screen is
    deliberately never shown.
-6. Where ours is still weaker than the reference: their figures act (a man shoves a plate away, a crowd jumps).
-   Ours move as cut-outs and the camera travels through layers, but nobody turns their head. That last step
-   needs a paid image-to-video tool. I did not spend your credits on it.
+6. Where ours differs from the reference: theirs has no cuts (each painting turns into the next) and their
+   figures act (a man shoves a plate away, a crowd jumps). Ours cuts, because both attempts at their kind of
+   transition looked worse than a cut, and our figures move as cut-outs with the camera travelling through
+   layers, but nobody turns their head. Matching theirs properly needs a paid image-to-video tool. I did not
+   spend your credits on it.
 7. Not scheduled. Say the word and it goes in the trial queue with the caption above.

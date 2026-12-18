@@ -407,11 +407,6 @@
    "sky": {
     "v": 28
    },
-   "in": {
-    "type": "whip",
-    "dir": 1,
-    "dur": 0.42
-   },
    "paste": [
     {
      "gen": "tv",
@@ -592,11 +587,6 @@
    "sand": 1,
    "sky": {
     "v": 24
-   },
-   "in": {
-    "type": "whip",
-    "dir": -1,
-    "dur": 0.42
    }
   },
   {
@@ -760,14 +750,6 @@
      0.42,
      1.24
     ]
-   },
-   "in": {
-    "type": "push",
-    "at": [
-     0.5,
-     0.4
-    ],
-    "dur": 0.5
    }
   },
   {
@@ -1205,8 +1187,7 @@
         "shift": 0.28
        }
       }
-     ],
-     "on": 0.2
+     ]
     }
    ],
    "p": "a wooden billboard with blank white panels standing in the desert",
@@ -1228,14 +1209,6 @@
    },
    "sky": {
     "v": 26
-   },
-   "in": {
-    "type": "push",
-    "at": [
-     0.5,
-     0.5
-    ],
-    "dur": 0.5
    }
   },
   {
@@ -1594,7 +1567,7 @@
        }
       }
      ],
-     "on": -0.12
+     "on": -0.4
     }
    ],
    "p": "two hands holding a smartphone, a finger touching the screen, desert",
@@ -1619,8 +1592,7 @@
      0.4,
      1.26
     ]
-   },
-   "shift": 0.45
+   }
   },
   {
    "id": "k27",
@@ -1663,7 +1635,7 @@
       "img": "assets/site_proof_top.png",
       "rows": 194
      },
-     "on": -0.12
+     "on": -0.4
     }
    ],
    "p": "a hand holding a white smartphone in the desert",
@@ -1688,14 +1660,6 @@
      0.45,
      1.22
     ]
-   },
-   "in": {
-    "type": "push",
-    "at": [
-     0.5,
-     0.42
-    ],
-    "dur": 0.5
    }
   }
  ],

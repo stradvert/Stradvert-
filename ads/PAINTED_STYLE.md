@@ -102,6 +102,20 @@ it, it read as a sponsored link card: an ad inside an ad. On paid it is worse, b
 video with the page name and "Sponsored". So ours is full screen, and the Context beat is a plain two-line text
 overlay that stays up for the hook and goes when the idea is named.
 
+## What we do not copy: the morphs (decided 18 December 2026)
+
+The reference never cuts. Each painting turns into the next. We tried that twice and Ryan threw both out:
+
+| Attempt | What it was | Ryan |
+|---|---|---|
+| One | Soft melts (dissolves) between paintings | "The transitions were really shit" |
+| Two | Painted morphs (six in-between paintings per change, tweened along optical flow), plus camera pushes and whip pans | "The transitions are even worse just make them simple" |
+
+So the rule is: **every change is a straight cut, on the word the narrator says.** No effect between paintings.
+The life in the reel comes from movement inside each painting, which he asked for and kept. Do not bring a
+morph, a push or a whip pan back unless he asks for one by name. The code for them is still in the engine and
+is off by default.
+
 ## How we build ours
 
 Everything runs locally, so a reel costs nothing in credits.
@@ -111,11 +125,10 @@ Everything runs locally, so a reel costs nothing in credits.
 | Paintings | SDXL Lightning (2 steps, OpenVINO, on the processor), about 13 s each | Licence openrail++. No people's faces: hands, hoods, masks, statues, objects |
 | Sharpness | Real-ESRGAN general x4v3 (BSD 3) | Each painting is enlarged twice, so the camera can push in without going soft. Paintings only, never a screenshot |
 | Object and plate | IS-Net general use and Depth Anything V2 small (both Apache 2.0) | `painted.py matte` cuts the main object out. The hole behind it is filled, so the object and the background are two layers |
-| Camera | `cam` in `script.json` | Push, pull, pan or tilt, with real parallax: near things slide and grow faster than far ones |
+| Camera | `cam` in `script.json` | A slow move in, out, across or up inside the one painting, with real parallax: near things slide and grow faster than far ones |
 | Movement inside | `fg.anim`, `sky`, `glints`, `glow`, `sand` | The object moves on its own (a hand lifts, balloons rise, a curtain opens, a ribbon crosses). Skies drift, gold glints, lights pulse, dust and blown sand cross the frame |
-| Transitions | `painted.py morph` | No dissolves. The painter makes six in-between paintings for every change, from a mix of the two pictures, and the frames between them are tweened along optical flow. One painting turns into the next. About 80 s a transition, cached |
-| Change of pace | `in: {"type": "push"}` or `"whip"` | A drive into the next picture, or a fast pan. At the turns in the argument, and wherever a real image has to stay on screen through the change |
-| Real things | Pasted into a painted phone, frame, billboard or ledger | Dashboards and the website are always real screenshots, never painted, never run through a model. They are kept out of the in-between paintings, and they come on only once a painting has landed and fade out before it starts to change, so a real number is never bent or garbled |
+| Transitions | Nothing to run | A straight cut on the spoken word. It is the default, so a key needs no `in` at all |
+| Real things | Pasted into a painted phone, frame, billboard or ledger | Dashboards and the website are always real screenshots, never painted, never run through a model. A real number is never bent, blurred or garbled |
 | Proof that moves | `paste` with `on`, `appear`, `scroll`, `head`, `ring` | Tiles arrive on the word that names them, the real page scrolls inside the phone under its own sticky bar, and a red marker rings the number as it is said |
 | Captions | Montserrat ExtraBold capitals, the spoken word in #DDF01C, at 70% of the height | Timed from the narrator's own word times. Lower than the reference, to leave the middle for the proof |
 | Voice | The same narrator as the collage ads, word-checked against the script | `ads/engine/vo.py` |
@@ -130,10 +143,6 @@ python ads/engine/painted.py matte ads/<reel>
 ```
 
 ```bash
-python ads/engine/painted.py morph ads/<reel>
-```
-
-```bash
 python ads/engine/painted.py build ads/<reel>
 ```
 
@@ -142,22 +151,25 @@ python ads/engine/check.py ads/<reel> ads/<reel>/out/<name>_share.mp4
 ```
 
 `script.json` holds the lines, the `title` overlay, and a `keys` list: one painting per entry, cued to the start
-of a line or to a word in it, with a camera, what moves inside it, how it arrives, and any real images pasted
+of a line or to a word in it, with a camera, what moves inside it, and any real images pasted
 into a four-corner area. Every field is listed at the top of `ads/engine/painted.py`.
 
-Three things to know before changing a scene:
+Four things to know before changing a scene:
 
-- A change to a key's camera, object movement or sky changes the two frames its transitions start and end on,
-  so `morph` repaints those two transitions (under three minutes).
+- Put each cut on the word that names the next picture (`"line"` plus `"word"`). A cut that lands between
+  words reads as a mistake. A cut on the word reads as an edit.
 - Captions cover frame rows .68 to .72. In painting coordinates that band is the camera's centre y plus .17 to
   .23, divided by the zoom. Real numbers stay out of it.
 - A drifting sky only works when nothing with a soft edge floats in it. Leave `sky` off those paintings.
-- A morph takes a real image off screen for the length of the change plus a fifth of a second either side. When
-  the proof has to hold (an ad card into its spend row, a tap into the page), use a push instead.
+- A page on a phone must be there on the first frame after the cut: give its paste `"on": -0.4`. Left at the
+  default it fades on a few frames late and the blank painted screen shows. Tiles, cards and rings that are
+  meant to arrive on a word keep their own `on`.
 
 ## Where ours is weaker than the reference, honestly
 
+- Theirs never cuts: each painting turns into the next. Ours cuts. Both of our attempts at their kind of change
+  looked worse than a cut. Doing it at their level needs a paid image-to-video model run between two paintings.
 - Their figures act (a man shoves a plate away, a crowd jumps). Ours move as cut-outs: a hand lifts, balloons
-  rise, a curtain opens, the camera travels through layers. Acting needs a paid image-to-video model.
+  rise, a curtain opens, the camera travels through layers. Acting needs the same paid model.
 - Their painter is better. Ours is a small free model: good landscapes and objects, weaker hands.
 - Our rule is no generated people, so there are no faces. Theirs leans on faces for emotion.
