@@ -239,7 +239,7 @@ Your own hit video opened on the result as a number in the first sentence. This 
 
 **Check before you say it:**
 - "Biggest deal I've ever had" and "lost it inside a month": true as you told it. Don't name the client.
-- "That was them" (the sling video locked in Marblism): confirm that's the right way round. If the sling video was for a different brand, say "And that's the video that got me back on my feet" and cut the "That was them" line.
+- "That was them": confirmed by Ryan on 18 December. The sling video is the one that locked in Marblism. Say the line as written.
 - Real Mad Honey: say "ad spend", never "made".
 
 ---
@@ -637,7 +637,7 @@ End on the last guest's best line. Then:
 
 # BEFORE YOU FILM ANYTHING
 
-1. **Ep1 today:** confirm the "That was them" line (did the sling video lock in Marblism?) and pick up the three screenshots.
+1. **Ep1 today:** pick up the three screenshots. The "That was them" line is confirmed.
 2. **Ep2:** send Jesus the date request. Ask for one day covering the street shoot, the photo with Ulric and a 20 to 30 minute interview.
 3. **Ep3:** email the trade show organiser for permission to film.
 4. **Ep4:** nothing to book. Film it the afternoon before or after Ep2.
