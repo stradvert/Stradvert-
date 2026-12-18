@@ -225,7 +225,8 @@ How to read this: **SEE** is what's on screen. **HEAR** is sound and music. **TE
 > It locked in another retainer, with a brand whose product I actually use and love making content for.
 > Months later, I'm still working with them.
 
-**[DECISION BEFORE FILMING: ask Marblism if they can be named. If YES, say "That brand is Marblism." If NO, leave it unnamed. Either way, keep the next three lines.]**
+**RYAN** (voiceover):
+> That brand is Marblism.
 
 **RYAN** (in the shed, half smiling):
 > And here's the funny part.
@@ -406,7 +407,7 @@ How to read this: **SEE** is what's on screen. **HEAR** is sound and music. **TE
 
 **RYAN:**
 > First stop.
-> A trade show in Birmingham, full of brands standing at their stands, waiting for someone to talk to them.
+> Spring Fair. The NEC in Birmingham. Over a thousand brands, standing at their stands, waiting for someone to talk to them.
 > I'm going to make them ads. For free. On the spot.
 
 **SEE:** Hold on Ryan. Half smile.
@@ -508,7 +509,7 @@ Shooter on the ZV-E10 15mm. You on wireless mic the whole time.
 ## RAILS CHECK
 
 - No "Fiverr", no competitor accusation (the lost deal is owned: "that's on me").
-- No client named without clearance: the lost deal and Stake stay unnamed. Marblism only if they say yes. Real Mad Honey is cleared.
+- No client named without clearance: the lost deal and Stake stay unnamed. Marblism and Real Mad Honey are cleared to name. DOT Trading is never named or shown.
 - Real Mad Honey said as **spend**, never "made". Euros, not pounds.
 - No prices. No "unscripted", "no actors" or "real reactions".
 - No dunking on other agencies: "growing faster than me" is humility, not an attack.
