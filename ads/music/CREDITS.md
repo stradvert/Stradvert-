@@ -3,7 +3,7 @@
 Rule for this folder: real recordings only. Nothing here is generated, and nothing goes in a paid ad unless the
 composition AND the recording are both provably free to use. A blank rights field is not clearance.
 
-All six files were pulled from the Hugging Face dataset `SoundSafari/Public-Domain-Music`
+All seven files were pulled from the Hugging Face dataset `SoundSafari/Public-Domain-Music`
 (dataset licence field: `cc0-1.0`), which mirrors the public domain and CC0 section of the Free Music Archive.
 Direct file URL pattern: `https://huggingface.co/datasets/SoundSafari/Public-Domain-Music/resolve/main/<file name>`
 
@@ -51,6 +51,22 @@ Direct file URL pattern: `https://huggingface.co/datasets/SoundSafari/Public-Dom
 - Rights: same position as the four tracks above. CC0 per the artist's catalogue and the dataset licence field.
   **unverified**: the track page was not opened and the MP3 has no rights tag.
 - Verdict: fine for a test. Screenshot the licence line on its track page before real spend, as above.
+
+## cc0/johnbartmann_above_the_clouds.mp3
+
+- Identifier: `John Bartmann - above-the-clouds-master.mp3` in the dataset above.
+  Artist site (from the file's own comment tag): https://johnbartmann.com
+- Year: **unverified**. The file has no date tag. Album tag: "100 Ambient Atmospheric Soundtracks".
+- What it is: a slow ambient piece, soft sustained pads, no drums, no singing. It starts almost silent and rises
+  steadily for the first minute and a half. 4 min 04. The painted reel (`stradvert-painted-01`) starts it 28
+  seconds in and keeps it low. Described from measurement (almost no percussive energy, most of the sound
+  below 500 Hz), not by ear.
+- Rights: CC0 according to the dataset licence field, and the composer is known for releasing his catalogue
+  as CC0. **unverified**: the track's own page was not opened, the MP3 carries no rights tag, and "known for"
+  is from memory.
+- Verdict: fine for an organic trial reel. Before any spend goes behind it, open the track page on
+  johnbartmann.com or the Free Music Archive, screenshot the licence line and drop it in this folder. If it says
+  anything other than CC0, swap the track.
 
 ## What is NOT possible, so nobody goes looking
 

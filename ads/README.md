@@ -16,6 +16,8 @@ people, then lands on a client's ad account. All fifteen are scheduled as Instag
 | `stradvert-vox-03/` | Angle 3. Twelve in an hour: the crowd guessing the weight of an ox in 1907, then twelve street ads filmed in one hour for Pulse of Potential, seven switched off, five survived |
 | `stradvert-vox-04/` | Angle 4. A third of the account: a hidden microphone on radio in 1947, Humans of New York, then five street ads carrying a third of Real Mad Honey's spend for a year |
 | `stradvert-vox-05/` | Angle 5. We give you the account: the Pepsi taste test of 1975, agency numbers nobody can verify, then the published client ad accounts |
+| `stradvert-painted-01/` | A different style: the painted explainer reel. Revealed preference and New Coke, then stradvert.org as the place where every number is a screenshot. One reel, not scheduled yet |
+| `PAINTED_STYLE.md` | The reference reel for that style analysed frame by frame, the measured spec, and how ours is built |
 | `TRIAL_QUEUE.md`, `trial_queue.json` | What is scheduled on Instagram as trial reels, when, with which caption, and how to read the result |
 | `*/a`, `*/b`, `*/c` | One folder per hook. Same body, different opening |
 | `*/*/out/*_share.mp4` | The file to watch and upload (1080x1920, 30 fps) |
@@ -25,6 +27,7 @@ people, then lands on a client's ad account. All fifteen are scheduled as Instag
 | `*/takes/` | The narrator's checked reads, one file per line, shared by the three hooks |
 | `stradvert.py` | What every Stradvert ad shares: the product page and the offer page |
 | `engine/` | The renderer: `collage.py`, `props.py`, `render.py`, the narrator `voice.py` and `vo.py`, `variants.py`, `mix.py`, `check.py` |
+| `engine/painted.py`, `engine/paint.py` | The painted style: the renderer (header, melting paintings, karaoke captions, sound) and the local painter |
 | `voice/storyteller.wav` | The clip the narrator takes its tone from. Synthetic, nobody's real voice |
 | `music/` | Real recordings only, with rights notes in `music/CREDITS.md` |
 | `setup.sh` | One-time install of the voice models, fonts and python packages |
@@ -52,6 +55,24 @@ cp -r ads/stradvert-vox-02 ads/<new-angle> && rm -rf ads/<new-angle>/{a,b,c,take
    `python ads/engine/mix.py ads/<new-angle>/a <name>`.
 7. `python ads/engine/check.py ads/<new-angle>/a ads/<new-angle>/a/out/<name>.mp4`. Format, loudness and words
    must all pass before it goes to Ryan.
+
+## Make a painted reel
+
+The second style: a fixed post header, oil paintings that melt into each other with no cuts, karaoke captions,
+a calm narrator who teaches one named idea and only then says "That's what stradvert.org is for."
+Read `PAINTED_STYLE.md` first: it has the template with the share of runtime for each beat.
+
+1. Write `script.json` in a new folder: the lines, the `header` (it carries the Context beat), `lead`, `tail`.
+2. `python ads/engine/vo.py full ads/<reel>`. Every line must come back word for word.
+3. Paint. One picture per clause, three or four seeds each: `python ads/engine/paint.py run jobs.json <dir>`,
+   then `paint.py sheet` and copy the best of each to `<reel>/keys/`. No faces.
+4. Anything that has to be believed is a real image. `python ads/engine/painted.py grid <painting> <out.jpg>`
+   gives a labelled grid: read the four corners of the phone screen or the frame off it and add a `paste`
+   entry. Keep real numbers out of painting rows .505 to .57, where the captions sit.
+5. Add the `keys` list (which painting arrives on which line or word), `music` and `endcard`.
+6. `python ads/engine/painted.py still ads/<reel> <seconds> out.jpg` for a look, then
+   `python ads/engine/painted.py build ads/<reel> <name>`. About seven minutes for a minute of reel.
+7. `python ads/engine/check.py ads/<reel> ads/<reel>/out/<name>_share.mp4`.
 
 ## Put them in the trial queue
 

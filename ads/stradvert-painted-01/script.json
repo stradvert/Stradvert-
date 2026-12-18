@@ -1,0 +1,806 @@
+{
+ "engine": "chatterbox",
+ "ref": "ads/voice/storyteller.wav",
+ "tempo": 1.08,
+ "gap": 0.3,
+ "tries": 8,
+ "heard_as": {
+  "str advert": "stradvert",
+  "strad vert": "stradvert",
+  "stratavert": "stradvert",
+  "stradavert": "stradvert",
+  "stradverd": "stradvert",
+  "stradford": "stradvert",
+  "stratford": "stradvert",
+  "stradver ": "stradvert ",
+  "dot org": "org",
+  "coca cola": "coca-cola",
+  "79": "seventy-nine"
+ },
+ "lines": [
+  {
+   "id": "hook1",
+   "say": "Ask a man what he wants, and he'll lie to you.",
+   "show": "Ask a man what he wants, and he'll lie to you."
+  },
+  {
+   "id": "hook2",
+   "say": "Watch where his money goes, and he can't.",
+   "show": "Watch where his money goes, and he can't."
+  },
+  {
+   "id": "name",
+   "say": "Economists call this revealed preference.",
+   "show": "Economists call this revealed preference."
+  },
+  {
+   "id": "define",
+   "say": "What people say is free. What they pay for is the truth.",
+   "show": "What people say is free. What they pay for is the truth."
+  },
+  {
+   "id": "ex1",
+   "say": "In nineteen eighty-five, Coca-Cola ran nearly two hundred thousand taste tests.",
+   "show": "In 1985, Coca-Cola ran nearly 200,000 taste tests."
+  },
+  {
+   "id": "ex2",
+   "say": "People said they preferred a new recipe, so Coke launched it.",
+   "show": "People said they preferred a new recipe, so Coke launched it."
+  },
+  {
+   "id": "ex3",
+   "say": "Seventy-nine days later the old one was back, and it outsold the new one.",
+   "show": "79 days later the old one was back, and it outsold the new one."
+  },
+  {
+   "id": "turn",
+   "say": "Advertising has the same problem. Every agency says its ads work.",
+   "show": "Advertising has the same problem. Every agency says its ads work."
+  },
+  {
+   "id": "bridge",
+   "say": "So don't ask if the ads worked. Ask where the money went.",
+   "show": "So don't ask if the ads worked. Ask where the money went."
+  },
+  {
+   "id": "reveal",
+   "say": "That's what stradvert dot org is for.",
+   "show": "That's what stradvert.org is for."
+  },
+  {
+   "id": "analogy",
+   "say": "It looks like any agency's results page, except every number is a real screenshot from a real client's ad account.",
+   "show": "It looks like any agency's results page, except every number is a real screenshot from a real client's ad account."
+  },
+  {
+   "id": "proof1",
+   "say": "In one account, the client's other videos got a few hundred euros of budget each.",
+   "show": "In one account, the client's other videos got a few hundred euros of budget each."
+  },
+  {
+   "id": "proof2",
+   "say": "One of our street interview ads got over one hundred and seven thousand euros.",
+   "show": "One of our street interview ads got over €107,000."
+  },
+  {
+   "id": "proof3",
+   "say": "Nobody chose that. Meta moved the money on its own.",
+   "show": "Nobody chose that. Meta moved the money on its own."
+  },
+  {
+   "id": "tag",
+   "say": "Every agency gives you a number. We give you the account.",
+   "show": "Every agency gives you a number. We give you the account."
+  },
+  {
+   "id": "cta",
+   "say": "Go to stradvert dot org, tap proof, and read the spend column yourself.",
+   "show": "Go to stradvert.org, tap Proof, and read the spend column yourself."
+  }
+ ],
+ "header": {
+  "avatar": "assets/logo.png",
+  "name": "Stradvert",
+  "handle": "stradvert.org",
+  "text": [
+   "Every agency says its ads work.",
+   "(this is how you check)"
+  ],
+  "avatar_zoom": 1.5
+ },
+ "lead": 0.12,
+ "tail": 1.4,
+ "keys": [
+  {
+   "id": "k01",
+   "img": "keys/k01.png",
+   "line": "hook1",
+   "move": "in"
+  },
+  {
+   "id": "k02",
+   "img": "keys/k02.png",
+   "line": "hook1",
+   "word": "and",
+   "move": "in"
+  },
+  {
+   "id": "k03",
+   "img": "keys/k03.png",
+   "line": "hook2",
+   "move": "up"
+  },
+  {
+   "id": "k04",
+   "img": "keys/k04.png",
+   "line": "hook2",
+   "word": "and",
+   "move": "in"
+  },
+  {
+   "id": "k05a",
+   "img": "keys/k05a.png",
+   "line": "name",
+   "move": "in"
+  },
+  {
+   "id": "k05",
+   "img": "keys/k05.png",
+   "line": "name",
+   "word": "revealed",
+   "move": "out"
+  },
+  {
+   "id": "k06",
+   "img": "keys/k06.png",
+   "line": "define",
+   "move": "up"
+  },
+  {
+   "id": "k07",
+   "img": "keys/k07.png",
+   "line": "define",
+   "word": "What",
+   "nth": 2,
+   "move": "in"
+  },
+  {
+   "id": "k08a",
+   "img": "keys/k08a.png",
+   "line": "ex1",
+   "move": "in"
+  },
+  {
+   "id": "k08",
+   "img": "keys/k08.png",
+   "line": "ex1",
+   "word": "ran",
+   "move": "left"
+  },
+  {
+   "id": "k09",
+   "img": "keys/k09.png",
+   "line": "ex2",
+   "move": "in"
+  },
+  {
+   "id": "k10",
+   "img": "keys/k10.png",
+   "line": "ex2",
+   "word": "so",
+   "move": "up"
+  },
+  {
+   "id": "k11",
+   "img": "keys/k11.png",
+   "line": "ex3",
+   "move": "in"
+  },
+  {
+   "id": "k12",
+   "img": "keys/k12.png",
+   "line": "ex3",
+   "word": "and",
+   "move": "in"
+  },
+  {
+   "id": "k13",
+   "img": "keys/k13.png",
+   "line": "turn",
+   "move": "in"
+  },
+  {
+   "id": "k14",
+   "img": "keys/k14.png",
+   "line": "turn",
+   "word": "Every",
+   "move": "right"
+  },
+  {
+   "id": "k15",
+   "img": "keys/k15.png",
+   "line": "bridge",
+   "move": "in"
+  },
+  {
+   "id": "k16",
+   "img": "keys/k16.png",
+   "line": "bridge",
+   "word": "Ask",
+   "nth": 2,
+   "move": "up"
+  },
+  {
+   "id": "k17",
+   "img": "keys/k17.png",
+   "line": "reveal",
+   "move": "in",
+   "parallax": 0.5,
+   "paste": [
+    {
+     "img": "assets/site_proof_top.png",
+     "quad": [
+      [
+       0.333,
+       0.056
+      ],
+      [
+       0.722,
+       0.056
+      ],
+      [
+       0.722,
+       0.706
+      ],
+      [
+       0.333,
+       0.706
+      ]
+     ],
+     "fit": "contain",
+     "anchor": "top",
+     "bg": [
+      9,
+      9,
+      9
+     ],
+     "shade": 0.1,
+     "inset": 0.004
+    }
+   ]
+  },
+  {
+   "id": "k18",
+   "img": "keys/k18.png",
+   "line": "analogy",
+   "move": "right"
+  },
+  {
+   "id": "k19",
+   "img": "keys/k19.png",
+   "line": "analogy",
+   "word": "except",
+   "move": "in",
+   "parallax": 0.5,
+   "paste": [
+    {
+     "img": "assets/acct_1.jpg",
+     "quad": [
+      [
+       0.2815,
+       0.3
+      ],
+      [
+       0.7215,
+       0.3
+      ],
+      [
+       0.7215,
+       0.3815
+      ],
+      [
+       0.2815,
+       0.3815
+      ]
+     ],
+     "fit": "contain",
+     "inset": 0,
+     "shade": 0.5
+    },
+    {
+     "img": "assets/acct_2.jpg",
+     "quad": [
+      [
+       0.2815,
+       0.4
+      ],
+      [
+       0.7215,
+       0.4
+      ],
+      [
+       0.7215,
+       0.4815
+      ],
+      [
+       0.2815,
+       0.4815
+      ]
+     ],
+     "fit": "contain",
+     "inset": 0,
+     "shade": 0.5
+    },
+    {
+     "img": "assets/acct_4.jpg",
+     "quad": [
+      [
+       0.2815,
+       0.59
+      ],
+      [
+       0.7215,
+       0.59
+      ],
+      [
+       0.7215,
+       0.6715
+      ],
+      [
+       0.2815,
+       0.6715
+      ]
+     ],
+     "fit": "contain",
+     "inset": 0,
+     "shade": 0.5
+    }
+   ]
+  },
+  {
+   "id": "k20",
+   "img": "keys/k20.png",
+   "line": "proof1",
+   "move": "in",
+   "parallax": 0.5,
+   "paste": [
+    {
+     "img": "assets/others_1.jpg",
+     "quad": [
+      [
+       0.295,
+       0.225
+      ],
+      [
+       0.715,
+       0.225
+      ],
+      [
+       0.715,
+       0.3418
+      ],
+      [
+       0.295,
+       0.3418
+      ]
+     ],
+     "fit": "contain",
+     "inset": 0,
+     "shade": 0.5
+    },
+    {
+     "img": "assets/others_2.jpg",
+     "quad": [
+      [
+       0.295,
+       0.3618
+      ],
+      [
+       0.715,
+       0.3618
+      ],
+      [
+       0.715,
+       0.4786
+      ],
+      [
+       0.295,
+       0.4786
+      ]
+     ],
+     "fit": "contain",
+     "inset": 0,
+     "shade": 0.5
+    },
+    {
+     "img": "assets/others_3.jpg",
+     "quad": [
+      [
+       0.295,
+       0.58
+      ],
+      [
+       0.715,
+       0.58
+      ],
+      [
+       0.715,
+       0.6968
+      ],
+      [
+       0.295,
+       0.6968
+      ]
+     ],
+     "fit": "contain",
+     "inset": 0,
+     "shade": 0.5
+    },
+    {
+     "img": "assets/others_4.jpg",
+     "quad": [
+      [
+       0.295,
+       0.7168
+      ],
+      [
+       0.715,
+       0.7168
+      ],
+      [
+       0.715,
+       0.8336
+      ],
+      [
+       0.295,
+       0.8336
+      ]
+     ],
+     "fit": "contain",
+     "inset": 0,
+     "shade": 0.5
+    }
+   ]
+  },
+  {
+   "id": "k21",
+   "img": "keys/k21.png",
+   "line": "proof2",
+   "move": "in",
+   "parallax": 0.5,
+   "paste": [
+    {
+     "img": "assets/rmh603_card.jpg",
+     "crop": [
+      0,
+      95,
+      360,
+      773
+     ],
+     "quad": [
+      [
+       0.225,
+       0.195
+      ],
+      [
+       0.79,
+       0.195
+      ],
+      [
+       0.79,
+       0.8
+      ],
+      [
+       0.225,
+       0.8
+      ]
+     ],
+     "fit": "contain",
+     "bg": [
+      236,
+      230,
+      218
+     ],
+     "shade": 0.15,
+     "inset": 0.004
+    }
+   ]
+  },
+  {
+   "id": "k21b",
+   "img": "keys/k21b.png",
+   "line": "proof2",
+   "word": "over",
+   "move": "in",
+   "parallax": 0.5,
+   "paste": [
+    {
+     "img": "assets/rmh603_spend.jpg",
+     "quad": [
+      [
+       0.205,
+       0.198
+      ],
+      [
+       0.798,
+       0.198
+      ],
+      [
+       0.798,
+       0.438
+      ],
+      [
+       0.205,
+       0.438
+      ]
+     ],
+     "fit": "contain",
+     "bg": [
+      255,
+      255,
+      255
+     ],
+     "shade": 0.4,
+     "inset": 0.02
+    }
+   ]
+  },
+  {
+   "id": "k22",
+   "img": "keys/k22.png",
+   "line": "proof3",
+   "move": "out"
+  },
+  {
+   "id": "k23",
+   "img": "keys/k23.png",
+   "line": "proof3",
+   "word": "Meta",
+   "move": "up"
+  },
+  {
+   "id": "k24",
+   "img": "keys/k24.png",
+   "line": "tag",
+   "move": "in"
+  },
+  {
+   "id": "k25",
+   "img": "keys/k25.png",
+   "line": "tag",
+   "word": "We",
+   "move": "in",
+   "parallax": 0.5,
+   "paste": [
+    {
+     "img": "assets/others_1.jpg",
+     "quad": [
+      [
+       0.2281,
+       0.3908
+      ],
+      [
+       0.4845,
+       0.4114
+      ],
+      [
+       0.4832,
+       0.4765
+      ],
+      [
+       0.2199,
+       0.4583
+      ]
+     ],
+     "fit": "contain",
+     "inset": 0,
+     "shade": 0.5
+    },
+    {
+     "img": "assets/others_2.jpg",
+     "quad": [
+      [
+       0.2178,
+       0.4754
+      ],
+      [
+       0.4829,
+       0.4929
+      ],
+      [
+       0.4817,
+       0.5579
+      ],
+      [
+       0.2095,
+       0.5429
+      ]
+     ],
+     "fit": "contain",
+     "inset": 0,
+     "shade": 0.5
+    },
+    {
+     "img": "assets/others_3.jpg",
+     "quad": [
+      [
+       0.2075,
+       0.5599
+      ],
+      [
+       0.4813,
+       0.5743
+      ],
+      [
+       0.4801,
+       0.6393
+      ],
+      [
+       0.1992,
+       0.6274
+      ]
+     ],
+     "fit": "contain",
+     "inset": 0,
+     "shade": 0.5
+    },
+    {
+     "img": "assets/others_4.jpg",
+     "quad": [
+      [
+       0.1971,
+       0.6445
+      ],
+      [
+       0.4798,
+       0.6557
+      ],
+      [
+       0.4785,
+       0.7208
+      ],
+      [
+       0.1889,
+       0.712
+      ]
+     ],
+     "fit": "contain",
+     "inset": 0,
+     "shade": 0.5
+    },
+    {
+     "img": "assets/rmh603_card.jpg",
+     "crop": [
+      0,
+      95,
+      360,
+      773
+     ],
+     "quad": [
+      [
+       0.5386,
+       0.3269
+      ],
+      [
+       0.7891,
+       0.3191
+      ],
+      [
+       0.8293,
+       0.8067
+      ],
+      [
+       0.538,
+       0.8073
+      ]
+     ],
+     "fit": "contain",
+     "bg": [
+      255,
+      255,
+      255
+     ],
+     "shade": 0.5,
+     "inset": 0
+    }
+   ]
+  },
+  {
+   "id": "k26",
+   "img": "keys/k26.png",
+   "line": "cta",
+   "move": "in",
+   "parallax": 0.5,
+   "paste": [
+    {
+     "img": "assets/site_proof_top.png",
+     "quad": [
+      [
+       0.352,
+       0.076
+      ],
+      [
+       0.731,
+       0.076
+      ],
+      [
+       0.731,
+       0.714
+      ],
+      [
+       0.352,
+       0.714
+      ]
+     ],
+     "fit": "contain",
+     "anchor": "top",
+     "bg": [
+      9,
+      9,
+      9
+     ],
+     "shade": 0.1,
+     "inset": 0.004,
+     "keep": [
+      0.6,
+      0.325,
+      0.745,
+      0.41
+     ]
+    }
+   ]
+  },
+  {
+   "id": "k27",
+   "img": "keys/k27.png",
+   "line": "cta",
+   "word": "and",
+   "move": "in",
+   "parallax": 0.5,
+   "paste": [
+    {
+     "img": "assets/site_proof_grid.png",
+     "quad": [
+      [
+       0.348,
+       0.16
+      ],
+      [
+       0.703,
+       0.165
+      ],
+      [
+       0.665,
+       0.728
+      ],
+      [
+       0.332,
+       0.722
+      ]
+     ],
+     "fit": "contain",
+     "anchor": "top",
+     "bg": [
+      9,
+      9,
+      9
+     ],
+     "shade": 0.1,
+     "inset": 0.004
+    }
+   ]
+  }
+ ],
+ "music": {
+  "file": "ads/music/cc0/johnbartmann_above_the_clouds.mp3",
+  "start": 28,
+  "gain": -11,
+  "lift": {
+   "line": "reveal",
+   "db": 3
+  },
+  "duck": 8
+ },
+ "endcard": "stradvert.org/proof"
+}
