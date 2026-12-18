@@ -84,8 +84,10 @@ How to read it: this is a hook test, so compare 3 second hold first, then averag
 (63.5, 68.8 and 65.5 seconds). The winning hook is the one to build the next painted body under. Compare the
 style against the collage reels on shares and saves per 1,000 views, not on views.
 
-Open before these go out (Ryan): listen to each once (nobody has heard the audio), and confirm Martijn's
-permission covers Real Mad Honey's dashboard, his name and his quotes in an ad.
+Open before these go out (Ryan): listen to each once (nobody has heard the audio).
+
+Settled 18 December 2026: Ryan confirmed Martijn's permission covers Real Mad Honey's dashboard, his name and
+his quotes in these reels.
 
 ## Settings used on every post
 

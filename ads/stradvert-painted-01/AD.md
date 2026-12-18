@@ -240,10 +240,10 @@ Has an agency ever shown you the ad account?
 3. Coca-Cola, Coke and Meta are said out loud. True and sourced, no trade dress. Fine for organic. For paid,
    your call.
 4. Real Mad Honey's dashboard is on screen (RMH codes, and the client's name is readable in the small print on
-   the phone). Confirm Martijn's permission covers this use, as with the collage ads.
+   the phone). Settled: Ryan confirmed on 18 December 2026 that Martijn's permission covers this use.
 5. Real people and names on screen, all from your public proof page: the still of our RMH603 ad (the man being
    interviewed) on the ad card, and on the last phone the words "Real Mad Honey", "Martijn" and his two quotes.
-   Covered by the same permission question as point 4. The thumbnail row with the podcast split screen is
+   Covered by the same confirmation as point 4. The thumbnail row with the podcast split screen is
    deliberately never shown.
 6. Where ours differs from the reference: theirs has no cuts (each painting turns into the next) and their
    figures act (a man shoves a plate away, a crowd jumps). Ours cuts, because both attempts at their kind of
