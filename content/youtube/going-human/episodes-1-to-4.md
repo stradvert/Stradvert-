@@ -8,12 +8,12 @@ Written 18 December against the new YouTube standard (studies of Iman Gadzhi, Sc
 
 | Ep | Title | Format | Model | When you can film |
 |---|---|---|---|---|
-| 1 | 3 Things AI Still Can't Do For Your Ads | Talking head with proof | Iman Gadzhi | Today, at home |
-| 2 | They Sell AI. They Hired a Human \| Inside Marblism | Inside episode | Brandon Buckingham | London, once Marblism confirm a date |
-| 3 | Asking Trade Show Bosses What Their Stand Cost | Street episode | Channel 5 | A trade show (Spring Fair, NEC, 7 to 10 Feb) |
-| 4 | Asking Mayfair Founders How They Get Customers | Street episode | School of Hard Knocks | Same London trip as Ep2 |
+| 1 | 3 Things AI Still Can't Do For Your Ads | Talking head with proof | Iman Gadzhi | Now, at home |
+| 2 | Asking [Place] Founders How They Get Customers | Street episode | School of Hard Knocks | Locally, before Christmas or first week of January |
+| 3 | They Sell AI. They Hired a Human \| Inside Marblism | Inside episode | Brandon Buckingham | Tue 12 Jan, Marblism HQ, London (confirmed) |
+| 4 | Asking Trade Show Bosses What Their Stand Cost | Street episode | Channel 5 | Spring Fair, NEC Birmingham, 7 to 10 Feb |
 
-**Release order can flex.** Ep4 can go out before Ep2 if Marblism are slow to sign off the cut. Ep1 has two endings so it works either way.
+**Order changed 18 Dec:** Marblism is locked for 12 January, so Ep1 and Ep2 both need to be filmed and live before then. Ep2 is the founders street episode because you can film it locally with no booking. Ep3 (Marblism) then lands on a channel that already has two videos for Ulric's audience to click into.
 
 **What changed from the last script, and why:**
 - The old hook started with "I". This one starts with "you" and states the promise by second 12.
@@ -204,7 +204,7 @@ Your own hit video opened on the result as a number in the first sentence. This 
 > You've just had my answer. Three things.
 > AI can't be a stranger. AI can't tell you it's bad. And AI can't surprise you.
 
-**[FILM BOTH ENDINGS. Use A if Marblism confirm a London date. Otherwise B.]**
+**[USE ENDING B. The next episode is now the founders street episode. Ending A is kept in case you want it for a later video, and its line "I've never actually asked them" becomes the hook for Ep3.]**
 
 **Ending A:**
 > But that's my answer. I've never actually asked them.
@@ -245,6 +245,134 @@ Your own hit video opened on the result as a number in the first sentence. This 
 ---
 
 # EPISODE 2
+# Asking Mayfair Founders How They Get Customers
+
+**Format:** street episode (School of Hard Knocks structure). One afternoon.
+**Length:** 12 to 15 minutes.
+**Where:** filmed locally. Birmingham's business district at lunchtime (Colmore Row, Brindleyplace) is the default, so the title becomes "Asking Birmingham Founders How They Get Customers". If you're in London anyway, Mayfair or Canary Wharf and keep the Mayfair title.
+
+## Package
+
+**Title:** Asking Mayfair Founders How They Get Customers
+
+**Backups:**
+1. Asking Canary Wharf Bosses If They Trust AI Ads
+2. Asking 7 Figure Founders What Ad Made The Most (only if every anchor guest really is 7 figures)
+
+**Thumbnail:** you and a sharply dressed founder on a Mayfair street, mic between you. Three words: **"ONE AD DID IT"** (swap for the best real line of the day).
+
+## Structure
+
+| Time | Section | What happens |
+|---|---|---|
+| 0:00 to 0:50 | Cold open | 8 to 12 best one-line answers, numbers first. Ends on a cut-off answer |
+| 0:50 to 1:20 | Promise to camera | Where you are, who you're asking, what the viewer gets. Tease the best guest |
+| 1:20 to 4:30 | Interview 1 | The cleanest one. About 3 minutes |
+| 4:30 to 4:50 | Recap | 15 to 20 seconds to camera |
+| 4:50 to 5:15 | The rejection | One "no", kept in |
+| 5:15 to 8:15 | Interview 2 | About 3 minutes |
+| 8:15 to 8:45 | Recap plus the one plug | The only mention of Stradvert before the end |
+| 8:45 to 11:45 | Interview 3 | The best guest, saved for last |
+| 11:45 to 12:30 | Close | Their best line, then one ask |
+
+## Script
+
+### Cold open (0:00 to 0:50)
+
+Built in the edit. Numbers first:
+
+> **RYAN:** What's the most the business has turned over in a year?
+> **FOUNDER:** [number]
+> **RYAN:** Where did your first ten customers come from?
+> **FOUNDER:** "I knocked on doors."
+> **RYAN:** Most money you've ever wasted on marketing?
+> **FOUNDER:** [number]. "On one agency."
+> **RYAN:** Would you trust an ad made by AI?
+> **FOUNDER:** "Would I...?"
+
+**[Cut mid-answer to title.]**
+
+### Promise (0:50 to 1:20)
+
+**[To camera, walking.]**
+
+> This is Mayfair. Some of the most expensive office space in the country.
+
+**[If filming in Birmingham:]** "This is Colmore Row. Where half of Birmingham's money gets made."
+> I'm stopping the people who run businesses here and asking one thing: how do you actually get customers?
+> You're going to hear what worked, what they wasted money on, and whether any of them trust AI with it.
+> And stay for the last one. [One line teasing the best guest.]
+
+### The approach
+
+Question first. Pitch second.
+
+> "Excuse me, quick question. Do you run a business?"
+> "What does it do?"
+> "How long have you been running it?"
+
+**Then:**
+
+> "I'm Ryan. I'm asking founders round here how they actually get customers, so other people can copy what works. One quick minute?"
+
+### The interview (about 3 minutes each)
+
+A new question every 10 to 15 seconds. Always get questions 1, 4, 5 and 7:
+
+1. "What's the most the business has turned over in a year?" If they dodge: "Give me a range. Six figures, seven, eight?"
+2. "Where did your first 10 customers come from?"
+3. "Where do most of them come from now?"
+4. "What's the best ad you've ever run? What did it bring in?"
+5. "What's the most money you've ever wasted on marketing?"
+6. "Ever hired an agency? Was it worth it?"
+7. "Would you trust an ad made by AI?" Then: "Would your customers?"
+8. "Last ad you actually stopped to watch?"
+9. "You lose every customer tomorrow. Thirty days, a thousand pounds. What do you do?"
+10. "One line for a marketing manager. What should they stop doing tomorrow?"
+
+**Three follow-ups, on a loop:**
+- "Give me a range."
+- "Break that down."
+- "So what you're saying is..." (and say it back as a punchline)
+
+**Sign-off, every time:**
+
+> "Brilliant. What's the business called, so people can find you?"
+> "Can I take your details? I'll send you your clip."
+
+### Recap to camera (after each interview)
+
+> That was [name]. [What the business does], [their number].
+> My favourite bit: [one thing they said].
+> What I'm taking from that: [one lesson, in your words].
+> Let's find the next one.
+
+### The one plug (8:15 to 8:45, after interview 2)
+
+> That's the second person today who's told me their best ad was a real customer talking.
+> That's the whole reason my company exists. We film strangers on the street for brands. If you want to see what that does to the numbers, it's at stradvert dot org, slash proof.
+> Right, one more. And this one's the best.
+
+**[Only say "second person" if it's true on the day. Rewrite the first line to match what people actually said.]**
+
+### Close (11:45 to 12:30)
+
+End on the last guest's best line. Then:
+
+> [Number] founders. Not one of them said [the thing nobody said].
+> Tell me in the comments: what's the best ad you've ever run?
+> Right. I'm going outside.
+
+## Rules for the day
+
+- Only call someone a millionaire or "7 figure" if they said it on camera.
+- Take every guest's contact details. Send every clip within 48 hours with a note. That's your follow-up.
+- Three or four long interviews beat twelve short ones.
+- Keep one "no" in.
+
+---
+
+# EPISODE 3
 # They Sell AI. They Hired a Human | Inside Marblism
 
 **Format:** inside episode (Brandon Buckingham). One day in London.
@@ -277,7 +405,7 @@ Your own hit video opened on the result as a number in the first sentence. This 
 | 5:00 to 6:00 | Act 2a: walking in | The outsider. Meeting Jesus. Keep one awkward moment in |
 | 6:00 to 11:30 | Act 2b: the interview | Ulric, 8 questions. Narration breaks in every 60 to 90 seconds |
 | 11:30 to 12:30 | The peak | You ask to show the numbers. No narration, no music. Let the pause run |
-| 12:30 to 14:00 | Act 3: outside again | Reflection, walking. What you got wrong. Tease Ep3 |
+| 12:30 to 14:00 | Act 3: outside again | Reflection, walking. What you got wrong. Tease Ep4 (trade show) |
 
 ## Script
 
@@ -381,7 +509,7 @@ Question 8. Ask it, then stop talking. Whatever he says, that is the scene. If h
 
 ---
 
-# EPISODE 3
+# EPISODE 4
 # Asking Trade Show Bosses What Their Stand Cost
 
 **Format:** street episode (Channel 5 structure). One day at a trade show.
@@ -509,138 +637,12 @@ Go back to the founder you made the ad for. End on their line, whatever it is. T
 
 ---
 
-# EPISODE 4
-# Asking Mayfair Founders How They Get Customers
-
-**Format:** street episode (School of Hard Knocks structure). One afternoon.
-**Length:** 12 to 15 minutes.
-**Where:** Mayfair, or Canary Wharf at lunchtime. Film it on the same London trip as Ep2.
-
-## Package
-
-**Title:** Asking Mayfair Founders How They Get Customers
-
-**Backups:**
-1. Asking Canary Wharf Bosses If They Trust AI Ads
-2. Asking 7 Figure Founders What Ad Made The Most (only if every anchor guest really is 7 figures)
-
-**Thumbnail:** you and a sharply dressed founder on a Mayfair street, mic between you. Three words: **"ONE AD DID IT"** (swap for the best real line of the day).
-
-## Structure
-
-| Time | Section | What happens |
-|---|---|---|
-| 0:00 to 0:50 | Cold open | 8 to 12 best one-line answers, numbers first. Ends on a cut-off answer |
-| 0:50 to 1:20 | Promise to camera | Where you are, who you're asking, what the viewer gets. Tease the best guest |
-| 1:20 to 4:30 | Interview 1 | The cleanest one. About 3 minutes |
-| 4:30 to 4:50 | Recap | 15 to 20 seconds to camera |
-| 4:50 to 5:15 | The rejection | One "no", kept in |
-| 5:15 to 8:15 | Interview 2 | About 3 minutes |
-| 8:15 to 8:45 | Recap plus the one plug | The only mention of Stradvert before the end |
-| 8:45 to 11:45 | Interview 3 | The best guest, saved for last |
-| 11:45 to 12:30 | Close | Their best line, then one ask |
-
-## Script
-
-### Cold open (0:00 to 0:50)
-
-Built in the edit. Numbers first:
-
-> **RYAN:** What's the most the business has turned over in a year?
-> **FOUNDER:** [number]
-> **RYAN:** Where did your first ten customers come from?
-> **FOUNDER:** "I knocked on doors."
-> **RYAN:** Most money you've ever wasted on marketing?
-> **FOUNDER:** [number]. "On one agency."
-> **RYAN:** Would you trust an ad made by AI?
-> **FOUNDER:** "Would I...?"
-
-**[Cut mid-answer to title.]**
-
-### Promise (0:50 to 1:20)
-
-**[To camera, walking.]**
-
-> This is Mayfair. Some of the most expensive office space in the country.
-> I'm stopping the people who run businesses here and asking one thing: how do you actually get customers?
-> You're going to hear what worked, what they wasted money on, and whether any of them trust AI with it.
-> And stay for the last one. [One line teasing the best guest.]
-
-### The approach
-
-Question first. Pitch second.
-
-> "Excuse me, quick question. Do you run a business?"
-> "What does it do?"
-> "How long have you been running it?"
-
-**Then:**
-
-> "I'm Ryan. I'm asking founders round here how they actually get customers, so other people can copy what works. One quick minute?"
-
-### The interview (about 3 minutes each)
-
-A new question every 10 to 15 seconds. Always get questions 1, 4, 5 and 7:
-
-1. "What's the most the business has turned over in a year?" If they dodge: "Give me a range. Six figures, seven, eight?"
-2. "Where did your first 10 customers come from?"
-3. "Where do most of them come from now?"
-4. "What's the best ad you've ever run? What did it bring in?"
-5. "What's the most money you've ever wasted on marketing?"
-6. "Ever hired an agency? Was it worth it?"
-7. "Would you trust an ad made by AI?" Then: "Would your customers?"
-8. "Last ad you actually stopped to watch?"
-9. "You lose every customer tomorrow. Thirty days, a thousand pounds. What do you do?"
-10. "One line for a marketing manager. What should they stop doing tomorrow?"
-
-**Three follow-ups, on a loop:**
-- "Give me a range."
-- "Break that down."
-- "So what you're saying is..." (and say it back as a punchline)
-
-**Sign-off, every time:**
-
-> "Brilliant. What's the business called, so people can find you?"
-> "Can I take your details? I'll send you your clip."
-
-### Recap to camera (after each interview)
-
-> That was [name]. [What the business does], [their number].
-> My favourite bit: [one thing they said].
-> What I'm taking from that: [one lesson, in your words].
-> Let's find the next one.
-
-### The one plug (8:15 to 8:45, after interview 2)
-
-> That's the second person today who's told me their best ad was a real customer talking.
-> That's the whole reason my company exists. We film strangers on the street for brands. If you want to see what that does to the numbers, it's at stradvert dot org, slash proof.
-> Right, one more. And this one's the best.
-
-**[Only say "second person" if it's true on the day. Rewrite the first line to match what people actually said.]**
-
-### Close (11:45 to 12:30)
-
-End on the last guest's best line. Then:
-
-> [Number] founders. Not one of them said [the thing nobody said].
-> Tell me in the comments: what's the best ad you've ever run?
-> Right. I'm going outside.
-
-## Rules for the day
-
-- Only call someone a millionaire or "7 figure" if they said it on camera.
-- Take every guest's contact details. Send every clip within 48 hours with a note. That's your follow-up.
-- Three or four long interviews beat twelve short ones.
-- Keep one "no" in.
-
----
-
 # BEFORE YOU FILM ANYTHING
 
-1. **Ep1 today:** pick up the three screenshots. The "That was them" line is confirmed.
-2. **Ep2:** send Jesus the date request. Ask for one day covering the street shoot, the photo with Ulric and a 20 to 30 minute interview.
-3. **Ep3:** email the trade show organiser for permission to film.
-4. **Ep4:** nothing to book. Film it the afternoon before or after Ep2.
+1. **Ep1:** film at home now. Pick up the three screenshots. The "That was them" line is confirmed.
+2. **Ep2:** nothing to book. Film it locally on a weekday lunchtime before Christmas or in the first week of January, so it's live before 12 Jan.
+3. **Ep3:** Marblism HQ, Tue 12 Jan, confirmed. Before you go, message Jesus to offer a second ad filmed in London that day (reminder set for 5 Jan).
+4. **Ep4:** email the Spring Fair organiser (NEC, 7 to 10 Feb) for permission to film.
 
 # WHAT THIS IS BUILT ON, AND WHAT IT ISN'T
 
