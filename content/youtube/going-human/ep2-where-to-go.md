@@ -1,10 +1,10 @@
 # Going Human, Episode 2: where to go
 
-Ep1 ends on "Spring Fair. The NEC in Birmingham." So Spring Fair is Episode 2. Everything else on this list is for Episodes 3 onwards.
+**Updated 18 Dec:** if the Marblism London HQ trip lands before 7 February, that becomes Episode 2 (see ep2-london-marblism.md) and Spring Fair moves to Episode 3. Ep1 has two versions of its closing tease for this. Everything else here moves down one episode.
 
 Filter: rooms full of UK consumer brands that already sell (so they already have ad budgets), where the founder or marketing lead is standing still for 8 hours.
 
-## Episode 2: Spring Fair (book this)
+## Spring Fair (book this: Ep2, or Ep3 if London comes first)
 
 - **When:** 7 to 10 February 2027. Go Sunday 7 and Monday 8. Day 1 has the most founders on their own stands. By day 3 they're tired and the stands are run by staff.
 - **Where:** NEC Birmingham, 9:00 to 18:00.
@@ -16,22 +16,23 @@ Filter: rooms full of UK consumer brands that already sell (so they already have
   3. Have a release form on your phone as a QR code (signed releases, every person filmed).
   4. Get your editor on standby for same-day turnaround: you film the ad at 11:00, they cut it, and it's on the founder's phone by 17:00. That moment is the episode.
 
-## Episodes 3 onwards (in date order)
+## Later episodes (in date order)
 
 | Date | Event | Where | Why | Verdict |
 |---|---|---|---|---|
 | 10 to 12 Jan 2027 | Top Drawer | Olympia, London | Gift, lifestyle and design brands, many founder-led. Dates come from one listing only, check the organiser | Too soon for Ep2. Skip unless Ep1 is out |
 | 19 to 21 Jan 2027 | Toy Fair | Olympia, London | Toy brands, big Q4 ad spenders | Good, but before Ep1 lands. Optional bonus |
 | 24 to 27 Jan 2027 | January Furniture Show | NEC Birmingham | 500+ furniture brands, on your doorstep | Weak fit: furniture is mostly sold to trade buyers, not Meta-led |
-| 5 to 7 Apr 2027 | IFE (Food, Drink and Hospitality Week) | ExCeL London | 1,250 to 1,500 food and drink brands. Street taste tests are the most natural ad format there is | **Ep3. Strong** |
-| 21 to 22 Apr 2027 | Retail Technology Show | ExCeL London | Free for retailers and consumer brands. The visitors are the buyers (heads of ecom and marketing) | **Ep4. Go to the talks, meet people at the coffee bar, not the stands** |
+| 5 to 7 Apr 2027 | IFE (Food, Drink and Hospitality Week) | ExCeL London | 1,250 to 1,500 food and drink brands. Street taste tests are the most natural ad format there is | **Strong. Next after Spring Fair** |
+| 21 to 22 Apr 2027 | Retail Technology Show | ExCeL London | Free for retailers and consumer brands. The visitors are the buyers (heads of ecom and marketing) | **Go to the talks, meet people at the coffee bar, not the stands** |
 | 10 to 11 Oct 2027 (unconfirmed) | Professional Beauty London | ExCeL London | Beauty is the heaviest DTC ad spender in the UK | Later in the series |
 
 ## Not trade shows, but count for the series
 
 - **Coffees in Birmingham:** DM 10 West Midlands DTC founders from the Meta Ad Library ("I'm filming a series about meeting people instead of emailing them. Coffee on me?"). Cheapest episode, and the most human.
 - **Their street:** pick one brand whose ads you think are weak, film a free street ad for them outside their HQ or shop, then walk in and show them. Highest risk, best video.
-- **Existing clients in person:** take Real Mad Honey or Marblism to lunch and film it. Retention counts on the scoreboard too.
+- **Existing clients in person:** take Real Mad Honey to lunch and film it. Retention counts on the scoreboard too.
+- **Host a Marblism Tour stop in Birmingham:** see ep2-london-marblism.md.
 
 ## Sources
 

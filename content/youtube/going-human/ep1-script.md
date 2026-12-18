@@ -405,7 +405,16 @@ How to read this: **SEE** is what's on screen. **HEAR** is sound and music. **TE
 
 **SEE:** Close-up of the zeros.
 
-**RYAN:**
+**[LOCK BEFORE FILMING. Use VERSION A if the London date with Marblism is confirmed and falls before 7 February. Otherwise use VERSION B. Film both if you're unsure: it's 20 seconds.]**
+
+**RYAN** (VERSION A, London confirmed):
+> First stop. London.
+> The AI company I told you about. They sell AI employees.
+> They still pay me to film strangers on the street.
+> And their CEO wants to meet me.
+> I want to know why.
+
+**RYAN** (VERSION B, no London date yet):
 > First stop.
 > Spring Fair. The NEC in Birmingham. Over a thousand brands, standing at their stands, waiting for someone to talk to them.
 > I'm going to make them ads. For free. On the spot.
@@ -436,7 +445,7 @@ How to read this: **SEE** is what's on screen. **HEAR** is sound and music. **TE
 
 **SEE:** Ryan laughs. Hold one second. Cut to black.
 
-**TEXT** (on black, lowercase): `episode 2: the trade show`
+**TEXT** (on black, lowercase): `episode 2: london` (VERSION A) or `episode 2: the trade show` (VERSION B)
 
 **HEAR:** The last two bars of the opening instrumental. End.
 
