@@ -34,7 +34,7 @@ Ryan wants Episode 2 to be a collab video. Daniela was briefed by email on 18 De
 
 **What Ryan asks for:** 20 to 30 minutes with Ulric on camera, and one clip posted on Ulric's LinkedIn the week the episode goes out.
 
-**Dates offered (18 Dec 2026):** Tue 12, Wed 13 or Thu 14 January 2027. Backup: Wed 20 or Thu 21 January. Ryan's Gmail and Outlook calendars were clear on all five. Holds are in the Gmail calendar, marked free. When a date is confirmed, block it and delete the other holds.
+**Dates offered (updated 18 Dec 2026, evening):** Ryan is going to London this week, and the main reason is to meet Ulric at HQ. Jesus had asked whether Ryan would be in London, and the paid scripts (one or two) are still to be confirmed. Daniela was told to offer Mon 21, Tue 22 or Wed 23 Dec, with 12, 13 or 14 Jan as the fallback for the sit-down. Holds are in the Gmail calendar, marked free. Not yet confirmed or paid.
 
 **One-pager for Ulric:** marblism-collab/Marblism-x-Stradvert-London-collab.pdf. Sent to Daniela to pass to Jesus. It commits to three founder ads, about 75 minutes of Ulric's time, and this running order: 09:30 to 12:30 street shoot, 13:30 at HQ, 14:00 sit-down, 14:30 founder ads and photo.
 
