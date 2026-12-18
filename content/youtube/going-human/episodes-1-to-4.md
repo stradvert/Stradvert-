@@ -9,11 +9,11 @@ Written 18 December against the new YouTube standard (studies of Iman Gadzhi, Sc
 | Ep | Title | Format | Model | When you can film |
 |---|---|---|---|---|
 | 1 | 3 Things AI Still Can't Do For Your Ads | Talking head with proof | Iman Gadzhi | Now, at home |
-| 2 | Asking [Place] Founders How They Get Customers | Street episode | School of Hard Knocks | Locally, before Christmas or first week of January |
+| 2 | Asking Mayfair Founders How They Get Customers | Street episode | School of Hard Knocks | Mon 11 Jan, Mayfair, lunchtime (day before Marblism) |
 | 3 | They Sell AI. They Hired a Human \| Inside Marblism | Inside episode | Brandon Buckingham | Tue 12 Jan, Marblism HQ, London (confirmed) |
 | 4 | Asking Trade Show Bosses What Their Stand Cost | Street episode | Channel 5 | Spring Fair, NEC Birmingham, 7 to 10 Feb |
 
-**Order changed 18 Dec:** Marblism is locked for 12 January, so Ep1 and Ep2 both need to be filmed and live before then. Ep2 is the founders street episode because you can film it locally with no booking. Ep3 (Marblism) then lands on a channel that already has two videos for Ulric's audience to click into.
+**Order changed 18 Dec:** Marblism is locked for Tue 12 January. One London trip covers both: Ep2 in Mayfair on Mon 11 Jan, Marblism on Tue 12. Release Ep1 now, Ep2 about a week after the trip, and Ep3 once Marblism sign off the cut. Ulric's audience arrives when Ep3 goes live, so the channel will already have two videos for them to click into.
 
 **What changed from the last script, and why:**
 - The old hook started with "I". This one starts with "you" and states the promise by second 12.
@@ -249,7 +249,7 @@ Your own hit video opened on the result as a number in the first sentence. This 
 
 **Format:** street episode (School of Hard Knocks structure). One afternoon.
 **Length:** 12 to 15 minutes.
-**Where:** filmed locally. Birmingham's business district at lunchtime (Colmore Row, Brindleyplace) is the default, so the title becomes "Asking Birmingham Founders How They Get Customers". If you're in London anyway, Mayfair or Canary Wharf and keep the Mayfair title.
+**Where:** Mayfair, Mon 11 Jan, 12:00 to 14:30 (weekday lunchtime is when the founders are out). Canary Wharf is the backup if Mayfair is quiet.
 
 ## Package
 
@@ -297,8 +297,6 @@ Built in the edit. Numbers first:
 **[To camera, walking.]**
 
 > This is Mayfair. Some of the most expensive office space in the country.
-
-**[If filming in Birmingham:]** "This is Colmore Row. Where half of Birmingham's money gets made."
 > I'm stopping the people who run businesses here and asking one thing: how do you actually get customers?
 > You're going to hear what worked, what they wasted money on, and whether any of them trust AI with it.
 > And stay for the last one. [One line teasing the best guest.]
@@ -640,7 +638,7 @@ Go back to the founder you made the ad for. End on their line, whatever it is. T
 # BEFORE YOU FILM ANYTHING
 
 1. **Ep1:** film at home now. Pick up the three screenshots. The "That was them" line is confirmed.
-2. **Ep2:** nothing to book. Film it locally on a weekday lunchtime before Christmas or in the first week of January, so it's live before 12 Jan.
+2. **Ep2:** Mon 11 Jan, Mayfair, 12:00 to 14:30. Travel down that morning, stay over for Marblism. Nothing to book except the hotel.
 3. **Ep3:** Marblism HQ, Tue 12 Jan, confirmed. Before you go, message Jesus to offer a second ad filmed in London that day (reminder set for 5 Jan).
 4. **Ep4:** email the Spring Fair organiser (NEC, 7 to 10 Feb) for permission to film.
 
