@@ -144,8 +144,20 @@ Queue: runs to 23 Dec (4 days of runway). It now holds 11 to 12 posts a day (hou
 
 | File | Source | Length | Slot | Job |
 |---|---|---|---|---|
-| eyepic_miami_mars_v2.mp4 | Eye Pic Miami, Drive "Cameraman pov final", file "eyepic 5 miami" (never posted) | 27s incl. 3.5s end card | Sat 19 Dec 19:45, normal Reel, shared to feed (not a Trial Reel) | b4180e788e02462c943b0cbceb3db859 |
+| eyepic_miami_mars_v3.mp4 | Eye Pic Miami raw "eyepic 5 miami" (never posted) | 29.1s incl. end card | Sat 19 Dec 20:35, normal Reel, shared to feed | b28dc53eb77944538bfddbe5db9b2889 |
 
-v1 (19:35) was cancelled after Ryan's notes: captions broke mid-phrase, the hook sat over faces, framing cut people in half, and the brand is spelled "Eye Pic". v2: hook above heads over the shop sign, one-line phrase captions with the spoken word in yellow, filler and dead air cut, framed on the speaker. Cold open on "Oh wow. That looks like Mars." app iris render (Drive "Eyepic screen recording from app Miami", the red one) full screen on a blurred backing at the reveal, brand-owner end card to stradvert.org/proof. The iris render is from the same Miami app batch; which render belongs to which person is not labelled in Drive.
+v1 (19:35) and v2 (19:45) were both cancelled. v3 is cut around the friend: she says "I don't want to" at the start and is the one saying "That looks like Mars" and "I love that" at the end. Caption: "Her friend said no. Then she saw the eye." Finish: warm grade, slow push-in per shot, SFX on every cut, yellow tag on the friend, app iris render with riser and impact, brand-owner end card (Ryan likes this CTA).
 
-Still unused from the same folder: guy in blue cap ("1 miami", reveal "oh wow it's cool"), Singapore visitor ("3 miami", "maybe blink first because I don't want you to cry"), files 4 and 6 to 14.
+### Main page dailies, 20 to 22 Dec 2026
+
+All from untouched Eye Pic Miami cameraman raws, same finish as Mars v3, built with the reusable builder (scratchpad daily/reel.py). Normal Reels shared to feed, 19:35 London.
+
+| File | Raw | Hook | Slot | Job |
+|---|---|---|---|---|
+| sun_e11.mp4 (32.6s) | green-eyed girl, night | She's never known / her real eye colour | Sun 20 Dec 19:35 | 34db8455136b4d68ababf07f8048b324 |
+| mon_e12.mp4 (29.2s) | blonde girl, Miami Beach, night, "amber" | She asked for / her real eye colour | Mon 21 Dec 19:35 | f4106f8619de4deabd1ec89d0b792f63 |
+| tue_e67.mp4 (29.9s) | couple, "who says sorry first", merged heart eye | Asked a couple / who says sorry first | Tue 22 Dec 19:35 | 86a0eefc94204746a105d3444296c8ea |
+
+Footage rule (Ryan, 19 Dec): raw footage only. Never cut from the Super Miami finals in Drive ("super miami/miami super/final unwatermarkee"), they are already captioned and cut. The Super Miami camera raws (6 May C29xx clips, "clipppp for yt") are not link-shared, and the 7th and 8th May folders hold only XML sidecars, so the 21-year-old money clip and the Miami Beach widescreen client shoot are blocked until Ryan shares or uploads them.
+
+Still unused Eye Pic raws: guy in blue cap ("1 miami"), Singapore visitor ("3 miami"), files 4, 8, 9, 10 ("you've got the whole rainbow"), 13 and 14.
