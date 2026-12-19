@@ -8,7 +8,7 @@ Written 18 December against the new YouTube standard (studies of Iman Gadzhi, Sc
 
 | Ep | Title | Format | Model | When you can film |
 |---|---|---|---|---|
-| 1 | I Make Ads AI Can't Copy | Talking head with proof | Iman Gadzhi | Sun 20 Dec, 17:00, at home |
+| 1 | I Make Ads AI Can't Copy | Talking head with proof, about 12 minutes | Iman Gadzhi | Sun 20 Dec, 17:00, at home. Live Mon 28 Dec |
 | 2 | I Asked Mayfair Founders How They Get Customers | Street episode | School of Hard Knocks | Tue 22 Dec, Mayfair, lunchtime (London trip 21 to 23 Dec) |
 | 3 | They Sell AI... Then They Hired Me | Inside episode | Brandon Buckingham | Tue 12 Jan, Marblism HQ, London (confirmed) |
 | 4 | I Asked Expo Bosses What Their Stand Cost | Street episode | Channel 5 | Spring Fair, NEC Birmingham, 7 to 10 Feb |
@@ -18,14 +18,14 @@ Written 18 December against the new YouTube standard (studies of Iman Gadzhi, Sc
 **Packaging update, 19 Dec (1of10 Outlier Report 2026, 105,509 videos; full notes in `content/youtube/study/1of10-outlier-report-2026.md`):**
 - Titles now start with "I" (first person gets 30% more median views; "you" titles get the fewest). No pipes or colons (-15%), no questions (-14%), no years. 6 to 8 words.
 - Thumbnails: two faces or more, shocked or angry, split screen or versus where it fits, cyan, orange or green, no logos, no borders. No text by default; if text, one word at the top in white, black or red, never a question.
-- Length: 6 to 8 minutes is the dead zone in the data. Ep2 to Ep4 now aim for 15 to 20 minutes. Ep1 is still about 6 minutes: see the note under Episode 1.
+- Length: 6 to 8 minutes is the dead zone in the data. Ep2 to Ep4 now aim for 15 to 20 minutes. Ep1 was rewritten on 19 Dec to about 12 minutes 20, with four things instead of three.
 - Every episode goes live Monday at 10:00 UK (10am to 12pm UTC got the most views).
 
 **What changed from the last script, and why:**
 - The old hook started with "I". This one starts with "you" and states the promise by second 12.
 - The first proof number used to arrive at 2:00. Now it's at 0:20.
-- The old script had 14 "you" against 67 "I". This one has 70 "you" against 51 "I".
-- The old script was 778 words. This one is 1,136 words plus clips: a tight 6 minutes with nothing to skip. Short on purpose. A channel averaging 350 views has to earn every minute.
+- The old script had 14 "you" against 67 "I". The 19 Dec version has 113 "you" against 82 "I".
+- The first rewrite was 1,136 words, about 6 minutes, which the 1of10 data put in the dead zone. The 19 Dec version is 2,275 words plus clips, about 12 minutes 20, and adds "AI can't hear no" (the Miami rejections) and a Monday to Friday plan.
 - Your story is still in there, but as one failure beat in the middle, where it does the most work.
 
 ---
@@ -33,121 +33,133 @@ Written 18 December against the new YouTube standard (studies of Iman Gadzhi, Sc
 # EPISODE 1
 # I Make Ads AI Can't Copy
 
-**Format:** talking head with proof. Film today.
-**Length:** about 6 minutes 15 (1,136 spoken words, which is 4 minutes 45 at 240 words a minute, plus about 90 seconds of clips and screenshots).
+**Format:** talking head with proof. Film Sun 20 Dec, 17:00, at home. Live Mon 28 Dec, 10:00 UK.
+**Length:** about 12 minutes 20. 2,275 spoken words, which is 9 minutes 53 at 230 a minute, plus about 2 minutes 25 of clips and screenshots. If the cut comes in under 12:00, let the street montages run longer rather than padding the talking.
+
+**Rewritten 19 Dec to get out of the dead zone.** The old cut ran 6:15, inside the 6 to 8 minute band that gets the fewest views in the 1of10 data. Changes:
+- Four things instead of three, plus a "your week" section that turns all four into a Monday to Friday plan. The new one is **AI can't hear no**, built on your Miami rejection clips. That clip did over 1,200 views on Instagram against about 300 for most posts, so it's proven with your audience.
+- Real Mad Honey now follows the house proof rule: play the ad clean first, let it look ordinary, then drop the €372 against €107,958.
+- Each section now ends on a task the viewer can do this week, which is what makes a brand owner feel they owe you a call.
+- The comment question now asks for their customers' main objection, so every comment is a brand telling you what to film.
 
 ## Package
 
-**Title:** I Make Ads AI Can't Copy (24 characters, 6 words)
+**Title:** I Make Ads AI Can't Copy (24 characters, 6 words, first person, statement)
 
 **Backups:**
 1. I Bet My Business Against AI Ads
 2. I Refuse To Let AI Make My Ads
 
-**Thumbnail:** split screen. Left: a glossy AI-made ad face on a cyan background, slightly blurred so it reads uncanny. Right: you, shocked, mic out to a real stranger mid-laugh (two real faces, biggest face about a third of the frame). One word at the top over the AI side, in white: **FAKE**. No logo, no border.
+**Thumbnail:** split screen. Left: a glossy AI-made ad face on cyan, slightly blurred so it reads uncanny. Right: you, shocked, mic out to a real stranger mid-laugh (two real faces, biggest face about a third of the frame). One word at the top over the AI side, in white: **FAKE**. No logo, no border.
 
-**Length note (dead zone):** the script below runs about 6 minutes 15, which sits in the 6 to 8 minute dead zone in the data. The fix is to take it to 12 minutes or more: add the Opening B story as a full section and a street-clip block per point. That needs a rewrite before the shoot on Sun 20 Dec.
-
-**Say the title back:** add this line straight after the first two lines of the hook: "I make ads AI can't copy. Here are the three things it can't do, with the numbers." 
-
-**Hook options (scored):**
-1. "Before you spend another pound on AI ads, you need to know the 3 things AI still can't do. And what it cost me to learn the second one." (68, workable: the best of five)
-2. "Your customers can tell when an ad was made by AI, and they scroll before you get a chance." (56, workable)
-
-The script uses hook 1, with hook 2 as the second line.
+**Chapters (for the description, adjust to the final cut):** 0:00 Intro. 0:52 It can't be a stranger. 3:28 It can't tell you it's bad. 5:46 It can't hear no. 8:44 It can't surprise you. 10:48 Your week. 11:23 Why an AI company hired me.
 
 ## Script
 
-Lines marked **[ON SCREEN]** tell the edit what to show. Say everything else to camera, seated, same framing all the way through.
+Lines marked **[ON SCREEN]** tell the edit what to show. **[RE-HOOK]** marks where something new must appear on screen. Say everything else to camera, seated, same framing all the way through.
 
-### 0:00 to 0:55. The first minute
+### 0:00 to 0:52. The first minute
 
-> Before you spend another pound on AI ads, you need to know the three things AI still can't do for them.
-> And what it cost me to learn the second one.
+> Before you spend another pound on AI ads, you need to know the four things AI still can't do for them. And what it cost me to learn one of them.
+> I make ads AI can't copy. Here are the four things it can't do, with the numbers.
 
-**[ON SCREEN: title text "I MAKE ADS AI CAN'T COPY". Quick street clip: a stranger saying why they don't trust ads, from the Hook A/B/C footage.]**
+**[ON SCREEN: title text "I MAKE ADS AI CAN'T COPY". Hard cut to the Birmingham clip: "People just lie. No one's fact checking them."]**
 
 > Your customers can tell when an ad was made by AI. And they scroll before you get a chance.
-> So in this video you'll get the three things your ads need that AI can't fake. With the numbers.
 
-**[ON SCREEN: screenshot 1. No name, no logo.]**
+**[ON SCREEN: screenshot 1, trading client. No name, no logo.]**
 
-> Here's one. A trading client. One day of filming strangers on the street.
+> Here's one of mine. A trading client. One day of filming strangers in Birmingham.
 > 15,071 purchases. One euro forty-one each.
 > And before you think I'm some kind of genius: on another shoot we made twelve ads, and seven of them did nothing.
 > I'll come back to that, because it's actually the point.
 
-> One more thing before we start.
+> One more thing.
 > One of my clients is an AI company. They sell AI employees. AI that does your marketing for you.
 > And they pay me, a human, to make their ads.
-> By the end of this video you'll know why.
+> By the end of this video you'll know why. And you'll know if your ads have the same problem theirs did.
 
 ### Opening B (film this as well, 5 extra minutes)
 
-Your own hit video opened on the result as a number in the first sentence. This opening does the same. Film both, and the edit picks the stronger take. Everything from "One more thing before we start" onwards stays the same.
+Your best video opened on the result as a number in the first sentence. Film both and the edit picks the stronger take. Everything from "One more thing" onwards stays the same.
 
 **[ON SCREEN from the first frame: screenshot 1. No name, no logo.]**
 
 > You're looking at 15,071 purchases. One euro forty-one each.
 > From one day of filming strangers on the street.
 > No studio. No influencers. No AI in front of the camera.
-
-> And no, I'm not about to show you one lucky ad.
-> On another shoot we made twelve ads, and seven of them did nothing. You'll see that as well.
-
-> So in this video you'll get the three things AI still can't do for your ads. With the numbers.
+> And no, I'm not about to show you one lucky ad. On another shoot we made twelve ads, and seven of them did nothing. You'll see that as well.
+> So in this video you'll get the four things AI still can't do for your ads. With the numbers.
 
 **Thumbnail to pair with Opening B:** same split screen, one word at the top in white: **€1.41**.
 
-### How to say it (from the study of your own videos)
+**Hook score (tools/youtube/hookscore.py):** the first sentence with "and what it cost me to learn one of them" scores 71, workable, the best of three tested. Without that clause it drops to 56. Opening B's first line scores 45, so film it, but expect Opening A to win.
+
+### How to say it
 
 - Say it your way. Start thoughts with "So," or "Look,". Swap in "quid", "fella", "flipping heck" where they come naturally. Don't tidy your grammar.
 - Long sentence, then a short stop. "Easy as."
 - Point at the screen before you explain it: "Look." "There you go."
+- Speak faster than feels natural. The edit targets 240 words a minute.
 - Cut from every take: "stay till the end", "this video isn't for you", and saying the same point twice.
 
-### 0:55 to 2:30. Thing one
+### 0:52 to 3:28. Number one
 
-> So. The first thing AI can't do for your ads.
+> So. Ads AI can't copy, number one.
 > **AI can't be a stranger.**
 
-> Here's what I mean by that.
+> Here's what I mean.
 > Your customer trusts one kind of person more than any other. Somebody with nothing to sell them.
 > Not your founder. Not an influencer you paid. Not a perfect AI face reading a perfect AI script.
 > A stranger who got stopped on the street and said what they actually think.
 
-**[ON SCREEN: two or three fast street clips. People reacting to a product.]**
+**[ON SCREEN: the Real Mad Honey ad, played clean for 25 seconds. No numbers, no graphics. Let it look ordinary.]**
 
-> The mistake you're probably making is polish.
-> You've got AI, so everything's clean now. Clean script. Clean voice. Clean face.
-> And clean is exactly what your customer has learned to scroll past. Because clean means "advert".
+> Pretty ordinary, right? Somebody tasting honey on a street. No studio. No lighting. Nobody even wanted to try it at first.
 
 **[ON SCREEN: screenshot 2, Real Mad Honey, as it appears on stradvert.org/proof.]**
 
-> Look at this. Real Mad Honey. A honey brand.
-> They put one hundred and seven thousand, nine hundred and fifty-eight euros of ad spend behind ads we filmed with strangers on the street. At a 2.77 return.
-> You don't put a hundred grand behind an ad unless it keeps working.
-> And think about what's in those ads. No studio. No script the person learned. Somebody tasting something and telling you what they think.
+> That's a honey brand called Real Mad Honey. Same ad account. Same year.
+> Their other video ads got between two hundred and twenty-five and three hundred and seventy-two euros of spend each.
+> That one got one hundred and seven thousand, nine hundred and fifty-eight euros.
+> Nobody chose that. Meta moved the money on its own. The client actually had to raise their budgets so their other ads would get any spend at all.
+> Across the year, five of our street ads took about a third of an eight hundred and sixty-four thousand euro account.
 
-> So that's the first thing AI still can't do for your ads. It can't be a stranger.
-> If every face in your ads is on your payroll, or made by a machine, put a stranger in the next one.
+**[RE-HOOK: the €372 and €107,958 side by side, big, on screen.]**
 
-> And here's how you'd do that this week.
+> So why does Meta do that?
+> Because Meta doesn't care what you like. It watches what people do. And people stop for a stranger.
+> And it's not a one-off. Remember the trading client? One day in Birmingham. At the peak, they had six hundred euros a day behind one of those street ads, and six hundred and ten behind another. At the same time.
+> Meta doesn't put that kind of money behind two ads from the same afternoon unless people keep stopping.
+
+> Here's the mistake you're probably making. Polish.
+> You've got AI now, so everything's clean. Clean script. Clean voice. Clean face.
+> And clean is exactly what your customer has learned to scroll past. Because clean means "advert".
+
+**[ON SCREEN: 15-second street montage from the Eye Pic Miami raws. Faces mid-laugh, mid-frown, mid-think. Natural sound, no music.]**
+
+> Look at those faces. You can't generate that. Well, you can. And everybody can tell.
+
+> So here's how you'd do it this week.
 > Take your product to the busiest street near you. Ask one question. "Have you ever tried this?"
+> And who do you stop? Not the best-looking person on the street. Someone who looks interesting, someone who looks friendly, and someone who looks like your customer. If you sell to mums, don't stop students. Easy as.
 > Then film whatever comes back. You'll want to tell them what to say. Don't.
 > The second you hand them a line, you've made another advert.
+> That's ads AI can't copy, number one. Put a stranger in your next ad.
 
-### 2:30 to 4:05. Thing two
+### 3:28 to 5:46. Number two
 
-> The second thing AI can't do for your ads is the one that cost me.
+> Number two is the one that cost me.
 > **AI can't tell you it's bad.**
 
 > Here's what I mean.
 > You can get AI to make you a hundred ads by lunchtime. It will never once say, "This one's rubbish, don't send it."
 > It doesn't care. Something has to care. And if it isn't a person, it's nobody.
+> Look at it from your customer's side. They see hundreds of ads a day. The moment one feels slightly off, a weird hand, a voice that's too smooth, a line nobody would ever say out loud, they're gone. And the thing that made it can't see what they see.
+> The mistake is thinking more output means more chances. It doesn't. Not if nobody's checking what goes out.
 
 > I learned this the expensive way.
-> This year I landed the biggest deal I've ever had. One of the biggest companies I've worked with.
+> This year I landed the biggest deal I've ever had. One of the biggest companies I've ever worked with.
 > And I lost it inside a month.
 
 **[ON SCREEN: slow push-in on you. No b-roll. Let it sit.]**
@@ -156,12 +168,11 @@ Your own hit video opened on the result as a number in the first sentence. This 
 > So I handed the filming to people I'd never met and never checked.
 > The work came back bad. Really bad. And it went to the client with my name on it.
 > That's on me. Nobody else.
-> I'd automated and outsourced everything, including the one part that needed someone to give a damn.
+> I'd automated and outsourced everything. Including the one part that needed someone to give a damn.
 
-> Then I broke my collarbone.
+**[RE-HOOK: sling photo or X-ray, full screen, on the next line.]**
 
-**[ON SCREEN: sling photo or X-ray if you have one.]**
-
+> And then I broke my collarbone.
 > First time in years I didn't open my laptop for two weeks.
 > When I came back, I started taking sales calls in a sling. I thought I'd get some sympathy closes.
 > I did not get sympathy closes.
@@ -173,12 +184,71 @@ Your own hit video opened on the result as a number in the first sentence. This 
 > So here's what that means for you.
 > You can automate everything around your ads. The research, the outreach, the admin. I do. Half my business runs on AI. I'm the bloke shouting at his computer because it's refused to do something it did perfectly fine yesterday.
 > But somebody has to look at your ad and care whether it's any good.
-> Ask yourself who that is in your business right now. If you can't name them, you'll find out the way I did.
-> That's the second thing AI still can't do for your ads. Keep one person in it who'd be embarrassed to send it.
+> For me, that's the shoot. I'll let software do my research, write my first drafts and sort my admin. But on a shoot, I'm there, or someone I've trained and checked is there. Because the shoot is the one bit you can't fix in the edit.
 
-### 4:05 to 5:35. Thing three
+> Here's a test you can run today. Open your ad account. Pick the last five ads you launched.
+> For each one, name the person who watched it all the way through before it went live, and who would have stopped it if it was rubbish.
+> If you can name them, good. If you can't, you'll find out the way I did.
+> That's ads AI can't copy, number two. Keep one person in it who'd be embarrassed to send it.
 
-> The third thing AI can't do for your ads is my favourite.
+### 5:46 to 8:44. Number three
+
+> Quick recap, because this is where it gets useful. AI can't be a stranger. AI can't tell you it's bad. Two down.
+> Number three is the one most brands get backwards. And it surprised me.
+> **AI can't hear no.**
+
+> Here's what I mean.
+> Every AI person in every AI ad says yes. Yes, I love it. Yes, it changed my life. Yes, link in bio.
+> Your customer doesn't say yes. Your customer says "Nah, I'm alright." Your customer says "What's the catch?"
+> And if your ad never hears that, it never answers it.
+
+> Let me show you.
+> Earlier this year I flew to Miami. Four days to film about forty ads. First time filming in America.
+> Day one, we're in Brickell. Miami's business district.
+
+**[ON SCREEN: your Miami to-camera clip: "I'm thinking the first person I ask will be a yes." Then a 20-second run of Brickell rejections, back to back: "No worries, brother. Have a good day."]**
+
+> That's me. British, in America, thinking everyone's going to be thrilled to talk to me.
+> It was about two hours before one person stopped.
+> And part of that was on me. Shorts and a bright orange T-shirt, in a business district, asking people about AI. I didn't look the part.
+> First impressions are everything, even on the street. And your ad gets judged exactly the same way.
+
+**[RE-HOOK: the free lunch clip, played clean, no caption from you.]**
+
+> Then this fella. I offered him something for free, and he basically told me there's no such thing as a free lunch.
+> Now. Most people would bin that clip. I posted it.
+> It's done over twelve hundred views on Instagram. Most of what I post gets about three hundred.
+
+**[ON SCREEN: the Instagram insights screenshot for that reel, views circled.]**
+
+> Four times my normal. From a bloke saying no to me.
+> Because that's exactly what your customer is thinking when they scroll past your ad. "What's the catch?"
+
+> Same thing in Birmingham. I asked people if they trust social media ads.
+
+**[ON SCREEN: "People just lie. No one's fact checking them."]**
+
+> That's not a bad answer. That's your hook. Your customer's doubt, said out loud by someone who isn't you.
+
+> And here's how you get the no on camera. It's one question, then one more.
+> Step one, ask something that's got nothing to do with the brand. "Do you own any Bitcoin?" "No."
+> Step two is the follow-up, and it's the most important bit. "Why not?"
+
+**[ON SCREEN: the Miami Bitcoin clip: "Because it's very expensive."]**
+
+> There you go. That's the pain point. I didn't say it. That fella did.
+> Step three, now you offer the answer. "What if I told you you could get some for free, just by playing a game?" And only then do you say the brand name.
+> Step four, tell them to go and check it out. That's the whole ad.
+> The no comes first. The brand comes about halfway. You earn the first half.
+
+> The mistake is cutting the no's. Every brand wants the shoot full of people saying lovely things.
+> So here's what you do. Next time you brief an ad, write down the top objection your sales team hears. The real one. "Too expensive." "Sounds like a scam." "I've tried that before."
+> Then go and find someone on the street who'll say it. Put it in the first three seconds. And let the rest of the ad answer it.
+> That's ads AI can't copy, number three. Keep the no.
+
+### 8:44 to 10:48. Number four
+
+> Last one. My favourite.
 > **AI can't surprise you.**
 
 > Here's what I mean.
@@ -186,71 +256,99 @@ Your own hit video opened on the result as a number in the first sentence. This 
 > So you get the line you expected. The reaction you expected. The ad you expected.
 > And so does every one of your competitors, because they typed in the same thing.
 
-**[ON SCREEN: the Eye Pick clip. The lad seeing his own eye: "I've never seen anything like this in my life."]**
+**[ON SCREEN: the Eye Pic clip. The lad seeing his own eye: "I've never seen anything like this in my life."]**
 
 > You can't prompt that. I didn't write it. I couldn't have written it.
 > I asked a stranger a question, and he said something better than anything I'd have scripted.
 
-**[ON SCREEN: screenshot 3, Pulse of Potential.]**
+**[RE-HOOK: screenshot 3, Pulse of Potential.]**
 
-> Now, remember the twelve ads?
-> Pulse of Potential. One morning on the street. Twelve ads out of it.
+> Now, remember the twelve ads? Seven did nothing.
+> Pulse of Potential. One morning on the street. Twelve ads.
 > Five of them ended up carrying the account. Seven did nothing.
 > And here's the thing. I could not have told you which five.
-> Let's say you'd asked me that morning to pick the winners. I'd have got it wrong.
+> If you'd asked me that morning to pick the winners, I'd have got it wrong.
 > The winners were the answers nobody planned.
 
-> So that's the third thing AI still can't do for your ads. It can't surprise you.
-> Stop trying to write the perfect ad. Go and collect twelve honest ones and let your numbers pick.
+> And this is where a lot of briefs go wrong. Too much in them. Seven features, three offers, a discount code and a mission statement.
+> One feature per video. That's it.
 
-> So next time you brief an ad, don't write the lines. Write the question.
+**[ON SCREEN: Eye Pic clip: "Open it up as wide as you can, please." Then the full eye reveal.]**
+
+> That ad has one feature. The app takes a photo of your eye and shows you what it really looks like. No feature list. Nobody needed one.
+> And when you film like that, one day can give you twenty to forty versions. Different people, different openings, the same one feature. That's how you end up with twelve chances instead of one.
+
+> That's the mistake. Trying to write the perfect ad. Three weeks on one script, one shoot, one ad.
 > If your shoot gives you one ad, you've got one guess.
 > If it gives you twelve, you've got twelve chances, and your ad account does the picking for you.
+> And let it pick properly. Launch all twelve at the same budget. Leave them alone for a week. Don't touch them because you like one face more than another.
+> Then turn off what's dead and move the money to what's alive. That's it. The client who turns off the ad they don't like on day two never finds out it was the winner.
 
-### 5:35 to 5:55. The payoff
+> So next time you brief an ad, don't write the lines. Write the question. Then film twelve people answering it.
+> That's ads AI can't copy, number four. Stop guessing. Collect twelve honest answers and let your numbers pick.
+
+### 10:48 to 11:23. Your week
+
+> So if you run ads for a brand, here's your week.
+> Monday. Ask your sales team for the objection they hear most. Write it down word for word.
+> Tuesday. Write one question a stranger could answer in ten seconds. Nothing to do with your brand.
+> Wednesday. Take your product to the busiest street near you for two hours. Stop interesting people, friendly people, people who look like your customer. Ask the question. Then ask "why?".
+> Thursday. Watch every clip yourself. Keep the no's. Pick twelve. One feature in each.
+> Friday. Launch all twelve at the same budget and leave them alone.
+> Next Friday, your ad account tells you which one you'd never have picked.
+
+**[ON SCREEN: the five days as a simple list, one line per day, building as you say them. This is the screenshot moment.]**
+
+### 11:23 to 12:02. The payoff
 
 > So. Why does a company that sells AI pay a human to make its ads?
+> You've just had my answer. Four things.
+> AI can't be a stranger. AI can't tell you it's bad. AI can't hear no. And AI can't surprise you.
+> AI can do nearly everything around an ad now. It still can't walk up to somebody on a street and ask them a question.
+> And here's the bit that matters for you. Your competitors have the same AI you do. Same tools, same prompts, same average. The only part of your ads they can't copy is the part that happened on a street, once, with a stranger.
 
-> You've just had my answer. Three things.
-> AI can't be a stranger. AI can't tell you it's bad. And AI can't surprise you.
-
-**[USE ENDING B. The next episode is now the founders street episode. Ending A is kept in case you want it for a later video, and its line "I've never actually asked them" becomes the hook for Ep3.]**
-
-**Ending A:**
-> But that's my answer. I've never actually asked them.
-> So next episode I'm going to their head office in London, to ask the man who runs it. To his face. On camera.
-
-**Ending B:**
 > But I've been saying all this from behind a laptop. Which is a bit rich.
-> So next episode I'm doing it properly. I'm going out to ask the people who actually pay for ads what's working. In person.
+> So next episode I'm doing it properly. I'm going to Mayfair to ask the people who actually pay for ads what's working. In person.
 
-### 5:55 to 6:15. Close
+### 12:02 to 12:19. Close
 
-> If your ads have started to look like everyone else's, every number you just saw is on one page. Stradvert dot org, slash proof.
-> And tell me in the comments. What's the one part of your marketing you would never hand to AI?
+> If your ads have started to look like everyone else's, every number you've just seen is on one page. Stradvert dot org, slash proof.
+> And tell me in the comments: what's the objection your customers say the most? I'll tell you how I'd film it.
 > Right. I'm going outside.
 
 **[ON SCREEN: stradvert.org/proof. Hold 4 seconds. End.]**
 
 **Series sign-off, same every episode:** "Right. I'm going outside."
 
-## Film today (about 75 minutes)
+**Reply to every objection comment within 48 hours** with a one-line film idea. Any comment from a brand owner goes to the lead sheet.
+
+## Film tomorrow (about 2 hours)
 
 | # | Shot | Notes |
 |---|---|---|
-| 1 | Seated talking head, whole script | One framing. Do each section three times. Speak faster than feels natural: the edit targets 240 words a minute |
-| 2 | First 12 seconds, five extra takes | The most important part. Lean in on "before you spend another pound" |
-| 3 | Both endings, A and B | 20 seconds each |
-| 4 | Three result screenshots, screen-recorded and also on your phone held to the lens | Trading client with no name or logo. Real Mad Honey. Pulse of Potential |
-| 5 | Thumbnail photos | 20 shots: shocked face, mic held out to the side as if to a stranger, plain cyan or orange background. Ask a friend to stand in as the laughing stranger for 10 of them |
-| 6 | 30 seconds of silent room tone | For the edit |
+| 1 | Seated talking head, whole script | One framing. Two takes of each section, three of number two (the Bali story). Read from a teleprompter app or a laptop under the lens |
+| 2 | First 10 seconds, five extra takes | The most important part. Lean in on "before you spend another pound" |
+| 3 | Opening B | Three takes |
+| 4 | Payoff and close | Three takes, slower than the rest |
+| 5 | Screenshots, screen-recorded and on your phone held to the lens | Trading client (no name or logo), Real Mad Honey, Pulse of Potential, and the Instagram insights for the "first person I asked" reel |
+| 6 | Thumbnail photos | 20 shots: shocked face, mic held out to the side as if to a stranger, plain cyan background. A friend stands in as the laughing stranger for 10 of them |
+| 7 | 30 seconds of room tone | For the edit |
 
-**From Drive for the edit:** Hook A/B/C trust answers, Eye Pick reveal (the lad with two-colour eyes), any Real Mad Honey street clips, Bali villa clips, sling or X-ray photo.
+**Clips the edit needs (I'll pull these):**
+- Birmingham trust answers (Hook A, B and C footage): "People just lie. No one's fact checking them."
+- Real Mad Honey street ad, clean, no captions.
+- Three short street faces from the Eye Pic Miami raws.
+- Miami vlog: "I'm thinking the first person I ask will be a yes", the two Brickell rejections, and the free lunch clip. Raws if you can get them to me (hard drive via Remote Control); otherwise the vlog export.
+- Eye Pic: the lad with the two-colour eyes.
+- Bali villa clips. Sling photo or X-ray.
 
 **Check before you say it:**
 - "Biggest deal I've ever had" and "lost it inside a month": true as you told it. Don't name the client.
-- "That was them": confirmed by Ryan on 18 December. The sling video is the one that locked in Marblism. Say the line as written.
-- Real Mad Honey: say "ad spend", never "made".
+- "That was them": confirmed by you on 18 Dec. The sling video locked in the AI company.
+- Real Mad Honey: say "ad spend", never "made". €225 to €372 for their other video ads, €107,958 on ours, five ads took about a third of €864,000. All on the proof page.
+- Pulse of Potential: always "five of twelve". Never say one ad made the money.
+- Instagram: say "over twelve hundred views" (it was 1,260 on 19 Dec), so it stays true on release day.
+- Miami: "about two hours before one person stopped" and "about forty ads in four days" are your words from the vlog.
 
 ---
 
