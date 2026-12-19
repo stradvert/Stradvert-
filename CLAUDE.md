@@ -254,6 +254,17 @@ and seven more videos from another editor on a Frame.io link. Claude's readings,
 - No spoken CTA exists unless one was filmed. Graphic end cards as separate clips fill the gap, the reply says so, and the
   lines to record go to him. A card names a platform in words, never its logo.
 - The Drive connector carried the index and the small CTA clips (under 2 MB each). The videos went in chat for him to drop in.
+
+Then, the same night: "it's going organic so has to be individual videos essentially not like hook variations", "they paid for 20 but maybe
+deliver 23 but they still gotta be watermarked and save in a lower quality so they don't post them like only720p". To repeat (`wm720.py`):
+
+- A set a client posts organically is one video for each file. Two hooks on one body are split into two videos with their own middle
+  and end (the run of no's then the yes in one, the straight yes with another shave shot and another closing line in the other). Say
+  plainly where a person or a line still appears in more than one video, and give a posting order that keeps those apart.
+- Until sign off the client gets previews only: 720 x 1280, low bitrate, the two moving marks. Clean 1080p masters stay in `video_out/`.
+  Never send a clean file in chat before asking whether the set is signed off: clean cards had gone out an hour earlier.
+- A 720p preview of a 30 second ad is about 4 to 6 MB, which the Drive connector carries by file reference. All 23 went into one folder
+  that way. The folder stays private until he says to share it.
 - One render at a time means nothing heavy beside it either: a speech model next to an encode got the encode killed.
 
 His notes on a direct response app ad (15 Dec 2026), to repeat on the next one (tools: `brand_comp.py`, `phone_mock.py`):
