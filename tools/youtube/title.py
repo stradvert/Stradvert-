@@ -8,6 +8,10 @@
 The pairing is the unit, not the title. A title that repeats the thumbnail text wastes half the
 click surface, and that is the single most common mistake this checks for.
 
+Rules from the 1of10 Outlier Report 2026 (content/youtube/study/1of10-outlier-report-2026.md):
+first person +30%, negative tone +20%, ellipsis +21%; questions -14%, colon or pipe -15%, year -19%,
+emoji -18%, exclamation -9%, numbers -11%. Thumbnails: no text safest, one word +42% over a phrase.
+
 Length: YouTube truncates around 60 characters on desktop search and around 40 on a mobile home
 feed. Both limits are reported because they are different failures - a desktop truncation loses the
 tail, a mobile one can lose the subject.
@@ -19,6 +23,11 @@ VAGUE = {"amazing","incredible","insane","crazy","huge","massive","ultimate","be
          "secret","revolutionary","mindblowing","epic","perfect","complete","everything"}
 STOP = {"the","a","an","of","for","to","in","on","and","or","is","are","with","your","you","my","i",
         "this","that","it","how","what","why"}
+
+FIRST = {"i","i'm","i've","i'll","we","we're","we've","my","me","our","us"}
+SECOND = {"you","your","you're","yours"}
+NEG = {"never","no","not","can't","cannot","won't","don't","didn't","refuse","refused","stop","fake","lie","lied",
+       "lies","wrong","fail","failed","lost","lose","banned","worst","broke","quit","dead","hate","nobody","without","instead"}
 
 def words(t): return re.findall(r"[a-z0-9']+", t.lower())
 
@@ -37,10 +46,20 @@ def check(title, thumb=None):
     elif caps: good.append(f"{len(caps)} all-caps word for emphasis")
     v = [w for w in words(t) if w in VAGUE]
     if v: issues.append(("vague", f"{', '.join(sorted(set(v)))} - swap for a number, a name or a date"))
+    w = words(t)
+    if 4 <= len(w) <= 7: good.append(f"{len(w)} words, inside the 4 to 7 sweet spot")
+    elif len(w) > 9: issues.append(("wordy", f"{len(w)} words - views fall steadily past 7"))
     nums = re.findall(r"\d[\d,.]*%?", t)
-    if nums: good.append(f"carries a concrete figure ({', '.join(nums[:3])})")
-    else: issues.append(("no-number", "no number, date or name - the most reliable single fix"))
-    if t.endswith("?"): good.append("open question in the title")
+    if re.search(r"\b20[2-3]\d\b", t): issues.append(("year", "a year in the title - linked to 19% fewer median views"))
+    elif nums: issues.append(("number", f"carries a number ({', '.join(nums[:3])}) - numbers average 11% fewer views; keep it only if it is the hook"))
+    if "?" in t: issues.append(("question", "question titles get the fewest views (-14%) - make it a statement"))
+    if re.search(r"[:|]", t): issues.append(("colon-pipe", "colon or pipe - linked to 15% fewer views; put the place in the sentence"))
+    if "!" in t: issues.append(("exclaim", "exclamation mark - linked to 9% fewer views"))
+    if re.search(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", t): issues.append(("emoji", "emoji - linked to 18% fewer views"))
+    if "..." in t or "\u2026" in t: good.append("ellipsis, the one punctuation mark linked to more views (+21%)")
+    if set(w) & FIRST: good.append("first person (I/we), the strongest point of view (+30%)")
+    elif set(w) & SECOND: issues.append(("you-title", "second person is the weakest point of view unless the angle is fear or desire"))
+    if set(w) & NEG: good.append("negative tension (negative titles average 20% more views)")
     front = [w for w in words(t)[:3] if w not in STOP]
     if not front: issues.append(("front-load", "the first three words are all filler - move the subject forward"))
     if thumb:
@@ -51,8 +70,9 @@ def check(title, thumb=None):
                                         "the thumbnail should say what the title does not"))
         else:
             good.append("thumbnail and title carry different words")
-        if len(words(thumb)) > 4:
-            issues.append(("thumb-length", f"{len(words(thumb))} words on the thumbnail - three is the ceiling at feed size"))
+        if len(words(thumb)) > 1:
+            issues.append(("thumb-length", f"{len(words(thumb))} words on the thumbnail - one word gets 42% more views than a phrase; no text is safest"))
+        if "?" in thumb: issues.append(("thumb-question", "a question on the thumbnail performs worst of all text types"))
     score = max(0, min(100, 100 - 14 * len(issues) + 4 * len(good)))
     return {"title": t, "chars": n, "score": score, "issues": issues, "good": good}
 

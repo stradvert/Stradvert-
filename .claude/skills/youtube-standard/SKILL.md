@@ -1,6 +1,6 @@
 ---
 name: youtube-standard
-description: Ryan's YouTube standard for the Going Human series and any long-form video. Use EVERY time you script, title, package, plan a shoot for, or edit a YouTube video for Ryan. Built from transcript studies of Iman Gadzhi, School of Hard Knocks, Channel 5, Brandon Buckingham and Ryan's own channel (content/youtube/study/). Overrides older scripts in content/youtube/.
+description: Ryan's YouTube standard for the Going Human series and any long-form video. Use EVERY time you script, title, package, plan a shoot for, or edit a YouTube video for Ryan. Built from transcript studies of Iman Gadzhi, School of Hard Knocks, Channel 5, Brandon Buckingham, Ryan's own channel and the 1of10 Outlier Report 2026 on titles, thumbnails, length and upload time (content/youtube/study/). Overrides older scripts in content/youtube/.
 ---
 
 # Ryan's YouTube standard
@@ -21,14 +21,30 @@ Do not mix formats inside one video. A personal-story vlog is not a format: stor
 
 ## 2. Title and thumbnail (all formats)
 
-- 6 to 8 words, under 45 characters. The subject must survive a 40-character mobile cut.
+Data source for this section: `content/youtube/study/1of10-outlier-report-2026.md` (105,509 outlier videos, 2026). Where it disagrees with an older rule here, it wins.
+
+**Title**
+- 6 or 7 words (Ryan's 25 to 44 audience peaks there), under 45 characters. The subject must survive a 40-character mobile cut.
+- First person: "I" or "we" (+30% over no person). "You" titles are the weakest unless the angle is fear or desire.
+- A statement, never a question (questions -14%). Negative tension beats positive (+20%): refusal, loss, a problem. It must be true.
+- Punctuation: an ellipsis is the only mark that helps (+21%). No pipes or colons (-15%), no year (-19%), no emoji, no exclamation mark. A number only when the number is the whole hook (numbers -11% on average).
 - No trade words (UGC, creatives, agency, ROAS, retainer). Iman's trade titles are his worst performers.
-- Format A: one fixed sentence with one changing slot, the group. "Asking [specific, enviable group] [one question]". A vague group loses.
-- Format B: two parts. "Hook with real tension | Inside [named place]".
-- Format C: viewer benefit plus one specific number.
-- Thumbnail: three words maximum, never repeating a word from the title.
+- Format A: "I Asked [specific, enviable group] [one question]". A vague group loses.
+- Format B: the tension in first person, place named in the words, not after a pipe ("They Sell AI... Then They Hired Me").
+- Format C: a first-person statement of the result or the refusal. Number only if it is the hook.
 - Write ten titles, run `tools/youtube/title.py`, show Ryan the top three with the issue on each.
-- Known flop on Ryan's channel: "Why Brands Pay Me To Talk to Strangers" (422 views). Do not reuse the "X pays me to Y" shape without a number or a named place.
+- Known flop on Ryan's channel: "Why Brands Pay Me To Talk to Strangers" (422 views). Do not reuse the "X pays me to Y" shape.
+
+**Thumbnail**
+- No text is the default. If text, one word, at the top, in black, white or red, saying something the title does not. Never a question, never yellow.
+- Two or more faces, Ryan plus the guest or a crowd (one face is the weakest). Biggest face 25 to 35% of the frame. Shocked or angry, never serious.
+- Layout: before/after, split screen or versus. Human vs AI fits Going Human exactly.
+- Blur the thing the viewer wants to see (+30%). No logos (-21%), borders, red X or tick, emoji, money signs.
+- Dominant colour cyan, orange or green.
+
+**Length and upload**
+- Nothing between 4 and 10 minutes (the dead zone). Formats A and B: 15 to 25 minutes. Format C: at least 12 minutes.
+- Publish 10:00 to 11:00 UK in winter, 11:00 to 12:00 in summer (10am to 12pm UTC).
 
 ## 3. The first 90 seconds
 
@@ -93,7 +109,7 @@ Write five hooks, run `tools/youtube/hookscore.py`, show Ryan the top two.
 - Something new on screen at every re-hook: a number, a screenshot, a street clip. A talking head with nothing to look at is a podcast.
 - Sound effects land on the cut, never before or after it. Check sync by rendering and watching the whole file, not by sampling frames.
 - No motion-graphics template look for formats A and B: raw footage, hard cuts, burned-in captions, one music bridge between acts.
-- Script length check: spoken words divided by 240 equals minutes. A 9-minute video needs about 2,100 words of talking head, or street footage to fill the gap.
+- Script length check: spoken words divided by 240 equals minutes. A 12-minute Format C video needs about 2,900 words of talking head, or street footage to fill the gap.
 
 ## 8. After publishing
 

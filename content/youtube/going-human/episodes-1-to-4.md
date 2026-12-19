@@ -8,12 +8,18 @@ Written 18 December against the new YouTube standard (studies of Iman Gadzhi, Sc
 
 | Ep | Title | Format | Model | When you can film |
 |---|---|---|---|---|
-| 1 | 3 Things AI Still Can't Do For Your Ads | Talking head with proof | Iman Gadzhi | Now, at home |
-| 2 | Asking Mayfair Founders How They Get Customers | Street episode | School of Hard Knocks | Tue 22 Dec, Mayfair, lunchtime (London trip 21 to 23 Dec) |
-| 3 | They Sell AI. They Hired a Human \| Inside Marblism | Inside episode | Brandon Buckingham | Tue 12 Jan, Marblism HQ, London (confirmed) |
-| 4 | Asking Trade Show Bosses What Their Stand Cost | Street episode | Channel 5 | Spring Fair, NEC Birmingham, 7 to 10 Feb |
+| 1 | I Make Ads AI Can't Copy | Talking head with proof | Iman Gadzhi | Sun 20 Dec, 17:00, at home |
+| 2 | I Asked Mayfair Founders How They Get Customers | Street episode | School of Hard Knocks | Tue 22 Dec, Mayfair, lunchtime (London trip 21 to 23 Dec) |
+| 3 | They Sell AI... Then They Hired Me | Inside episode | Brandon Buckingham | Tue 12 Jan, Marblism HQ, London (confirmed) |
+| 4 | I Asked Expo Bosses What Their Stand Cost | Street episode | Channel 5 | Spring Fair, NEC Birmingham, 7 to 10 Feb |
 
 **Order changed 19 Dec:** Ep2 is filmed on the London trip of 21 to 23 Dec: Mayfair on Tue 22 Dec, plus the Gordon Glenister interview and client shoots that week. Marblism stays locked for Tue 12 January. Release Ep1 now, Ep2 in early January, and Ep3 once Marblism sign off the cut. Ulric's audience arrives when Ep3 goes live, so the channel will already have two videos for them to click into.
+
+**Packaging update, 19 Dec (1of10 Outlier Report 2026, 105,509 videos; full notes in `content/youtube/study/1of10-outlier-report-2026.md`):**
+- Titles now start with "I" (first person gets 30% more median views; "you" titles get the fewest). No pipes or colons (-15%), no questions (-14%), no years. 6 to 8 words.
+- Thumbnails: two faces or more, shocked or angry, split screen or versus where it fits, cyan, orange or green, no logos, no borders. No text by default; if text, one word at the top in white, black or red, never a question.
+- Length: 6 to 8 minutes is the dead zone in the data. Ep2 to Ep4 now aim for 15 to 20 minutes. Ep1 is still about 6 minutes: see the note under Episode 1.
+- Every episode goes live Monday at 10:00 UK (10am to 12pm UTC got the most views).
 
 **What changed from the last script, and why:**
 - The old hook started with "I". This one starts with "you" and states the promise by second 12.
@@ -25,20 +31,24 @@ Written 18 December against the new YouTube standard (studies of Iman Gadzhi, Sc
 ---
 
 # EPISODE 1
-# 3 Things AI Still Can't Do For Your Ads
+# I Make Ads AI Can't Copy
 
 **Format:** talking head with proof. Film today.
 **Length:** about 6 minutes 15 (1,136 spoken words, which is 4 minutes 45 at 240 words a minute, plus about 90 seconds of clips and screenshots).
 
 ## Package
 
-**Title:** 3 Things AI Still Can't Do For Your Ads (39 characters)
+**Title:** I Make Ads AI Can't Copy (24 characters, 6 words)
 
 **Backups:**
-1. 3 Reasons People Scroll Past Your Ads
-2. Why Your Ads Stopped Working in 2026
+1. I Bet My Business Against AI Ads
+2. I Refuse To Let AI Make My Ads
 
-**Thumbnail:** your face, close, one eyebrow up, mic in hand pointing at the lens. Behind you, a blurred wall of identical ad tiles. Three words: **PEOPLE CAN TELL**. (No word repeats the title.)
+**Thumbnail:** split screen. Left: a glossy AI-made ad face on a cyan background, slightly blurred so it reads uncanny. Right: you, shocked, mic out to a real stranger mid-laugh (two real faces, biggest face about a third of the frame). One word at the top over the AI side, in white: **FAKE**. No logo, no border.
+
+**Length note (dead zone):** the script below runs about 6 minutes 15, which sits in the 6 to 8 minute dead zone in the data. The fix is to take it to 12 minutes or more: add the Opening B story as a full section and a street-clip block per point. That needs a rewrite before the shoot on Sun 20 Dec.
+
+**Say the title back:** add this line straight after the first two lines of the hook: "I make ads AI can't copy. Here are the three things it can't do, with the numbers." 
 
 **Hook options (scored):**
 1. "Before you spend another pound on AI ads, you need to know the 3 things AI still can't do. And what it cost me to learn the second one." (68, workable: the best of five)
@@ -55,7 +65,7 @@ Lines marked **[ON SCREEN]** tell the edit what to show. Say everything else to 
 > Before you spend another pound on AI ads, you need to know the three things AI still can't do for them.
 > And what it cost me to learn the second one.
 
-**[ON SCREEN: title text "3 THINGS AI STILL CAN'T DO FOR YOUR ADS". Quick street clip: a stranger saying why they don't trust ads, from the Hook A/B/C footage.]**
+**[ON SCREEN: title text "I MAKE ADS AI CAN'T COPY". Quick street clip: a stranger saying why they don't trust ads, from the Hook A/B/C footage.]**
 
 > Your customers can tell when an ad was made by AI. And they scroll before you get a chance.
 > So in this video you'll get the three things your ads need that AI can't fake. With the numbers.
@@ -87,7 +97,7 @@ Your own hit video opened on the result as a number in the first sentence. This 
 
 > So in this video you'll get the three things AI still can't do for your ads. With the numbers.
 
-**Thumbnail to pair with Opening B:** same photo, three words: **€1.41 A SALE**.
+**Thumbnail to pair with Opening B:** same split screen, one word at the top in white: **€1.41**.
 
 ### How to say it (from the study of your own videos)
 
@@ -232,7 +242,7 @@ Your own hit video opened on the result as a number in the first sentence. This 
 | 2 | First 12 seconds, five extra takes | The most important part. Lean in on "before you spend another pound" |
 | 3 | Both endings, A and B | 20 seconds each |
 | 4 | Three result screenshots, screen-recorded and also on your phone held to the lens | Trading client with no name or logo. Real Mad Honey. Pulse of Potential |
-| 5 | Thumbnail photos | 20 shots: mic pointed at the lens, eyebrow up, plain background |
+| 5 | Thumbnail photos | 20 shots: shocked face, mic held out to the side as if to a stranger, plain cyan or orange background. Ask a friend to stand in as the laughing stranger for 10 of them |
 | 6 | 30 seconds of silent room tone | For the edit |
 
 **From Drive for the edit:** Hook A/B/C trust answers, Eye Pick reveal (the lad with two-colour eyes), any Real Mad Honey street clips, Bali villa clips, sling or X-ray photo.
@@ -245,21 +255,21 @@ Your own hit video opened on the result as a number in the first sentence. This 
 ---
 
 # EPISODE 2
-# Asking Mayfair Founders How They Get Customers
+# I Asked Mayfair Founders How They Get Customers
 
 **Format:** street episode (School of Hard Knocks structure). One afternoon.
-**Length:** 12 to 15 minutes.
+**Length:** 15 to 20 minutes (12 to 15 sits close to the short end; film four anchors so the edit can reach 15).
 **Where:** Mayfair, Tue 22 Dec, 12:00 to 14:30 (weekday lunchtime is when the founders are out; last full office week before Christmas, so do not slip it to Thursday). Canary Wharf is the backup if Mayfair is quiet.
 
 ## Package
 
-**Title:** Asking Mayfair Founders How They Get Customers
+**Title:** I Asked Mayfair Founders How They Get Customers
 
 **Backups:**
-1. Asking Canary Wharf Bosses If They Trust AI Ads
-2. Asking 7 Figure Founders What Ad Made The Most (only if every anchor guest really is 7 figures)
+1. I Asked Canary Wharf Bosses If They Trust AI Ads (fallback location only)
+2. We Asked Mayfair Founders How They Sell
 
-**Thumbnail:** you and a sharply dressed founder on a Mayfair street, mic between you. Three words: **"ONE AD DID IT"** (swap for the best real line of the day).
+**Thumbnail:** you and the best founder of the day, both faces big, the founder shocked or laughing mid-answer, mic between you. An orange or green shopfront behind. Blur whatever they are showing you (a phone, a figure written down). No text. If the day gives you one killer word, put it at the top in white.
 
 ## Structure
 
@@ -371,21 +381,21 @@ End on the last guest's best line. Then:
 ---
 
 # EPISODE 3
-# They Sell AI. They Hired a Human | Inside Marblism
+# They Sell AI... Then They Hired Me
 
 **Format:** inside episode (Brandon Buckingham). One day in London.
-**Length:** 12 to 15 minutes.
+**Length:** 15 to 20 minutes.
 **Needs:** a confirmed date with Jesus and Ulric, their OK to film in the office, and their sign-off on the cut before it goes out.
 
 ## Package
 
-**Title:** They Sell AI. They Hired a Human | Inside Marblism
+**Title:** They Sell AI... Then They Hired Me (7 words, ellipsis)
 
 **Backups:**
-1. I Asked an AI CEO Why He Pays a Human | Inside Marblism
-2. An AI Company Hired a Human | Inside Marblism HQ
+1. An AI Company Hired Me Instead of AI
+2. I Went Inside The AI Company That Hired Me
 
-**Thumbnail:** you and Ulric side by side in the office, him looking at you, you looking at the lens. Three words: **WHY NOT AI?**
+**Thumbnail:** versus layout. Left: their AI product on a laptop screen, blurred, cyan glow. Right: you and Ulric, both faces big, Ulric laughing or shocked. One word at the top in white: **HUMAN**. No Marblism logo (logos cost 21% in the data); name them in the first line of the description instead.
 
 ## The stakes (must be true, say them out loud)
 
@@ -431,7 +441,7 @@ End on the last guest's best line. Then:
 > And I'm going to ask him to let me show you what the ads actually did. He hasn't said yes to that.
 > This is what happens when a company that sells AI hires a human.
 
-**[Title card: THEY SELL AI. THEY HIRED A HUMAN.]**
+**[Title card: THEY SELL AI... THEN THEY HIRED ME.]**
 
 ### Act 1: the job (1:30 to 5:00)
 
@@ -508,22 +518,22 @@ Question 8. Ask it, then stop talking. Whatever he says, that is the scene. If h
 ---
 
 # EPISODE 4
-# Asking Trade Show Bosses What Their Stand Cost
+# I Asked Expo Bosses What Their Stand Cost
 
 **Format:** street episode (Channel 5 structure). One day at a trade show.
-**Length:** 10 to 12 minutes.
+**Length:** 15 minutes or more.
 **Where:** Spring Fair, NEC Birmingham, 7 to 10 February. Earlier options: Toy Fair, Olympia, 19 to 21 January.
 **Needs:** the organiser's OK to film (email them first), release forms on a QR code.
 
 ## Package
 
-**Title:** Asking Trade Show Bosses What Their Stand Cost
+**Title:** I Asked Expo Bosses What Their Stand Cost
 
 **Backups:**
-1. Asking Trade Show Bosses If Their Stand Paid Off
+1. I Asked Expo Bosses If Their Stand Paid Off
 2. I Made Free Ads for Brands at a Trade Show
 
-**Thumbnail:** you with the mic out to a founder at a big stand, both mid-laugh. Three words: **"IT COST WHAT?"**
+**Thumbnail:** you with the mic out to a founder at a big stand, founder shocked, a crowd behind (more faces, more views). Blur the price on their stand or their notepad. No text.
 
 ## The spine question
 
