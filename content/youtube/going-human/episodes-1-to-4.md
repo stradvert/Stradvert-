@@ -9,11 +9,11 @@ Written 18 December against the new YouTube standard (studies of Iman Gadzhi, Sc
 | Ep | Title | Format | Model | When you can film |
 |---|---|---|---|---|
 | 1 | 3 Things AI Still Can't Do For Your Ads | Talking head with proof | Iman Gadzhi | Now, at home |
-| 2 | Asking Mayfair Founders How They Get Customers | Street episode | School of Hard Knocks | Mon 11 Jan, Mayfair, lunchtime (day before Marblism) |
+| 2 | Asking Mayfair Founders How They Get Customers | Street episode | School of Hard Knocks | Tue 22 Dec, Mayfair, lunchtime (London trip 21 to 23 Dec) |
 | 3 | They Sell AI. They Hired a Human \| Inside Marblism | Inside episode | Brandon Buckingham | Tue 12 Jan, Marblism HQ, London (confirmed) |
 | 4 | Asking Trade Show Bosses What Their Stand Cost | Street episode | Channel 5 | Spring Fair, NEC Birmingham, 7 to 10 Feb |
 
-**Order changed 18 Dec:** Marblism is locked for Tue 12 January. One London trip covers both: Ep2 in Mayfair on Mon 11 Jan, Marblism on Tue 12. Release Ep1 now, Ep2 about a week after the trip, and Ep3 once Marblism sign off the cut. Ulric's audience arrives when Ep3 goes live, so the channel will already have two videos for them to click into.
+**Order changed 19 Dec:** Ep2 is filmed on the London trip of 21 to 23 Dec: Mayfair on Tue 22 Dec, plus the Gordon Glenister interview and client shoots that week. Marblism stays locked for Tue 12 January. Release Ep1 now, Ep2 in early January, and Ep3 once Marblism sign off the cut. Ulric's audience arrives when Ep3 goes live, so the channel will already have two videos for them to click into.
 
 **What changed from the last script, and why:**
 - The old hook started with "I". This one starts with "you" and states the promise by second 12.
@@ -249,7 +249,7 @@ Your own hit video opened on the result as a number in the first sentence. This 
 
 **Format:** street episode (School of Hard Knocks structure). One afternoon.
 **Length:** 12 to 15 minutes.
-**Where:** Mayfair, Mon 11 Jan, 12:00 to 14:30 (weekday lunchtime is when the founders are out). Canary Wharf is the backup if Mayfair is quiet.
+**Where:** Mayfair, Tue 22 Dec, 12:00 to 14:30 (weekday lunchtime is when the founders are out; last full office week before Christmas, so do not slip it to Thursday). Canary Wharf is the backup if Mayfair is quiet.
 
 ## Package
 
@@ -638,7 +638,7 @@ Go back to the founder you made the ad for. End on their line, whatever it is. T
 # BEFORE YOU FILM ANYTHING
 
 1. **Ep1:** film at home now. Pick up the three screenshots. The "That was them" line is confirmed.
-2. **Ep2:** Mon 11 Jan, Mayfair, 12:00 to 14:30. Travel down that morning, stay over for Marblism. Nothing to book except the hotel.
+2. **Ep2:** Tue 22 Dec, Mayfair, 12:00 to 14:30. Travel down Mon 21, hotel Mon and Tue nights. Gordon Glenister interview Tue or Wed morning. James Bennett call 15:30 Tue, after the shoot.
 3. **Ep3:** Marblism HQ, Tue 12 Jan, confirmed. Before you go, message Jesus to offer a second ad filmed in London that day (reminder set for 5 Jan).
 4. **Ep4:** email the Spring Fair organiser (NEC, 7 to 10 Feb) for permission to film.
 
