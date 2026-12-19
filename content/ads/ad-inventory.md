@@ -154,9 +154,11 @@ All from untouched Eye Pic Miami cameraman raws, same finish as Mars v3, built w
 
 | File | Raw | Hook | Slot | Job |
 |---|---|---|---|---|
-| sun_e11.mp4 (32.6s) | green-eyed girl, night | She's never known / her real eye colour | Sun 20 Dec 19:35 | 34db8455136b4d68ababf07f8048b324 |
-| mon_e12.mp4 (29.2s) | blonde girl, Miami Beach, night, "amber" | She asked for / her real eye colour | Mon 21 Dec 19:35 | f4106f8619de4deabd1ec89d0b792f63 |
-| tue_e67.mp4 (29.9s) | couple, "who says sorry first", merged heart eye | Asked a couple / who says sorry first | Tue 22 Dec 19:35 | 86a0eefc94204746a105d3444296c8ea |
+| sun_e11v2.mp4 (36.0s) | green-eyed girl, night | She's never known / her real eye colour | Sun 20 Dec 19:35 | f757d0daa67b4500bec244006590e0d3 |
+| mon_e12v2.mp4 (27.1s) | blonde girl, Miami Beach, night, "amber" | She asked for her / real eye colour | Mon 21 Dec 19:35 | 18a3aef2078449e1b41723f4d3d09e56 |
+| tue_e67v2.mp4 (29.9s) | couple, "who says sorry first", merged heart eye | Asked a couple / who says sorry first | Tue 22 Dec 19:35 | 95b146cdb66744278095d361652b13c4 |
+
+v1 of all three was cancelled after Ryan's notes (cuts lost context, eye picture never shown in full, "sexy" line). v2 structure, now the house format for these: best reaction as a cold open with a yellow "EYE REVEAL AT THE END" tag, then the story in full sentences (question, answer, how the app works, the wait), then the app render shown whole on screen for its full 5s plus a hold, with the reaction and description playing under it, then one closing reaction and the end card. Word timings come from a medium-model pass, checked against the audio level.
 
 Footage rule (Ryan, 19 Dec): raw footage only. Never cut from the Super Miami finals in Drive ("super miami/miami super/final unwatermarkee"), they are already captioned and cut. The Super Miami camera raws (6 May C29xx clips, "clipppp for yt") are not link-shared, and the 7th and 8th May folders hold only XML sidecars, so the 21-year-old money clip and the Miami Beach widescreen client shoot are blocked until Ryan shares or uploads them.
 
