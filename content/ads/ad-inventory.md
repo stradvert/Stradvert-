@@ -144,8 +144,8 @@ Queue: runs to 23 Dec (4 days of runway). It now holds 11 to 12 posts a day (hou
 
 | File | Source | Length | Slot | Job |
 |---|---|---|---|---|
-| eyepick_miami_mars.mp4 | Eye Pick Miami, Drive "Cameraman pov final", file "eyepic 5 miami" (never posted) | 32s incl. 3.5s end card | Sat 19 Dec 19:35, normal Reel, shared to feed (not a Trial Reel) | b03fb7afc0dc467c97cf559c2703ce7a |
+| eyepic_miami_mars_v2.mp4 | Eye Pic Miami, Drive "Cameraman pov final", file "eyepic 5 miami" (never posted) | 27s incl. 3.5s end card | Sat 19 Dec 19:45, normal Reel, shared to feed (not a Trial Reel) | b4180e788e02462c943b0cbceb3db859 |
 
-Hook "She'd never seen her eye like this", cold open on "Oh wow. That looks like Mars." Punch-ins, sentence-break captions, app iris render (Drive "Eyepic screen recording from app Miami", the red one) at the reveal, brand-owner end card to stradvert.org/proof. The iris render is from the same Miami app batch; which render belongs to which person is not labelled in Drive.
+v1 (19:35) was cancelled after Ryan's notes: captions broke mid-phrase, the hook sat over faces, framing cut people in half, and the brand is spelled "Eye Pic". v2: hook above heads over the shop sign, one-line phrase captions with the spoken word in yellow, filler and dead air cut, framed on the speaker. Cold open on "Oh wow. That looks like Mars." app iris render (Drive "Eyepic screen recording from app Miami", the red one) full screen on a blurred backing at the reveal, brand-owner end card to stradvert.org/proof. The iris render is from the same Miami app batch; which render belongs to which person is not labelled in Drive.
 
 Still unused from the same folder: guy in blue cap ("1 miami", reveal "oh wow it's cool"), Singapore visitor ("3 miami", "maybe blink first because I don't want you to cry"), files 4 and 6 to 14.
