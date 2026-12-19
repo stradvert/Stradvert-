@@ -163,3 +163,18 @@ v1 of all three was cancelled after Ryan's notes (cuts lost context, eye picture
 Footage rule (Ryan, 19 Dec): raw footage only. Never cut from the Super Miami finals in Drive ("super miami/miami super/final unwatermarkee"), they are already captioned and cut. The Super Miami camera raws (6 May C29xx clips, "clipppp for yt") are not link-shared, and the 7th and 8th May folders hold only XML sidecars, so the 21-year-old money clip and the Miami Beach widescreen client shoot are blocked until Ryan shares or uploads them.
 
 Still unused Eye Pic raws: guy in blue cap ("1 miami"), Singapore visitor ("3 miami"), files 4, 8, 9, 10 ("you've got the whole rainbow"), 13 and 14.
+
+### Winning daily format (Ryan, 19 Dec 2026)
+
+Benchmark: "I thought the first person I asked would say yes" (instagram.com/reel/DhA4laYB4ru, posted 16 Dec). 1,260 views, 1,015 reach, 8.8s average watch, 42% skip, against about 300 for most posts. Cut from the Miami vlog: Ryan to camera ("I'm thinking the first person I ask will be a yes... very arrogant of me"), then the rejections, then the payoff line ("there's no such thing as a free lunch").
+
+Why it won: Ryan says a prediction to camera first, so the street clips answer a question the viewer is already holding. That is the story the eye reveals were missing.
+
+House format from now on, every main page daily:
+1. Ryan to camera, one line, under 4 seconds: a prediction, a confession or a stake ("I thought...", "I bet she...", "Nobody believes me when I say..."). Hook text above heads.
+2. Best reaction as a cold open, with the "AT THE END" tag if there is a reveal.
+3. The story in full sentences: question, answer, the wait.
+4. The payoff shown in full (eye render for 5s plus a hold, or the line that proves the prediction right or wrong).
+5. One closing reaction, then the brand-owner end card.
+
+Quality rule: build from camera raws, never from an exported vlog or a captioned final. The DhA4laYB4ru cut came from the finished vlog export, which is why it looked soft. Ryan's to-camera raws for the Miami trip are not in the pulled Eye Pic folders: check "Vlog raws meta glasses" in Drive first; if they are not there, Ryan records one 3 second line per daily on his phone (batch 10 in one sitting).
