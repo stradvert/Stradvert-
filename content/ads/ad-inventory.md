@@ -121,3 +121,13 @@ Rebuilt the same day (v2): every reveal now cuts to that person's own eye close-
 | eye_personality_v2 (person 4, full arc) | 31s | Does your eye colour match your personality? | 23 Dec 16:05 | f793d4bc9eff418eb923a8b5d337f5a6 |
 
 Next: the Bitcoin step-one re-cut (source: "bitcoin raws.mp4" in Drive). The Instagram CDN is blocked from this environment, so re-cuts must come from Drive sources.
+
+## Daily loop, 19 Dec 2026
+
+Winners (48h to 10 days old, under 40% skip): "What's one thing you should never use AI for?" (Super Miami, posted 17 Dec) 33.4% skip, 1,663 views, 18 likes, 2 comments, 10.5s average watch. Eye series still holding: "happiest country" 36.2%. Bitcoin step-one now 40.7% with 2 saves and 2 shares (just over the line). "Do you use AI at work?" 42.3%, "first person would say yes" 42.1%.
+
+No new cuts today. The winner's source file is not in Drive under any Miami or Super name, and its staged Upload-Post copy is gone after publishing. Super Miami 05 to 09 are still queued, so the same footage keeps testing. Needs Ryan: drop the Super Miami raws into Drive "ad set q1" so the AI-privacy answer can be re-cut with 3 hooks.
+
+Queue: runs to 23 Dec (4 days of runway). It now holds 11 to 12 posts a day (hourly vox and painted series added on the odd hours alongside the 6 house slots), above the 6 a day cap. Left as is; flagged to Ryan.
+
+"He doesn't even watch ads" (17 Dec 19:00) returns an Instagram reauth error on analytics. Reconnect Instagram in Upload-Post if more posts start failing to read.
