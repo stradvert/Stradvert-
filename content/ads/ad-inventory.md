@@ -126,7 +126,15 @@ Next: the Bitcoin step-one re-cut (source: "bitcoin raws.mp4" in Drive). The Ins
 
 Winners (48h to 10 days old, under 40% skip): "What's one thing you should never use AI for?" (Super Miami, posted 17 Dec) 33.4% skip, 1,663 views, 18 likes, 2 comments, 10.5s average watch. Eye series still holding: "happiest country" 36.2%. Bitcoin step-one now 40.7% with 2 saves and 2 shares (just over the line). "Do you use AI at work?" 42.3%, "first person would say yes" 42.1%.
 
-No new cuts today. The winner's source file is not in Drive under any Miami or Super name, and its staged Upload-Post copy is gone after publishing. Super Miami 05 to 09 are still queued, so the same footage keeps testing. Needs Ryan: drop the Super Miami raws into Drive "ad set q1" so the AI-privacy answer can be re-cut with 3 hooks.
+The winner is Super Miami 02. Re-cut from the SM02 master (the full raws are on Ryan's hard drive, not reachable from here). New edit standard: punch-in zoom (1.3x) on every other sentence as a jump cut, breaths trimmed out, bigger hook box, 3.5s brand-owner end card to stradvert.org/proof. Rails checked: no banned words, no prices, no DOT.
+
+| Cut | Length | Hook | Queued (London) | Job |
+|---|---|---|---|---|
+| sm02_cutA_v2 (payoff line first) | 37.6s | He would never put this into AI | 24 Dec 12:05 | cc215d7601c147a78c0b6c2a3be6d352 |
+| sm02_cutB_v2 (health data opener) | 28.6s | Companies are training AI on your health data? | 26 Dec 12:05 | 676ed9a5cbff41d697ee6c8182ffb787 |
+| sm02_cutC_v2 (tight, 22s) | 22.1s | One thing you should never tell AI | 27 Dec 12:05 | 6d7475ec0176436dbea035e883d2657d |
+
+Next: Ryan wants more Super Miami interviews cut from the raw file (three shoot dates on his hard drive). Needs the drive shared to this session through Remote Control, or the raw file uploaded to Drive. Drive "final unwatermarkee" holds finals 1 to 10 only.
 
 Queue: runs to 23 Dec (4 days of runway). It now holds 11 to 12 posts a day (hourly vox and painted series added on the odd hours alongside the 6 house slots), above the 6 a day cap. Left as is; flagged to Ryan.
 
