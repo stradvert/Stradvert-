@@ -139,3 +139,13 @@ Next: Ryan wants more Super Miami interviews cut from the raw file (three shoot 
 Queue: runs to 23 Dec (4 days of runway). It now holds 11 to 12 posts a day (hourly vox and painted series added on the odd hours alongside the 6 house slots), above the 6 a day cap. Left as is; flagged to Ryan.
 
 "He doesn't even watch ads" (17 Dec 19:00) returns an Instagram reauth error on analytics. Reconnect Instagram in Upload-Post if more posts start failing to read.
+
+### Main page post, 19 Dec 2026
+
+| File | Source | Length | Slot | Job |
+|---|---|---|---|---|
+| eyepick_miami_mars.mp4 | Eye Pick Miami, Drive "Cameraman pov final", file "eyepic 5 miami" (never posted) | 32s incl. 3.5s end card | Sat 19 Dec 19:35, normal Reel, shared to feed (not a Trial Reel) | b03fb7afc0dc467c97cf559c2703ce7a |
+
+Hook "She'd never seen her eye like this", cold open on "Oh wow. That looks like Mars." Punch-ins, sentence-break captions, app iris render (Drive "Eyepic screen recording from app Miami", the red one) at the reveal, brand-owner end card to stradvert.org/proof. The iris render is from the same Miami app batch; which render belongs to which person is not labelled in Drive.
+
+Still unused from the same folder: guy in blue cap ("1 miami", reveal "oh wow it's cool"), Singapore visitor ("3 miami", "maybe blink first because I don't want you to cry"), files 4 and 6 to 14.
