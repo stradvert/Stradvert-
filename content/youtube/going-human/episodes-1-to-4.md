@@ -9,9 +9,9 @@ Written 18 December against the new YouTube standard (studies of Iman Gadzhi, Sc
 | Ep | Title | Format | Model | When you can film |
 |---|---|---|---|---|
 | 1 | I Make Ads AI Can't Copy | Talking head with proof, about 12 minutes | Iman Gadzhi | Sun 20 Dec, 17:00, at home. Live Mon 28 Dec |
-| 2 | I Asked Mayfair Founders How They Get Customers | Street episode | School of Hard Knocks | Tue 22 Dec, Mayfair, lunchtime (London trip 21 to 23 Dec) |
-| 3 | They Sell AI... Then They Hired Me | Inside episode | Brandon Buckingham | Tue 12 Jan, Marblism HQ, London (confirmed) |
-| 4 | I Asked Expo Bosses What Their Stand Cost | Street episode | Channel 5 | Spring Fair, NEC Birmingham, 7 to 10 Feb |
+| 2 | I Asked Mayfair Founders Their Worst Ad | Street episode, about 17:30 | School of Hard Knocks | Tue 22 Dec, Mayfair, 12:00 to 14:30, dusk act about 16:00 (sunset is about 15:55). Live Mon 4 Jan |
+| 3 | They Sell AI... Then They Hired Me | Inside episode, about 16:30 | Brandon Buckingham | Tue 12 Jan, Marblism HQ, London (confirmed). Live after Marblism sign off |
+| 4 | I Asked Expo Bosses What Stands Cost | Street episode, about 17:30 | Channel 5 | Spring Fair, NEC Birmingham, 7 to 10 Feb |
 
 **Order changed 19 Dec:** Ep2 is filmed on the London trip of 21 to 23 Dec: Mayfair on Tue 22 Dec, plus the Gordon Glenister interview and client shoots that week. Marblism stays locked for Tue 12 January. Release Ep1 now, Ep2 in early January, and Ep3 once Marblism sign off the cut. Ulric's audience arrives when Ep3 goes live, so the channel will already have two videos for them to click into.
 
@@ -20,6 +20,8 @@ Written 18 December against the new YouTube standard (studies of Iman Gadzhi, Sc
 - Thumbnails: two faces or more, shocked or angry, split screen or versus where it fits, cyan, orange or green, no logos, no borders. No text by default; if text, one word at the top in white, black or red, never a question.
 - Length: 6 to 8 minutes is the dead zone in the data. Ep2 to Ep4 now aim for 15 to 20 minutes. Ep1 was rewritten on 19 Dec to about 12 minutes 20, with four things instead of three.
 - Every episode goes live Monday at 10:00 UK (10am to 12pm UTC got the most views).
+
+**Story engine update, 20 Dec (MrBeast's 10 storytelling principles via TubeLab; notes in `content/youtube/study/mrbeast-10-storytelling-principles.md`):** every episode now has a one-line sell, a ladder (smallest first, biggest last), an on-screen counter, stakes said out loud, your prediction at the start paid off at the end, a planned twist at about two thirds, and the biggest moment as the last scene. Eps 2 to 4 were rebuilt around it and run 16 to 18 minutes. Ep1 got a light pass only, so tonight's shoot isn't thrown.
 
 **What changed from the last script, and why:**
 - The old hook started with "I". This one starts with "you" and states the promise by second 12.
@@ -58,6 +60,18 @@ Written 18 December against the new YouTube standard (studies of Iman Gadzhi, Sc
 3. **Sticker Callout.** Tight on your face, worried, with one red tag in the top corner: **I LOST IT**. Pairs with the Bali story. Shoot it in the same sitting as the talking head.
 
 **Chapters (for the description, adjust to the final cut):** 0:00 Intro. 0:52 It can't be a stranger. 3:28 It can't tell you it's bad. 5:46 It can't hear no. 8:44 It can't surprise you. 10:48 Your week. 11:23 Why an AI company hired me.
+
+**Story engine check (MrBeast pass, 20 Dec). Small changes only, so tonight's shoot isn't thrown:**
+
+| Line | Episode 1 |
+|---|---|
+| One-line sell | "I make ads AI can't copy. Here are the four things it can't do, with the numbers." Already the second line |
+| Ladder | The four things climb: proof you can see (a stranger), then a cost (Bali), then a rejection, then a surprise you can't plan |
+| Counter | **[ON SCREEN: 1 OF 4, 2 OF 4, 3 OF 4, 4 OF 4]** top corner, from each "number one" line until the next. Edit only, nothing to film |
+| Stakes | The Bali deal you lost, said with the number |
+| Tease and reminder | The AI company is teased at 0:40. New: a one-line reminder at the halfway point (added below, after number two) |
+| Twist (about 66%) | Number four: the Eye Pic lad, and twelve ads where five won. The thing that won wasn't the thing anyone planned |
+| Biggest moment last | The payoff: why the AI company pays a human, then straight into the close |
 
 ## Script
 
@@ -196,6 +210,10 @@ Your best video opened on the result as a number in the first sentence. Film bot
 > If you can name them, good. If you can't, you'll find out the way I did.
 > That's ads AI can't copy, number two. Keep one person in it who'd be embarrassed to send it.
 
+> Halfway. And the AI company that pays me? Why they hired a human is right at the end. Stick with me.
+
+**[NEW 20 Dec, the halfway reminder. Five seconds. ON SCREEN: counter turns to 3 OF 4 on the next line.]**
+
 ### 5:46 to 8:44. Number three
 
 > Quick recap, because this is where it gets useful. AI can't be a stranger. AI can't tell you it's bad. Two down.
@@ -313,7 +331,7 @@ Your best video opened on the result as a number in the first sentence. Film bot
 > And here's the bit that matters for you. Your competitors have the same AI you do. Same tools, same prompts, same average. The only part of your ads they can't copy is the part that happened on a street, once, with a stranger.
 
 > But I've been saying all this from behind a laptop. Which is a bit rich.
-> So next episode I'm doing it properly. I'm going to Mayfair to ask the people who actually pay for ads what's working. In person.
+> So next episode I'm doing it properly. I'm going to Mayfair to ask the founders who actually pay for ads the most they've ever wasted. In person.
 
 ### 12:02 to 12:19. Close
 
@@ -358,234 +376,342 @@ Your best video opened on the result as a number in the first sentence. Film bot
 ---
 
 # EPISODE 2
-# I Asked Mayfair Founders How They Get Customers
+# I Asked Mayfair Founders Their Worst Ad
 
-**Format:** street episode (School of Hard Knocks structure). One afternoon.
-**Length:** 15 to 20 minutes (12 to 15 sits close to the short end; film four anchors so the edit can reach 15).
-**Where:** Mayfair, Tue 22 Dec, 12:00 to 14:30 (weekday lunchtime is when the founders are out; last full office week before Christmas, so do not slip it to Thursday). Canary Wharf is the backup if Mayfair is quiet.
+**Format:** street episode (School of Hard Knocks structure, MrBeast story engine). One afternoon.
+**Length:** about 17 minutes 30. Film four anchors and at least 15 bites so the edit can reach it.
+**Where:** Mayfair, Tue 22 Dec, 12:00 to 14:30 (weekday lunchtime, last full office week before Christmas). Final act at dusk, about 16:00 (sunset is about 15:55), Berkeley Square or Mount Street, after the James Bennett call. Canary Wharf is the backup if Mayfair is dead.
+**Live:** Mon 4 Jan, 10:00 UK.
 
 ## Package
 
-**Title:** I Asked Mayfair Founders How They Get Customers
+**Title:** I Asked Mayfair Founders Their Worst Ad (39 characters, 7 words, first person, negative tension, statement)
 
 **Backups:**
-1. I Asked Canary Wharf Bosses If They Trust AI Ads (fallback location only)
-2. We Asked Mayfair Founders How They Sell
-
-**Thumbnail:** you and the best founder of the day, both faces big, the founder shocked or laughing mid-answer, mic between you. An orange or green shopfront behind. Blur whatever they are showing you (a phone, a figure written down). No text. If the day gives you one killer word, put it at the top in white.
+1. I Asked Mayfair Founders What Ads Failed (40 characters)
+2. I Asked Mayfair Founders How They Get Customers (the old title, 47 characters, so it gets cut on mobile)
 
 **Three thumbnails for Test & Compare:**
-1. **Street Sandwich.** The founder on the left, you with the mic on the right, both serious, their sharpest 3 to 5 words between you with one phrase in a red box. Pick the quote after the shoot.
-2. **Handwritten Sign.** You in the suit on a Mayfair street, holding cardboard with one word in marker: **MAYFAIR**. Doubtful look.
-3. **Cinematic Portrait.** You in the suit, Mayfair shopfronts behind, dusk light, hard grade, no text.
-Bring: cardboard, a black marker, and get 10 frames of each on the day.
+1. **Street Sandwich.** The best founder of the day on the left, you with the mic on the right, both serious. Between you, their sharpest 3 to 5 words, one phrase in a red box. Pick the quote after the shoot. Blur any figure they show you.
+2. **Handwritten Sign.** You in the suit on a Mayfair pavement, holding cardboard with **WASTED** in thick black marker, in your handwriting. Doubtful look down the lens. (Not MAYFAIR: the tool flagged it, because the title already says it.)
+3. **Cinematic Portrait.** You in the suit, Mayfair shopfronts behind, dusk light from the final act, hard grade, no text.
+
+Bring: cardboard, a black marker. Take 10 frames of each on the day.
+
+## The story engine (fill these before you film)
+
+| Line | This episode |
+|---|---|
+| One-line sell | "I'm asking Mayfair founders the most they've ever wasted on ads, and I've got till half two." |
+| Ladder | Anchors ordered by size in the edit: the smallest business first, the biggest last. Say "Next one's bigger" each time |
+| Counter | On screen all episode, top corner: **FOUNDERS ASKED [n] · SAID YES [n] · TOTAL WASTED £[n]**. The total climbs every time someone confesses a number |
+| Stakes | For them: admitting a mistake on camera, in front of their own customers. For you: two and a half hours, then a client call at half three. If nobody talks, there's no episode |
+| Prediction | "My bet: the worst money went to an agency. And the best ad they ever ran cost almost nothing." Said at 0:25, paid off at the end |
+| Twist (about 11:30) | If your bet comes true, it lands on you: "Which is awkward. Because I run one." Then the question flips from money to what the business has cost them |
+| Biggest moment last | The sincere answer in the dusk act. End on it |
 
 ## Structure
 
-| Time | Section | What happens |
-|---|---|---|
-| 0:00 to 0:50 | Cold open | 8 to 12 best one-line answers, numbers first. Ends on a cut-off answer |
-| 0:50 to 1:20 | Promise to camera | Where you are, who you're asking, what the viewer gets. Tease the best guest |
-| 1:20 to 4:30 | Interview 1 | The cleanest one. About 3 minutes |
-| 4:30 to 4:50 | Recap | 15 to 20 seconds to camera |
-| 4:50 to 5:15 | The rejection | One "no", kept in |
-| 5:15 to 8:15 | Interview 2 | About 3 minutes |
-| 8:15 to 8:45 | Recap plus the one plug | The only mention of Stradvert before the end |
-| 8:45 to 11:45 | Interview 3 | The best guest, saved for last |
-| 11:45 to 12:30 | Close | Their best line, then one ask |
+| Time | Section | What happens | Beat |
+|---|---|---|---|
+| 0:00 to 0:18 | Cold open | 5 or 6 one-liners, numbers only. Ends on a cut-off answer | Payoff first |
+| 0:18 to 0:40 | The sell, to camera | One-line sell, the counter appears, your prediction, the tease | Promise, stakes |
+| 0:40 to 1:20 | First approach | The first stop, on screen by 0:40. Probably a no. Counter: 1 asked, 0 yes | First step |
+| 1:20 to 4:10 | Anchor 1 (smallest business) | About 3 minutes. Their number lands on the counter | Proof |
+| 4:10 to 4:30 | Recap | 15 to 20 seconds to camera | Mini-payoff |
+| 4:30 to 6:00 | Bites block 1 | 6 to 8 bites of 5 to 20 seconds. One clean rejection kept in | Re-hook |
+| 6:00 to 8:50 | Anchor 2 (bigger) | About 3 minutes | Proof |
+| 8:50 to 9:25 | Recap plus the one plug, plus the reminder | The only Stradvert mention before the end. Remind them what's coming | Open loop |
+| 9:25 to 10:45 | Bites block 2, the AI question | "Would you trust an ad made by AI?" asked fast, 6 to 8 times | Re-hook |
+| 10:45 to 13:15 | Anchor 3 (biggest) | The best guest of the afternoon. The twist lands here | Twist |
+| 13:15 to 13:45 | Music bridge | Lights coming on, walking to Berkeley Square | Breather |
+| 13:45 to 16:45 | Final act at dusk | New place, new question, sincere. 2 or 3 people, longer answers | Payoff |
+| 16:45 to 17:30 | Close | Prediction paid off, callback line, one link, one comment question | Call to action |
 
 ## Script
 
-### Cold open (0:00 to 0:50)
+### Cold open (0:00 to 0:18)
 
-Built in the edit. Numbers first:
+Built in the edit. Numbers first, one line each, no music. Your question stays audible on the first one only.
 
-> **RYAN:** What's the most the business has turned over in a year?
-> **FOUNDER:** [number]
-> **RYAN:** Where did your first ten customers come from?
-> **FOUNDER:** "I knocked on doors."
 > **RYAN:** Most money you've ever wasted on marketing?
-> **FOUNDER:** [number]. "On one agency."
-> **RYAN:** Would you trust an ad made by AI?
-> **FOUNDER:** "Would I...?"
+> **FOUNDER:** [number]
+> **FOUNDER:** [bigger number]
+> **FOUNDER:** "On one agency."
+> **FOUNDER:** [long pause] "...I'm not saying that on camera."
+> **FOUNDER:** "Honestly? The best one cost me nothing. It was..."
 
-**[Cut mid-answer to title.]**
+**[Cut mid-sentence. Hard cut to you.]**
 
-### Promise (0:50 to 1:20)
+### The sell (0:18 to 0:40)
 
-**[To camera, walking.]**
+**[To camera, walking, Mayfair behind you.]**
 
-> This is Mayfair. Some of the most expensive office space in the country.
-> I'm stopping the people who run businesses here and asking one thing: how do you actually get customers?
-> You're going to hear what worked, what they wasted money on, and whether any of them trust AI with it.
-> And stay for the last one. [One line teasing the best guest.]
+> You're wasting money on ads these founders already gave up on.
+> So I'm asking every founder in Mayfair the most they've ever wasted on ads. And I've got till half two.
 
-### The approach
+**[ON SCREEN: the counter appears, top corner. FOUNDERS ASKED 0 · SAID YES 0 · TOTAL WASTED £0.]**
+
+> My bet: the worst money went to an agency. And the best ad they ever ran cost almost nothing.
+> And stay for the last one, because when it got dark, someone told me something I didn't expect.
+
+**[Hook score for the first line: 63, workable. If the day gives you a true count, swap in the number: "ads 12 Mayfair founders already gave up on".]**
+
+### First approach (0:40 to 1:20)
+
+**[Straight into the first stop. No title card, no intro. The counter ticks to 1.]**
 
 Question first. Pitch second.
 
 > "Excuse me, quick question. Do you run a business?"
 > "What does it do?"
-> "How long have you been running it?"
+> "Most money you've ever wasted on marketing?"
 
-**Then:**
+**Then, only now:**
 
-> "I'm Ryan. I'm asking founders round here how they actually get customers, so other people can copy what works. One quick minute?"
+> "I'm Ryan. I'm asking founders round here what's worked and what hasn't, so other people can skip the mistakes. One quick minute?"
 
-### The interview (about 3 minutes each)
+If the first stop is a no, keep it. It's the honest start and it makes the first yes feel earned.
 
-A new question every 10 to 15 seconds. Always get questions 1, 4, 5 and 7:
+### The anchor interview (about 3 minutes each)
 
-1. "What's the most the business has turned over in a year?" If they dodge: "Give me a range. Six figures, seven, eight?"
-2. "Where did your first 10 customers come from?"
-3. "Where do most of them come from now?"
-4. "What's the best ad you've ever run? What did it bring in?"
-5. "What's the most money you've ever wasted on marketing?"
-6. "Ever hired an agency? Was it worth it?"
+The spine question is the same for everyone: **"What's the most money you've ever wasted on marketing?"** Get a number inside the first 30 seconds and say it back.
+
+Then, in this order, a new question every 10 to 15 seconds:
+
+1. "What does the business do? How long have you been running it?"
+2. "Give me a range on turnover. Six figures, seven, eight?" (Only use "seven figure" on screen if they say it.)
+3. "Most money you've ever wasted on marketing?" Then: "On what?"
+4. "Was it an agency?" Then: "What did they get wrong?"
+5. "Best ad you've ever run? What did it cost?"
+6. "What do your customers say no to most?"
 7. "Would you trust an ad made by AI?" Then: "Would your customers?"
-8. "Last ad you actually stopped to watch?"
-9. "You lose every customer tomorrow. Thirty days, a thousand pounds. What do you do?"
-10. "One line for a marketing manager. What should they stop doing tomorrow?"
+8. "One line for a marketing manager. What should they stop doing tomorrow?"
 
-**Three follow-ups, on a loop:**
-- "Give me a range."
-- "Break that down."
-- "So what you're saying is..." (and say it back as a punchline)
+**Follow-ups, on a loop:** "Why?", their last few words said back, "Give me a range", "Break that down", "So what you're saying is..."
+
+**Show them thinking.** When a founder pauses before a number, hold the shot. Don't fill it. The pause is the stakes: they're deciding whether to admit it.
 
 **Sign-off, every time:**
 
 > "Brilliant. What's the business called, so people can find you?"
 > "Can I take your details? I'll send you your clip."
 
-### Recap to camera (after each interview)
+That contact is a lead. Send the clip within 48 hours.
 
-> That was [name]. [What the business does], [their number].
-> My favourite bit: [one thing they said].
-> What I'm taking from that: [one lesson, in your words].
-> Let's find the next one.
+### Recap to camera (after each anchor, 15 to 20 seconds)
 
-### The one plug (8:15 to 8:45, after interview 2)
+> That was [name]. [What the business does]. [Their wasted number], on [what].
+> The bit I can't get over: [one thing they said].
+> If you're a marketing manager, that's [one lesson in your words].
+> Next one's bigger.
 
-> That's the second person today who's told me their best ad was a real customer talking.
+**[ON SCREEN: the counter updates. The total wasted climbs.]**
+
+### Bites block 1 (4:30 to 6:00)
+
+Fast, 5 to 20 seconds each. Same spine question. Keep:
+- one clean rejection ("No, sorry mate." Walk on.)
+- one founder who laughs before answering
+- one who says they've never wasted anything (keep it, it's funny next to the counter)
+
+### The one plug and the reminder (8:50 to 9:25)
+
+> That's [two] founders today who've told me their best ad was [a real customer talking / almost free].
 > That's the whole reason my company exists. We film strangers on the street for brands. If you want to see what that does to the numbers, it's at stradvert dot org, slash proof.
-> Right, one more. And this one's the best.
+> And I've still not found out if I'm right about the agencies. Let's go bigger.
 
-**[Only say "second person" if it's true on the day. Rewrite the first line to match what people actually said.]**
+**[Rewrite the first line to match what people actually said. Only say "two" if it's two.]**
 
-### Close (11:45 to 12:30)
+### Bites block 2, the AI question (9:25 to 10:45)
 
-End on the last guest's best line. Then:
+Rapid fire, one question to everyone: **"Would you trust an ad made by AI?"**
 
-> [Number] founders. Not one of them said [the thing nobody said].
-> Tell me in the comments: what's the best ad you've ever run?
+Cut the answers together back to back, yes, no, yes, no, a long pause. End the block on the most unexpected one.
+
+### Anchor 3 and the twist (10:45 to 13:15)
+
+The best guest of the afternoon, and the biggest business. Same questions. If they say an agency:
+
+> **RYAN:** So your worst money went to an agency.
+> **[Pause.]**
+> **RYAN:** That's awkward. I run one.
+
+Let them react. Then ask: **"So what would you tell me to do differently?"** This flips the video: the founder is now advising you. It's the twist, and it's true, so it lands.
+
+If nobody blames an agency, say it straight to camera in the recap: "I was wrong. Not one of them blamed an agency. They blamed [what they actually blamed]." Being wrong on camera is also a twist.
+
+### Music bridge (13:15 to 13:45)
+
+Lights coming on. Walking to Berkeley Square or Mount Street. Shopfronts. No talking.
+
+### Final act at dusk (13:45 to 16:45)
+
+**[To camera, quieter. 10 seconds.]**
+
+> I've asked [n] founders what they wasted on marketing.
+> Now I want to ask the ones still here at five o'clock something different.
+
+Ask 2 or 3 people, longer answers, no rush. Different question:
+
+> "What has the business cost you? Not money."
+
+Then follow up with nothing but "Why?" and their last words. Leave pauses in. This is where the funny turns sincere. Don't push for tears; a long, honest pause is enough.
+
+The final scene is the best answer of this act. Nothing after it but your close.
+
+### Close (16:45 to 17:30)
+
+**[To camera. Under 45 seconds.]**
+
+> I came here betting the worst money went to an agency. [I was right / I was wrong], [number] times out of [number].
+> And the best ad any of them ever ran? [What it was]. It cost [almost nothing / what they said].
+> [Callback: the opening "Honestly? The best one cost me nothing" founder, the rest of their sentence.]
+> If you want to see what a real customer on camera does to your numbers, it's at stradvert dot org, slash proof.
+> And tell me in the comments: what's the most you've ever wasted on one ad?
 > Right. I'm going outside.
+
+**[ON SCREEN: final counter, held 3 seconds. FOUNDERS ASKED [n] · SAID YES [n] · TOTAL WASTED £[n]. Then stradvert.org/proof. End.]**
 
 ## Rules for the day
 
-- Only call someone a millionaire or "7 figure" if they said it on camera.
-- Take every guest's contact details. Send every clip within 48 hours with a note. That's your follow-up.
-- Three or four long interviews beat twelve short ones.
-- Keep one "no" in.
+- Stay on public pavement. Suit. Release form on a QR code.
+- Count every approach, out loud to the phone camera if you need to. The counter must be the real number.
+- The total wasted is the sum of numbers they said on camera, nothing estimated.
+- Only call someone a millionaire or "seven figure" if they said it on camera.
+- Interviewees are prospects, never a spectacle. Take every guest's details and send every clip within 48 hours with a note.
+- Three or four long anchors beat twelve short ones. Keep one "no" in.
+- Get the wide establishing shots and the dusk walk before you leave.
 
 ---
 
 # EPISODE 3
 # They Sell AI... Then They Hired Me
 
-**Format:** inside episode (Brandon Buckingham). One day in London.
-**Length:** 15 to 20 minutes.
-**Needs:** a confirmed date with Jesus and Ulric, their OK to film in the office, and their sign-off on the cut before it goes out.
+**Format:** inside episode (Brandon Buckingham structure, MrBeast story engine). One day in London.
+**Length:** about 16 minutes 30.
+**Where and when:** Marblism HQ, London, Tue 12 Jan (confirmed). Street shoot for them in the morning, the office after lunch.
+**Needs:** their OK to film in the office, a second mic for Ulric, release forms for the street, and Marblism's sign-off on the cut before it goes out.
+**Live:** the Monday after Marblism approve the cut, 10:00 UK.
 
 ## Package
 
-**Title:** They Sell AI... Then They Hired Me (7 words, ellipsis)
+**Title:** They Sell AI... Then They Hired Me (34 characters, 7 words, ellipsis)
 
 **Backups:**
-1. An AI Company Hired Me Instead of AI
+1. An AI Company Hired Me... Not AI
 2. I Went Inside The AI Company That Hired Me
 
-**Thumbnail:** versus layout. Left: their AI product on a laptop screen, blurred, cyan glow. Right: you and Ulric, both faces big, Ulric laughing or shocked. One word at the top in white: **HUMAN**. No Marblism logo (logos cost 21% in the data); name them in the first line of the description instead.
-
 **Three thumbnails for Test & Compare:**
-1. **Face-Off (above, sharpened).** You small with a mic, Ulric beside you, against a giant glowing AI screen. The underdog is visibly smaller. Word: HUMAN.
-2. **Sticker Callout.** You and Ulric, one red tag in the corner: **HIRED ME**.
-3. **Handwritten Sign.** You outside their office holding cardboard with **HUMAN** in marker. Same sign as Ep1, so the series looks like a series.
+1. **Face-Off.** You, small, holding a mic, Ulric beside you, both against a giant glowing AI screen (blurred, cyan). The underdog is visibly smaller. One word at the top in white: **HUMAN**. No Marblism logo (name them in the first line of the description instead).
+2. **Sticker Callout.** You and Ulric, both faces big, him laughing or doubtful. One red tag in the top corner: **HIRED ME**.
+3. **Handwritten Sign.** You outside their office, cardboard with **HUMAN** in black marker. Same sign as Ep1, so the series looks like a series.
 
-## The stakes (must be true, say them out loud)
+## The story engine (fill these before you film)
 
-- They're a retainer client. If this goes badly, it's awkward for the work.
-- You're going to ask on camera to show what your ads did for them. He can say no. He hasn't said yes yet.
-- You've never met him.
+| Line | This episode |
+|---|---|
+| One-line sell | "An AI company pays me to film strangers. Today I find out why, and I ask if I can show you what it did." |
+| Ladder | The day climbs: the street shoot (low stakes), then walking in, then Jesus, then Ulric, then the ask to show the numbers |
+| Counter | Act 1: **ASKED [n] · YES [n]** on the street. From lunch: a clock, **MEETING ULRIC IN [time]**, counting down |
+| Stakes | They're a paying client. If this goes badly, it's awkward for the work. You're going to ask to show the results on camera, and he can say no. You've never met him |
+| Prediction | "My guess: he'll say it's cheaper. That's always the answer." Said at 0:30, paid off at the end |
+| Twist (about 10:30) | You hand Ulric the mic. The founder of an AI company stops a stranger himself. (Ask him on the day. If he says no, keep the no: "He sells AI employees. He wouldn't do the human job for five minutes." That's the twist instead) |
+| Biggest moment last | The ask: "Can I show people what the ads did?" Silence, no music, his answer. Then a short reflection |
 
 ## Structure
 
-| Time | Section | What happens |
-|---|---|---|
-| 0:00 to 0:25 | Cold open: the ending first | The moment you ask Ulric the question, cut before his answer |
-| 0:25 to 1:30 | Intro: place, stakes, question, promise | To camera outside the building, plus narration |
-| 1:30 to 5:00 | Act 1: the job | You film street interviews for them in London that morning. This shows the work |
-| 5:00 to 6:00 | Act 2a: walking in | The outsider. Meeting Jesus. Keep one awkward moment in |
-| 6:00 to 11:30 | Act 2b: the interview | Ulric, 8 questions. Narration breaks in every 60 to 90 seconds |
-| 11:30 to 12:30 | The peak | You ask to show the numbers. No narration, no music. Let the pause run |
-| 12:30 to 14:00 | Act 3: outside again | Reflection, walking. What you got wrong. Tease Ep4 (trade show) |
+| Time | Section | What happens | Beat |
+|---|---|---|---|
+| 0:00 to 0:20 | Cold open | "So why are you paying me?" Hold on Ulric's face as he starts to answer. Cut | Payoff first |
+| 0:20 to 1:30 | Intro | Place, stakes, question, prediction, promise. Third-party proof inside 20 seconds | Promise, stakes |
+| 1:30 to 5:30 | Act 1: the job | The morning street shoot for Marblism. Counter running | Proof |
+| 5:30 to 6:00 | Bridge | Lunch, walking to the office. The countdown clock starts | Open loop |
+| 6:00 to 7:15 | Act 2a: walking in | The outsider. Meeting Jesus. One awkward moment kept in | Re-hook |
+| 7:15 to 10:30 | Act 2b: Ulric, part one | Questions 1 to 5. Narration every 60 to 90 seconds | Proof |
+| 10:30 to 12:30 | The twist | Ulric takes the mic onto the street | Twist |
+| 12:30 to 14:00 | Act 2c: Ulric, part two | Back inside. Questions 6 and 7, now he's done the job | Re-hook |
+| 14:00 to 15:20 | The peak | You ask to show the numbers. No narration, no music | Payoff |
+| 15:20 to 16:30 | Act 3: outside | Walking away. Prediction paid off, the mistake, close | Call to action |
+
+Narration is about a fifth of runtime: 5 to 20 seconds every 60 to 90 seconds, recorded after. Silence at the peak.
 
 ## Script
 
-### Cold open (0:00 to 0:25)
+### Cold open (0:00 to 0:20)
 
-**[In the office. You, mid-interview.]**
+**[In the office. Mid-interview.]**
 
 > **RYAN:** You sell AI that does people's marketing for them.
 > So why are you paying me?
 
-**[Hold on Ulric's face for one second as he starts to answer. Cut to black.]**
+**[Hold one second on Ulric's face as he starts to answer. Cut to black.]**
 
-### Intro (0:25 to 1:30)
+### Intro (0:20 to 1:30)
 
 **[To camera, outside the building. Street noise.]**
 
-> I'm stood outside the London office of a company called Marblism.
+> You're paying an AI for ads that cost you customers. The AI company I work for pays a human instead. Today I ask why.
+
+**[Hook score: 56, workable.]**
+
+**[ON SCREEN by 0:40, third-party proof: Marblism's own page or a public listing that shows what they sell. CHECK with Jesus what we can show.]**
+
+> This is the London office of a company called Marblism.
 > They build AI employees. Software that writes your emails, runs your social, does your marketing.
 > And every month, they pay me to walk up to strangers with a microphone.
 
-**[Narration over shots of you setting up on the street.]**
+**[Narration over you setting up on the street.]**
 
 > I've worked with them for months and I've never met the man who runs it.
-> Today I'm doing a shoot for them in the morning. Then I'm going upstairs to ask him the one thing I've never understood.
-> And I'm going to ask him to let me show you what the ads actually did. He hasn't said yes to that.
-> This is what happens when a company that sells AI hires a human.
+> This morning I'm shooting for them. This afternoon I'm going upstairs to ask him why.
+> My guess? He'll say it's cheaper. That's always the answer.
+> And then I'm going to ask him something he hasn't agreed to yet. Whether I can show you what the ads actually did.
 
 **[Title card: THEY SELL AI... THEN THEY HIRED ME.]**
 
-### Act 1: the job (1:30 to 5:00)
+### Act 1: the job (1:30 to 5:30)
 
-Film a real street shoot for Marblism that morning. This is the "show the work" part: the most valuable thing a marketing manager can see.
+A real street shoot for Marblism. This is "show the work": the most valuable thing a marketing manager can see.
+
+**[ON SCREEN: counter, top corner. ASKED 0 · YES 0. It ticks on every approach.]**
 
 **Narration lines (record after, 5 to 20 seconds each):**
 
 > This is the job. One question, and a lot of people saying no.
 
-> You get about one yes in every [count them on the day].
+> [n] asked. [n] yes. That's normal.
 
 > That's the bit I can't write. I didn't know she was going to say that.
 
-> By eleven I've got [number] people on camera. Maybe [number] of them will ever make it into an ad.
+> By eleven I've got [n] people on camera. Maybe [n] of them will ever make it into an ad.
 
-**Keep in:** one clean rejection, one answer that surprises you, and your own reaction to it.
+**Keep in:** one clean rejection, one answer that surprises you, your own reaction to it, and one mistake of yours (a fluffed question, a wrong guess about who'd stop). Ryan is the outsider all day.
 
-### Act 2a: walking in (5:00 to 6:00)
+### Bridge (5:30 to 6:00)
+
+**[Walking to the office. Food in hand.]**
+
+**[ON SCREEN: clock, MEETING ULRIC IN 1:30:00, counting down.]**
+
+> **NARRATION:** Morning's done. [n] strangers on camera.
+> Now the part I'm actually nervous about.
+
+### Act 2a: walking in (6:00 to 7:15)
 
 > **NARRATION:** I use their kind of software every day. I've never been in a building full of the people who make it.
 
-Introduce each person with name, role and one fact:
+Introduce each person with name, role and one striking fact:
 
 > **NARRATION:** This is Jesus. He runs their marketing. He's the one who hired me.
 
-> **NARRATION:** And this is Ulric. He co-founded Marblism. Before this he built a company to 65 people and sold it.
+> **NARRATION:** And this is Ulric. He co-founded Marblism. [One fact Ulric confirms on the day.]
 
-**[CHECK the Ulric facts with him before using them. Get the spelling of his name on camera: it's Ulric, no "h".]**
+**[CHECK every Ulric fact with him before using it. Spelling: Ulric, no "h".]**
 
-### Act 2b: the interview (6:00 to 11:30)
+Keep one awkward moment in: the wrong door, the lift, the handshake.
+
+### Act 2b: Ulric, part one (7:15 to 10:30)
 
 Questions under 12 words. You speak as little as possible. Follow up with "Why?" or his last few words.
 
@@ -594,111 +720,148 @@ Questions under 12 words. You speak as little as possible. Follow up with "Why?"
 3. "You sell AI marketing. Why pay a human for your ads?"
 4. "Did you try making them with AI first?" Then: "What happened?"
 5. "What can a stranger say that your product can't?"
-6. "What should a marketing manager stop doing with AI tomorrow?"
-7. "In five years, do I still have a job?"
-8. "Can I show people what the ads did?"
 
-**Narration breaks to record after:**
+**Narration breaks (record after):**
 
 > I expected him to defend the product. He didn't.
 
-> That's the second time he's said "trust". I counted.
+> That's the second time he's said "[word]". I counted.
 
-### The peak (11:30 to 12:30)
+### The twist (10:30 to 12:30)
 
-Question 8. Ask it, then stop talking. Whatever he says, that is the scene. If he says yes, show the numbers on screen exactly as he gives them. If he says no, keep the no: it's honest and it's a better ending than a fudge.
+> **RYAN:** You've watched me do this all morning. Want to try it?
 
-### Act 3: outside (12:30 to 14:00)
+Hand him the mic. Go down to the street together. He stops strangers himself, with your one question. You hold the camera or stand back.
 
-**[Walking away from the building. To camera.]**
+> **NARRATION:** The co-founder of an AI company. Doing the one job his product can't.
 
-> I came here thinking the answer was going to be about cost. Or speed.
-> It wasn't. [One sentence on what he actually said.]
+Film everything: his first rejection, the first yes, what he says when he comes back. If he gets a yes, play it in full.
 
+**If he says no to the mic:** keep the no, then say it straight to camera: "He sells AI employees. He wouldn't do the human job for five minutes. I think that tells you something." Only say it if it's fair and he'd be fine with it in the cut.
+
+### Act 2c: Ulric, part two (12:30 to 14:00)
+
+Back inside. Two questions, now he's done the job (or refused it):
+
+6. "What should a marketing manager stop doing with AI tomorrow?"
+7. "In five years, do I still have a job?"
+
+### The peak (14:00 to 15:20)
+
+> **RYAN:** Can I show people what the ads did?
+
+Ask it, then stop talking. No narration, no music. Let the pause run.
+
+- **If yes:** show the numbers on screen exactly as he gives them, from his own dashboard, with his words over it. Use only numbers Ulric says or shows on camera.
+- **If no:** keep the no. It's honest, and it's a better ending than a fudge.
+
+### Act 3: outside (15:20 to 16:30)
+
+**[Walking away from the building. To camera. Under 45 seconds after the first line.]**
+
+> I came here thinking the answer would be cost. [It was / It wasn't.] [One sentence on what he actually said.]
 > And I got something wrong. [The thing you assumed in Ep1 that he corrected.]
-
-> Next, I'm going somewhere with a thousand brands under one roof. And I'm going to find out what they paid to be there.
-
+> Next, I'm going somewhere with a thousand brands under one roof, and I'm asking what they paid to be there.
 > If you want to see what these ads have done for other brands, it's all on one page. Stradvert dot org, slash proof.
+> And tell me in the comments: what's the one job you'd never give to AI?
 > Right. I'm going outside.
 
 ## Rules for the day
 
 - Marblism approve the cut before it's published.
-- Don't state their user numbers or revenue yourself. Only use numbers Ulric says on camera.
+- Don't state their user numbers or revenue yourself. Only use numbers Ulric says or shows on camera.
 - No prices. No mention of what they pay you.
-- Release forms for everyone on the street. A second mic for Ulric.
+- Release forms for everyone on the street, including anyone Ulric stops.
+- The counter is the real count.
 
 ---
 
 # EPISODE 4
-# I Asked Expo Bosses What Their Stand Cost
+# I Asked Expo Bosses What Stands Cost
 
-**Format:** street episode (Channel 5 structure). One day at a trade show.
-**Length:** 15 minutes or more.
-**Where:** Spring Fair, NEC Birmingham, 7 to 10 February. Earlier options: Toy Fair, Olympia, 19 to 21 January.
-**Needs:** the organiser's OK to film (email them first), release forms on a QR code.
+**Format:** street episode (Channel 5 structure, MrBeast story engine). One day at a trade show.
+**Length:** about 17 minutes 30.
+**Where:** Spring Fair, NEC Birmingham, 7 to 10 Feb. Earlier option: Toy Fair, Olympia, 19 to 21 January.
+**Needs:** the organiser's OK to film (email them first), release forms on a QR code, cardboard sign.
 
 ## Package
 
-**Title:** I Asked Expo Bosses What Their Stand Cost
+**Title:** I Asked Expo Bosses What Stands Cost (36 characters, 7 words, first person, statement)
 
 **Backups:**
-1. I Asked Expo Bosses If Their Stand Paid Off
+1. I Asked Expo Bosses If Stands Pay Off (37 characters)
 2. I Made Free Ads for Brands at a Trade Show
 
-**Thumbnail:** you with the mic out to a founder at a big stand, founder shocked, a crowd behind (more faces, more views). Blur the price on their stand or their notepad. No text.
-
 **Three thumbnails for Test & Compare:**
-1. **Street Sandwich.** Stand owner left, you right, their stand-cost quote between you, the number in a red box.
-2. **Face-Off.** You with a mic against a whole crowded hall behind you. One word: **EXPO**.
-3. **Handwritten Sign.** You in the aisle holding cardboard with **STANDS** in marker.
+1. **Street Sandwich.** Stand owner on the left, you on the right, their stand-cost quote between you, the key phrase in a red box. No pound sign in big type; let their words carry it.
+2. **Face-Off.** You, small, with a mic, against a whole crowded hall behind you. One word at the top: **EXPO**.
+3. **Handwritten Sign.** You in the aisle holding cardboard with **FREE AD** in marker. The same sign is a prop in the video: you carry it all day, so exhibitors come to you.
 
-## The spine question
+## The story engine (fill these before you film)
 
-Ask everyone the same thing first: **"What did this stand cost you?"**
-
-Then: **"Will it pay off?"**
-
-Every other question hangs off those two.
+| Line | This episode |
+|---|---|
+| One-line sell | "A thousand brands paid to be in this hall. I'm asking what it cost, cheapest stand to biggest, and one of them gets a free ad before they pack up." |
+| Ladder | Stands in order of cost: the smallest table first, the biggest stand in the hall last. The MrBeast "$1 vs" ladder, at a trade show. Say "Next one's bigger" each time |
+| Counter | On screen all episode: **STANDS ASKED [n] · TOTAL SPENT £[n]**. The total climbs with every answer |
+| Stakes | For them: ten minutes of the busiest day of their year, on camera. For you: a full day and a free ad. Will any of it pay off? |
+| Prediction | "My bet: half of them won't know if their stand paid off." Said at 0:30, paid off at the end |
+| Twist (about 11:30) | Outside, visitors leaving can't name the biggest stand. They name a person. The ladder you've been climbing all day doesn't decide who wins |
+| Biggest moment last | The founder watching their free ad for the first time. End on their reaction |
 
 ## Structure
 
-| Time | Section | What happens |
-|---|---|---|
-| 0:00 to 0:40 | Cold open | 6 to 8 one-liners. Mostly numbers. Your question audible. Ends on a cut-off answer |
-| 0:40 to 1:00 | Setup to camera | Two sentences |
-| 1:00 to 4:00 | Act 1: the floor | 12 to 20 fast bites, 5 to 20 seconds each |
-| 4:00 to 7:30 | Act 2: anchors | 3 or 4 longer interviews, 60 to 90 seconds each. The free ad happens here |
-| 7:30 to 7:50 | Music bridge | Packing down, crowds leaving |
-| 7:50 to 10:30 | Act 3: outside | Visitors leaving. The tone turns sincere |
-| 10:30 to 11:00 | Ending | An exhibitor's last line, then one call to action |
+| Time | Section | What happens | Beat |
+|---|---|---|---|
+| 0:00 to 0:18 | Cold open | 5 or 6 one-liners, the biggest numbers. Ends on a cut-off answer | Payoff first |
+| 0:18 to 0:40 | The sell, to camera | One-line sell, counter appears, prediction, the FREE AD sign, the tease | Promise, stakes |
+| 0:40 to 1:00 | First stop | The smallest stand in the hall. Counter: 1 | First step |
+| 1:00 to 5:00 | Act 1: the floor | 15 to 20 bites, 5 to 20 seconds each, climbing by stand size | Proof, re-hooks |
+| 5:00 to 5:20 | Recap and reminder | To camera: the total so far, and who wins the free ad | Open loop |
+| 5:20 to 10:00 | Act 2: anchors | 3 or 4 longer interviews, 60 to 90 seconds each, smallest to biggest. Pick the free ad founder | Proof |
+| 10:00 to 11:15 | The free ad | Ten minutes, three passers-by, filmed. Don't show the finished ad yet | Open loop |
+| 11:15 to 11:35 | Music bridge | Packing down, crowds leaving | Breather |
+| 11:35 to 14:20 | Act 3: outside | Visitors at the exit and the train. "Name one stand." The twist | Twist |
+| 14:20 to 16:50 | Back inside | The free ad founder watches the ad. Their reaction is the last scene | Payoff |
+| 16:50 to 17:30 | Close | Prediction paid off, final counter, one link, one question | Call to action |
 
 ## Script
 
-### Cold open (0:00 to 0:40)
+### Cold open (0:00 to 0:18)
 
-Built in the edit from the best lines of the day. Aim for this shape:
+Built in the edit. Biggest numbers first.
 
 > **RYAN:** What did this stand cost you?
-> **EXHIBITOR 1:** [a number]
-> **EXHIBITOR 2:** [a bigger number]
-> **EXHIBITOR 3:** "Don't tell my wife."
+> **EXHIBITOR:** [a number]
+> **EXHIBITOR:** [a bigger number]
+> **EXHIBITOR:** "Don't tell my wife."
 > **RYAN:** Will it pay off?
-> **EXHIBITOR 4:** [long pause]
-> **RYAN:** What's the best ad you've ever run?
-> **EXHIBITOR 5:** "Honestly? It was..."
+> **EXHIBITOR:** [long pause] "...Ask me in March."
 
-**[Cut mid-sentence to title card.]**
+**[Cut mid-pause. Hard cut to you.]**
 
-### Setup (0:40 to 1:00)
+### The sell (0:18 to 0:40)
 
-**[To camera, on the show floor. Two sentences only.]**
+**[To camera on the show floor, holding the FREE AD sign.]**
 
-> There are over a thousand brands in this building, and every one of them paid to be here.
-> I'm going to ask them what it cost, whether it's working, and then I'm going to make one of them an ad. For free. Before they pack up.
+> You're paying thousands for a stand at the NEC. Today these brands tell you what theirs cost, and if it paid off.
+> Smallest stand in the hall first. Biggest last.
 
-### Act 1: the floor (1:00 to 4:00)
+**[ON SCREEN: counter appears. STANDS ASKED 0 · TOTAL SPENT £0.]**
+
+> My bet: half of them won't know if it paid off.
+> And one of them is getting this. [Hold up the sign.] A free ad, made before they pack up.
+
+**[Hook score for the first line: about 60, workable.]**
+
+### First stop (0:40 to 1:00)
+
+**[Straight to the smallest table you can find. Counter ticks to 1.]**
+
+> "Quick question. Is this your stand?"
+> "What did it cost you?"
+
+### Act 1: the floor (1:00 to 5:00)
 
 **Approach, question first:**
 
@@ -707,38 +870,57 @@ Built in the edit from the best lines of the day. Aim for this shape:
 > "What did the stand cost you?" If they dodge: "Give me a range."
 > "Will it pay off?"
 
-**Then, only now:** "I'm Ryan. I'm asking brands here how they actually get customers. One quick minute?"
+**Then, only now:** "I'm Ryan. I'm asking brands here what their stand cost and if it works. One quick minute?"
 
 **Read what you see.** The slogan on the stand, the free sweets, the lanyard:
 
 > "It says 'the UK's favourite' on your banner. Who decided that?"
 
-Stay deadpan. Take every answer seriously. These people are prospects.
+**Order in the edit:** cheapest stand to most expensive. Each bite should be bigger than the last. The counter climbs.
 
-### Act 2: anchors (4:00 to 7:30)
+Keep in: one rejection, one exhibitor who has no idea what it cost ("My boss booked it"), one who says it's already paid off.
 
-Pick the 3 or 4 best characters and go deeper:
+### Recap and reminder (5:00 to 5:20)
 
-1. "Where did your first 10 customers come from?"
-2. "What's the best ad you've ever run? What did it bring in?"
-3. "What's the most money you've wasted on marketing?"
-4. "Have you ever hired an agency? Was it worth it?"
-5. "Would you trust an ad made by AI?" Then: "Would your customers?"
-6. "What should a marketing manager stop doing tomorrow?"
+> [n] stands. £[total] between them, and we're not even at the big ones yet.
+> And I still haven't picked who gets the free ad.
 
-**The free ad (your participation moment):**
+### Act 2: anchors (5:20 to 10:00)
 
-> **RYAN:** Give me ten minutes and three people walking past. I'll make you an ad right now.
+3 or 4 best characters, smallest to biggest. A number inside the first 30 seconds of each, said back.
 
-Film it happening: you stopping visitors, them trying the product, the founder watching. Show 30 to 40 seconds of the finished ad on screen. Come back to this founder at the end.
+1. "What did this stand cost, all in? Stand, staff, hotel?"
+2. "How will you know if it paid off?"
+3. "Where did your first 10 customers come from?"
+4. "Best ad you've ever run? What did it cost?"
+5. "Most money you've ever wasted on marketing?"
+6. "Would you trust an ad made by AI?" Then: "Would your customers?"
+7. "What should a marketing manager stop doing tomorrow?"
 
-**Recap to camera after each anchor (15 seconds):**
+**Show them thinking** on question 2. Hold the shot through the pause.
 
-> That was [name]. [Their number]. The bit I can't get over is [one thing]. Next.
+**Recap after each anchor (15 seconds):**
 
-### Act 3: outside (7:50 to 10:30)
+> That was [name]. [Their number]. The bit I can't get over is [one thing]. Next one's bigger.
+
+**Pick the free ad founder** from the anchors: the one whose product is easiest to try in ten minutes and who'd react best. Say it on camera: "You. Ten minutes. Three people walking past."
+
+### The free ad (10:00 to 11:15)
+
+Film it happening: you stopping visitors, them trying the product, the founder watching from the stand. Don't show the finished ad here. That's the open loop for the end.
+
+> **NARRATION:** Ten minutes. [n] asked. [n] said yes. I'll show [name] the ad at close.
+
+### Music bridge (11:15 to 11:35)
+
+Packing down. Crowds leaving. No talking.
+
+### Act 3: outside (11:35 to 14:20)
 
 **New location: the exit, the car park, the train platform.** The tone changes from funny to straight.
+
+> **RYAN, to camera:** [n] stands. £[total]. The biggest was [the biggest number].
+> So let's see who people actually remember.
 
 Ask people leaving:
 
@@ -746,30 +928,48 @@ Ask people leaving:
 > "Why that one?"
 > "Who did you actually speak to in there?"
 
-This is the payoff. The answer you're looking for: people remember a person, not a stand.
+The twist is whatever's true. The one to hope for: nobody names the biggest stand. They name a person. If they do name the biggest stand, keep it and say so: "Fair enough. Money works." Don't force it.
 
-### Ending (10:30 to 11:00)
+### Back inside: the payoff (14:20 to 16:50)
 
-Go back to the founder you made the ad for. End on their line, whatever it is. Then:
+**[Back at the free ad founder's stand, packing down.]**
+
+Show them the finished ad on your phone. Film their face, not the screen, the first time. Then show 30 to 40 seconds of the ad full screen. Then back to them.
+
+> "What would you have paid for that?"
+> "Will you run it?"
+
+End on their line. Nothing after it but the close.
+
+### Close (16:50 to 17:30)
+
+**[To camera, the hall emptying behind you. Under 45 seconds.]**
+
+> I bet half of them wouldn't know if their stand paid off. It was [n] out of [n].
+> [n] stands. £[total]. And the thing people remembered was [what they said].
+
+**[ON SCREEN: final counter, held 3 seconds.]**
 
 > If you want what [name] just got, the results are on one page. Stradvert dot org, slash proof.
+> And tell me in the comments: what's the most you've ever paid for a stand?
 > Right. I'm going outside.
 
 ## Rules for the day
 
+- Organiser's OK in writing before you film.
 - Take every exhibitor's business name and contact to send their clip. That list is your lead list.
-- Count how many people you ask and how many say yes. Say the real number in the video.
-- Keep one rejection in.
-- No politics, no mocking anyone's stand.
+- Count every stand you ask. The counter and the total are only what people said on camera.
+- Keep one rejection in. No politics, no mocking anyone's stand.
+- The free ad: a release from every passer-by in it, and the founder's OK before it goes in the video.
 
 ---
 
 # BEFORE YOU FILM ANYTHING
 
-1. **Ep1:** film at home now. Pick up the three screenshots. The "That was them" line is confirmed.
-2. **Ep2:** Tue 22 Dec, Mayfair, 12:00 to 14:30. Travel down Mon 21, hotel Mon and Tue nights. Gordon Glenister interview Tue or Wed morning. James Bennett call 15:30 Tue, after the shoot.
+1. **Ep1:** film at home tonight, Sun 20 Dec, 17:00. Pick up the three screenshots. The "That was them" line is confirmed.
+2. **Ep2:** Tue 22 Dec, Mayfair, 12:00 to 14:30, then the dusk act about 16:00 (sunset is about 15:55) after the James Bennett call. Bring cardboard and a black marker (WASTED sign). Travel down Mon 21, hotel Mon and Tue nights. Gordon Glenister interview Tue or Wed morning. James Bennett call 15:30 Tue, after the shoot.
 3. **Ep3:** Marblism HQ, Tue 12 Jan, confirmed. Before you go, message Jesus to offer a second ad filmed in London that day (reminder set for 5 Jan).
-4. **Ep4:** email the Spring Fair organiser (NEC, 7 to 10 Feb) for permission to film.
+4. **Ep4:** make the FREE AD cardboard sign. Email the Spring Fair organiser (NEC, 7 to 10 Feb) for permission to film.
 
 # WHAT THIS IS BUILT ON, AND WHAT IT ISN'T
 

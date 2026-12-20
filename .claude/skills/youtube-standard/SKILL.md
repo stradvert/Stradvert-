@@ -1,6 +1,6 @@
 ---
 name: youtube-standard
-description: Ryan's YouTube standard for the Going Human series and any long-form video. Use EVERY time you script, title, package, plan a shoot for, or edit a YouTube video for Ryan. Built from transcript studies of Iman Gadzhi, School of Hard Knocks, Channel 5, Brandon Buckingham, Ryan's own channel and the 1of10 Outlier Report 2026 on titles, thumbnails, length and upload time, and a library of 24 proven thumbnail formats (content/youtube/study/). Overrides older scripts in content/youtube/.
+description: Ryan's YouTube standard for the Going Human series and any long-form video. Use EVERY time you script, title, package, plan a shoot for, or edit a YouTube video for Ryan. Built from transcript studies of Iman Gadzhi, School of Hard Knocks, Channel 5, Brandon Buckingham, Ryan's own channel and the 1of10 Outlier Report 2026 on titles, thumbnails, length and upload time, a library of 24 proven thumbnail formats, and MrBeast's 10 storytelling principles via TubeLab (content/youtube/study/). Overrides older scripts in content/youtube/.
 ---
 
 # Ryan's YouTube standard
@@ -18,6 +18,20 @@ The audience is marketing managers and brand owners. The job is booked calls, no
 | C. Talking head with proof | Lessons, results, breakdowns | Iman Gadzhi |
 
 Do not mix formats inside one video. A personal-story vlog is not a format: story only appears as one failure beat inside A, B or C.
+
+## 1b. The story engine (every format, from content/youtube/study/mrbeast-10-storytelling-principles.md)
+
+Before writing a script, fill in these seven lines. If one is blank, the video isn't ready to film.
+
+1. **One-line sell:** setup, rule and prize in one sentence. It is the title said out loud and the first line of the video.
+2. **Ladder:** the order the video climbs in, smallest or cheapest first, each step bigger (founders by turnover, stands by cost, street then office then founder).
+3. **Counter:** one number on screen that tracks the challenge and changes often (founders asked, yeses, total wasted, total spent).
+4. **Stakes:** what someone gives up, said out loud. Show them thinking. Let them say why.
+5. **Prediction:** Ryan's bet, said to camera in the first minute and paid off in the last (the house daily format that did 1,260 views).
+6. **Twist at about 65% of runtime:** when the pattern gets predictable, change who wins or what's at stake. Plan one; keep the real one if the day gives you a better one.
+7. **Biggest moment last:** the best answer is the final scene before a close under 45 seconds. Tease it in the first minute and remind people at the midpoint.
+
+Opening order for every format: payoff first, then the plan, then the first step on screen before 0:20 to 0:35. The format is the star: build on a rule anyone could play with strangers, never on a guest list. Titles are statements or orders, never questions.
 
 ## 2. Title and thumbnail (all formats)
 
