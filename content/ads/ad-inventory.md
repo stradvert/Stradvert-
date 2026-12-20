@@ -178,3 +178,26 @@ House format from now on, every main page daily:
 5. One closing reaction, then the brand-owner end card.
 
 Quality rule: build from camera raws, never from an exported vlog or a captioned final. The DhA4laYB4ru cut came from the finished vlog export, which is why it looked soft. Ryan's to-camera raws for the Miami trip are not in the pulled Eye Pic folders: check "Vlog raws meta glasses" in Drive first; if they are not there, Ryan records one 3 second line per daily on his phone (batch 10 in one sitting).
+
+## Daily loop, 20 Dec 2026
+
+Metrics: Upload-Post snapshot read 20 Dec 07:45 for 16 to 17 Dec posts, 18 to 19 Dec reads for older ones. 14-day median is about 250 views, so 3x is 750.
+
+Winners (48h to 10 days old):
+- "What's one thing you should never use AI for?" (SM02): 33.9% skip, 1,706 views, 20 likes. Already re-cut 19 Dec (24, 26, 27 Dec).
+- Eye reveal series (14 to 15 Dec): 32.4% to 39.5% skip. Already re-cut 18 Dec (21 to 23 Dec), and three v2 main-page dailies go out 20 to 22 Dec.
+- "I thought the first person I asked would say yes": 1,260 views (5x median), 42.1% skip. This is now the house format (see "Winning daily format").
+- Bitcoin "step one": 1,032 views, 40.9% skip, 2 saves, 2 shares.
+- "Do you use AI at work?" (Super Miami final): 945 views, 42.3% skip.
+
+No new cuts queued today:
+- The three 3x-median winners all come from finished exports. The Miami vlog and the Super Miami finals are what Ryan has ruled out, and their raws are on his hard drive.
+- "bitcoin raws.mp4" in Drive was downloaded and transcribed. It is a scripted UGC creator reading to camera ("earning over $10 a month", "10,000 five-star reviews"), not street footage, and the claims are the client's, unverified. Not usable for Ryan's page. Struck from the to-do list.
+- Unused Eye Pic raws (e10 "whole rainbow", e9, e4, e8, e1314): the 5s app renders left locally (a01, a02) can't be matched to a person with certainty, because the phone screen isn't readable in the footage. Showing the wrong eye as "his eye" would be false, so these wait until the matching app render is confirmed (Drive app folder, a07 to a14).
+
+Queue runway: full through 23 Dec (9 to 14 posts a day), 3 posts on 24 Dec, 1 each on 26 and 27 Dec. That's 3 full days ahead. The 6-a-day cap is still being exceeded by the hourly vox, painted and "uc" series another routine adds at :05 and :06.
+
+Blocked, needs Ryan:
+1. Hard drive through Remote Control, for the Miami vlog raws (to-camera lines, rejections, free lunch) and the Super Miami raws.
+2. Ten 3-second to-camera lines on his phone, for the winning format.
+
