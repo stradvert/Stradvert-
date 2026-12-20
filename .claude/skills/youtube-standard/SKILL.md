@@ -1,6 +1,6 @@
 ---
 name: youtube-standard
-description: Ryan's YouTube standard for the Going Human series and any long-form video. Use EVERY time you script, title, package, plan a shoot for, or edit a YouTube video for Ryan. Built from transcript studies of Iman Gadzhi, School of Hard Knocks, Channel 5, Brandon Buckingham, Ryan's own channel and the 1of10 Outlier Report 2026 on titles, thumbnails, length and upload time (content/youtube/study/). Overrides older scripts in content/youtube/.
+description: Ryan's YouTube standard for the Going Human series and any long-form video. Use EVERY time you script, title, package, plan a shoot for, or edit a YouTube video for Ryan. Built from transcript studies of Iman Gadzhi, School of Hard Knocks, Channel 5, Brandon Buckingham, Ryan's own channel and the 1of10 Outlier Report 2026 on titles, thumbnails, length and upload time, and a library of 24 proven thumbnail formats (content/youtube/study/). Overrides older scripts in content/youtube/.
 ---
 
 # Ryan's YouTube standard
@@ -36,11 +36,14 @@ Data source for this section: `content/youtube/study/1of10-outlier-report-2026.m
 - Known flop on Ryan's channel: "Why Brands Pay Me To Talk to Strangers" (422 views). Do not reuse the "X pays me to Y" shape.
 
 **Thumbnail**
-- No text is the default. If text, one word, at the top, in black, white or red, saying something the title does not. Never a question, never yellow.
-- Two or more faces, Ryan plus the guest or a crowd (one face is the weakest). Biggest face 25 to 35% of the frame. Shocked or angry, never serious.
-- Layout: before/after, split screen or versus. Human vs AI fits Going Human exactly.
+- Start from a proven format, never a blank canvas. Library of 24 with how-to for each: `content/youtube/study/thumbnail-formats-24.md`. Take formats from outside business and marketing so Ryan doesn't look like every other business channel.
+- Ryan's formats, in order: Handwritten Sign (cardboard, marker, one word, on a street), Street Sandwich (interviewee left, Ryan with mic right, their best 3 to 5 words between them, one phrase in a red box; the default for Format A), Face-Off (small Ryan with a mic against a giant AI face or screen), Split-Reality or Two-Word Contrast (AI face against a stranger), Sticker Callout (one red confession tag, 1 to 2 words), Cinematic Portrait (no text, hard grade). A small "GOING HUMAN 1" episode badge, same corner every episode, is allowed; it is not a logo.
+- Ship three. Every episode gets three thumbnails from three different formats, run in YouTube Studio's Test & Compare (it picks by watch time). Shoot all three on the day.
+- No text is the default. If text, one word, at the top, in black, white or red, saying something the title does not. The quote in a Street Sandwich and the Serif Statement (2 to 4 words) are the only longer exceptions. Never a question, never yellow.
+- Two or more faces, Ryan plus the guest or a crowd (one face is the weakest). Biggest face 25 to 35% of the frame. A face reacting to the thing beats the thing alone.
+- Expression: a clear reaction to the subject, shocked, doubtful or worried. Never blank, and never a cartoon scream (only 5% of breakout thumbnails use one).
 - Blur the thing the viewer wants to see (+30%). No logos (-21%), borders, red X or tick, emoji, money signs.
-- Dominant colour cyan, orange or green.
+- Dominant colour cyan, orange or green. Check it at 120 pixels wide: if you can't tell what's happening at thumb size, simplify.
 
 **Length and upload**
 - Nothing between 4 and 10 minutes (the dead zone). Formats A and B: 15 to 25 minutes. Format C: at least 12 minutes.

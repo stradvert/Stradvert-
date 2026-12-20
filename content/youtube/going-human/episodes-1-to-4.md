@@ -52,6 +52,11 @@ Written 18 December against the new YouTube standard (studies of Iman Gadzhi, Sc
 
 **Thumbnail:** split screen. Left: a glossy AI-made ad face on cyan, slightly blurred so it reads uncanny. Right: you, shocked, mic out to a real stranger mid-laugh (two real faces, biggest face about a third of the frame). One word at the top over the AI side, in white: **FAKE**. No logo, no border.
 
+**Three thumbnails for Test & Compare (20 Dec, from the 24-format study):**
+1. **Split-Reality (above).** AI face vs you with a stranger. Word: FAKE.
+2. **Handwritten Sign.** You at your front door or on the street, holding a piece of cardboard with **HUMAN** written in thick black marker, in your own handwriting. A doubtful, deadpan look straight down the lens. No other text. Needs: cardboard, a fat black marker.
+3. **Sticker Callout.** Tight on your face, worried, with one red tag in the top corner: **I LOST IT**. Pairs with the Bali story. Shoot it in the same sitting as the talking head.
+
 **Chapters (for the description, adjust to the final cut):** 0:00 Intro. 0:52 It can't be a stranger. 3:28 It can't tell you it's bad. 5:46 It can't hear no. 8:44 It can't surprise you. 10:48 Your week. 11:23 Why an AI company hired me.
 
 ## Script
@@ -331,7 +336,7 @@ Your best video opened on the result as a number in the first sentence. Film bot
 | 3 | Opening B | Three takes |
 | 4 | Payoff and close | Three takes, slower than the rest |
 | 5 | Screenshots, screen-recorded and on your phone held to the lens | Trading client (no name or logo), Real Mad Honey, Pulse of Potential, and the Instagram insights for the "first person I asked" reel |
-| 6 | Thumbnail photos | 20 shots: shocked face, mic held out to the side as if to a stranger, plain cyan background. A friend stands in as the laughing stranger for 10 of them |
+| 6 | Thumbnail photos, three formats | (1) 20 shots: shocked face, mic out to the side as if to a stranger, plain cyan background, a friend as the laughing stranger for 10. (2) 10 shots holding cardboard with HUMAN in marker, deadpan. (3) 10 tight worried shots for the I LOST IT sticker |
 | 7 | 30 seconds of room tone | For the edit |
 
 **Clips the edit needs (I'll pull these):**
@@ -368,6 +373,12 @@ Your best video opened on the result as a number in the first sentence. Film bot
 2. We Asked Mayfair Founders How They Sell
 
 **Thumbnail:** you and the best founder of the day, both faces big, the founder shocked or laughing mid-answer, mic between you. An orange or green shopfront behind. Blur whatever they are showing you (a phone, a figure written down). No text. If the day gives you one killer word, put it at the top in white.
+
+**Three thumbnails for Test & Compare:**
+1. **Street Sandwich.** The founder on the left, you with the mic on the right, both serious, their sharpest 3 to 5 words between you with one phrase in a red box. Pick the quote after the shoot.
+2. **Handwritten Sign.** You in the suit on a Mayfair street, holding cardboard with one word in marker: **MAYFAIR**. Doubtful look.
+3. **Cinematic Portrait.** You in the suit, Mayfair shopfronts behind, dusk light, hard grade, no text.
+Bring: cardboard, a black marker, and get 10 frames of each on the day.
 
 ## Structure
 
@@ -494,6 +505,11 @@ End on the last guest's best line. Then:
 2. I Went Inside The AI Company That Hired Me
 
 **Thumbnail:** versus layout. Left: their AI product on a laptop screen, blurred, cyan glow. Right: you and Ulric, both faces big, Ulric laughing or shocked. One word at the top in white: **HUMAN**. No Marblism logo (logos cost 21% in the data); name them in the first line of the description instead.
+
+**Three thumbnails for Test & Compare:**
+1. **Face-Off (above, sharpened).** You small with a mic, Ulric beside you, against a giant glowing AI screen. The underdog is visibly smaller. Word: HUMAN.
+2. **Sticker Callout.** You and Ulric, one red tag in the corner: **HIRED ME**.
+3. **Handwritten Sign.** You outside their office holding cardboard with **HUMAN** in marker. Same sign as Ep1, so the series looks like a series.
 
 ## The stakes (must be true, say them out loud)
 
@@ -632,6 +648,11 @@ Question 8. Ask it, then stop talking. Whatever he says, that is the scene. If h
 2. I Made Free Ads for Brands at a Trade Show
 
 **Thumbnail:** you with the mic out to a founder at a big stand, founder shocked, a crowd behind (more faces, more views). Blur the price on their stand or their notepad. No text.
+
+**Three thumbnails for Test & Compare:**
+1. **Street Sandwich.** Stand owner left, you right, their stand-cost quote between you, the number in a red box.
+2. **Face-Off.** You with a mic against a whole crowded hall behind you. One word: **EXPO**.
+3. **Handwritten Sign.** You in the aisle holding cardboard with **STANDS** in marker.
 
 ## The spine question
 
