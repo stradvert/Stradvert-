@@ -117,3 +117,17 @@ What worked on the first one:
   the script reads like any other clip.
 - After the render: a sheet of two frames a second, the two frames either side of every cut, picture against sound
   length. An export of edited clips can hold repeated frames of its own: check the source before chasing one.
+
+## B-roll line reel (`broll_line.py`)
+
+One vertical b-roll clip at real speed with two lines of type: a statement over the opening and a bracket line
+that lands on the reveal (a tilt up from his feet to the street). No music in the file: a track from Instagram's
+own library is attached when the reel is booked (`instagramAudioId`), with the clip's own sound turned down.
+
+    python3 -I broll_line.py clip.mov out.mp4 --l1 "First line|second line" --l1t 0.2,2.35 --l1y 540 \
+        --l2 "(bracket line)" --l2t 3.6,8.1 --l2y 1500 --still 0.6,3.7,5.5,7.8 stills/
+
+Render the stills first. The first try put the bracket line on the heads of people walking ahead and the type
+was too small to read on a phone: 86 px for the statement, 76 px for the bracket line, the bracket line low
+enough to sit on bodies and clear of any landmark, a soft darkening behind type over pale stone or cobbles.
+Metadata is stripped (phone clips carry location tags).
