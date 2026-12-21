@@ -1,6 +1,6 @@
 ---
 name: youtube-standard
-description: Ryan's YouTube standard for the Going Human series and any long-form video. Use EVERY time you script, title, package, plan a shoot for, or edit a YouTube video for Ryan. Built from transcript studies of Iman Gadzhi, School of Hard Knocks, Channel 5, Brandon Buckingham, Ryan's own channel and the 1of10 Outlier Report 2026 on titles, thumbnails, length and upload time, a library of 24 proven thumbnail formats, and MrBeast's 10 storytelling principles via TubeLab (content/youtube/study/). Overrides older scripts in content/youtube/.
+description: Ryan's YouTube standard for the Going Human series and any long-form video. Use EVERY time you script, title, package, plan a shoot for, or edit a YouTube video for Ryan. Built from transcript studies of Iman Gadzhi, School of Hard Knocks, Channel 5, Brandon Buckingham, Ryan's own channel and the 1of10 Outlier Report 2026 on titles, thumbnails, length and upload time, a library of 24 proven thumbnail formats, MrBeast's 10 storytelling principles via TubeLab, and a frame-by-frame motion graphics blueprint (content/youtube/study/). Use it too for any motion graphics, proof reel or promo edit. Overrides older scripts in content/youtube/.
 ---
 
 # Ryan's YouTube standard
@@ -128,6 +128,16 @@ Write five hooks, run `tools/youtube/hookscore.py`, show Ryan the top two.
 - No motion-graphics template look for formats A and B: raw footage, hard cuts, burned-in captions, one music bridge between acts.
 - Script length check: spoken words divided by 240 equals minutes. A 12-minute Format C video needs about 2,900 words of talking head, or street footage to fill the gap.
 
+## 7b. Motion graphics (content/youtube/study/motion-graphics-blueprint.md)
+
+The house standard for any motion graphics: proof reels, Stradvert promos, format C re-hooks, intros, end cards. Read the blueprint before building. In short:
+
+- Shape: slow dark setup (about 13%), hard cut to the brightest frame on a beat, fast proof section (about 43%), breather on a face wall (about 11%), fly-through climax, slow word-by-word end cards and a held logo (over 25% together).
+- Grid: 24 fps, 144 BPM, so one beat is 10 frames. Every cut on the grid. Flash bursts of 1 to 2 frames. Counters step every 2 frames.
+- Look: near black, one accent (Stradvert yellow #ffe600), green glow only for money going up, grey for the old way. Tiny sentences, giant glowing numbers. Black and white threshold collages.
+- Sound: a hit on the first frame, sub drone under the setup, a hit on every cut, a tick on every counter step, drop to sub before the end line, the biggest impact on the final line, near silence on the logo.
+- Proof rails from section 9 apply to every number on screen.
+
 ## 8. After publishing
 
 - At 48 hours and 7 days, get the retention export from YouTube Studio and run `tools/youtube/retention.py`. Name the single biggest leak and change one thing in the next video.
@@ -156,4 +166,4 @@ His one hit (48,000 views against a 350 median) had the same pace and delivery a
 
 ## 11. Limits of this standard
 
-It was built from transcripts and title data only. Camera work, zoom timing, colour and sound design in the reference videos were not seen. When Ryan supplies reference video files, study them frame by frame and extend section 7.
+It was built from transcripts and title data only. Camera work, zoom timing, colour and sound design in the reference videos were not seen, except for motion graphics, which were studied frame by frame (section 7b). When Ryan supplies reference video files, study them frame by frame and extend section 7.

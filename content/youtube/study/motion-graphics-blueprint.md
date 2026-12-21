@@ -1,0 +1,90 @@
+# Motion graphics blueprint (from the View Mint breakdown)
+
+Source: a 25 second, 16:9, 24 fps promo for "View Mint", posted on X by @vfxproxima as a breakdown with a 14 step skill list, the tool behind each step, and the NLE timeline. Ryan sent it on 21 Dec 2026 as the standard for every motion graphics piece from now on. Studied frame by frame at 12 fps and 24 fps, cut points measured by frame differencing, audio measured with librosa (tempo, onsets, loudness and brightness per second).
+
+This is the house standard for motion graphics. It does not replace section 7 of the youtube-standard skill for street (format A) and inside (format B) episodes, which stay raw. Use this for: reels built around proof, ad promos for Stradvert, YouTube proof sequences (format C re-hooks), end cards, and any intro or outro.
+
+## 1. The shape (25 seconds)
+
+| Time | Share | What happens | Speed |
+|---|---|---|---|
+| 0.0 to 3.3 | 13% | Dark setup. One object with a light tracing its edge, small text word by word, a flat chart line. The problem, quietly. | Slow. Nearly black. |
+| 3.3 | | Hard cut to the brightest frame of the video (mean luma jumps from 5 to 88 of 255). Lands on a beat with a hit. | One frame. |
+| 3.3 to 14.0 | 43% | Acceleration. Shots of about 0.3 s. Flash bursts of 1 to 2 frames per shot. Payoff line, then proof: a line pulling away, counters stepping every 2 frames, a dashboard, a collage, a light trail. | Fastest. |
+| 14.0 to 16.6 | 11% | Breather. A dark wall of thousands of faces and one line of text held about 2 s. | Slow again. |
+| 16.6 to 18.0 | 6% | Fly-through of the wall, accelerating into a radial zoom blur. | Climax. |
+| 18.0 to 22.0 | 16% | End card lines, word by word, 2 to 3 words a second. | Slow. |
+| 22.0 | | One white flash frame (2 frames). | |
+| 22.0 to 25.0 | 12% | Logo hold. | Still. |
+
+The rule underneath: **slow, fast, slow, climax, slow**. Over a quarter of the runtime is the ending (end cards plus logo). The fast middle only feels fast because the start and end are slow.
+
+## 2. The 14 moves (and Ryan's version of each)
+
+| # | Move | Their instruction | Stradvert version |
+|---|---|---|---|
+| 01 | Logo flash | | Brand arrow flash, 2 frames |
+| 02 | Rim lighting | Let the light trace the edge. | A light running around the edge of an "ad" card on black |
+| 03 | Chart reveal | Draw the axes before the line. | Axes draw first, then a flat grey line: "trust in ads" |
+| 04 | Close-up | Sweep light across the recessed marks. | Slow push on the bright street shot after the hard cut |
+| 05 | Camera angle | Pull back to show the whole button. | Punch in on a face, then pull back to the full street |
+| 06 | Flash cuts | Keep the button in one place. | One fixed frame in the centre, a new street face behind it every 2 frames |
+| 07 | Growth curve | Let the orange line pull away. | Their other ads (grey, €372) against our street ad (yellow, €107,958 ad spend) |
+| 08 | View count | Move in as the numbers climb. | Counter climbing with the camera pushing in |
+| 09 | Dashboard | Follow the chart across the screen. | Score ring (2.77 ROAS) and trend lines, camera pans |
+| 10 | Counters | Hold the total in the centre. | 15,071 purchases, counted, held dead centre |
+| 11 | Light trails | Carry the glow along the curve. | Glow running along the line and the logo arrow |
+| 12 | Photo wall | Fly between the pictures. | Wall of street faces from Ryan's raws, flown through |
+| 13 | End cards | Slow down for the final lines. | Two lines, word by word |
+| 14 | Logo hold | Leave the logo on screen. | Stradvert logo and stradvert.org/proof, held in near silence |
+
+## 3. Pacing numbers
+
+- 24 fps. Every cut sits on the frame grid and almost every cut lands on a beat.
+- Music measured at 143.5 BPM (a beat every 0.42 s). House version: **144 BPM, which is exactly 10 frames a beat at 24 fps**, so every cut is a multiple of 10 frames.
+- Fast section: most shots 6 to 8 frames. Flash bursts: 1 to 2 frames per image, 4 to 8 images per burst, 4 bursts in 25 s.
+- Counters step every 2 frames (38M, 57M, 77M, 96M; 38K, 57K, 76K, 95K, 114K, 133K). Never a smooth roll: discrete steps read as "ticking".
+- Text appears word by word at 2 to 3 words a second in the slow parts. Never a whole sentence at once.
+- Holds: the setup line about 2.5 s, the breather line about 2 s, each end card line about 2 s, logo about 3 s.
+
+## 4. Look
+
+- Background near black, about #0b0c10. Most frames sit at a mean luma of 15 to 30 of 255. Brightness is a weapon: it is used once, on the hard cut.
+- One accent colour. Theirs is orange (#ff5a1f). **Ours is the Stradvert yellow (#ffe600)**. A second colour only for money going up: glowing green (#2bff88).
+- Grey (#6b7280) for "the old way" on every chart. The accent line is always "us".
+- Type: small neutral sans (Inter) for sentences, about 3% of frame height, centred, off-white. Numbers are huge, heavy and glowing. Nothing in between: tiny words, giant numbers.
+- Photos are treated: high contrast black and white threshold for collages and walls, full colour only for the hero shots.
+- Glitch and smear only as transitions, 1 to 3 frames.
+- Camera never sits still on graphics: slow push in, slow pan, or follow the line.
+
+## 5. Sound design (measured)
+
+| Moment | What you hear | Measured |
+|---|---|---|
+| 0.0 to 0.9 | One hit and whoosh on the first frame | Loudest onset in the first second, -5.8 dB |
+| Setup | Quiet sub drone, almost nothing else | -14 to -16 dB, brightness centroid 488 Hz |
+| Hard cut | Hit exactly on the cut | Onset 9.8 at 4.04 s |
+| Fast section | Pulse on every beat, whoosh and glitch on flash cuts | -9 to -12 dB |
+| Counters | High ticks, one per step | Centroid 2.4 to 2.6 kHz |
+| Breather | Drop to sub, a breath | -16.5 to -17 dB, centroid 590 Hz |
+| Before the end line | Sub only | -20.9 dB, 240 Hz |
+| End line reveal | The biggest impact of the video | Strongest onset of the whole piece |
+| White flash | A hit | |
+| Logo hold | Near silence, a tail | -26 to -36 dB |
+
+The rules: every cut has a sound, every counter step has a tick, the loudest moment is the final line not the opening, and the last three seconds are almost silent.
+
+## 6. Build pipeline (what works in this cloud container)
+
+1. Plan the edit on a 10 frame grid (144 BPM at 24 fps). Write the beat sheet before any code.
+2. Render graphics and footage together in an HTML canvas page, frame by frame, driven by Node Playwright. Serve the page and the extracted footage frames from a local http server so the canvas is not tainted.
+3. Footage: extract the frames needed with ffmpeg as JPEGs, load them per frame inside the page.
+4. Sound: build the music bed and sound design in numpy at 48 kHz on the same grid (kick, hats, sub, ticks, whooshes, impacts, the SFX library in the scratchpad `sfx/` folder). Duck the bed under speech by about 8 dB.
+5. Mux with ffmpeg (H.264, yuv420p, AAC 192k), then watch the whole file and check frames at every cut.
+
+## 7. Rails that still apply
+
+- Every number on screen is screenshot-able and labelled the way the proof page labels it. Real Mad Honey is ad spend in euros. Pulse of Potential is "five of twelve ads". The trading client is never named.
+- No em dashes or en dashes in any on-screen text.
+- Never on screen: unscripted, no actors, real reactions, pioneered, guarantee, any price of Ryan's.
+- One destination at the end: stradvert.org/proof.
