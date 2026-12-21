@@ -82,6 +82,20 @@ The rules: every cut has a sound, every counter step has a tick, the loudest mom
 4. Sound: build the music bed and sound design in numpy at 48 kHz on the same grid (kick, hats, sub, ticks, whooshes, impacts, the SFX library in the scratchpad `sfx/` folder). Duck the bed under speech by about 8 dB.
 5. Mux with ffmpeg (H.264, yuv420p, AAC 192k), then watch the whole file and check frames at every cut.
 
+## 6b. What makes it look expensive (learned on the Stradvert piece, v1 against v2)
+
+Ryan's verdict on v1 (flat 2D canvas, cards and text cut together): good, but it did not move like the reference. What fixed it in v2:
+
+1. **One hero object, built in 3D, used as the anchor.** They use a button; ours is a reporter mic with a yellow Stradvert mic flag. It opens the video in the dark, holds still while street faces flash behind it, and returns as the constant. Lit like a product shot: almost no environment light, one warm rim light moving behind it so the light traces the edge.
+2. **Everything lives in one 3D world.** Charts, dashboards, footage cards and ad cards are planes in space, tilted, with the camera flying over them. No flat layouts.
+3. **The camera never stops.** Crane up from the mic to the chart, follow the head of the line as it climbs, whip pan between footage cards, pan across a tilted dashboard, fly through a wall of faces.
+4. **Real motion blur.** Each frame is the average of 5 subframes (8 on whips and the fly-through). The smears and radial streaks in the reference come from this, not from a filter. Too few subframes shows as ghost copies.
+5. **Match cuts.** The fly-through lands on a tile of Ryan's face, which cuts to the same framing of his live shot.
+6. **Lens finish.** Bloom only on what should glow (counters, the light trail, lit cards), shallow depth of field on the hero shots, light grain, vignette, chromatic aberration as a pulse on counter steps and glitches only. Keep chromatic aberration subtle: strong settings look cheap.
+7. **Text stays out of the 3D pass.** Captions, counters and labels are drawn as a sharp overlay, words revealing with a blur-in. Depth of field must never soften readable text.
+
+Tools (cloud container, no GPU): Three.js in headless Chromium with SwiftShader, EffectComposer with RenderPass, BokehPass, UnrealBloomPass, OutputPass and a custom lens shader. About 1 second per subframe at 1080x1920; run two render processes in parallel.
+
 ## 7. Rails that still apply
 
 - Every number on screen is screenshot-able and labelled the way the proof page labels it. Real Mad Honey is ad spend in euros. Pulse of Potential is "five of twelve ads". The trading client is never named.
