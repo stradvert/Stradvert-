@@ -153,3 +153,18 @@ What the first build taught:
 - When someone walks up to the lens, end the hook line before the head reaches it, and move the last caption
   down onto the chest. Check the last second on stills, not only the middle.
 - A chat upload is a few hundred pixels wide. Fetch the original when it exists and say so when it does not.
+
+## Native reel (`native_reel.py`)
+
+One or more vertical clips joined, with text that looks typed in the app: a rounded box behind each line (the
+boxes of a block merged into one shape by a blur and a threshold), black on white for the hook and one speaker,
+another box colour for a second speaker, no fades. Each clip is brought to the same loudness with a plain gain,
+then the join is limited. Built on 21 Dec 2026 when soft-shadow type on a POV gag was turned down.
+
+    python3 -I native_reel.py spec.json --still 0.4,4.6,9.1,12.1 stills/   # look first
+    python3 -I native_reel.py spec.json
+
+Spec: `out`, `font` (a bold sans file, for example Figtree Bold from Google Fonts), `lufs`, `clips` (`src`, `ss`,
+`t`, `sharpen`), and `items` on the joined timeline: `text` (`|` breaks a line), `t`, `y` (centre), `size`, `bg`,
+`fg`, `align` (`center`, or `left` with `x`). Check the hook box on stills of every clip: off a head, off a
+landmark, and gone before someone walks up to the lens.

@@ -1866,6 +1866,19 @@ theme its not my style something more masculine but not corny and keep my brand 
   frames (1161 of 1165), which would have drifted the sound. A PNG pipe with `-fps_mode passthrough` gave 1165. Count the
   frames of every render.
 
+## Casual POV reels for his feed: text that looks typed in the app (21 Dec 2026)
+
+He sent two phone clips of one gag (he repeats a phrase, the person filming does not get it) for a trial reel. Two reels went
+out with soft-shadow type. His note, in full: "Maybe have as one video and I think the text is shit make it insta native fonts etc".
+Tool: `video/held_shot_reel/native_reel.py`. Claude's readings, to repeat:
+
+- A casual POV or meme reel wears the app's own text look, not designed type: a rounded box behind each line, the boxes of a
+  block merged into one shape, black on white, text that pops on and off with no fade or rise. A second speaker gets another
+  box colour. His fixed street interview look and the minimal style are for edits, not for these.
+- Two short examples of one joke are one video, the one that opens on talking first and the best punchline last.
+- The hook box comes off while a landmark is being revealed under it and returns on the next clip, off his head and off a statue.
+- Transcribe a clip before calling it b-roll: the first of these was taken for a wordless street shot.
+
 ## Delivery
 
 - Rendered MP4 into `video_out/` (git-ignored), named `<topic>_<style>_v<N>.mp4`, sent with the file tool.
