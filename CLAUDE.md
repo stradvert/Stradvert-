@@ -1833,6 +1833,28 @@ shares, saves), rank the hooks of each video, and cut the next videos on the win
 A daily check-in into the session does the round: what went out, the numbers, the queue two days ahead, a few files from Drive, and
 a report of five lines. The queue log with its ids lives in `video_out/`. His handle, post ids and numbers never go in this file.
 
+What the trial numbers said, and his word on it (21 Dec 2026): "Make sure we do street interview hooks now I feel like we are uploading
+stuff that I'd known to" fail, "you have data what works now correct everything". Every trial posted since 10 Dec was read (the figures are in
+the queue log, never here). Claude's readings, to repeat:
+
+- Only one format clears the bar on trials: a street interview that opens on the question, the walk-up or a stranger's reaction, full frame.
+  Text and history explainers, proof slides, call clips and street footage set inside a card all sat at the floor with most viewers skipping.
+  Those formats stay out of the trial queue, whichever session made them. A queued one is cancelled and logged with its caption.
+- Him talking to camera and outtakes sit between the two. One goes in as a test, never a run of them.
+- A second or third hook of a video that has already gone out often gets no distribution at all, most of all on the same day. Hooks of one
+  video go days apart, and a zero is read as a duplicate before it is read as a bad hook.
+- A recut of a video that already did well elsewhere (his ship sprint from TikTok) is worth a slot: read it first each morning.
+- "Correct everything" covers jobs another of his sessions booked. Feed reels (not trials) are left alone.
+
+Swearing and edgy moments stay in (21 Dec 2026). His words: "don't be scared to include swearing or moments that are like a little bit not safe
+for work", "I don't want you to kill content", "some of our most viral moments aren't brand friendly, so don't always cut these moments out".
+Claude's reading: on his own feed and in the trial queue a swear or a rude joke plays as filmed, with no bleep and no hold for his word, and a
+finished ad held back for one goes in. A client's own notes still decide client deliveries (the bleep on the 11 Dec batch was that client's
+set). Still out: the private word list, claims that cannot stand, and anyone who says on camera they should not be in a video.
+
+Meme lines on his b-roll (21 Dec 2026): a stranger does not "nail it". His words: "They can't nail it if it's an organic reaction", it is "when
+you speak to the right person". A line about a good answer is about finding the right person, never about a performance.
+
 The same afternoon he asked for the schedule "day by day" and for a test of each style: "a call video, me in a call, like
 speaking to a client", "a street interview", and "a B-roll with some text over it that gives some sort of value", with "actual
 music rather than generated music that's actually on Instagram", "not just fucking shit, AI generated shit". Claude's readings:
