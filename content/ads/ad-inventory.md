@@ -201,3 +201,22 @@ Blocked, needs Ryan:
 1. Hard drive through Remote Control, for the Miami vlog raws (to-camera lines, rejections, free lunch) and the Super Miami raws.
 2. Ten 3-second to-camera lines on his phone, for the winning format.
 
+
+## Daily loop, 21 Dec 2026
+
+14-day median about 124 views, so 3x is about 370. Live metrics read for every post from 18 and 19 Dec; older posts from this morning's cache.
+
+**Winners:**
+- "Her friend said no. Then she saw the eye." (Eye Pic Mars v3, main page, 19 Dec 20:36): 874 views, 763 reach, 6.4s average watch, 53.9% skip, 7 likes, 1 share. Over 3x the median after about 37 hours. This is the house daily format working on the main page.
+- "What's the best and worst way to use AI at work?" (Super Miami final, 19 Dec 16:05): 762 views, 43.9% skip, 5.1s average watch.
+- Still holding from earlier: SM02 33.9% skip, the eye trial series 32.4% to 39.5%, "first person" 1,260 views, Bitcoin step one 1,032.
+
+**Weak:** the history-explainer series (1921 column, 1932 radio, five ads a third of spend, twelve ads in one hour) all 105 to 120 views with 67.6% to 95.1% skip. "A taste test from 1975" and "Do you know what CPA is?" (both 19 Dec) show 0 views after 40 hours, which looks like Instagram didn't distribute them.
+
+**No cuts made, because:**
+- Eye Pic: 5 more cuts of this footage are already queued through 22 Dec (eye_montage_v2, eye_brown_v2, eye_personality_v2, mon_e12v2, tue_e67v2). The unused raws (e1, e3, e4, e6, e7 and the e8 to e14 app renders) still can't be matched to their own eye render, and showing the wrong eye is the mistake Ryan called out.
+- AI at work: it's a Super Miami final. Re-cuts need the raws on the hard drive.
+
+**Queue:** 14 posts on 21 Dec, 12 on 22, 9 on 23, 5 on 24, 2 on 25, 1 each on 26 and 27. Four full days of runway. The 6-a-day cap is still exceeded by the hourly "uc" and painted series.
+
+**/apply check:** stradvert.org/apply now loads a working form (four questions, then "See available times"). The painted series queued for 21 to 23 Dec already links to it. The standing rule says Ryan confirms before /apply goes in front of prospects.
