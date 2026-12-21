@@ -1901,6 +1901,50 @@ Tool: `video/held_shot_reel/native_reel.py`. Claude's readings, to repeat:
 - The hook box comes off while a landmark is being revealed under it and returns on the next clip, off his head and off a statue.
 - Transcribe a clip before calling it b-roll: the first of these was taken for a wordless street shot.
 
+## Heavy edits win: new reels are built in HyperFrames (21 Dec 2026)
+
+He sent a raw of his girlfriend asking him questions while he shadowboxed in a palace garden, and asked for funny hooks with
+cutbacks to the boxing. A first build went out of the plain cutter with app-style text boxes. He saw the captions in the
+progress lines: "I feel like you're not using all the proper GitHub stuff, because this editing is shit. This is super basic.
+From what I'm seeing on the captions so far, looks fucking shit." The same hour: "I did a test before, and the over-edited
+version works best. The engaging, super good motion graphics. Basically, heavy style editing works better than not." He also
+asked for a check that every repo he saved is really installed here. Claude's readings, to repeat:
+
+- A new talking reel for his feed gets the heavy edit by default: him cut out with big type behind him, word-pop captions
+  with the key words in big condensed yellow, a graphic card on each idea (a line that rises or falls on the word), punch-ins
+  on the punchlines, cutbacks, light effects. The app-box look stays for the casual POV gags he asked it for, and his fixed
+  street interview look does not change.
+- Build it with the HyperFrames skill, not a hand-rolled ffmpeg text pass. The sound cut comes first and is settled (rule 10),
+  the base picture is cut to whole frames with no text, and HyperFrames lays everything over it from one generator script
+  (`video/held_shot_reel/hf_intro_post.py` is a short worked example on a held shot: lines in the dark band above the skyline,
+  a count-up that lands on the figure, an arrow drawn to the laptop).
+- Send stills of the new look as soon as they exist. He judges from the progress lines, so a look he will hate must not be
+  the first thing he sees.
+- When he asks for an intro or comment-bait post ("who I am", "wanting to connect", "asking what they're building"): one held
+  shot of his, the lines in the dark of the frame, the question last, and the post text for X in the reply.
+
+What the build taught (HyperFrames CLI 0.10.58 on this server):
+
+- Run it as `node .claude/skills/hyperframes/scripts/plugin-cli.mjs <command>` from inside the project folder. `check --json`,
+  `snapshot --no-end -o <dir> --at t1,t2`, `render -o <file> --crf 17 --workers 3`, `remove-background <in> -o <out.webm>`
+  (about 0.7 s a frame on the CPU). A 36 second 1080x1920 render takes about three minutes.
+- The GSAP CDN is not allowed in the environment: take `gsap` from npm (`npm pack gsap@3.15.0`) and reference the file in
+  `assets/`. The usage beacon is not run (his details stay off outside services), and the reply says so once.
+- Word pops written as `fromTo` need `immediateRender:false`, or every later word sits at its start size and the line collides.
+- A caption group starts 40 ms before its first word. End each group where the next one starts, or one frame shows two
+  captions on top of each other. A group whose first word sits on a cut starts on the cut frame, not a frame before it.
+- `text-wrap: balance` on the caption stops a two-line caption leaving one word alone on the second line.
+- Read the finished file's sound back with two models again even when the sound cut was read back before: the caption word
+  "when" was "where" on nine of ten reads.
+- The render's sound comes out about 1.5 dB under target with its peak at the limit: lift it through a limiter in the remux.
+- Type behind him is laid out per shot on stills: a word behind his body is a hidden word. The pill, captions and cards are
+  checked on a sheet of the finished file at two frames a second, and every cut on the frames either side.
+- The disk filled during a snapshot. What went, to make room: an aligner model that can be downloaded again and working proxies
+  of a finished client job whose raws are on his Drive. Finals in `video_out/` were not touched, and he was told.
+- What is installed and what is only a skill file is worth knowing before promising a tool: HyperFrames runs here, Blender's
+  `bpy` and the speech models are present, Remotion and the AI music, AI sound, gaze correction and stock b-roll tools are
+  skill files only and install on first use.
+
 ## Delivery
 
 - Rendered MP4 into `video_out/` (git-ignored), named `<topic>_<style>_v<N>.mp4`, sent with the file tool.
