@@ -137,6 +137,7 @@ The house standard for any motion graphics: proof reels, Stradvert promos, forma
 - Look: near black, one accent (Stradvert yellow #ffe600), green glow only for money going up, grey for the old way. Tiny sentences, giant glowing numbers. Black and white threshold collages.
 - Sound: a hit on the first frame, sub drone under the setup, a hit on every cut, a tick on every counter step, drop to sub before the end line, the biggest impact on the final line, near silence on the logo.
 - Proof rails from section 9 apply to every number on screen.
+- Second style, the pictogram explainer (blueprint section 8, engine in `tools/motion/pictogram/`): monochrome pawn figures, pills, ticking counters and typed boxes on a dark dot grid, one new element per narrated phrase. Use it to turn a clip that got views into a brand-owner video: proven hook in colour, footage shrinks into a card, live numbers, three reasons it held, one proof number, stradvert.org/proof. Ryan's voice for narration; an AI voice is a placeholder only.
 
 ## 8. After publishing
 

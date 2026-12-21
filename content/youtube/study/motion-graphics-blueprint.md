@@ -102,3 +102,45 @@ Tools (cloud container, no GPU): Three.js in headless Chromium with SwiftShader,
 - No em dashes or en dashes in any on-screen text.
 - Never on screen: unscripted, no actors, real reactions, pioneered, guarantee, any price of Ryan's.
 - One destination at the end: stradvert.org/proof.
+
+## 8. Second style: the pictogram explainer (studied 21 Dec 2026)
+
+Source: a 69 second, 720x1280, 30 fps reference Ryan sent ("The youngest sibling usually ends up making the most money"), all 2,071 frames reviewed. Use this style when a narrator explains WHY something works. Use sections 1 to 6 for proof reels and promos.
+
+**Look**
+- Monochrome only. Near-black background, faint dot grid, one soft radial light behind the subject. No accent colour.
+- People are pawns: sphere head, bell body, grey gradient. The one that matters is pure white with bloom. Variations: tie, arms up, pointing arm.
+- A dashed ground line under every figure group, tiny tracked uppercase labels under figures.
+- Content sits in the upper 55% of the frame. The bottom stays empty for the app UI.
+
+**Elements (each arrives with a 5 frame blur-in)**
+- White rounded pill labels that resolve from a blurred bar. One per scene, it names the beat.
+- A tiny tracked label above a bold ticking counter (money, age, percent).
+- Outlined rounded boxes with typed text and a blinking cursor.
+- Checklist cards: white header band, rows that light up, circle ticks.
+- Outlined speech and thought bubbles.
+- Money stacks that grow with the counter, a figure on top.
+- Spotlight cones, marionette strings, a graph whose curve draws on with a glowing point.
+- The last line as bold text blurring in at the top.
+
+**Pacing**
+- Scene change every 3 to 7 seconds: the whole scene dims and blurs out over about 5 frames, the next fades up over 8 to 10.
+- Slow constant camera drift (about 3% zoom per scene).
+- A new element every 0.5 to 1 second, each landing on the narrator's word for it.
+
+**How Ryan uses it (the cruise template)**
+1. 0 to 3.5 s: the proven hook in full colour, full frame, with the hook pill. Open on the strongest visual, not the first shot of the original.
+2. The footage shrinks into a rounded card inside the pictogram world and keeps playing while the numbers build around it.
+3. Live numbers from the post (views, average watch time, percent who did not skip).
+4. Three reasons it held attention, as a ticking checklist.
+5. Bridge: "it's the exact structure we film for brands".
+6. One proof number from the vault, shown against the weaker creatives in the same account.
+7. One instruction to the viewer, then stradvert.org/proof.
+
+Narration is about 150 words for 44 seconds. Crop footage cards above any burned-in captions.
+
+**Rails specific to this style**
+- An AI narrator contradicts the "zero AI in our ads" posts. Ryan's own voice is the default; an AI voice is a placeholder only. Never put "no AI" on screen in a video with an AI voice.
+- Every stat on screen comes from live analytics pulled that day or the proof vault.
+
+Engine: `tools/motion/pictogram/`.
