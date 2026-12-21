@@ -131,3 +131,25 @@ Render the stills first. The first try put the bracket line on the heads of peop
 was too small to read on a phone: 86 px for the statement, 76 px for the bracket line, the bracket line low
 enough to sit on bodies and clear of any landmark, a soft darkening behind type over pale stone or cobbles.
 Metadata is stripped (phone clips carry location tags).
+
+## Line reel from a spec (`line_reel.py`)
+
+One vertical clip with any number of timed lines, from a JSON spec: a hook line that holds and captions for two
+speakers in two colours (white for one, his yellow for the other). Built on 21 Dec 2026 for a POV gag where one
+person repeats a phrase and the other does not get it.
+
+    python3 -I line_reel.py spec.json --still 0.5,3.0,6.9 stills/   # look first
+    python3 -I line_reel.py spec.json
+
+Spec: `src`, `out`, `lufs`, `sharpen` (for a soft source), `dur`, and `items`, each with `text` (`|` breaks a line),
+`t` (start, end), `y` (centre), `size`, `color`, `align` (`center` or `left` with `x`), `dark`, `fin`, `fout`.
+
+What the first build taught:
+
+- A whole-file read of a quiet phone clip missed the short replies ("Huh?", "Hmm?", "Yeah."). Read the loudness
+  normalised file as well, then short padded windows with two models, and place each caption on the speech band
+  level trace. The first version captioned only the repeated phrase, so the joke had no second speaker.
+- A clip that looks like b-roll can carry a conversation. Transcribe every clip before calling it wordless.
+- When someone walks up to the lens, end the hook line before the head reaches it, and move the last caption
+  down onto the chest. Check the last second on stills, not only the middle.
+- A chat upload is a few hundred pixels wide. Fetch the original when it exists and say so when it does not.
