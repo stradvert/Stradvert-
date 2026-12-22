@@ -265,6 +265,9 @@ deliver 23 but they still gotta be watermarked and save in a lower quality so th
   Never send a clean file in chat before asking whether the set is signed off: clean cards had gone out an hour earlier.
 - A 720p preview of a 30 second ad is about 4 to 6 MB, which the Drive connector carries by file reference. All 23 went into one folder
   that way. The folder stays private until he says to share it.
+- "Take off watermarks" on a signed off set (22 Dec 2026): the clean finals are the 1080p masters under the preview names, in a new private
+  folder, the previews left alone. Files recut from another editor's marked exports cannot be made clean here: say which, and ask for his
+  clean exports. The Drive connector refuses a file that is a hard link: make a plain copy first. Videos over its limit go in chat.
 - One render at a time means nothing heavy beside it either: a speech model next to an encode got the encode killed.
 
 His notes on a direct response app ad (15 Dec 2026), to repeat on the next one (tools: `brand_comp.py`, `phone_mock.py`):
@@ -1832,6 +1835,11 @@ shares, saves), rank the hooks of each video, and cut the next videos on the win
 
 A daily check-in into the session does the round: what went out, the numbers, the queue two days ahead, a few files from Drive, and
 a report of five lines. The queue log with its ids lives in `video_out/`. His handle, post ids and numbers never go in this file.
+
+Two sessions, one queue (22 Dec 2026). Another of his sessions runs its own round on the same queue. Read the live queue again straight
+before booking, book only into free slots, leave that session's bookings where they are unless his own words say otherwise, and tell it
+in one message what was booked. Before booking a cut, check the queue for another cut of the same raw: the other session had three.
+A hook that takes off (the ship sprint, first day) is a reason to hold its other hooks back some days, put to him as one question.
 
 What the trial numbers said, and his word on it (21 Dec 2026): "Make sure we do street interview hooks now I feel like we are uploading
 stuff that I'd known to" fail, "you have data what works now correct everything". Every trial posted since 10 Dec was read (the figures are in
