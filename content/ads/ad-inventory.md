@@ -220,3 +220,29 @@ Blocked, needs Ryan:
 **Queue:** 14 posts on 21 Dec, 12 on 22, 9 on 23, 5 on 24, 2 on 25, 1 each on 26 and 27. Four full days of runway. The 6-a-day cap is still exceeded by the hourly "uc" and painted series.
 
 **/apply check:** stradvert.org/apply now loads a working form (four questions, then "See available times"). The painted series queued for 21 to 23 Dec already links to it. The standing rule says Ryan confirms before /apply goes in front of prospects.
+
+## Daily loop, 22 Dec 2026
+
+Live metrics read 22 Dec 09:52 to 09:55 UTC for every post from 18 Dec on; 10 to 17 Dec from the 21 Dec cache. 14-day median 124 views, so 3x is about 370.
+
+**Winners:**
+- **"The ship was leaving without us." (trial, 21 Dec 14:06, instagram.com/reel/DhNpseBNTYF): 45,449 views, 29,255 reach, 22.5s average watch, 18.7% skip, 205 likes, 5 comments, 14 saves, 8 shares in under 20 hours.** About 370x the median. Biggest post since the January pins.
+- "The part of street interview ads brands never see" (heckler hook B, 21 Dec 17:05): 1,364 views, 27.6% skip, 12.4s average watch.
+- "It's another man with a microphone." (21 Dec 16:05): 1,244 views, 33.5% skip, 4 saves.
+- "None of them expected this" (eye_montage_v2, 21 Dec 20:05): 1,151 views, 30.6% skip.
+- Marblism Istanbul face clone (21 Dec 11:07): 1,056 views, 38.3% skip, 4 saves.
+- "Do you trust social media ads?" (self ad hook 1, 21 Dec 12:05): 982 views, 42.2% skip.
+- "She's never known her real eye colour" (main page, 20 Dec): 1,451 views, 44.9% skip, 3 saves.
+
+**Cuts:**
+- Ship: hook 2 ("People cheered when we made it back.") goes out 22 Dec 14:05 and hook 3 ("Wait for the crew at the door.") 23 Dec 14:05. No fourth cut yet: the only source is the 40s export, so read hooks 2 and 3 first.
+- Ship, brand-owner version: `Stradvert_Ship_Brand_Explainer_v2.mp4` (44s, pictogram explainer style, engine in `tools/motion/pictogram/`). Proven hook in colour, then the live numbers (45,449 views, 22.5s, 81.3% didn't skip), three reasons it held, Real Mad Honey €107,958 ad spend, stradvert.org/proof. **Not queued.** The narrator is an AI placeholder voice; Ryan decides between recording the 8 lines himself or posting as is.
+- Heckler, eye, self ad and Marblism winners already have their next cuts queued (22 to 26 Dec).
+
+**Lesson, same footage on one day:** three Marblism Istanbul cuts went out on 21 Dec at 11:07, 13:07 and 15:07 with one caption. The first got 1,056 views, the other two got 0. The one-cut-per-day rule holds, and repeat captions look like a duplicate to Instagram. Two more Istanbul cuts are queued (24 Dec 16:05, 26 Dec 16:05) with that same caption: they need their own hook lines.
+
+**Dead on arrival (0 views):** "A taste test from 1975", "Do you know what CPA is?" (19 Dec), "Surf camp owner, business analyst, marketer" (20 Dec). The history-explainer series is still at 105 to 120 views with 67% to 95% skip. Stop making it.
+
+**Analytics errors:** "He doesn't even watch ads" (17 Dec) and "An ad got him to buy this shirt" (15 Dec) return an Instagram 400. Every other read worked on the same connection, so the posts were probably deleted.
+
+**Queue (trials):** 22 Dec 8, 23 Dec 7, 24 Dec 6, 25 Dec 4, 26 Dec 3, 27 Dec 2. Three full days ahead. 22 and 23 Dec are over the 6 a day cap. Main page: tue_e67v2 tonight at 19:35, nothing queued from 23 Dec.

@@ -85,7 +85,7 @@ const ROW=i=>190+i*78;                       // 10 viewers
 function sceneA(t){
   pill('In one day',540,250,P(t,5.15,.3));
   // views counter
-  const cp=eo(P(t,3.62,1.5));stat('Views',fmt(10607*cp),130,455,104,'left',P(t,3.6,.3));
+  const cp=eo(P(t,3.62,1.5));stat('Views',fmt(45449*cp),130,455,104,'left',P(t,3.6,.3));
   stat('Ad spend','£0',950,455,104,'right',P(t,6.55,.3));
   if(t>6.55)ring(905,418,lerp(40,130,eo(P(t,6.6,.6))),1-P(t,6.6,.6));
   ground(1500,110,970,P(t,3.75,.5));
@@ -93,10 +93,10 @@ function sceneA(t){
   fx(P(t,4.2,.3),()=>label('Viewers',540,1542,18,.6))}
 function sceneB(t){
   pill('And they stayed',540,250,P(t,7.98,.3));
-  const wp=eo(P(t,8.6,1.1));stat('Avg watch time',(20.2*wp).toFixed(1)+'s',130,455,104,'left',P(t,8.5,.3));
-  const sp=eo(P(t,10.8,.8));stat("Didn't skip",(81.8*sp).toFixed(1)+'%',950,455,104,'right',P(t,10.75,.3));
+  const wp=eo(P(t,8.6,1.1));stat('Avg watch time',(22.5*wp).toFixed(1)+'s',130,455,104,'left',P(t,8.5,.3));
+  const sp=eo(P(t,10.8,.8));stat("Didn't skip",(81.3*sp).toFixed(1)+'%',950,455,104,'right',P(t,10.75,.3));
   // scrubber under card
-  fx(P(t,8.45,.3),()=>{x.fillStyle='rgba(255,255,255,.16)';rr(x,190,1348,700,8,4);x.fill();x.save();glow(16);x.fillStyle='#fff';rr(x,190,1348,700*.507*wp,8,4);x.fill();x.beginPath();x.arc(190+700*.507*wp,1352,11,0,7);x.fill();x.restore();
+  fx(P(t,8.45,.3),()=>{x.fillStyle='rgba(255,255,255,.16)';rr(x,190,1348,700,8,4);x.fill();x.save();glow(16);x.fillStyle='#fff';rr(x,190,1348,700*.5615*wp,8,4);x.fill();x.beginPath();x.arc(190+700*.5615*wp,1352,11,0,7);x.fill();x.restore();
     label('0s',130,1359,17,.6,'left',2);label('40s',950,1359,17,.6,'right',2)});
   ground(1500,110,970,1);
   for(let i=0;i<10;i++){const skip=i==2||i==7;const kp=P(t,10.85+ (skip?0:.03*i),.4);
