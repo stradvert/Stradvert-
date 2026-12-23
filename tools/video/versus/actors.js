@@ -36,3 +36,9 @@ export function fighter(F,who,pose,X,Y,o={}){
   if(o.bag){const hd=J.handN,[mx,my]=tr(hd[0],hd[1]);const B=["..kkkk..",".k....k.","kkkkkkkk","krrrrrrk","krryyrrk","krrrrrrk",".kkkkkk."];sprite(F,B,mx-4,my,o.flip,o.flash)}
   return{J,tr};
 }
+// the in-house editors: generic, headphones on
+HP.d='#2f2a3a';HP.D='#1d1927';HP.v='#ff5a7a';HP.a='#8a5a3a';HP.A='#6a4228';HP.z='#c98a62';HP.Z='#a86d4a';
+HEAD.ed1=["....kkkkkkkk....","..kkddddddddkk..",".kvkddddddddkvk.",".kvddddddddddvk.","kvvddddddddddvvk","kvvdzzzzzzzzdvvk","kvvzzzzzzzzzzvvk",".kvzzwezzwezzvk.",".kkzzwezzwezzkk.","..kzzzzzzzzzZk..","..kzzzzzZzzzZk..","..kZzzkkkkzzZk..","...kZzzzzzzZk...","....kkkkkkkk....","................"];
+HEAD.ed2=[".....kkkkkk.....","....kaaaaaak....","...kkkaaaakkk...","..kaaaaaaaaaak..",".kvkaaaaaaaakvk.","kvvaaaaaaaaaavvk","kvvasssssssaavvk","kvvkkkksskkkkvvk",".kvkwekkkwekssk.",".kakkkksskkkksk.",".kaassssssssask.",".kaAsssrrsssAak.","..kAAssssssAAk..","...kkkkkkkkkk...","................"];
+const teal=H(['#8fe3d0','#4fb8a4','#328878','#1f5a50']),slate=H(['#c4b8ff','#8f80dd','#6557ae','#43397a']);
+CHARS.ed1={m:mk(teal,teal,navy,wht,H(['#e0a87e','#c98a62','#a86d4a','#7c4d32'])),head:'ed1'};CHARS.ed2={m:mk(slate,slate,blk,wht),head:'ed2'};

@@ -72,12 +72,12 @@ export function ptext(x,t,cx,cy,size,o={}){const q=o.q||6,key=[t,size,o.a,o.b,q,
   const k=o.k==null?99:o.k;if(k<0)return;let z=1+(o.pop==null?1.2:o.pop)*(1-eo5(k/6));let w=c.width*q,h=c.height*q;if(o.max&&w>o.max){const r=o.max/w;w*=r;h*=r}x.save();x.translate(cx,cy);x.rotate(o.rot||0);x.scale(z,z);x.globalAlpha*=o.alpha==null?1:o.alpha;x.imageSmoothingEnabled=false;x.drawImage(c,-w/2,-h/2,w,h);x.restore()}
 export const RCT=(x,c,a,b,w,h)=>{x.fillStyle=c;x.fillRect(a,b,w,h)};
 // the series card every video ends on
-export function nextCard(k,t1,trio,o={}){const u=eo5(k/8);X.save();X.globalAlpha=cl(k/4);X.fillStyle='#0a0616';X.fillRect(0,0,W,HH);rays(X,W/2,860,k*.006,'#150c2e','#1d1140',20);
- ptext(X,'NEXT FIGHT',540,330,170,{k,a:'#ffffff',b:'#b9c6ff'});
+export function nextCard(k,o){const u=eo5(k/8);X.save();X.globalAlpha=cl(k/4);X.fillStyle='#0a0616';X.fillRect(0,0,W,HH);rays(X,W/2,860,k*.006,'#150c2e','#1d1140',20);
+ ptext(X,o.top,540,330,170,{k,max:940,a:'#ffffff',b:'#b9c6ff'});
  // mystery figure
- const bw=430,bh=560,x0=540-bw/2,y0=470,pu=.5+.5*Math.sin(k*.25);X.shadowColor=`rgba(255,59,59,${.5+.4*pu})`;X.shadowBlur=70;X.fillStyle='#2a0f22';X.fillRect(x0,y0,bw,bh);X.shadowColor='transparent';X.strokeStyle='#ff3b3b';X.lineWidth=12;X.strokeRect(x0,y0,bw,bh);X.save();X.beginPath();X.rect(x0+6,y0+6,bw-12,bh-12);X.clip();X.fillStyle='#07030f';const q=14,dr=(a,b,w,h)=>X.fillRect(x0+a*q,y0+b*q+Math.round(pu)*4,w*q,h*q);dr(9,9,13,3);dr(8,12,15,9);dr(12,21,7,3);dr(4,24,23,18);X.fillStyle='#ff3b3b';if((k%40)>3){dr(11,15,3,2);dr(17,15,3,2)}X.restore();
- ptext(X,'RYAN VS ???',540,1150,210,{k:k-5,max:960,b:'#ff3b3b',a:'#ffd9d9'});
- if(k>12)ptext(X,'FOLLOW TO SEE WHO',540,1340,130,{k:k-12,max:940});
+ const bw=430,bh=560,CC=o.c||'#ffe14a',x0=540-bw/2,y0=470,pu=.5+.5*Math.sin(k*.25);X.shadowColor=`rgba(255,225,74,${.35+.35*pu})`;X.shadowBlur=70;X.fillStyle='#2b2466';X.fillRect(x0,y0,bw,bh);X.shadowColor='transparent';X.strokeStyle=CC;X.lineWidth=12;X.strokeRect(x0,y0,bw,bh);X.save();X.beginPath();X.rect(x0+6,y0+6,bw-12,bh-12);X.clip();X.fillStyle='#07030f';const q=14,dr=(a,b,w,h)=>X.fillRect(x0+a*q,y0+b*q+Math.round(pu)*4,w*q,h*q);dr(9,9,13,3);dr(8,12,15,9);dr(12,21,7,3);dr(4,24,23,18);X.restore();ptext(X,'?',540,740,300,{k:k-3});
+ ptext(X,o.mid,540,1150,210,{k:k-5,max:960,b:'#ff3b3b',a:'#ffd9d9'});
+ if(k>12)ptext(X,o.cta,540,1340,130,{k:k-12,max:940});
  if(k>16){logo(X,540,1500,330);label(X,'stradvert.org/proof',540,1655,36,{bg:'#fff',w:800})}X.restore();if(k<4)flash(X,k,.7)}
 
 // shake the picture without ever showing its edge
