@@ -246,3 +246,28 @@ Live metrics read 22 Dec 09:52 to 09:55 UTC for every post from 18 Dec on; 10 to
 **Analytics errors:** "He doesn't even watch ads" (17 Dec) and "An ad got him to buy this shirt" (15 Dec) return an Instagram 400. Every other read worked on the same connection, so the posts were probably deleted.
 
 **Queue (trials):** 22 Dec 8, 23 Dec 7, 24 Dec 6, 25 Dec 4, 26 Dec 3, 27 Dec 2. Three full days ahead. 22 and 23 Dec are over the 6 a day cap. Main page: tue_e67v2 tonight at 19:35, nothing queued from 23 Dec.
+
+## Daily loop, 23 Dec 2026
+
+Live metrics read 23 Dec 09:52 and 12:55 UTC for posts from 20 Dec on; older posts from the 22 Dec table. 14-day median 185 views (99 posts), so 3x is about 555.
+
+**New winners:**
+- Ship hook 2, "People cheered when we made it back." (22 Dec 14:05): 2,300 views, 22.3% skip, 19.6s average watch, 34 likes. The ship original is now at 91,179 views, 20% skip, 22.8s average watch, 627 likes, 50 saves.
+- POV girlfriend: 1,849 views, 26.9% skip, 9.5s average watch on a 12.7s video, 11 likes.
+- "20 no's": 1,273 views, 32% skip.
+- "Eyes just brown": 1,189 views, 33.4% skip.
+- "Weirdest way at work": 1,265 views, 33.6% skip.
+
+**Holding:** heckler hook B 1,385 views and 27.6% skip, "None of them expected this" 1,152 and 30.7%, "another man with a microphone" 1,253 and 33.5%, Istanbul 1,072 and 38.3%. The first trial of 23 Dec ("Are companies rushing AI", 10:05) is at 521 views and 32.5% skip after under three hours.
+
+**Flopped:** "How you gonna raise my CPA" 107 views, 80.2% skip. Three new hooks for it are queued (25 Dec 16:05, 26 Dec 14:05, 27 Dec 14:05), so judge the idea on those. The history-explainer series is still at 104 to 113 views with 84% to 99% skip.
+
+**Pattern:** the winners open on a person mid-moment. The worst skips open on narration or a claim about ads.
+
+**Cuts:** none made today. The queue is full to 26 Dec with one free slot on 27 Dec, and client work came first. Next up: a fresh cut of "20 no's" and POV girlfriend from the raws.
+
+**Captions:** the two queued Istanbul posts (24 Dec 16:05, 26 Dec 16:05) now have their own first lines. They shared the 21 Dec caption, whose repeats got 0 views.
+
+**Queue (trials):** 23 Dec 6 left at 12:29 UTC, 24 Dec 6, 25 Dec 6, 26 Dec 6, 27 Dec 5. Four full days. Main page: nothing queued.
+
+**Watch:** Upload-Post reported an Instagram error on ship hook 2 although the post is live, and suggests checking the app for an account review prompt.
