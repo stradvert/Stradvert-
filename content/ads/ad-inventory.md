@@ -271,3 +271,9 @@ Live metrics read 23 Dec 09:52 and 12:55 UTC for posts from 20 Dec on; older pos
 **Queue (trials):** 23 Dec 6 left at 12:29 UTC, 24 Dec 6, 25 Dec 6, 26 Dec 6, 27 Dec 5. Four full days. Main page: nothing queued.
 
 **Watch:** Upload-Post reported an Instagram error on ship hook 2 although the post is live, and suggests checking the app for an account review prompt.
+
+### Client call videos, queued 23 Dec evening
+
+Three animated versions of one client call are in as trials, one a day: "It needs 2 lines" 28 Dec 18:05, "My edits or their team" 29 Dec 18:05, "The brief" 30 Dec 18:05.
+
+Ryan's note: only one of these needed to be animation. Three new versions in real-footage styles are built and with him to watch, not queued yet: mockumentary (dad and the edits), movie trailer (the brief), match analysis with street raws (hook, them, CTA). Engine in `tools/video/live-cuts/`. If queued they go one a day from 31 Dec. Compare each pair (same story, animation against live) on skip rate, because that answers which style to keep making.
