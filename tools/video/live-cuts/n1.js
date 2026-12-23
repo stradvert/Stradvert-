@@ -4,7 +4,7 @@ await start('n1',[['h1',26.32,27.3,'"There were a few videos'],['h1',27.3,28.92,
 ['a1',32.8,33.93,'"Those worked really well."'],['a2',33.95,35.4,'We got a lot of views from my dad.'],['a3',36.58,38.5,'His videos always work for some reason.'],
 ['b1',43.42,44.2,'"And there was another one,'],['b1',44.2,45.62,'I believe, with your mother."'],['b2',45.62,46.3,'Yeah.'],['b3',47.88,49.4,'"That one performed really well as well."'],
 ['c1',6.3,8.62,'"All the videos were edited by you as well?"'],['c2',8.62,10.5,'Yeah, yeah, yeah, yeah.'],['c3',10.5,12.4,'"Those worked really well."'],
-['d1',60.7,63.2,'"Your edits worked really well out for us."'],['d2',63.92,65.44,'"We decided to move forward'],['d2',65.44,67.3,'with you handling the entire thing."'],['d3',67.3,68.4,'Amazing.'],['d4',69.24,70.1,'"Sorry?"'],['d5',70.62,71.7,'I said amazing. Yeah.']]);
+['d1',60.7,63.2,'"Your edits worked really well out for us."'],['d2',63.92,65.44,'"We decided to move forward'],['d2',65.44,67.3,'with you handling the entire thing."'],['d3',68.1,68.7,'Amazing.'],['d4',69.14,70.0,'"Sorry?"'],['d5',70.62,71.7,'I said amazing. Yeah.']]);
 const G='contrast(1.06) saturate(.86) sepia(.1) brightness(1.03)';
 function sub(f){const c=cap(f);if(!c)return;font(X,'800 62px Inter',-1);const l=wrap(X,c.t,880);X.save();X.shadowColor='rgba(0,0,0,.85)';X.shadowBlur=14;X.shadowOffsetY=3;X.lineJoin='round';X.lineWidth=9;X.strokeStyle='rgba(0,0,0,.55)';l.forEach((t,i)=>{const y=1440+(i-(l.length-1)/2)*76;X.strokeText(t,540,y);X.fillStyle=c.who==='c'?'#ffe9a8':'#fff';X.fillText(t,540,y)});
  if(c.who==='c'){font(X,'800 33px Inter',.3);X.shadowBlur=8;X.fillStyle='rgba(255,255,255,.92)';X.fillText('The client. Voice changed.',540,1440+((l.length-1)/2)*76+72)}X.restore()}
