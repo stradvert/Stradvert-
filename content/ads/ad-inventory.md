@@ -299,3 +299,13 @@ Cache read 07:45 UTC, seven posts read live 09:52 UTC. Median of 110 trials sinc
 **Client call videos:** the three animated trials (28, 29, 30 Dec 18:05) now run without their generated music. The three live-footage versions were rebuilt on the rules above and are with Ryan, not queued.
 
 **Music sources:** Free Music Archive needs an account to download. Mixkit and Pixabay block automated access. Incompetech works but is mostly sampled instruments and needs a credit. Instagram's own library needs Ryan to reconnect Instagram once in Upload-Post.
+
+### Later on 24 Dec
+
+**Queued:** "Two Lines" live cut 31 Dec 18:05, "The Brief" trailer 2 Jan 18:05. The mockumentary is held for music.
+
+**Reference reel studied:** sam.moving, "a video introducing you" (374,922 views, 9,656 likes, 9.5 s, 18K followers). Structure: one take walking back from camera with a small serif hook (0 to 2.27), MY / NAME / IS on the vocal, the name in a new font every 0.1 s (2.8 to 3.6), four labelled clips of about 0.63 s, 12 clips of 0.13 to 0.17 s, a selfie with the ask, cut to black.
+
+**Our version:** "This is your sign to put strangers in your ads". Labels read "[your next ad]" plus the mad moment. Ask: "DM me your brand". Two cuts: one on the reference timings for its own sound, one re-timed to 90 bpm (20 frames a beat, so cuts land on the drum). With Ryan, not queued.
+
+**Music source that works:** audionautix.com, recorded tracks by Jason Shaw, CC BY 4.0, commercial use allowed. Put "Music by audionautix.com" in the caption. Fast cuts: "FeelsGood2B" (90 bpm). Under talking: "Happy Strummin'", "Groovy Baby", "Penny Whistle", mixed about 22 dB under the voices.
