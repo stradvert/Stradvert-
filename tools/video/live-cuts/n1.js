@@ -14,6 +14,10 @@ function third(k,n,a,b,y=1130){if(k<0||k>n)return;const p=eo5(k/9)*(1-eio((k-n+8
 function card(k,L){X.fillStyle=D;X.fillRect(0,0,W,HH);let h=L.reduce((a,l)=>a+l.s*1.45,0),y=880-h/2;for(const l of L){y+=l.s*.72;if(k>=l.k){X.save();X.globalAlpha=cl((k-l.k)/3);X.fillStyle=l.c||CR;font(X,`${l.i?'italic 400':'700'} ${l.s}px Bas`,-.5);let w=X.measureText(l.t).width;X.translate(540,y);if(w>930)X.scale(930/w,930/w);X.fillText(l.t,0,0);X.restore()}y+=l.s*.73}}
 // crash zoom: hold, slam in, overshoot, settle, focus hunts
 function crash(k,k0,z0,z1,n=6){const u=cl((k-k0)/n),o=u<1?0:Math.exp(-(k-k0-n)*.35)*Math.cos((k-k0-n)*.9)*.06;return{z:lerp(z0,z1,eio(u))*(1+(u>=1?o:0)),blur:u>0&&u<1?14*Math.sin(u*3.14):(u>=1?Math.max(0,7*Math.exp(-(k-k0-n)*.3)*Math.abs(Math.cos((k-k0-n)*.5))):0)}}
+// approved Stradvert end card: black, yellow tag, white Inter, logo 420
+function brandEnd(k,tag,l1,l2){const Y='#F6EC12',p=a=>cl((k-a)/5);X.fillStyle='#000';X.fillRect(0,0,W,HH);const g=X.createRadialGradient(540,960,100,540,960,1100);g.addColorStop(0,'#121212');g.addColorStop(1,'#000');X.fillStyle=g;X.fillRect(0,0,W,HH);
+ X.save();const s1=lerp(.8,1,eo(p(2)));X.globalAlpha=p(2);X.translate(540,700);X.scale(s1,s1);font(X,'800 53px Inter',0);const w=X.measureText(tag).width+72;X.fillStyle=Y;X.fillRect(-w/2,-50,w,100);X.fillStyle='#000';X.fillText(tag,0,3);X.restore();
+ X.save();X.globalAlpha=p(8);font(X,'800 70px Inter',0);X.fillStyle='#fff';X.fillText(l1,540,889);X.fillText(l2,540,973);X.globalAlpha=p(17);font(X,'800 51px Inter',0);X.fillStyle=Y;X.fillText('Results at stradvert.org/proof',540,1192);X.globalAlpha=p(4);logo(X,540,1465,420);X.restore()}
 window.render=async f=>{X.setTransform(1,0,0,1,0,0);X.filter='none';X.globalAlpha=1;const s=at(f),k=f-s.f0,n=s.f1-s.f0,id=s.id;let c;
  const cam=(z,ox=0,oy=60)=>({...face(id,k,z,ox,oy),h:7,g:f});
  if(s.who!=='x'){
@@ -47,6 +51,6 @@ window.render=async f=>{X.setTransform(1,0,0,1,0,0);X.filter='none';X.globalAlph
  else if(id==='fam')card(k,[{t:'So the family is',s:76,k:3},{t:'two for two.',s:104,k:20}]);
  else if(id==='test')card(k,[{t:'They had been comparing',s:62,k:3},{t:'my edits with their',s:62,k:3},{t:'in-house team.',s:84,k:3},{t:'They picked one.',s:84,k:42,c:'#f0c060'}]);
  else if(id==='amz')card(k,[{t:'It was amazing.',s:92,k:4}]);
- else if(id==='end'){card(k,[{t:'I now handle',s:74,k:3},{t:'the entire thing.',s:74,k:3},{t:' ',s:40,k:0},{t:'Follow.',s:120,k:24,c:'#f0c060'},{t:'Dave might be back.',s:58,i:1,k:32},{t:' ',s:190,k:0}]);if(k>40){X.save();X.globalAlpha=cl((k-40)/6);logo(X,540,1240,360);font(X,'800 40px Inter',0);X.fillStyle='#fff';X.fillText('stradvert.org/proof',540,1390);X.restore()}}
+ else if(id==='end'){brandEnd(k,'FOLLOW','Dave might','be back.')}
  if(s.who==='x')finish(X,f,.1)};
 window.ready=true;

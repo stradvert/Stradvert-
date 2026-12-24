@@ -14,6 +14,12 @@ Order: `edl_n.py` (cut list), `ext_n.sh` (frames), `speech_n.py` (voices, client
 
 Rules learned:
 - Never open on black. Frame 0 has the face and the hook on it.
-- Music sits about 20 dB under the voice.
+- If a real recorded track is used, it sits about 20 dB under the voice.
 - Follow the face with `trk.py` first, then place captions, or they land on his mouth.
 - Do not name the client anywhere, and keep their voice changed.
+
+## Rules added 24 Dec 2026
+
+- **No generated music.** `audio_n.py` synthesises music and is retired. Use `mix_real.py`: voices, the location's own ambience (muffled during freezes) and the recorded effects pack.
+- **Brand look:** Inter, black, white, yellow #F6EC12. `p1.js` is the reference for a branded breakdown. `brandEnd()` in `n1.js` and `n2.js` is the approved end card.
+- `words_p.py` makes the word-by-word caption timing for `p1.js`.

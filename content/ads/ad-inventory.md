@@ -277,3 +277,25 @@ Live metrics read 23 Dec 09:52 and 12:55 UTC for posts from 20 Dec on; older pos
 Three animated versions of one client call are in as trials, one a day: "It needs 2 lines" 28 Dec 18:05, "My edits or their team" 29 Dec 18:05, "The brief" 30 Dec 18:05.
 
 Ryan's note: only one of these needed to be animation. Three new versions in real-footage styles are built and with him to watch, not queued yet: mockumentary (dad and the edits), movie trailer (the brief), match analysis with street raws (hook, them, CTA). Engine in `tools/video/live-cuts/`. If queued they go one a day from 31 Dec. Compare each pair (same story, animation against live) on skip rate, because that answers which style to keep making.
+
+## Daily loop, 24 Dec 2026
+
+Cache read 07:45 UTC, seven posts read live 09:52 UTC. Median of 110 trials since 10 Dec: 202 views, so 3x is about 606.
+
+**Still winning:** ship original 92,834 views and 20.2% skip; ship hook 2 2,706 and 22.3%; POV girlfriend 1,883 and 26.8%; "20 no's" 1,295 and 31.9%; "weirdest way at work" 1,267 and 33.6%; "eyes just brown" 1,190 and 33.4%; "Are companies rushing AI" 929 and 36.1%.
+
+**Dead repeats:** ship hook 3 got 3 views, self ad v2 1, self ad v4 0, the Istanbul repeats 0. Self ad v2 shares 97% of its frames with the cut already posted, v4 shares 58%. Spacing them a day apart did not help.
+
+**New rule:** a second cut of a winner needs mostly new footage. A new hook on the same body is not enough. Leave several days between cuts of one shoot.
+
+**Queue moves:** palace shadowboxing cut "Dangerous Man" goes out 24 Dec 14:05 (Ryan's request). "vs Your CPA" 28 Dec 14:05, "Brand Question" 31 Dec 14:05, health data cut B 30 Dec 12:05.
+
+**No new cuts:** the raws for "20 no's" and POV girlfriend are not on this machine.
+
+**Ryan's rules, 24 Dec:**
+- No generated or synthesised music in any video. Real recorded music or none. Street sound and recorded effects carry it otherwise.
+- Brand look: black, tight white Inter, yellow #F6EC12, the approved end card (yellow tag, white line, "Results at stradvert.org/proof", logo). No marker fonts, sports graphics or crammed cards.
+
+**Client call videos:** the three animated trials (28, 29, 30 Dec 18:05) now run without their generated music. The three live-footage versions were rebuilt on the rules above and are with Ryan, not queued.
+
+**Music sources:** Free Music Archive needs an account to download. Mixkit and Pixabay block automated access. Incompetech works but is mostly sampled instruments and needs a credit. Instagram's own library needs Ryan to reconnect Instagram once in Upload-Post.
