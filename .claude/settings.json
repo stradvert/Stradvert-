@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__Upload-Post__cancel_scheduled",
+      "mcp__Upload-Post__edit_scheduled",
+      "mcp__Upload-Post__create_media_upload",
+      "mcp__Upload-Post__complete_media_upload",
+      "mcp__Upload-Post__upload_video"
+    ]
+  }
+}
