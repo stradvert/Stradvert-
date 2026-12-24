@@ -321,3 +321,18 @@ Cache read 07:45 UTC, seven posts read live 09:52 UTC. Median of 110 trials sinc
 **Brand-facing plan:** proven viral clip, then a voiceover into the street interview offer, ask is "DM me the word STREET". Scripts in `voiceovers-2026-12-24.md`. Boat numbers are the originals: Instagram 2,578,358 views, 16.4% skip, 37.6 second average watch, plus TikTok 787,700. Never quote the 92k recut. Ryan's note: the choppy Instagram cut beat the smoother TikTok one, so keep these rough. Best brand-facing post so far: "Regular UGC is boring", 40,911 views (Feb 2025).
 
 **Footage off limits:** the Manchester and Birmingham station batch (IMG_8466 to IMG_8531). Ryan's request, do not use any of it.
+
+## Boat voiceover, three versions (made 24 Dec 2026, not queued yet)
+
+Ryan's voice, real November numbers in dollars, opening on hooks he says are proven winners.
+
+| Version | First thing seen and heard | Style | Length |
+|---|---|---|---|
+| 1 Pedro texted me | Beach, "Pedro just texted me, he said the ship is leaving" | Fast cuts, floating dashboard screens, yellow keywords | 58.7 s |
+| 2 I got banned | Running up to the ship, "I got banned from this boat" | Boat footage only, plain white caption boxes, no dashboards | 45.3 s |
+| 3 Split screen | Dashboard, "Just last month one brand put $92,000" | Results on top, the race to the ship below, full screen when they make it | 54.7 s |
+
+**Rule for variations from now on (Ryan, 24 Dec):** the second cut of a video posted the day after the first got no views. A variation must change the first frame, the first words, the order and the look, not only the text. Leave at least four days between versions of the same video, with different videos in between.
+
+**The ads mentioned:** the first dashboard row is one ad in three versions, so say "two of my ads", never "two videos".
+
