@@ -24,21 +24,33 @@ The 92,834 figure is only the recut from 21 Dec. Do not use it.
 >
 > On Instagram, people watched it for thirty-seven seconds on average.
 >
-> When did anyone last give your ad thirty-seven seconds?
+> Because you need to know if we make it.
 >
-> And it's not even a good video. It's choppy, it's shaky, I'm out of breath.
+> That's how I make ads for brands. I stop a stranger, I ask them something, and you stay for the answer.
 >
-> But you need to know if we make it.
+> Just last month, one brand put eighty-five thousand euros behind two of them.
 >
-> That's how I make ads for brands. I stop a stranger, I ask them something, and you can't leave until you've heard the answer.
+> They brought back a hundred and eighty-three thousand in sales.
 >
-> One of those ads has had over a hundred thousand euros of spend put behind it.
+> And that was Black Friday month, but they weren't even Black Friday ads. We filmed them over a year ago. They were still the two biggest ads in the account.
 >
 > So if you spend money on ads and people keep skipping them, DM me the word STREET. I'll tell you what I'd ask strangers about your product.
 >
 > Oh, and the boat?
 >
 > [CLIP: the crowd cheering them back on]
+
+Second take of the proof line, so the video still works in January: "In November, one brand put eighty-five thousand euros behind two of them."
+
+Proof: Pulse of Potential, 1 to 30 November 2026, both dashboards are on stradvert.org/proof. Show them on screen under these lines.
+
+| Row | Spend | ROAS | Purchase value |
+|---|---|---|---|
+| Sloth (a group of 3 ads, filmed June 2025) | €48,467.11 | 2.17 | €105,384.94 |
+| Uni Street Interview (1 ad, filmed October 2025) | €36,923.86 | 2.12 | €78,378.37 |
+| Both | €85,390.97 | 2.15 | €183,763.31 |
+
+Black Friday to Cyber Monday only (27 to 30 November): €34,782.75 spend, €68,139.95 purchase value, 1.96. Do not say the €85,000 was spent over the weekend: it is the whole month. Do not say one ad took €48,000: that row is three ads.
 
 ## 2. The shouting man
 
