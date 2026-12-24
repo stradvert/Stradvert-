@@ -44,6 +44,8 @@ Second take of the proof line, so the video still works in January: "In November
 
 Proof: Pulse of Potential, 1 to 30 November 2026, both dashboards are on stradvert.org/proof. Show them on screen under these lines.
 
+How to show the dashboard: use the screen recording style in style-references.md once it has been studied.
+
 | Row | Spend | ROAS | Purchase value |
 |---|---|---|---|
 | Sloth (a group of 3 ads, filmed June 2025) | €48,467.11 | 2.17 | €105,384.94 |
