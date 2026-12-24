@@ -309,3 +309,11 @@ Cache read 07:45 UTC, seven posts read live 09:52 UTC. Median of 110 trials sinc
 **Our version:** "This is your sign to put strangers in your ads". Labels read "[your next ad]" plus the mad moment. Ask: "DM me your brand". Two cuts: one on the reference timings for its own sound, one re-timed to 90 bpm (20 frames a beat, so cuts land on the drum). With Ryan, not queued.
 
 **Music source that works:** audionautix.com, recorded tracks by Jason Shaw, CC BY 4.0, commercial use allowed. Put "Music by audionautix.com" in the caption. Fast cuts: "FeelsGood2B" (90 bpm). Under talking: "Happy Strummin'", "Groovy Baby", "Penny Whistle", mixed about 22 dB under the voices.
+
+### 24 Dec, afternoon
+
+**Strangers In Your Ads:** three hook cuts with Ryan, not queued. "This is an ad / and you're still watching" (eyeball), "Your customers trust him / more than your ads" (panda man), "You wanted an ad / that doesn't look like an ad" (Santa and the chicken). Same body, so space them several days apart. New ending: "DM me your brand" in the sky, "your brand" changing font.
+
+**Ryan's seven ChatGPT videos:** approved for the trial queue. Waiting on a Drive download cap, then a check, then one a day from 27 Dec.
+
+**Brand-facing plan:** proven viral clip, then a voiceover into the street interview offer, ask is "DM me the word STREET". Scripts in `voiceovers-2026-12-24.md`. Best brand-facing post so far: "Regular UGC is boring", 40,911 views (Feb 2025).
