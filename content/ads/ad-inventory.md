@@ -312,8 +312,10 @@ Cache read 07:45 UTC, seven posts read live 09:52 UTC. Median of 110 trials sinc
 
 ### 24 Dec, afternoon
 
-**Strangers In Your Ads:** three hook cuts with Ryan, not queued. "This is an ad / and you're still watching" (eyeball), "Your customers trust him / more than your ads" (panda man), "You wanted an ad / that doesn't look like an ad" (Santa and the chicken). Same body, so space them several days apart. New ending: "DM me your brand" in the sky, "your brand" changing font.
+**Strangers In Your Ads:** three hook cuts, no sound, not queued. "This stranger let me film her eyeball", "Your customers trust him more than you" (panda man), "Your marketing team would never approve this" (Santa and the chicken). Same body, so space them several days apart.
 
-**Ryan's seven ChatGPT videos:** approved for the trial queue. Waiting on a Drive download cap, then a check, then one a day from 27 Dec.
+**Ryan's notes on this reel:** never say "ad" in the hook, it makes people leave. No mixed fonts: white Inter with one yellow word, the same as his captions. No sound on these cuts.
+
+**Ryan's seven Drive videos:** approved for the trial queue. Three are our own exports: Two Lines (queued 31 Dec), The Brief trailer (queued 2 Jan) and Dave (waiting on his music pick). Four are new and wait on the Drive download cap, then a check, then one a day from 27 Dec.
 
 **Brand-facing plan:** proven viral clip, then a voiceover into the street interview offer, ask is "DM me the word STREET". Scripts in `voiceovers-2026-12-24.md`. Best brand-facing post so far: "Regular UGC is boring", 40,911 views (Feb 2025).
