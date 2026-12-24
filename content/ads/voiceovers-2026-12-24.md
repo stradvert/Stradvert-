@@ -28,9 +28,9 @@ The 92,834 figure is only the recut from 21 Dec. Do not use it.
 >
 > That's how I make ads for brands. I stop a stranger, I ask them something, and you stay for the answer.
 >
-> Just last month, one brand put eighty-five thousand euros behind two of them.
+> Just last month, one brand put ninety-two thousand dollars behind two of them.
 >
-> They brought back a hundred and eighty-three thousand in sales.
+> They brought back almost two hundred thousand dollars in sales.
 >
 > And that was Black Friday month, but they weren't even Black Friday ads. We filmed them over a year ago. They were still the two biggest ads in the account.
 >
@@ -40,7 +40,7 @@ The 92,834 figure is only the recut from 21 Dec. Do not use it.
 >
 > [CLIP: the crowd cheering them back on]
 
-Second take of the proof line, so the video still works in January: "In November, one brand put eighty-five thousand euros behind two of them."
+Second take of the proof line, so the video still works in January: "In November, one brand put ninety-two thousand dollars behind two of them."
 
 Proof: Pulse of Potential, 1 to 30 November 2026, both dashboards are on stradvert.org/proof. Show them on screen under these lines.
 
@@ -50,7 +50,9 @@ Proof: Pulse of Potential, 1 to 30 November 2026, both dashboards are on stradve
 | Uni Street Interview (1 ad, filmed October 2025) | €36,923.86 | 2.12 | €78,378.37 |
 | Both | €85,390.97 | 2.15 | €183,763.31 |
 
-Black Friday to Cyber Monday only (27 to 30 November): €34,782.75 spend, €68,139.95 purchase value, 1.96. Do not say the €85,000 was spent over the weekend: it is the whole month. Do not say one ad took €48,000: that row is three ads.
+Ryan speaks in dollars (his call, 24 Dec). Converted at 1.0855, the same rate and figures as stradvert.org/proof: $92,691.34 spend, $199,473.87 purchase value. The dashboard screenshot is in euros, so put the dollar figures on screen with a small "converted from euros" note.
+
+Black Friday to Cyber Monday only (27 to 30 November): €34,782.75 spend, €68,139.95 purchase value, 1.96. Do not say the $92,000 was spent over the weekend: it is the whole month. Do not say one ad took €48,000: that row is three ads.
 
 ## 2. The shouting man
 
