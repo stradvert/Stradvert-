@@ -328,11 +328,14 @@ Ryan's voice, real November numbers in dollars, opening on hooks he says are pro
 
 | Version | First thing seen and heard | Style | Length |
 |---|---|---|---|
-| 1 Pedro texted me | Beach, "Pedro just texted me, he said the ship is leaving" | Fast cuts, floating dashboard screens, yellow keywords | 58.7 s |
-| 2 I got banned | Running up to the ship, "I got banned from this boat" | Boat footage only, plain white caption boxes, no dashboards | 45.3 s |
-| 3 Split screen | Dashboard, "Just last month one brand put $92,000" | Results on top, the race to the ship below, full screen when they make it | 54.7 s |
+| 1 Pedro texted me | Beach, "Pedro just texted me, he said the ship is leaving" | Fast cuts, floating dashboard screens, yellow keywords | 64.3 s |
+| 2 I got banned | Running up to the ship with the real cheering, then "I got banned from this boat" | Boat footage only, plain white caption boxes, no dashboards | 53.5 s |
+| 3 Split screen | Dashboard, "Just last month one brand put $92,000" | Results on top, the race to the ship below, full screen when they make it | 60.1 s |
 
 **Rule for variations from now on (Ryan, 24 Dec):** the second cut of a video posted the day after the first got no views. A variation must change the first frame, the first words, the order and the look, not only the text. Leave at least four days between versions of the same video, with different videos in between.
 
 **The ads mentioned:** the first dashboard row is one ad in three versions, so say "two of my ads", never "two videos".
 
+**Voice edits (Ryan, 24 Dec):** never trim into a word. Cut only where the recording is truly silent, keep the soft end of the last word ("ads", "products", "ago"), and transcribe the finished mix to confirm every sentence is whole.
+
+**Real sound (Ryan, 24 Dec):** the crowd cheering is part of why the boat hook works. Whenever that clip plays, its own sound plays at full volume with no voiceover on top, and the line "People are cheering, they're cheering, obviously it's funny" runs in full.
