@@ -345,3 +345,5 @@ Ryan's voice, real November numbers in dollars, opening on hooks he says are pro
 **Host in black (panda street footage):** one of Ryan's best UK hosts, confirmed 24 Dec. Fine to use, and a good first choice for UK street clips.
 
 **No pulsing zoom:** never add a zoom or pulse on the beat of the music. Ryan finds it annoying (24 Dec). Cutting on the beat is fine.
+
+**Song picks (24 Dec):** split screen boat video = "Me And The Devil", Soap&Skin version (Ryan chose it from the previews). Pirates on the Pedro video and no song on Banned are recommended, not confirmed. The song gets attached from the Instagram library, never baked into the file. Needs Instagram reconnected to Upload-Post first. Earliest slot for the split screen: 3 Jan.
