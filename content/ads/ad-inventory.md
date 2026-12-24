@@ -347,3 +347,26 @@ Ryan's voice, real November numbers in dollars, opening on hooks he says are pro
 **No pulsing zoom:** never add a zoom or pulse on the beat of the music. Ryan finds it annoying (24 Dec). Cutting on the beat is fine.
 
 **Song picks (24 Dec):** split screen boat video = "Me And The Devil", Soap&Skin version (Ryan chose it from the previews). Pirates on the Pedro video and no song on Banned are recommended, not confirmed. The song gets attached from the Instagram library, never baked into the file. Needs Instagram reconnected to Upload-Post first. Earliest slot for the split screen: 3 Jan.
+
+## 24 Dec, evening: new posting rules
+
+Ryan's call: no reposting the same footage, nothing should land on 0 views, brand-facing content only, and he watches and confirms every video before it is queued. This replaces the older queue rules in this file.
+
+**Why posts died.** 16 of the last 119 reels got 0 to 3 views. At least 10 of the 16 were footage or a story already posted (Istanbul three times, Birmingham twice, beatboxer twice, the 1932 stunt, the scripted question, the third boat cut). A new hook on the same shots is still a repeat.
+
+**What each type gets (119 reels, 10 to 24 Dec):**
+
+| Type | Posts | Middle result | Best | Over 1,000 |
+|---|---|---|---|---|
+| Boat | 3 | 2,727 | 93,476 | 2 |
+| Funny street and rejection moments | 7 | 1,260 | 1,883 | 5 |
+| Eye reveals | 14 | 889 | 1,492 | 4 |
+| AI street questions | 22 | 536 | 1,663 | 6 |
+| Other | 25 | 274 | 1,116 | 3 |
+| Ad talk (numbers, CPA, briefs, calls) | 43 | 112 | 252 | 0 |
+
+**Brand-facing posts that did fine:** "The part brands never see" 1,385, "20 no's" 1,295, "Another man with a microphone" 1,253, Marblism clone ad 1,072, "Do you trust social media ads?" 1,058, "Do you own any Bitcoin?" 1,055. All open on a street moment and say what Ryan does afterwards. Client ads posted as content are the biggest: Eye Pic 912,840, colon.broom 225,968.
+
+**Every new video must:** be mostly new footage (checked frame by frame), open on a street moment, bring in the business after it, and end on one ask: DM the word STREET.
+
+**Queue check:** 25 queued. Proposed: keep 6, swap 6 AI questions for brand videos as they are approved, cancel 13 (ad talk, repeats, old duplicates). Waiting on Ryan. The two leftover "never tell AI" cuts are repeats of the 24 Dec post. The Cruise Hook shares about 11% of its frames with boat cut 2, so it stays. The boat versions no longer wait for January.
