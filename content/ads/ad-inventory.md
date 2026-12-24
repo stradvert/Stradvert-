@@ -341,3 +341,5 @@ Ryan's voice, real November numbers in dollars, opening on hooks he says are pro
 **Real sound (Ryan, 24 Dec):** the crowd cheering is part of why the boat hook works. Whenever that clip plays, its own sound plays at full volume with no voiceover on top, and the line "People are cheering, they're cheering, obviously it's funny" runs in full.
 
 **The Cruise Hook (Ryan's own edit, 42 s):** queued as a trial reel 26 Dec 14:05 London. It uses the same boat footage, so the three boat versions follow it: earliest 30 Dec, 3 Jan and 7 Jan, one each. None of those three is queued yet. Music tests made for the Pedro and split screen versions, waiting on Ryan's pick. Preview files hold official 30 second song samples: never publish them, the song gets added inside Instagram.
+
+**Host in black (panda street footage):** one of Ryan's best UK hosts, confirmed 24 Dec. Fine to use, and a good first choice for UK street clips.
