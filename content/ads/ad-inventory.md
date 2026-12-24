@@ -318,4 +318,6 @@ Cache read 07:45 UTC, seven posts read live 09:52 UTC. Median of 110 trials sinc
 
 **Ryan's seven Drive videos:** approved for the trial queue. Three are our own exports: Two Lines (queued 31 Dec), The Brief trailer (queued 2 Jan) and Dave (waiting on his music pick). Four are new and wait on the Drive download cap, then a check, then one a day from 27 Dec.
 
-**Brand-facing plan:** proven viral clip, then a voiceover into the street interview offer, ask is "DM me the word STREET". Scripts in `voiceovers-2026-12-24.md`. Best brand-facing post so far: "Regular UGC is boring", 40,911 views (Feb 2025).
+**Brand-facing plan:** proven viral clip, then a voiceover into the street interview offer, ask is "DM me the word STREET". Scripts in `voiceovers-2026-12-24.md`. Boat numbers are the originals: Instagram 2,578,358 views, 16.4% skip, 37.6 second average watch, plus TikTok 787,700. Never quote the 92k recut. Ryan's note: the choppy Instagram cut beat the smoother TikTok one, so keep these rough. Best brand-facing post so far: "Regular UGC is boring", 40,911 views (Feb 2025).
+
+**Footage off limits:** the Manchester and Birmingham station batch (IMG_8466 to IMG_8531). Ryan's request, do not use any of it.

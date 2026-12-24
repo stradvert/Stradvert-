@@ -1,22 +1,34 @@
 # Voiceovers: proven hooks into the street interview offer
 
-24 Dec 2026. Goal: views from a clip that already works, then brand owners sending a DM. One ask everywhere: DM the word STREET.
+24 Dec 2026, second version with the original boat numbers. Goal: views from a clip that already works, then brand owners sending a DM. One ask everywhere: DM the word STREET.
 
-Structure for all three: clip with its own sound, a line that turns it to the viewer's ads, one proof number, the ask, then the payoff after the ask so people stay for it.
+Structure: clip with its own sound, a line that turns it to the viewer's ads, one proof number, the ask, then the payoff after the ask so people stay for it.
+
+Edit note from Ryan: the choppy Instagram cut beat the smoother TikTok one. Keep these cuts rough and fast, do not polish them.
 
 ## 1. The boat (record this first)
 
-Clip: ship original, 92,834 views, 20.2% skip on 24 Dec.
+Clip: the original boat video, read live on 24 Dec 2026.
+
+| Platform | Views | Notes |
+|---|---|---|
+| Instagram, DXPXPV8jEan, 17 Apr 2026 | 2,578,358 | 77,604 likes, 16.4% skip, 37.6 second average watch |
+| TikTok, crmpts, 18 Apr 2026 | 787,700 | 57,200 likes |
+| Total | 3,366,058 | say "over three million views" |
+
+The 92,834 figure is only the recut from 21 Dec. Do not use it.
 
 > [CLIP: "The ship is leaving, I hope you guys can make it"]
 >
-> Ninety-two thousand people watched us nearly miss this boat.
+> This clip of us nearly missing a boat has over three million views.
 >
-> And eight out of ten of them didn't skip it.
+> On Instagram, people watched it for thirty-seven seconds on average.
 >
-> Now be honest. Do eight out of ten people stay for your ads?
+> When did anyone last give your ad thirty-seven seconds?
 >
-> Nobody's selling you anything here. You just need to know if we make it.
+> And it's not even a good video. It's choppy, it's shaky, I'm out of breath.
+>
+> But you need to know if we make it.
 >
 > That's how I make ads for brands. I stop a stranger, I ask them something, and you can't leave until you've heard the answer.
 >
@@ -30,11 +42,11 @@ Clip: ship original, 92,834 views, 20.2% skip on 24 Dec.
 
 ## 2. The shouting man
 
-Clip: the man shouting at Ryan. The number belongs to "Did I do anything wrong?" (3,886,065 views, 1 Dec 2024). Ryan to confirm it is the same clip before recording.
+Clip: the man shouting at Ryan. The number belongs to "Did I do anything wrong?" (3,885,870 views, Dec 2024). Ryan to confirm it is the same clip before recording.
 
 > [CLIP: him shouting]
 >
-> Three point nine million people watched this man shout at me.
+> This man shouting at me got three point nine million views.
 >
 > It sold absolutely nothing.
 >
