@@ -14,4 +14,6 @@
 
 **What it takes to pass 10,000:** 36 of 720 reels did it, 19 of them in February 2026. By their captions, those were mostly hot topics people argue about (looksmaxxing, conspiracy questions). The best recent AI question got 1,663, so AI questions are not a 10,000 format.
 
+**Full scripts and asset list:** voiceovers-winning-hooks.md
+
 **Blocked:** Instagram files cannot be opened from the cloud session and Drive is at its download cap, so the original clips have to be dropped into chat.
