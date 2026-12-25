@@ -7,7 +7,7 @@ Voiceover reel. Ryan reads the VO lines, the clips play with their own audio, no
 **VO:** In 2025 I asked a stranger which job AI could never replace.
 **CLIP u1_10, 3.0 to 5.6:** "Your job. Interviewing people on the street."
 **AI CLIP (Ryan generates it in Marblism, AI voice):** "And now, it's replaced my job."
-**VO:** That wasn't me. That was AI. So I went back through everyone else I asked.
+**VO:** That wasn't me. That was AI, and now it's me again. So anyway, I went back through everyone else I asked.
 
 **VO:** First up, two solicitors.
 **CLIP u1_06, 12.4 to 18.2:** "We're solicitors, so you can't give legal advice on the back of AI, because it's not been verified."
@@ -18,7 +18,7 @@ Voiceover reel. Ryan reads the VO lines, the clips play with their own audio, no
 **VO:** It took nine months. Accenture told senior staff: use our AI regularly, or forget the top promotions.
 
 **VO:** This one wasn't worried about jobs.
-**CLIP u2_10, 28.6 to 30.9:** "Employees are using AI, they're not getting replaced by AI."
+**CLIP u1_02, 11.9 to 16.1:** "New stuff will get invented because of it, so it's jobs that you can't even think about now." (Do not use u2_10, 28.6 to 30.9 here: that line is Ryan talking, not the guest.)
 **VO:** Maybe. But in 2026, US employers blamed AI for over 142,000 job cuts. More than double the year before.
 
 **VO:** Then I asked what AI should never be used for.
@@ -29,7 +29,15 @@ Voiceover reel. Ryan reads the VO lines, the clips play with their own audio, no
 **CLIP u1_07, 10.3 to 12.0:** "Washing, cleaning."
 **VO:** Still waiting on that, mate.
 
-**VO:** A thousand likes, and I'll go back to the same streets and ask the exact same questions. Follow, so you see what they say this time.
+**VO:** A thousand likes, and I'll go back to the same streets and ask the exact same questions.
+
+## Variations (same voiceover, different hook and look)
+
+1. **Spot the AI:** split screen, "One of these is AI. Which one?" Then the question, "your job", and the washing and cleaning answer. 28 seconds.
+2. **Five years:** scoreboard of what they said against how long it took. Work requirement, solicitors, street interviews. 35 seconds.
+3. **Job cuts:** opens on "2026, US employers blamed AI for over 142,000 job cuts", one falling person per 1,000 jobs. Then the new jobs answer, then war and spying. 34 seconds.
+
+Check before any quote is used: the person named in the voiceover must be the one speaking, and the next voiceover line must answer that quote.
 
 ## Overlay
 
