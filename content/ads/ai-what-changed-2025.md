@@ -39,6 +39,15 @@ Voiceover reel. Ryan reads the VO lines, the clips play with their own audio, no
 
 Check before any quote is used: the person named in the voiceover must be the one speaking, and the next voiceover line must answer that quote.
 
+## Music
+
+All from Mixkit (Stock Music Free License: social posts and online ads allowed, no credit needed, not for TV or radio).
+
+- Main: "Trip Hop Vibes". Cuts dead for "That wasn't me", back in on "So anyway", strips down for the Pentagon part, full again on "boring stuff".
+- Spot the AI: "Allure". Breaks down for the reveal, drops on "In 2025".
+- Five years: "Light it Up Boy". Cuts for the AI line, hits when the scoreboard flips to AI.
+- Job cuts: "Greed". Strips down for war and spying, drops just before "Autonomous weapons".
+
 ## Overlay
 
 I asked strangers about AI in 2025
