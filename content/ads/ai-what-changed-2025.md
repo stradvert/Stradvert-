@@ -12,7 +12,7 @@ Voiceover reel. Ryan reads the VO lines, the clips play with their own audio, no
 
 **VO:** These two are solicitors.
 **CLIP u1_06, 12.4 to 18.2:** "We're solicitors, so you can't give legal advice on the back of AI, because it's not been verified."
-**VO:** A month later, the regulator approved the first AI law firm in England and Wales. Human solicitors are still on the hook though, so that one half holds up.
+**VO:** A month later, the regulator approved the first AI law firm in England and Wales. Human solicitors are still on the hook though, so they're half right.
 
 **VO:** This one wanted AI to be a requirement at work. I asked when.
 **CLIP SM07, 43.8 to 47.0:** "Hopefully in the next five years."
