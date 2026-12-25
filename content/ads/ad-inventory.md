@@ -376,3 +376,27 @@ Ryan's call: no reposting the same footage, nothing should land on 0 views, bran
 **Ship Time Brand Cut (Ryan's own edit, 45 s, 720p):** queued as a trial reel 1 Jan 18:05 London at his request. Third boat video in the queue after The Cruise Hook (26 Dec) and I Got Banned (29 Dec). Same boat run, but 0 to 1% of its frames match the posted cuts and 16% match The Cruise Hook. If the first two get under 1,000 views, suggest moving or dropping it.
 
 **Queue tidy, 24 Dec late:** health data repeat cancelled and My Edits or Their Team v2 moved to 29 Dec 20:05, both with Ryan's yes. All 13 bin reels are now gone. Upload-Post cancel, edit and schedule calls are pre-approved in `.claude/settings.json` at his request. That only removes the pop-up: he still confirms every video in chat before it is queued.
+
+## Daily loop, 25 Dec 2026
+
+Live pull 09:52 UTC. Nothing from 24 Dec reached a target. These are under 24 hours old.
+
+| 24 Dec, London | Reel | Views | Skip | Avg watch |
+|---|---|---|---|---|
+| 10:05 | Does your boss know you use AI? (recruiter) | 692 | 50.6% | 5.0 s |
+| 12:05 | He'd never put this into AI | 598 | 55.5% | 5.4 s |
+| 14:05 | He's a gangster | 293 | 71.9% | 2.8 s |
+| 15:05 | One job AI could never replace (doctors) | 720 | 62.7% | 4.9 s |
+| 16:05 | Would you let a stranger clone your face? | 0 | n/a | n/a |
+| 18:05 | My name is Ryan... (not posted from the queue) | 336 | 65.4% | 3.2 s |
+| 18:06 | If AI could do anything for you, what would you pick? | no data | n/a | n/a |
+| 18:11 | My name is... (not posted from the queue) | 500 | 57.1% | 4.3 s |
+| 20:05 | Weirdest way you've used AI (the poem) | 698 | 45.6% | 7.4 s |
+
+**Under 10 views:** the clone reel, the Istanbul story again (first posted 21 Dec, 1,072 views). All repeats since then got 0. The 18:06 AI reel is no longer in the page's feed, so it looks removed.
+
+**Older posts still moving:** boat recut of 21 Dec 93,869. "What's a job AI can't replace?" (23 Dec) finished at 1,124.
+
+**Going out today:** 10:05 French song, 12:05 bank phone line, 17:05 solicitors, 20:05 Fantastic. All AI questions, all fillers until brand videos replace them.
+
+**Drive:** still over its download limit at 09:30 UTC. No more retries. No new video ready to confirm: the next ones wait on the original clips and voice note (`voiceovers-winning-hooks.md`).
