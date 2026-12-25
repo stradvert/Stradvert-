@@ -1,6 +1,6 @@
 # Christmas message, 25 Dec 2026
 
-Version A, the personal one, 57 seconds, for Ryan's main Instagram page, X and LinkedIn. His own voice, with real recorded music. The proof version is separate (`voiceover-santa-2026.md`) and goes out as a trial reel.
+Version A, the personal one, 55 seconds, for Ryan's main Instagram page, X and LinkedIn. His own voice, with real recorded music. The proof version is separate (`voiceover-santa-2026.md`) and goes out as a trial reel.
 
 No names on screen and no credits section (Ryan's call, 25 Dec). The team appears while he thanks them, and a rapid montage of strangers from Barcelona, Bali, LA and Birmingham plays while he thanks the people who stopped.
 
@@ -12,7 +12,7 @@ Music credit has to be in every caption: Music by audionautix.com
 >
 > I stop strangers for a living, and the best bit isn't actually the ad. It's what people say when somebody actually asks.
 >
-> So if you run a brand, this isn't a CTA. So close the laptop. The ads are still going to be there. Prepare for Q1. Go and see your family, eat a load of food, and don't feel guilty about it.
+> So if you run a brand, this isn't a CTA. So close the laptop. The ads are still going to be there. Go and see your family, eat a load of food, and don't feel guilty about it.
 >
 > To everyone who's worked with me, or even the people that just stopped in the street, because, you know, these people don't get credit. And without these people I would not have been able to quit my job and put all my life into this agency. So thank you to all those people, as well as the actors, all the staff, everyone that's worked with me at Stradvert. Thank you. I'm Ryan. Merry Christmas.
 
