@@ -1,6 +1,6 @@
 # Christmas message, 25 Dec 2026
 
-Version A, the personal one, 63 seconds, for Ryan's main Instagram page, X and LinkedIn. His own voice, with real recorded music. The proof version is separate (`voiceover-santa-2026.md`) and goes out as a trial reel.
+Version A, the personal one, 65 seconds, for Ryan's main Instagram page, X and LinkedIn. His own voice, with real recorded music. The proof version is separate (`voiceover-santa-2026.md`) and goes out as a trial reel.
 
 It ends on proper credits: each team member on screen by first name, because the voiceover says they don't get any. Names stay out of this public file.
 
