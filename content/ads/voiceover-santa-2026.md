@@ -31,7 +31,7 @@ No "Merry Christmas" on purpose, so it still works after Boxing Day.
 
 **Footage:** the "Christmas Stress Relief" shoot. Santa is a cleared UK host. Never use New_IMG_0609 (Ryan's call, 25 Dec), or the second half of IMG_0552 and IMG_0571, because children are in shot.
 
-## Built, 25 December 2026 (v2, 38 seconds, waiting on Ryan's yes)
+## Built, 25 December 2026 (v2, 38 seconds, approved, Instagram trial reel at 12:40 London, 25 December)
 
 v2: plane selfie removed (Ryan's call, never use it), every shot re-framed and locked still, captions word by word.
 

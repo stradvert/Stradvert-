@@ -62,4 +62,4 @@ Music by audionautix.com
 
 ## Edit notes, v6 (25 December 2026)
 
-Same voice, script and music as v5. Visuals rebuilt with `tools/video/clean-shots`: no drift, framed by face, word-by-word captions, wall of faces, laptop lid close, team tiles. Not posted, waiting on Ryan's yes.
+Same voice, script and music as v5. Visuals rebuilt with `tools/video/clean-shots`: no drift, framed by face, word-by-word captions, wall of faces, laptop lid close, team tiles. Approved by Ryan. Scheduled for 25 December, 18:05 London: main Instagram feed and LinkedIn. Ryan posts it on X himself.
