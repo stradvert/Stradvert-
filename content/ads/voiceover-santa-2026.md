@@ -50,3 +50,17 @@ Ryan recorded a looser version of the read. Kept in: "these lovely animals", "mo
 > Want your product in a stranger's hands in January? DM me MERRY CHRISTMAS.
 >
 > #explore
+
+**Caption (LinkedIn, 25 December, 13:20 London):**
+
+> Santa's late. All he's got is a cow and a panda.
+>
+> Pulse of Potential make these animals. The two ads they spent the most on in November were both ours, and both were street interviews.
+>
+> $92,691 spent. $199,473 in sales. (Converted from euros.)
+>
+> So in January, don't make another ad people skip. Put your product in a stranger's hands.
+>
+> Want to get involved? DM me MERRY CHRISTMAS.
+>
+> Say Happy Christmas and I'm charging you 20% extra.
