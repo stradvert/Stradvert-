@@ -4,7 +4,7 @@ Version A, the personal one, 55 seconds, for Ryan's main Instagram page, X and L
 
 No names on screen and no credits section (Ryan's call, 25 Dec). The team appears while he thanks them, and a rapid montage of strangers from Barcelona, Bali, LA and Birmingham plays while he thanks the people who stopped.
 
-Music credit has to be in every caption: Music by audionautix.com
+No music credit in the captions (Ryan's call, 25 Dec). Note: the First Noel recording is from audionautix.com under CC BY 4.0, which asks for one.
 
 ## What Ryan says in the final cut
 
@@ -34,8 +34,6 @@ Go and see your family, eat a load of food and don't feel guilty about it.
 
 Merry Christmas.
 
-Music by audionautix.com
-
 ## X
 
 I sent Santa out to give strangers a hug.
@@ -46,8 +44,6 @@ If you run a brand, close the laptop. The ads will still be there.
 
 Merry Christmas.
 
-(First reply: Music by audionautix.com)
-
 ## Instagram
 
 "Just because it's ginger, to be honest with you mate."
@@ -55,8 +51,6 @@ Merry Christmas.
 To my team, and everyone who's ever stopped for us in the street: thank you. I couldn't have quit my job without you.
 
 Merry Christmas.
-
-Music by audionautix.com
 
 #explore
 

@@ -49,6 +49,4 @@ Ryan recorded a looser version of the read. Kept in: "these lovely animals", "mo
 >
 > Want your product in a stranger's hands in January? DM me MERRY CHRISTMAS.
 >
-> Music by audionautix.com
->
 > #explore
