@@ -24,6 +24,7 @@ No "Merry Christmas" on purpose, so it still works after Boxing Day.
 
 - Opens on Santa running for the tram, not the shot that opens version A. Different shots throughout, so it is not a repeat upload.
 - Strangers' lines: "Why did you choose the cow?" "Just because it's ginger, to be honest with you mate." Ends on "I feel like I need a nap."
+- The finished bag swap Santa ad (Ryan, 25 Dec: the client ran it, reel DhQbylnTMKp) plays over "The company that makes them?". Needs the clean file from Ryan. Do not imply it is one of the two November ads unless Ryan confirms it.
 - Dashboard on screen for the two numbers, with "converted from euros".
 
 **Proof:** Pulse of Potential, November 2026, the two highest-spending ads in the account. EUR 85,390.97 spend and EUR 183,763.31 purchase value, shown as $92,691 and $199,473, the same figures as stradvert.org/proof.
