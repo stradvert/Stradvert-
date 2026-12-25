@@ -6,11 +6,10 @@ Voiceover reel. Ryan reads the VO lines, the clips play with their own audio, no
 
 **VO:** In 2025 I asked a stranger which job AI could never replace.
 **CLIP u1_10, 3.0 to 5.6:** "Your job. Interviewing people on the street."
-**VO:** Weeks later, Google dropped the tool that made this.
-**SHOW:** TechStartups headline, "a street interview that never happened"
-**VO:** Fake street. Fake host. Fake people. So I went back through everyone else I asked.
+**AI CLIP (Ryan generates it in Marblism, AI voice):** "And now, it's replaced my job."
+**VO:** That wasn't me. That was AI. So I went back through everyone else I asked.
 
-**VO:** These two are solicitors.
+**VO:** First up, two solicitors.
 **CLIP u1_06, 12.4 to 18.2:** "We're solicitors, so you can't give legal advice on the back of AI, because it's not been verified."
 **VO:** A month later, the regulator approved the first AI law firm in England and Wales. Human solicitors are still on the hook though, so they're half right.
 
@@ -32,11 +31,6 @@ Voiceover reel. Ryan reads the VO lines, the clips play with their own audio, no
 
 **VO:** A thousand likes, and I'll go back to the same streets and ask the exact same questions. Follow, so you see what they say this time.
 
-## Two other openings
-
-**B:** This street interview never happened. (SHOW the headline) Weeks before it came out, a stranger told me this was the one job AI could never replace. (CLIP u1_10)
-**C:** (CLIP SM07, "Hopefully in the next five years.") It took nine months. In 2025 I asked strangers about AI. Watch how badly it aged.
-
 ## Overlay
 
 I asked strangers about AI in 2025
@@ -48,7 +42,7 @@ I asked strangers about AI in 2025. Some of these answers lasted about a month. 
 
 ## Sources
 
-- Fake street interview: https://techstartups.com/2025/05/22/google-veo-3s-ai-video-realism-just-broke-the-internet-with-a-street-interview-that-never-happened/ (page read)
+- Background on AI street interviews (no longer quoted in the script): https://techstartups.com/2025/05/22/google-veo-3s-ai-video-realism-just-broke-the-internet-with-a-street-interview-that-never-happened/ (page read)
 - AI law firm: https://www.sra.org.uk/sra/news/press/garfield-ai-authorised/ (page read, May 2025)
 - Accenture: https://fortune.com/2026/02/23/last-year-accenture-trained-550000-staff-use-ai-now-promotions-hinge-on-putting-that-into-practice/ (page read, reports an FT story. Some countries and contracts exempt)
 - Job cuts: https://www.challengergray.com/wp-content/uploads/2026/12/Challenger-Report-November-2026.pdf (page read. January to November: 142,393 in 2026, 54,694 in 2025. Reasons are the ones employers gave)
@@ -58,3 +52,7 @@ I asked strangers about AI in 2025. Some of these answers lasted about a month. 
 ## Clip dates
 
 Edited files are dated 3 to 28 April 2025 (UK) and 12 to 22 May 2025 (Miami).
+
+## Posting
+
+Turn on the AI label on Instagram, because the video contains an AI-generated clip of Ryan.
