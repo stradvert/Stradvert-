@@ -59,3 +59,7 @@ Merry Christmas.
 Music by audionautix.com
 
 #explore
+
+## Edit notes, v6 (25 December 2026)
+
+Same voice, script and music as v5. Visuals rebuilt with `tools/video/clean-shots`: no drift, framed by face, word-by-word captions, wall of faces, laptop lid close, team tiles. Not posted, waiting on Ryan's yes.
