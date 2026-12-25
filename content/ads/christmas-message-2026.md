@@ -1,8 +1,8 @@
 # Christmas message, 25 Dec 2026
 
-Version A, the personal one, 65 seconds, for Ryan's main Instagram page, X and LinkedIn. His own voice, with real recorded music. The proof version is separate (`voiceover-santa-2026.md`) and goes out as a trial reel.
+Version A, the personal one, 57 seconds, for Ryan's main Instagram page, X and LinkedIn. His own voice, with real recorded music. The proof version is separate (`voiceover-santa-2026.md`) and goes out as a trial reel.
 
-It ends on proper credits: each team member on screen by first name, because the voiceover says they don't get any. Names stay out of this public file.
+No names on screen and no credits section (Ryan's call, 25 Dec). The team appears while he thanks them, and a rapid montage of strangers from Barcelona, Bali, LA and Birmingham plays while he thanks the people who stopped.
 
 Music credit has to be in every caption: Music by audionautix.com
 
@@ -26,7 +26,7 @@ One man picked the cow. We asked him why.
 
 I stop strangers for a living, and the best bit isn't the ad. It's what people say when somebody actually asks.
 
-The people who make that happen never get any credit, so this video ends with some. My hosts, my editors, my VA, and every stranger who gave us a minute. Without them I wouldn't have been able to quit my job and put my life into this agency.
+The people who make that happen never get any credit, so this one's for them. My hosts, my editors, my VA, and every stranger who gave us a minute. Without them I wouldn't have been able to quit my job and put my life into this agency.
 
 If you run a brand, this isn't a CTA. Close the laptop. The ads are still going to be there.
 
