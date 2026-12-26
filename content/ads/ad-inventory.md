@@ -466,7 +466,7 @@ Log the type for every new post. Compare views, skip rate, average watch, shares
 | My name is Ryan 1, "Meet your new focus group" (13s) | DM | Built, waiting on Ryan's OK |
 | My name is Ryan 2, "This is what a marketing meeting looks like" (13s) | None | Built, waiting on Ryan's OK |
 | My name is Ryan 3, "You're about to hire a beatboxer" (13s) | Follow | Built, waiting on Ryan's OK |
-| Chad creatives, fast cut drop edit (19s) | None | Built, waiting on Ryan's OK |
+| Chad creatives, fast cut drop edit (17s and 14s) | None | Sent to Ryan, he adds the song in the app and posts it |
 | Shovel, main AI video, Spot the AI, Five years, Job cuts | Link in caption | Queued 26 to 30 Dec |
 
 ## More than three a day, from 26 Dec 2026 (Ryan's call)
@@ -494,3 +494,4 @@ Ryan's own format: his sound, quick b-roll, big captions, no voiceover. He wants
 - **Cut pattern:** three cuts a beat (short, short, long), measured from the reference he sent. 150 BPM, 12 frames a beat, 86 shots after the drop, black and white for 16 beats and then colour.
 - **Music:** Mixkit 470 "Golden Storm", sped from 127 to 150 BPM with a harder kick. Not the song he asked for: that melody has been used for a far-right chant in Germany since 2023 and the full track is not licensed for a business reel. Any 150 BPM track drops onto the same cuts.
 - **Builder:** `tools/reels/chad_creatives.py` (picture) and `chad_creatives_audio.py` (sound).
+- **Version 2:** interview cut to 3.2 seconds, plus a 14 second version with no interview. Both have no music: Ryan is adding his own track in the app (150 BPM, matches the cuts). Builder: `chad_creatives_v2.py`.
