@@ -400,3 +400,43 @@ Live pull 09:52 UTC. Nothing from 24 Dec reached a target. These are under 24 ho
 **Going out today:** 10:05 French song, 12:05 bank phone line, 17:05 solicitors, 20:05 Fantastic. All AI questions, all fillers until brand videos replace them.
 
 **Drive:** still over its download limit at 09:30 UTC. No more retries. No new video ready to confirm: the next ones wait on the original clips and voice note (`voiceovers-winning-hooks.md`).
+
+## Daily loop, 26 Dec 2026
+
+Live pull 10:01 UTC. The 25 Dec posts are 14 to 24 hours old.
+
+| 25 Dec, London | Reel | Views | Skip | Avg watch |
+|---|---|---|---|---|
+| 10:05 | Most surprising thing AI has done (French song) | 1,242 | 35.0% | 9.2 s |
+| 12:05 | One job AI should never do (bank phone line) | 1,280 | 42.3% | 9.2 s |
+| 12:41 | Santa's late | 337 | 82.0% | 3.1 s |
+| 12:49 | Christmas thank you | 761 | 78.5% | 4.5 s |
+| 15:46 | Stop trying yourself and gimme a bell (not posted from the queue) | 120 | 74.1% | 2.6 s |
+| 17:06 | Does your boss know you use AI? (solicitors) | 726 | 54.8% | 5.1 s |
+| 20:05 | Fantastic (estate agency) | 716 | 58.9% | 4.5 s |
+
+**Against target:** nothing hit it. The two best are street interviews, so 1,280 is far short of 10,000. The Christmas pair missed the 1,000 brand mark: about 8 in 10 people skipped them.
+
+**What the numbers show:** the two best posts had the lowest skip rates and were watched for about 9 seconds. The rest were watched for 2.6 to 5.1 seconds.
+
+**24 Dec posts, second day:** doctors 951, the poem 975, My name is... 624, My name is Ryan... 460, gangster 321.
+
+**Under 10 views:** the clone face reel is still at 0. Same Istanbul story as the 21 Dec post.
+
+**Queue review with Ryan, 25 to 26 Dec:** he watched the ten older queued reels and agreed the picks. Kept: doesn't ask for money, The Cruise Hook, the shovel, I Got Banned, My Edits or Their Team. Cancelled: personal trainer, hardest thing, fashion stylist, companies push AI, Ship Time.
+
+**Queue now, all London time, trial reels unless marked:**
+
+| When | Reel |
+|---|---|
+| 26 Dec 10:05 | Doesn't ask for money |
+| 26 Dec 14:05 | The Cruise Hook |
+| 26 Dec 18:05 | The shovel |
+| 27 Dec 13:05 | AI then and now (main page) |
+| 28 Dec 12:05 | Spot the AI |
+| 28 Dec 18:05 | Five years |
+| 29 Dec 18:05 | I Got Banned |
+| 29 Dec 20:05 | My Edits or Their Team |
+| 30 Dec 18:05 | Job cuts |
+
+**Caption check:** before crediting a line to a guest, check who is holding the mic. The companies push AI caption gave the guest one of Ryan's lines.
