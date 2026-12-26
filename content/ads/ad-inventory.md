@@ -433,10 +433,10 @@ Live pull 10:01 UTC. The 25 Dec posts are 14 to 24 hours old.
 | 26 Dec 14:05 | The Cruise Hook |
 | 26 Dec 18:05 | The shovel |
 | 27 Dec 13:05 | AI then and now (main page) |
-| 28 Dec 12:05 | Spot the AI |
+| 26 Dec 22:05 (moved from 28 Dec) | Spot the AI |
 | 28 Dec 18:05 | Five years |
 | 29 Dec 18:05 | I Got Banned |
-| 29 Dec 20:05 | My Edits or Their Team |
+| 26 Dec 16:05 (moved from 29 Dec) | My Edits or Their Team |
 | 30 Dec 18:05 | Job cuts |
 
 **Caption check:** before crediting a line to a guest, check who is holding the mic. The companies push AI caption gave the guest one of Ryan's lines.
@@ -455,8 +455,21 @@ Log the type for every new post. Compare views, skip rate, average watch, shares
 |---|---|---|
 | The Cruise Hook | DM | Queued 26 Dec 14:05 |
 | Eye Pic 1, "I've never seen anything like this" opening (30s) | Follow | Trial reel, 26 Dec 20:05 |
-| Eye Pic 2, "what would you say your eye colour is?" opening (28s) | None | Built, waiting on Ryan's OK |
-| Eye Pic 3, "open it as wide as you can" opening (33s) | DM | Built, waiting on Ryan's OK |
+| Eye Pic 2, "what would you say your eye colour is?" opening (28s) | None | Trial reel, 30 Dec 20:05 |
+| Eye Pic 3, "open it as wide as you can" opening (33s) | DM | Trial reel, 3 Jan 20:05 |
 | I Got Banned | DM | Queued 29 Dec 18:05 |
-| My Edits or Their Team | Mixed: "follow to find out" and link on the end card, link in caption | Queued 29 Dec 20:05 |
+| My Edits or Their Team | Mixed: "follow to find out" and link on the end card, link in caption | Trial reel, 26 Dec 16:05 |
+| Eye Pic LA, flip off the beam (30s) | None | Built, waiting on Ryan's OK |
+| Eye Pic LA, "I never look at them in the mirror" (28s) | DM | Built, waiting on Ryan's OK |
+| Eye Pic Birmingham, "girls with eyelashes" (27s) | Follow | Built, waiting on Ryan's OK |
+| Eye Pic Birmingham, "oh, you're kidding", four attempts (26s) | None | Built, waiting on Ryan's OK |
 | Shovel, main AI video, Spot the AI, Five years, Job cuts | Link in caption | Queued 26 to 30 Dec |
+
+## More than three a day, from 26 Dec 2026 (Ryan's call)
+
+- Ryan: three posts a day is weak. Fill the days with fresh edits of unused Drive footage and proper re-edits of viral videos, in the style of the Eye Pic cut. He watches and clears each one before it is queued.
+- Eye Pic 1, 2 and 3 share 42 to 61% of their footage, so they sit four days apart (26 Dec, 30 Dec, 3 Jan).
+- "Get in touch" (his own post, 26 Dec 10:56 UTC): 1,235 views in about two hours, skip rate 24.2%, average watch 5.6 s. Lowest skip rate of the week. Content not seen here yet.
+- New footage source: the Eye Pic Los Angeles (8 interviews) and Birmingham (4 interviews) folders in Drive. Clean, no captions, each with a matching picture of that person's eye. LA 2 and 5 and Birmingham 3 and 4 used in the four edits above.
+- Hold back: LA 3 (Hollywood Boulevard), because a 9 second clip from that spot was posted on 7 Sep, and LA 1 (Santa Monica pier), because a 26 second pier clip was posted on 26 Mar. Check both before using.
+- Never frame the small child in the background of Birmingham 3 (82 to 92 s) or its phone clip (first 6 s).
