@@ -466,7 +466,7 @@ Log the type for every new post. Compare views, skip rate, average watch, shares
 | My name is Ryan 1, "Meet your new focus group" (13s) | DM | Built, waiting on Ryan's OK |
 | My name is Ryan 2, "This is what a marketing meeting looks like" (13s) | None | Built, waiting on Ryan's OK |
 | My name is Ryan 3, "You're about to hire a beatboxer" (13s) | Follow | Built, waiting on Ryan's OK |
-| Chad creatives, cinematic movie crop (18s) | None | Sent to Ryan, he adds the song in the app and posts it. Replaces the portrait versions |
+| Chad creatives, cinematic movie crop (18s) | None | Ryan posted a version himself as a trial reel, 26 Dec (most likely reel DharKgjs-uJ, live 15:39 London, going by time and caption) |
 | Shovel, main AI video, Spot the AI, Five years, Job cuts | Link in caption | Queued 26 to 30 Dec |
 
 ## More than three a day, from 26 Dec 2026 (Ryan's call)
