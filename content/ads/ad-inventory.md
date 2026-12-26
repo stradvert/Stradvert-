@@ -463,6 +463,9 @@ Log the type for every new post. Compare views, skip rate, average watch, shares
 | Eye Pic LA, "I never look at them in the mirror" (28s) | DM | Built, waiting on Ryan's OK |
 | Eye Pic Birmingham, "girls with eyelashes" (27s) | Follow | Built, waiting on Ryan's OK |
 | Eye Pic Birmingham, "oh, you're kidding", four attempts (26s) | None | Built, waiting on Ryan's OK |
+| My name is Ryan 1, "Meet your new focus group" (13s) | DM | Built, waiting on Ryan's OK |
+| My name is Ryan 2, "This is what a marketing meeting looks like" (13s) | None | Built, waiting on Ryan's OK |
+| My name is Ryan 3, "You're about to hire a beatboxer" (13s) | Follow | Built, waiting on Ryan's OK |
 | Shovel, main AI video, Spot the AI, Five years, Job cuts | Link in caption | Queued 26 to 30 Dec |
 
 ## More than three a day, from 26 Dec 2026 (Ryan's call)
@@ -473,3 +476,13 @@ Log the type for every new post. Compare views, skip rate, average watch, shares
 - New footage source: the Eye Pic Los Angeles (8 interviews) and Birmingham (4 interviews) folders in Drive. Clean, no captions, each with a matching picture of that person's eye. LA 2 and 5 and Birmingham 3 and 4 used in the four edits above.
 - Hold back: LA 3 (Hollywood Boulevard), because a 9 second clip from that spot was posted on 7 Sep, and LA 1 (Santa Monica pier), because a 26 second pier clip was posted on 26 Mar. Check both before using.
 - Never frame the small child in the background of Birmingham 3 (82 to 92 s) or its phone clip (first 6 s).
+
+## "My name is Ryan" b-roll format, from 26 Dec 2026 (daily, Ryan's call)
+
+Ryan's own format: his sound, quick b-roll, big captions, no voiceover. He wants many of these with different footage each time.
+
+- **Results of his own posts so far:** "Get in touch" 1,240 views, 24.1% skip (26 Dec, two hours in). "My name is..." 630 views, 59.9% skip. "My name is Ryan..." 460 views, 66.1% skip. "Stop trying yourself and gimme a bell" 120 views, 74.1% skip. Fewer skips went with more views, so test the opening shot first.
+- **Timing (13.03 s, 30 fps):** hook 0 to 1.8, "My name is Ryan" 1.8 to 3.6, "I stop strangers" to 5.0, "anywhere" to 6.0, "this close" to 7.0, "and get them talking about your brand" to 9.0, twelve flashes of 0.17 s to 11.0, ending to 13.0.
+- **Builder:** `tools/reels/my_name_is_ryan.py`. One entry per version: hook line, 19 clips with start times, ending. Needs the clips and sound on disk (both stay out of git). Add `prev` as a third argument for a one-row preview.
+- **Rules:** no full-length shot used twice across versions, new first frame and new hook line every time, rotate the three endings, Ryan clears each one before it is queued.
+- **Footage limit:** Google Drive stops serving a big file after too many downloads, for up to 24 hours. Pull a few raws a day, cut the best seconds, delete the copy.
