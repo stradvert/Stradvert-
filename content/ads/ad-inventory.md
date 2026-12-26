@@ -456,4 +456,5 @@ Log the type for every new post. Compare views, skip rate, average watch, shares
 | The Cruise Hook | DM | Queued 26 Dec 14:05 |
 | Eye Pic, new voice (24s) | Follow | Built, waiting on Ryan's OK |
 | I Got Banned | DM | Queued 29 Dec 18:05 |
-| Shovel, main AI video, Spot the AI, Five years, My Edits, Job cuts | Link in caption | Queued 26 to 30 Dec |
+| My Edits or Their Team | Mixed: "follow to find out" and link on the end card, link in caption | Queued 29 Dec 20:05 |
+| Shovel, main AI video, Spot the AI, Five years, Job cuts | Link in caption | Queued 26 to 30 Dec |
