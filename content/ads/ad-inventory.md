@@ -496,3 +496,4 @@ Ryan's own format: his sound, quick b-roll, big captions, no voiceover. He wants
 - **Builder:** `tools/reels/chad_creatives.py` (picture) and `chad_creatives_audio.py` (sound).
 - **Version 2:** interview cut to 3.2 seconds, plus a 14 second version with no interview. Both have no music: Ryan is adding his own track in the app (150 BPM, matches the cuts). Builder: `chad_creatives_v2.py`.
 - **Version 3, cinematic (current):** Ryan wanted it more cinematic, wide and harder hitting. 2.39 to 1 movie crop, film grade that moves from night blue to violet, red, gold and then teal and orange, city wides between the interviews, three-panel splits on the beat. Opens on the interview, drop at 3.6 seconds. Builder: `chad_cinematic.py`.
+- **Version 4 (current):** Ryan said the joke only works with the text on the whole video, so both lines now stay up from first frame to last. Subtitles sit in the bottom black bar, and the drop opens on three laughing faces at once.
