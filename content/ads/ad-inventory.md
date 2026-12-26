@@ -459,13 +459,13 @@ Log the type for every new post. Compare views, skip rate, average watch, shares
 | Eye Pic 3, "open it as wide as you can" opening (33s) | DM | Trial reel, 3 Jan 20:05 |
 | I Got Banned | DM | Queued 29 Dec 18:05 |
 | My Edits or Their Team | Mixed: "follow to find out" and link on the end card, link in caption | Trial reel, 26 Dec 16:05 |
-| Eye Pic LA, flip off the beam (30s) | None | Built, waiting on Ryan's OK |
-| Eye Pic LA, "I never look at them in the mirror" (28s) | DM | Built, waiting on Ryan's OK |
-| Eye Pic Birmingham, "girls with eyelashes" (27s) | Follow | Built, waiting on Ryan's OK |
-| Eye Pic Birmingham, "oh, you're kidding", four attempts (26s) | None | Built, waiting on Ryan's OK |
-| My name is Ryan 1, "Meet your new focus group" (13s) | DM | Built, waiting on Ryan's OK |
-| My name is Ryan 2, "This is what a marketing meeting looks like" (13s) | None | Built, waiting on Ryan's OK |
-| My name is Ryan 3, "You're about to hire a beatboxer" (13s) | Follow | Built, waiting on Ryan's OK |
+| Eye Pic LA, flip off the beam (30s) | None | Approved. Queued as a trial reel, 27 Dec 10:05 London (job b5bac593584a4dd68ca92e2fc4df3e8c) |
+| Eye Pic LA, "I never look at them in the mirror" (28s) | DM | Approved. Queued as a trial reel, 27 Dec 18:05 London (job f5e5ed0e997748c5a68ebad627348e0a) |
+| Eye Pic Birmingham, "girls with eyelashes" (27s) | Follow | Approved. Queued as a trial reel, 27 Dec 16:05 London (job e81695ef5f27470982b657404929593e) |
+| Eye Pic Birmingham, "oh, you're kidding", four attempts (26s) | None | Approved. Queued as a trial reel, 27 Dec 20:05 London (job 5af9c64b4daf43258aa4ed11e7dfb957) |
+| My name is Ryan 1, "Meet your new focus group" (13s) | DM | Approved. Queued as a trial reel, 27 Dec 22:05 London (job b97affc764a2400abb8c0eb2b991b9d6) |
+| My name is Ryan 2, "This is what a marketing meeting looks like" (13s) | None | Approved. Queued as a trial reel, 28 Dec 12:05 London (job 8dfc3a5553f843bfa80cf8c38fcf84a0) |
+| My name is Ryan 3, "You're about to hire a beatboxer" (13s) | Follow | Approved. Queued as a trial reel, 29 Dec 12:05 London (job ec865e2e34154d7aba16d41bcad7cf79) |
 | Chad creatives, cinematic movie crop (18s) | None | Ryan posted a version himself as a trial reel, 26 Dec (most likely reel DharKgjs-uJ, live 15:39 London, going by time and caption) |
 | Shovel, main AI video, Spot the AI, Five years, Job cuts | Link in caption | Queued 26 to 30 Dec |
 
