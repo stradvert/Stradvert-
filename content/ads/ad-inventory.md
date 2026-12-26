@@ -440,3 +440,20 @@ Live pull 10:01 UTC. The 25 Dec posts are 14 to 24 hours old.
 | 30 Dec 18:05 | Job cuts |
 
 **Caption check:** before crediting a line to a guest, check who is holding the mic. The companies push AI caption gave the guest one of Ryan's lines.
+
+## CTA test, started 26 Dec 2026 (Ryan's call)
+
+STREET in every video may hurt engagement, so rotate three types and never put the same one on every post:
+
+1. **None:** no ask in the video or the caption.
+2. **Follow:** "give me a follow and follow along".
+3. **DM:** "DM me STREET and I'll tell you what I'd ask strangers about your product".
+
+Log the type for every new post. Compare views, skip rate, average watch, shares, follows and DMs at 48 hours, and only call a winner after at least five posts of each type. Compare like with like: trial reels against trial reels, main page against main page. Posts whose caption carries the stradvert.org/proof line are a separate "link" group, not "none".
+
+| Video | CTA type | Status |
+|---|---|---|
+| The Cruise Hook | DM | Queued 26 Dec 14:05 |
+| Eye Pic, new voice (24s) | Follow | Built, waiting on Ryan's OK |
+| I Got Banned | DM | Queued 29 Dec 18:05 |
+| Shovel, main AI video, Spot the AI, Five years, My Edits, Job cuts | Link in caption | Queued 26 to 30 Dec |
