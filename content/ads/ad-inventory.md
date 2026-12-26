@@ -466,6 +466,7 @@ Log the type for every new post. Compare views, skip rate, average watch, shares
 | My name is Ryan 1, "Meet your new focus group" (13s) | DM | Built, waiting on Ryan's OK |
 | My name is Ryan 2, "This is what a marketing meeting looks like" (13s) | None | Built, waiting on Ryan's OK |
 | My name is Ryan 3, "You're about to hire a beatboxer" (13s) | Follow | Built, waiting on Ryan's OK |
+| Chad creatives, fast cut drop edit (19s) | None | Built, waiting on Ryan's OK |
 | Shovel, main AI video, Spot the AI, Five years, Job cuts | Link in caption | Queued 26 to 30 Dec |
 
 ## More than three a day, from 26 Dec 2026 (Ryan's call)
@@ -486,3 +487,10 @@ Ryan's own format: his sound, quick b-roll, big captions, no voiceover. He wants
 - **Builder:** `tools/reels/my_name_is_ryan.py`. One entry per version: hook line, 19 clips with start times, ending. Needs the clips and sound on disk (both stay out of git). Add `prev` as a third argument for a one-row preview.
 - **Rules:** no full-length shot used twice across versions, new first frame and new hook line every time, rotate the three endings, Ryan clears each one before it is queued.
 - **Footage limit:** Google Drive stops serving a big file after too many downloads, for up to 24 hours. Pull a few raws a day, cut the best seconds, delete the copy.
+
+## Chad creatives, fast cut drop edit (made 26 Dec 2026)
+
+- **Idea (Ryan's):** normal street interview, then the beat drops into fast cuts of all the interviews. "Ad creatives. No." sits on a stranger's real "No, never", "Chad creatives. Yes." on a real "Yeah, okay, let's try it".
+- **Cut pattern:** three cuts a beat (short, short, long), measured from the reference he sent. 150 BPM, 12 frames a beat, 86 shots after the drop, black and white for 16 beats and then colour.
+- **Music:** Mixkit 470 "Golden Storm", sped from 127 to 150 BPM with a harder kick. Not the song he asked for: that melody has been used for a far-right chant in Germany since 2023 and the full track is not licensed for a business reel. Any 150 BPM track drops onto the same cuts.
+- **Builder:** `tools/reels/chad_creatives.py` (picture) and `chad_creatives_audio.py` (sound).
