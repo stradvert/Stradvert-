@@ -500,15 +500,17 @@ Log the type for every new post. Compare views, skip rate, average watch, shares
 | Ryan story 5, "He thinks he's won a prize" (21s) | DM STREET | Approved. Queued as a trial reel, 31 Dec 18:05 London (job 2b3f7d91f7ca45b78da42af7302d50d9) |
 | Ryan story 6, "Wait for his last answer" (20s) | DM STREET | Approved. Queued as a trial reel, 29 Dec 20:05 London (job 3fb533bd601c4b889b66fa1916d5688a) |
 | Eye colour debate, "Most attractive eye colour?" (19s, `tools/reels/eye_colour_debate.py`) | DM STREET (soft ending: "This was us filming an ad for a mobile app. Want the same for yours?") | Approved, ending added at Ryan's request. Queued as a trial reel, 27 Dec 14:05 London (job 62fd68210a564f629b6d3ad16af2fc3e). Same argue-in-the-comments trigger as the 97,000 view "Do you agree" reel. Eye Pic Birmingham footage: a 60s and a 65s eye colour cut (27 Apr, 14 May) got about 2,740 views each and may share clips |
-| B-roll line B1, "Media buyers in week three" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | Built 27 Dec, waiting for approval. Proposed slot Mon 28 Dec 10:05 |
-| B-roll line C1, "Some media buyers will fight for the weird ad" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | Built 27 Dec, waiting for approval. Proposed slot Mon 28 Dec 14:05 |
-| B-roll line D1, "Twenty no's for one yes" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | Built 27 Dec, waiting for approval. Proposed slot Mon 28 Dec 16:05 |
-| B-roll line C2, "Some founders let the customer do the talking" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | Built 27 Dec, waiting for approval. Proposed slot Tue 29 Dec 10:05 |
-| B-roll line D2, "Stranger by stranger" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | Built 27 Dec, waiting for approval. Proposed slot Tue 29 Dec 14:05 |
-| B-roll line B2, "Me telling the founder the ugly ad is winning" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | Built 27 Dec, waiting for approval. Proposed slot Tue 29 Dec 16:05 |
-| B-roll line D3, "Ask better questions" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | Built 27 Dec, waiting for approval. Proposed slot Wed 30 Dec 10:05 |
-| B-roll line B3, "Another ring light testimonial" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | Built 27 Dec, waiting for approval. Proposed slot Wed 30 Dec 14:05 |
-| B-roll line C3, "Some clients send the dashboard" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | Built 27 Dec, waiting for approval. Proposed slot Wed 30 Dec 16:05 |
+| B-roll line B1, "Media buyers in week three" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | REJECTED by Ryan 27 Dec. Do not queue |
+| B-roll line C1, "Some media buyers will fight for the weird ad" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | REJECTED by Ryan 27 Dec. Do not queue |
+| B-roll line D1, "Twenty no's for one yes" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | REJECTED by Ryan 27 Dec. Do not queue |
+| B-roll line C2, "Some founders let the customer do the talking" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | REJECTED by Ryan 27 Dec. Do not queue |
+| B-roll line D2, "Stranger by stranger" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | REJECTED by Ryan 27 Dec. Do not queue |
+| B-roll line B2, "Me telling the founder the ugly ad is winning" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | REJECTED by Ryan 27 Dec. Do not queue |
+| B-roll line D3, "Ask better questions" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | LIKED by Ryan 27 Dec, music rejected. Two new music versions waiting for approval |
+| B-roll line B3, "Another ring light testimonial" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | REJECTED by Ryan 27 Dec. Do not queue |
+| B-roll line C3, "Some clients send the dashboard" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | REJECTED by Ryan 27 Dec. Do not queue |
+| Pause game, "Bet you can't pause at the right time" (3.7s, `tools/reels/pause_game/`, unposted beach walk) | DM (hidden frame) | Built 27 Dec, waiting for approval |
+| "Some founders never hear that they're doing well / (send this to one)" (7s, `tools/reels/broll_lines.py` key E1) | Send | Built 27 Dec, waiting for approval. Rooftop location seen before, this stretch not used in our cuts |
 | Chad creatives, cinematic movie crop (18s) | None | Ryan posted a version himself as a trial reel, 26 Dec (most likely reel DharKgjs-uJ, live 15:39 London, going by time and caption) |
 | Shovel, main AI video, Spot the AI, Five years, Job cuts | Link in caption | Queued 26 to 30 Dec |
 
@@ -546,3 +548,11 @@ Ryan's own format: his sound, quick b-roll, big captions, no voiceover. He wants
 - **Version 3, cinematic (current):** Ryan wanted it more cinematic, wide and harder hitting. 2.39 to 1 movie crop, film grade that moves from night blue to violet, red, gold and then teal and orange, city wides between the interviews, three-panel splits on the beat. Opens on the interview, drop at 3.6 seconds. Builder: `chad_cinematic.py`.
 - **Version 4 (current):** Ryan said the joke only works with the text on the whole video, so both lines now stay up from first frame to last. Subtitles sit in the bottom black bar, and the drop opens on three laughing faces at once.
 - **Version 5 (current):** black and white from the drop, and one cut on every kick of Ryan's own track (measured from his screen recording: 150 BPM, one kick a beat, an extra kick on the fill at beat 15.5). The earlier versions cut up to three times a beat, which matched nothing in that song. The song sits in the same place as before.
+
+### B-roll lessons, 27 December
+
+- The nine b-roll lines were built from the written brief without watching the source reels. Ryan rejected eight. Watch the source first.
+- Pause game source: a two-second walk into a red outline, 20,663,892 views and 30,638 follows (from the article Ryan sent). Near misses say how many frames off, the right frame holds the offer. People replay it, so watch time beats the length.
+- Send-it source: 2,604,713 views, 7 seconds, sentimental piano, warm and about one person. Not a joke.
+- Music: Instagram's own licensed library can be attached to a scheduled reel once Instagram is reconnected in the posting tool.
+- Never post three weak videos in a row. Fewer and better.
