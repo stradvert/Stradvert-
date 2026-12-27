@@ -441,6 +441,33 @@ Live pull 10:01 UTC. The 25 Dec posts are 14 to 24 hours old.
 
 **Caption check:** before crediting a line to a guest, check who is holding the mic. The companies push AI caption gave the guest one of Ryan's lines.
 
+## Daily loop, 27 Dec 2026
+
+Live pull 09:52 UTC. The 26 Dec posts are 12 to 24 hours old.
+
+| 26 Dec, London | Reel | CTA | Views | Skip | Avg watch | Likes |
+|---|---|---|---|---|---|---|
+| 10:06 | Doesn't ask for money | Link | 1,105 | 47.1% | 5.8 s | 0 |
+| 10:56 | Get in touch (Ryan's own post) | DM | 1,264 | 24.0% | 5.7 s | 0 |
+| 14:05 | The Cruise Hook | DM | 1,341 | 30.1% | 14.4 s | 11 |
+| 15:39 | Chad creatives (Ryan's own post) | None | 400 | 76.0% | 2.3 s | 1 |
+| 16:05 | My Edits or Their Team | Mixed | 407 | 69.5% | 4.7 s | 1 |
+| 18:05 | The shovel | Link | 675 | 55.8% | 6.4 s | 2 |
+| 20:05 | Eye Pic 1 | Follow | 1,236 | 31.3% | 8.6 s | 5 |
+| 22:05 | Spot the AI | Link | 1,189 | 41.3% | 9.2 s | 3 |
+
+**Against target:** brand posts over 1,000: The Cruise Hook, Eye Pic 1, Get in touch, Spot the AI. Missed: Chad creatives and My Edits. No street interview is near 10,000.
+
+**What the numbers show:** every post over 1,000 views had a skip rate under 50%. The two that opened on something other than a quick street moment lost 70 to 76% of people straight away. None of the eight got a share, and the good ones all stop between about 1,100 and 1,350 views. Shares are the next thing to fix.
+
+**Get in touch:** it had 1,240 views two hours in and 1,264 a day later, with no likes and no shares. It missed the 2,000 view test, so the advice is to leave it as a trial and reuse its opening.
+
+**25 Dec posts, second day:** bank phone line 1,282, French song 1,243, Fantastic 1,047, solicitors 889, Christmas thank you 866, Santa's late 371, gimme a bell 120.
+
+**Under 10 views:** none from 25 or 26 Dec.
+
+**Going out today (London):** 10:05 Eye Pic backflip, 13:05 AI then and now (main page), 16:05 girls with eyelashes, 18:05 never looked, 20:05 four attempts, 22:05 My name is Ryan 1.
+
 ## CTA test, started 26 Dec 2026 (Ryan's call)
 
 STREET in every video may hurt engagement, so rotate three types and never put the same one on every post:
