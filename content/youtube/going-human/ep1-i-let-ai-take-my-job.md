@@ -4,11 +4,13 @@
 
 **Length:** about 12 minutes. **Live:** Mon 11 Jan, 10:00.
 
-**Film:** Tue 29 Dec at home. Wed 30 Dec on the street. Sat 2 Jan for the vote.
+**Film:** Tue 29 Dec in the shed. Wed 30 Dec on the street. Sat 2 Jan for the vote.
 
-**Who's in it:** you, a laptop in a tie called Colin, and strangers. That's it.
+**Who's in it:** you, Claude, and strangers. That's it.
 
-**How to play it:** you treat Colin like a new member of staff. Flat face, normal voice, never laugh. Say the joke, hold for one second, carry on.
+**How Claude looks:** in the shed you talk to him out loud and he answers in his real voice. You never see the laptop. Every time he speaks we cut to an animated character: an old desk computer in a tie and a headset, badge says TRAINEE, sat in a grim little office. When he goes outside he's just a laptop in a tie on a stool. That's the joke, in his head he's got an office.
+
+**How to play it:** you treat Claude like a new member of staff. Flat face, normal voice, never laugh. Say the joke, hold for one second, carry on.
 
 **The five turns.** Each time they think they know what's happening, or that it's finished, and then it changes. Never wink at it. Play the wrong version completely straight, hold it a second too long, then turn.
 
@@ -26,7 +28,7 @@ Anything in [square brackets] gets the real number or answer on the day.
 
 **TURN 1: they think it's you asking. It's him.**
 
-> This is Colin. He does my job now.
+> This is Claude. He does my job now.
 
 *Hold.*
 
@@ -34,23 +36,34 @@ Anything in [square brackets] gets the real number or answer on the day.
 
 *Cut to black. Small white text: **the day before***
 
-## 0:15 THE COMMENT
+## 0:15 THE SHED
 
-*Kitchen table. Normal clothes. You're reading your phone. The comment's on screen, name blurred.*
+*The shed. You at the table, talking to somebody off camera.*
 
-> Somebody left this under one of my videos.
+> This is the shed. It's where I started. I closed my first five-figure deal sat in here.
+> Then I went travelling for seven months, and now I'm back in the shed.
+
+*Read your phone. The comment's on screen, name blurred.*
+
+> And somebody's left this under one of my videos.
 > "I'm sorry if I'm mistaken but can't you use any of the many HeyGen AI avatar softwares to make these videos? Why would a company hire you or me to make these avatar videos?"
 
 *Put the phone down.*
 
 > They said sorry first. That's what hurt.
 
-> But it's a fair question. My job is walking up to strangers with a microphone and turning it into adverts.
+*Look off camera.*
+
+> **YOU:** Claude. Is that true?
+
+*Cut to the animated computer in his office. He gives his real answer, whatever it is. Back to you. Say nothing for two seconds.*
+
+> My job is walking up to strangers with a microphone and turning it into adverts.
 
 *Screenshot, no name, no logo, "converted from euros" in the corner.*
 
 > This was one day of it, in Birmingham. 15,071 purchases. A dollar fifty-three each.
-> AI doesn't need a day. And it doesn't need a coat.
+> He doesn't need a day. And he doesn't need a coat.
 
 ## 0:50 THE CHALLENGE
 
@@ -59,15 +72,17 @@ Anything in [square brackets] gets the real number or answer on the day.
 > Same product. Same street. They won't know which one's AI.
 > I can't help him. And if he wins, I have to say so, on here, where my clients are.
 
-*Cut to Colin. Cursor blinking.*
+> **YOU:** Do you want my job?
 
-> He doesn't look worried.
+*His real answer. Then to camera:*
+
+> He's not even been here ten minutes.
 
 ## 1:15 GETTING READY
 
-*No talking. Twelve seconds. Big serious orchestral music. Close-ups cut to the beat: you zip up a yellow hi-vis that says **HUMAN** on the back. You straighten Colin's tie. Marker lid. Laptop lid.*
+*No talking. Twelve seconds. Big serious orchestral music. Close-ups cut to the beat: you zip up a yellow hi-vis that says **HUMAN** on the back. In the cartoon office he's looking down at his own tie. Marker lid. Shed door.*
 
-*Last shot: the two of you side by side, facing camera. Music stops dead.*
+*Split screen: you on the left, him on the right, both staring at camera. Music stops dead.*
 
 > Right.
 
@@ -75,7 +90,7 @@ Anything in [square brackets] gets the real number or answer on the day.
 
 > First problem. I don't have a product.
 
-*You open a kitchen drawer. Look into it for far too long. Take out a wooden spoon.*
+*You open a drawer in the shed. Look into it for far too long. Take out a wooden spoon.*
 
 *Product shot. Black background, spoon turning slowly on a white plate, perfume-advert music. Five seconds. Then go wide: it's you, spinning the plate with one finger and holding a desk lamp. You notice the camera. Music stops.*
 
@@ -88,25 +103,31 @@ Anything in [square brackets] gets the real number or answer on the day.
 
 ## 2:10 THE INTERVIEW
 
-*You behind a table in a shirt and jacket. Colin opposite, on a cushion.*
+*Same chair, but now you're wearing a jacket. He's in his office. Cut back and forth like a proper call.*
 
 > **YOU:** Thanks for coming in. Did you find it alright?
 
-*Cursor blinks.*
-
 > **YOU:** What's your biggest weakness?
 
-*Type it in for real. Read out exactly what it says, all of it. If it goes on, check your watch.*
+*Let him go on. If he goes on for ages, check your watch.*
 
-> **YOU:** Have you got any questions for me?
+> **YOU:** Where do you see yourself in five years?
 
-*Hold on the cursor. Three seconds. Then to camera:*
+> **YOU:** Can you start outside?
+
+*When he says he hasn't got a body, cut to the wide shot of his office for the first time: a monitor on a pile of books on an office chair. Take it as an excuse.*
+
+> **YOU:** Right. So you don't drive.
+
+*To camera:*
 
 > He never asked about money. He's hired.
 
-## 2:55 COLIN MAKES THE AD
+## 2:55 CLAUDE MAKES THE AD
 
-*Screen recording, clock running. Type: "Write me a street interview ad for a wooden spoon."*
+*Clock running. Say it out loud:*
+
+> **YOU:** Write me a street interview ad for a wooden spoon.
 
 > [Nine] seconds. That's normally my morning.
 
@@ -116,7 +137,7 @@ Anything in [square brackets] gets the real number or answer on the day.
 
 > And I'm not against this. Half my business runs on it. Research, first drafts, admin.
 
-*Scoreboard, marker on cardboard: **COLIN 1, RYAN 0***
+*Scoreboard, marker on cardboard: **CLAUDE 1, RYAN 0***
 
 > Now he needs somebody to be in it.
 
@@ -128,24 +149,24 @@ Anything in [square brackets] gets the real number or answer on the day.
 
 > She really likes that spoon.
 
-*Scoreboard: **COLIN 2, RYAN 0***
+*Scoreboard: **CLAUDE 2, RYAN 0***
 
 ## 4:20 IT'S OVER
 
-*You look at the scoreboard. You look at Colin. Sad piano.*
+*You look at the scoreboard. You look at Claude. Sad piano.*
 
 > Right. Well. That's that, then.
 > He's quicker than me, he's cheaper than me, and she's got better hair.
 
-*You take the hi-vis off. Fold it. Put it on the table. Turn the light off. Door shuts. Black. Hold for three seconds, no longer.*
+*You take the hi-vis off. Fold it. Put it on the table. Turn the shed light off. Door shuts. Black. Hold for three seconds, no longer.*
 
-*Door opens. Light on. You walk back in, pick Colin up, put him under your arm, and leave again. Piano stops when the door shuts.*
+*Door opens. Light on. You walk back in, pick up the laptop we've never seen until now, put it under your arm, and leave again. Piano stops when the door shuts.*
 
 **TURN 2: they think AI's won and we're finished. He hasn't done the actual job yet.**
 
-## 4:45 COLIN GOES OUTSIDE
+## 4:45 CLAUDE GOES OUTSIDE
 
-*Street. You put him on the stool. It's the shot from the start, but now we know him. Hi-vis back on. You put a scarf on him.*
+*Street. You put him on the stool. No office, no headset. He's just a laptop in a tie. It's the shot from the start, but now we know him. Hi-vis back on. You put a scarf on him.*
 
 > That's the easy bit done. This is the job. Stopping people.
 > He's got half an hour. I can't touch him.
@@ -171,7 +192,7 @@ Anything in [square brackets] gets the real number or answer on the day.
 
 ## 6:00 THE SERIOUS BIT
 
-*Same bench. Colin next to you. No music. No jokes.*
+*Same bench. Claude next to you. No music. No jokes.*
 
 > I've actually done this before. Sent somebody else out to do it, and not watched.
 > This year I landed the biggest deal I've ever had. I was in a villa in Bali, so I paid people I'd never met to film it. I never checked it.
@@ -198,7 +219,7 @@ Anything in [square brackets] gets the real number or answer on the day.
 
 **TURN 3: they think the expert's here to show him how it's done. Same result as the laptop.**
 
-> Colin's watching this.
+> Claude's watching this.
 
 *Then the answers get longer. The only questions that matter:*
 
@@ -232,11 +253,11 @@ Anything in [square brackets] gets the real number or answer on the day.
 
 > [13, 8.] To me.
 
-*You shake Colin's hand. There isn't one. You shake the lid.*
+*You shake Claude's hand. There isn't one. You shake the lid.*
 
-**If Colin wins:**
+**If Claude wins:**
 
-> [12, 9.] To Colin.
+> [12, 9.] To Claude.
 
 *Take his tie off him. Put it on yourself.*
 
@@ -295,13 +316,13 @@ Anything in [square brackets] gets the real number or answer on the day.
 
 > Right. I'm going outside.
 
-*Door shuts. Empty kitchen, dark. Music fades. It's finished. Hold for four seconds.*
+*Door shuts. Empty shed, dark. Music fades. It's finished. Hold for four seconds.*
 
-*Colin's screen lights up on its own.*
+*His screen lights up on its own. Cut to the cartoon office. He's alone, looking at a poster of a beach.*
 
-> **COLIN:** Excuse me. Have you got a minute?
+> **CLAUDE:** Excuse me. Have you got a minute?
 
-*Nothing. Then the kettle clicks on.*
+*Nothing. Then, in the dark shed, the kettle clicks on.*
 
 **TURN 5: they think it's ended. He finally got a yes.**
 
@@ -313,14 +334,14 @@ Anything in [square brackets] gets the real number or answer on the day.
 
 **Order tonight:** 50 wooden spoons, a yellow hi-vis and white tape to write HUMAN on the back, a clip-on tie, a thick black marker, a big cardboard box, two buckets. A green sheet if you want to be stood inside the screens.
 
-**Tue 29 Dec, at home:**
-1. Comment, challenge, getting ready, product, interview.
-2. Colin makes the ad, screen recorded. **First take only,** don't rerun it to get a funnier answer.
+**Tue 29 Dec, in the shed:**
+1. The comment, challenge, getting ready, product, interview.
+2. Claude makes the ad. **First take only,** don't rerun it to get a funnier answer.
 3. It's over. Film the walk out and the walk back in one go, camera doesn't move.
 4. After dark: the goodbye and the kettle.
 5. Send me the AI ad, voice only, no music on it.
 
-**Wed 30 Dec, city centre, 11:00 to 13:00:** the opening shot, Colin's half hour, the serious bit on the bench, then your go. Send me the clips and I'll cut your 20 second ad for the vote.
+**Wed 30 Dec, city centre, 11:00 to 13:00:** the opening shot, Claude's half hour, the serious bit on the bench, then your go. Send me the clips and I'll cut your 20 second ad for the vote.
 
 **Sat 2 Jan, same street:** the vote, then the result there and then.
 
@@ -330,11 +351,13 @@ Anything in [square brackets] gets the real number or answer on the day.
 3. Mark where it ends up on the back of the card. If they don't move it, it counts the same.
 4. The front decides who won. Don't show anyone the back until the end.
 
-**Thumbnail, shoot it Wednesday:** you and Colin side by side on the pavement. He's in the tie with the mic. You're holding cardboard that says **HUMAN**, looking like you've just been let go.
+**Thumbnail, shoot it Wednesday:** you and Claude side by side on the pavement. He's in the tie with the mic. You're holding cardboard that says **HUMAN**, looking like you've just been let go.
 
-**Honest bits:** Colin's answers are what the AI really typed. Every voter gets told straight after they vote, and signs the release. Adults only. The turns are jokes. The numbers never are.
+**How to record Claude:** open the Claude app on your phone, voice mode on, speaker up. Camera on you. Screen record the phone with sound at the same time so I get his voice clean. Leave a second of quiet before and after he talks. Look at the same spot off camera every time. Then send me both and I'll build all his bits.
 
-**Colin's voice:** the laptop's own robot voice. The worse it sounds, the better he is.
+**Honest bits:** his answers are what he really said, never written or changed. He's cut for length only. Every voter gets told straight after they vote, and signs the release. Adults only. The turns are jokes. The numbers never are.
+
+**His voice:** in the shed it's Claude's own voice. Outside it's the laptop's robot voice saying the same line every 20 seconds.
 
 ---
 
@@ -345,6 +368,7 @@ Anything in [square brackets] gets the real number or answer on the day.
 - Fast cuts through the work. When a joke lands, hold the shot still for a second.
 - Don't stay in one look longer than about 15 seconds unless a stranger's talking.
 - Graphics are cardboard and black marker, filmed for real. Nothing glossy.
-- Captions on Colin and the strangers, not on you.
+- Captions on Claude and the strangers, not on you.
+- **Claude's character:** made in Blender, moves in small jerky steps like stop motion. The camera never moves in his office. The first shot is only ever his face, so the wide shot (a monitor on a pile of books on an office chair) is a surprise.
 - Real recorded music cleared for YouTube, mostly classical, each track OK'd by Ryan first. None under the serious bit, the long answers or the count.
 - No zooms on faces, no meme clips.
