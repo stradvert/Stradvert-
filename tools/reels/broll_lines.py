@@ -15,7 +15,7 @@ J=dict(
  D3=(('su2',6.75),7.2,['Ask *better questions*'],'(get better ads)',300,'323',35))
 k,out=sys.argv[1:3]; J['B1b']=J['B1'][:5]+('518',20)
 J['D3a']=J['D3'][:5]+('869',30); J['D3b']=J['D3'][:5]+('22',54); J['D3c']=J['D3'][:5]+('412',30)
-J['E1']=(('sun',5.72),7.0,["Some founders never hear","that they're *doing well*"],'(send this to one)',330,'592',54)
+J['D3e']=J['D3'][:5]+('592',84); J['E1']=(('sun',5.72),7.0,["Some founders never hear","that they're *doing well*"],'(send this to one)',330,'592',54)
 sp={'E1':.7}.get(k,1); s,d,l1,l2,cy,mu,ms=J[k]; n=round(d*F)
 S1=92 if len(l1)==1 else 80; h1=int(S1*1.08)*len(l1)
 T=[text(l1,S1,cy-34),text([l2],54,cy-34+h1/2+58)]

@@ -506,11 +506,12 @@ Log the type for every new post. Compare views, skip rate, average watch, shares
 | B-roll line C2, "Some founders let the customer do the talking" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | REJECTED by Ryan 27 Dec. Do not queue |
 | B-roll line D2, "Stranger by stranger" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | REJECTED by Ryan 27 Dec. Do not queue |
 | B-roll line B2, "Me telling the founder the ugly ad is winning" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | REJECTED by Ryan 27 Dec. Do not queue |
-| B-roll line D3, "Ask better questions" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | LIKED by Ryan 27 Dec, music rejected. Two new music versions waiting for approval |
+| B-roll line D3, "Ask better questions" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | LIKED, first three tracks rejected. New version uses the same piano as the founder line, waiting for approval |
 | B-roll line B3, "Another ring light testimonial" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | REJECTED by Ryan 27 Dec. Do not queue |
 | B-roll line C3, "Some clients send the dashboard" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | REJECTED by Ryan 27 Dec. Do not queue |
-| Pause game, "Bet you can't pause at the right time" (3.7s, `tools/reels/pause_game/`, unposted beach walk) | DM (hidden frame) | Built 27 Dec, waiting for approval |
-| "Some founders never hear that they're doing well / (send this to one)" (7s, `tools/reels/broll_lines.py` key E1) | Send | Built 27 Dec, waiting for approval. Rooftop location seen before, this stretch not used in our cuts |
+| Pause game, beach walk version (3.7s) | DM (hidden frame) | REJECTED by Ryan 27 Dec: likes the idea, wanted a better clip. Do not queue |
+| Pause game, shove version (4.3s, `tools/reels/pause_game/shove.py`, own sound, no music) | DM (hidden frame) | Built 27 Dec, waiting for approval. Night clip from Dec 2024; no matching caption in our post history |
+| "Some founders never hear that they're doing well / (send this to one)" (7s, `tools/reels/broll_lines.py` key E1) | Send | Ryan 27 Dec: "That one's good". Slot to confirm |
 | Chad creatives, cinematic movie crop (18s) | None | Ryan posted a version himself as a trial reel, 26 Dec (most likely reel DharKgjs-uJ, live 15:39 London, going by time and caption) |
 | Shovel, main AI video, Spot the AI, Five years, Job cuts | Link in caption | Queued 26 to 30 Dec |
 
@@ -556,3 +557,5 @@ Ryan's own format: his sound, quick b-roll, big captions, no voiceover. He wants
 - Send-it source: 2,604,713 views, 7 seconds, sentimental piano, warm and about one person. Not a joke.
 - Music: Instagram's own licensed library can be attached to a scheduled reel once Instagram is reconnected in the posting tool.
 - Never post three weak videos in a row. Fewer and better.
+- Music verdict so far: the slow emotional piano on the founder line is the only stock track Ryan has liked in this set. Start there. If a clip has good sound of its own, use that and no music.
+- Pause games need something happening in the clip (a shove, a fall), not just a walk.
