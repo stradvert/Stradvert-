@@ -511,7 +511,9 @@ Log the type for every new post. Compare views, skip rate, average watch, shares
 | B-roll line C3, "Some clients send the dashboard" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | REJECTED by Ryan 27 Dec. Do not queue |
 | Pause game, beach walk version (3.7s) | DM (hidden frame) | REJECTED by Ryan 27 Dec: likes the idea, wanted a better clip. Do not queue |
 | Pause game, shove version (4.3s, `tools/reels/pause_game/shove.py`, own sound, no music) | DM (hidden frame) | Approved. Queued as a trial reel, 28 Dec 10:05 London (job 9fb29cf1a38448e2aad34ddacc73092b) |
-| "Some founders never hear that they're doing well / (send this to one)" (7s, `tools/reels/broll_lines.py` key E1) | Send | Ryan 27 Dec: "That one's good". Slot to confirm |
+| "Some founders never hear that they're doing well / (send this to one)" (7s, `tools/reels/broll_lines.py` key E1) | Send | Approved. Queued as a trial reel, 28 Dec 14:05 London (job 053959dd817846d7a15e790f467cd337) |
+| "Some brands have a winning ad and 10 more ready for when it dies" (7s, `tools/reels/laptop_flex.py lead`) | DM STREET, on screen at the end | Shown to Ryan 27 Dec, not queued |
+| "Some founders have a profitable business and 8 hours of sleep" (7s, `tools/reels/laptop_flex.py reach`) | None | Shown to Ryan 27 Dec, not queued |
 | Chad creatives, cinematic movie crop (18s) | None | Ryan posted a version himself as a trial reel, 26 Dec (most likely reel DharKgjs-uJ, live 15:39 London, going by time and caption) |
 | Shovel, main AI video, Spot the AI, Five years, Job cuts | Link in caption | Queued 26 to 30 Dec |
 
@@ -559,3 +561,8 @@ Ryan's own format: his sound, quick b-roll, big captions, no voiceover. He wants
 - Never post three weak videos in a row. Fewer and better.
 - Music verdict so far: the slow emotional piano on the founder line is the only stock track Ryan has liked in this set. Start there. If a clip has good sound of its own, use that and no music.
 - Pause games need something happening in the clip (a shove, a fall), not just a walk.
+
+
+**Live check, 27 Dec 14:58 UTC:** main feed "AI then and now" 1,276 views in under two hours, 13 likes, 33.8% skip, 17.3 s average watch. The Spot the AI trial of the same idea had 1,189 views, 3 likes, 41.3% skip, 9.2 s after 17 hours. Eye colour argument 719 views in its first hour, 10.5% skip.
+
+**Laptop flex format (27 Dec):** one still shot at the laptop, one line of text ("Some [people] have [thing one] and [thing two they envy]"), a borrowed voice clip under it. Unposted laptop takes so far: ist_5840, ist_5843, ist_5844.
