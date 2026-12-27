@@ -3,15 +3,15 @@ FPS=15; y,sr=librosa.load('call.wav',sr=16000); OFF=326
 def env(t,w=.07):
     a=int((t-OFF-w/2)*sr); s=y[a:a+int(w*sr)]; return 20*math.log10(np.sqrt(np.mean(s**2))+1e-6),float(np.sum(np.abs(np.diff(np.sign(s))))/2/len(s))
 # clip list: (kind,view,src in,src out,'src'|'amb')
-TL=[('ryan','a',337.55,341.6,'src'),('bot','med',343.2,346.7,'src'),('bot','wide',346.7,348.2,'src'),('ryan','b',348.2,349.95,'src'),('bot','med',351.3,355.2,'src'),('ryan','c',355.2,358.15,'src'),
-('bot','close',359.7,365.85,'src'),('ryan','d',366.15,370.6,'src'),('bot','med',372.1,376.67,'src'),('bot','med',376.67,377.2,'amb'),('bot','med',376.67,378.05,'src'),('bot','med',378.05,379.15,'amb'),
-('ryan','e',384.05,386.7,'src'),('bot','wide',388.2,390.65,'src'),('bot','wide',391.8,393.5,'src'),('bot','wide',393.5,396.7,'amb')]
+TL=[('ryan','a',337.55,341.6,'src'),('bot','med',343.2,346.7,'src'),('bot','wide',346.7,348.2,'src'),('ryan','b',348.2,349.95,'src'),('bot','med',351.3,355.2,'src'),('ryan','c',355.2,358.35,'src'),
+('bot','close',359.7,366.05,'src'),('ryan','d',366.15,370.6,'src'),('bot','med',372.1,376.67,'src'),('bot','med',376.67,377.2,'amb'),('bot','med',376.67,378.05,'src'),('bot','med',378.05,379.15,'amb'),
+('ryan','e',384.05,386.7,'src'),('bot','wide',388.2,390.65,'src'),('bot','wide',391.8,392.2,'amb'),('bot','wide',393.5,396.7,'amb')]
 K={0:[],1:[(343.2,{}),(343.8,dict(tilt=.06,turn=.06)),(345,dict(tilt=-.06,turn=-.08)),(346.1,dict(nod=.04))],
 2:[(346.7,dict(turn=.12)),(347.15,dict(nod=.3,turn=.06))],
 4:[(351.3,dict(turn=-.06,tilt=-.04)),(352.5,dict(tilt=.08,rock=.02)),(353.6,dict(tilt=-.04,turn=.06)),(354.7,dict(nod=.04))],
 6:[(359.7,dict(turn=.1)),(360.3,dict(lean=.04)),(361.9,dict(lean=.08,tilt=.04)),(363.9,dict(lean=.12)),(365.1,dict(lean=.1,tilt=-.06))],
 8:[(372.1,dict(nod=.08,turn=-.12)),(373,dict(nod=.14,turn=-.3,tilt=-.04)),(375.3,{})],9:[(376.67,{})],10:[(376.67,{}),(377.45,dict(turn=.7,tilt=.04))],11:[(378,dict(turn=.7,tilt=.04))],
-13:[(388.2,dict(turn=.1)),(388.9,dict(tilt=.06,turn=.1)),(389.6,dict(turn=.06))],14:[(391.8,dict(nod=.1)),(392.7,{})],15:[]}
+13:[(388.2,dict(turn=.1)),(388.9,dict(tilt=.06,turn=.1)),(389.6,dict(turn=.06))],14:[(391.8,dict(turn=.06))],15:[]}
 FK={1:dict(br=.6),2:dict(ez=-1,br=.8),4:dict(br=.2),6:dict(lid=.5,an=.3,br=-.5),8:dict(ex=-.8,ez=-.6,br=.7),9:{},10:dict(br=.5),11:dict(ex=.9,br=.9,lid=1.1),13:dict(br=.4),14:dict(br=.3),15:dict(br=.5)}
 bl=[343.9,346.0,347.75,351.6,353.55,360.9,363.7,372.9,375.0,377.5,378.75,388.6,390.3,392.0]
 out=[];n=0
