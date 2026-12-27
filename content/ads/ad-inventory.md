@@ -499,18 +499,18 @@ Log the type for every new post. Compare views, skip rate, average watch, shares
 | Ryan story 4, "Wait for what he says about his dad" (20s) | DM STREET | Approved. Queued as a trial reel, 28 Dec 20:05 London (job 642473bbdb624696974e5a67839e2689) |
 | Ryan story 5, "He thinks he's won a prize" (21s) | DM STREET | Approved. Queued as a trial reel, 31 Dec 18:05 London (job 2b3f7d91f7ca45b78da42af7302d50d9) |
 | Ryan story 6, "Wait for his last answer" (20s) | DM STREET | Approved. Queued as a trial reel, 29 Dec 20:05 London (job 3fb533bd601c4b889b66fa1916d5688a) |
-| Eye colour debate, "Most attractive eye colour?" (19s, `tools/reels/eye_colour_debate.py`) | DM STREET (soft ending: "This was us filming an ad for a mobile app. Want the same for yours?") | Approved, ending added at Ryan's request. Queued as a trial reel, 27 Dec 14:05 London (job 62fd68210a564f629b6d3ad16af2fc3e). Same argue-in-the-comments trigger as the 97,000 view "Do you agree" reel. Eye Pic Birmingham footage: a 60s and a 65s eye colour cut (27 Apr, 14 May) got about 2,740 views each and may share clips |
+| Eye colour debate, "Most attractive eye colour?" (19s, `tools/reels/eye_colour_debate.py`) | DM STREET (soft ending: "This was us filming an ad for a mobile app. Want the same for yours?") | Approved, ending added at Ryan's request. Posted as a trial reel, 27 Dec 14:05 London (job 62fd68210a564f629b6d3ad16af2fc3e). Same argue-in-the-comments trigger as the 97,000 view "Do you agree" reel. Eye Pic Birmingham footage: a 60s and a 65s eye colour cut (27 Apr, 14 May) got about 2,740 views each and may share clips |
 | B-roll line B1, "Media buyers in week three" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | REJECTED by Ryan 27 Dec. Do not queue |
 | B-roll line C1, "Some media buyers will fight for the weird ad" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | REJECTED by Ryan 27 Dec. Do not queue |
 | B-roll line D1, "Twenty no's for one yes" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | REJECTED by Ryan 27 Dec. Do not queue |
 | B-roll line C2, "Some founders let the customer do the talking" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | REJECTED by Ryan 27 Dec. Do not queue |
 | B-roll line D2, "Stranger by stranger" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | REJECTED by Ryan 27 Dec. Do not queue |
 | B-roll line B2, "Me telling the founder the ugly ad is winning" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | REJECTED by Ryan 27 Dec. Do not queue |
-| B-roll line D3, "Ask better questions" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | LIKED, first three tracks rejected. New version uses the same piano as the founder line, waiting for approval |
+| B-roll line D3, "Ask better questions" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | Approved with the founder-line piano. Queued as a trial reel, 29 Dec 10:05 London (job 8628cb913aed403890215850707b6413) |
 | B-roll line B3, "Another ring light testimonial" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | REJECTED by Ryan 27 Dec. Do not queue |
 | B-roll line C3, "Some clients send the dashboard" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | REJECTED by Ryan 27 Dec. Do not queue |
 | Pause game, beach walk version (3.7s) | DM (hidden frame) | REJECTED by Ryan 27 Dec: likes the idea, wanted a better clip. Do not queue |
-| Pause game, shove version (4.3s, `tools/reels/pause_game/shove.py`, own sound, no music) | DM (hidden frame) | Built 27 Dec, waiting for approval. Night clip from Dec 2024; no matching caption in our post history |
+| Pause game, shove version (4.3s, `tools/reels/pause_game/shove.py`, own sound, no music) | DM (hidden frame) | Approved. Queued as a trial reel, 28 Dec 10:05 London (job 9fb29cf1a38448e2aad34ddacc73092b) |
 | "Some founders never hear that they're doing well / (send this to one)" (7s, `tools/reels/broll_lines.py` key E1) | Send | Ryan 27 Dec: "That one's good". Slot to confirm |
 | Chad creatives, cinematic movie crop (18s) | None | Ryan posted a version himself as a trial reel, 26 Dec (most likely reel DharKgjs-uJ, live 15:39 London, going by time and caption) |
 | Shovel, main AI video, Spot the AI, Five years, Job cuts | Link in caption | Queued 26 to 30 Dec |
