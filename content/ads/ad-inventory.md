@@ -570,3 +570,5 @@ Ryan's own format: his sound, quick b-roll, big captions, no voiceover. He wants
 **Live check, 27 Dec 16:11 UTC:** eye colour argument 1,698 views in two hours, 30.8% skip, 10.7 s average watch, 1 like. Main feed "AI then and now" 1,374 views, 14 likes, 3 saves, 1 share, 36.4% skip, 17.8 s average watch.
 
 **Next voiceovers:** `voiceovers-2026-12-27.md`.
+
+**Next main feed post (27 Dec, 16:38 UTC):** eye colour argument leads: 2,242 views in two and a half hours, past the 1,100 to 1,370 views where the other trials stopped. 29.5% skip, 10.7 s average watch, but 1 like and no shares. Backup: The Cruise Hook, 1,370 views, 11 likes, 14.5 s average watch. Promote by sharing the trial to everyone in the Instagram app, never by uploading it again. Check again 28 Dec 12:30 before Ryan shares it. Ryan cleared tonight's, Monday's and Tuesday's queue on 27 Dec.
