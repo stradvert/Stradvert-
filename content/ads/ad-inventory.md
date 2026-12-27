@@ -488,7 +488,7 @@ Log the type for every new post. Compare views, skip rate, average watch, shares
 | My Edits or Their Team | Mixed: "follow to find out" and link on the end card, link in caption | Trial reel, 26 Dec 16:05 |
 | Eye Pic LA, flip off the beam (30s) | None | Approved. Queued as a trial reel, 27 Dec 10:05 London (job b5bac593584a4dd68ca92e2fc4df3e8c) |
 | Eye Pic LA, "I never look at them in the mirror" (28s) | DM | Approved. Queued as a trial reel, 27 Dec 18:05 London (job f5e5ed0e997748c5a68ebad627348e0a) |
-| Eye Pic Birmingham, "girls with eyelashes" (27s) | Follow | Approved. Queued as a trial reel, 27 Dec 16:05 London (job e81695ef5f27470982b657404929593e) |
+| Eye Pic Birmingham, "girls with eyelashes" (27s) | Follow | Posted as a trial reel, 27 Dec 16:05 London (job e81695ef5f27470982b657404929593e). DELETED by Ryan minutes later: he did not like it. Do not repost |
 | Eye Pic Birmingham, "oh, you're kidding", four attempts (26s) | None | Approved. Queued as a trial reel, 27 Dec 20:05 London (job 5af9c64b4daf43258aa4ed11e7dfb957) |
 | My name is Ryan 1, "Meet your new focus group" (13s) | DM | Approved. Queued as a trial reel, 27 Dec 22:05 London (job b97affc764a2400abb8c0eb2b991b9d6) |
 | My name is Ryan 2, "This is what a marketing meeting looks like" (13s) | None | Approved. Queued as a trial reel, 28 Dec 12:05 London (job 8dfc3a5553f843bfa80cf8c38fcf84a0) |
@@ -566,3 +566,7 @@ Ryan's own format: his sound, quick b-roll, big captions, no voiceover. He wants
 **Live check, 27 Dec 14:58 UTC:** main feed "AI then and now" 1,276 views in under two hours, 13 likes, 33.8% skip, 17.3 s average watch. The Spot the AI trial of the same idea had 1,189 views, 3 likes, 41.3% skip, 9.2 s after 17 hours. Eye colour argument 719 views in its first hour, 10.5% skip.
 
 **Laptop flex format (27 Dec):** one still shot at the laptop, one line of text ("Some [people] have [thing one] and [thing two they envy]"), a borrowed voice clip under it. Unposted laptop takes so far: ist_5840, ist_5843, ist_5844.
+
+**Live check, 27 Dec 16:11 UTC:** eye colour argument 1,698 views in two hours, 30.8% skip, 10.7 s average watch, 1 like. Main feed "AI then and now" 1,374 views, 14 likes, 3 saves, 1 share, 36.4% skip, 17.8 s average watch.
+
+**Next voiceovers:** `voiceovers-2026-12-27.md`.
