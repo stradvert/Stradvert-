@@ -499,13 +499,23 @@ Log the type for every new post. Compare views, skip rate, average watch, shares
 | Ryan story 4, "Wait for what he says about his dad" (20s) | DM STREET | Approved. Queued as a trial reel, 28 Dec 20:05 London (job 642473bbdb624696974e5a67839e2689) |
 | Ryan story 5, "He thinks he's won a prize" (21s) | DM STREET | Approved. Queued as a trial reel, 31 Dec 18:05 London (job 2b3f7d91f7ca45b78da42af7302d50d9) |
 | Ryan story 6, "Wait for his last answer" (20s) | DM STREET | Approved. Queued as a trial reel, 29 Dec 20:05 London (job 3fb533bd601c4b889b66fa1916d5688a) |
-| Eye colour debate, "Most attractive eye colour?" (14s, `tools/reels/eye_colour_debate.py`) | None | Built 27 Dec, waiting for approval. Same argue-in-the-comments trigger as the 97,000 view "Do you agree" reel. Eye Pic Birmingham footage: a 60s and a 65s eye colour cut (27 Apr, 14 May) got about 2,740 views each and may share clips |
+| Eye colour debate, "Most attractive eye colour?" (19s, `tools/reels/eye_colour_debate.py`) | DM STREET (soft ending: "This was us filming an ad for a mobile app. Want the same for yours?") | Approved, ending added at Ryan's request. Queued as a trial reel, 27 Dec 14:05 London (job 62fd68210a564f629b6d3ad16af2fc3e). Same argue-in-the-comments trigger as the 97,000 view "Do you agree" reel. Eye Pic Birmingham footage: a 60s and a 65s eye colour cut (27 Apr, 14 May) got about 2,740 views each and may share clips |
+| B-roll line B1, "Media buyers in week three" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | Built 27 Dec, waiting for approval. Proposed slot Mon 28 Dec 10:05 |
+| B-roll line C1, "Some media buyers will fight for the weird ad" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | Built 27 Dec, waiting for approval. Proposed slot Mon 28 Dec 14:05 |
+| B-roll line D1, "Twenty no's for one yes" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | Built 27 Dec, waiting for approval. Proposed slot Mon 28 Dec 16:05 |
+| B-roll line C2, "Some founders let the customer do the talking" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | Built 27 Dec, waiting for approval. Proposed slot Tue 29 Dec 10:05 |
+| B-roll line D2, "Stranger by stranger" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | Built 27 Dec, waiting for approval. Proposed slot Tue 29 Dec 14:05 |
+| B-roll line B2, "Me telling the founder the ugly ad is winning" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | Built 27 Dec, waiting for approval. Proposed slot Tue 29 Dec 16:05 |
+| B-roll line D3, "Ask better questions" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | Built 27 Dec, waiting for approval. Proposed slot Wed 30 Dec 10:05 |
+| B-roll line B3, "Another ring light testimonial" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | Built 27 Dec, waiting for approval. Proposed slot Wed 30 Dec 14:05 |
+| B-roll line C3, "Some clients send the dashboard" (6 to 9s, `tools/reels/broll_lines.py`) | Follow (caption) | Built 27 Dec, waiting for approval. Proposed slot Wed 30 Dec 16:05 |
 | Chad creatives, cinematic movie crop (18s) | None | Ryan posted a version himself as a trial reel, 26 Dec (most likely reel DharKgjs-uJ, live 15:39 London, going by time and caption) |
 | Shovel, main AI video, Spot the AI, Five years, Job cuts | Link in caption | Queued 26 to 30 Dec |
 
 ## More than three a day, from 26 Dec 2026 (Ryan's call)
 
 - Ryan: three posts a day is weak. Fill the days with fresh edits of unused Drive footage and proper re-edits of viral videos, in the style of the Eye Pic cut. He watches and clears each one before it is queued.
+- B-roll line test (built 27 Dec, nine videos, three styles): B = relatable line for the buyer, C = line people send to someone, D = short mantra. Slots rotate so each style gets each time of day once. Compare at 12 to 18 hours on follows per view, how many watch to the end, and shares. Drop the weakest style, make three more of the strongest, winners go to everyone within two days.
 - Eye Pic 1, 2 and 3 share 42 to 61% of their footage, so they sit four days apart (26 Dec, 30 Dec, 3 Jan).
 - "Get in touch" (his own post, 26 Dec 10:56 UTC): 1,235 views in about two hours, skip rate 24.2%, average watch 5.6 s. Lowest skip rate of the week. Content not seen here yet.
 - New footage source: the Eye Pic Los Angeles (8 interviews) and Birmingham (4 interviews) folders in Drive. Clean, no captions, each with a matching picture of that person's eye. LA 2 and 5 and Birmingham 3 and 4 used in the four edits above.

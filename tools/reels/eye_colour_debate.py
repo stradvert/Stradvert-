@@ -17,7 +17,8 @@ S=[('e1',32.60,33.84,zc(1.6,.50,.57,.5,.45),[(['Blue eyes *beautiful*'],32.6)]),
  ('e1',61.48,63.60,zc(1.85,.40,.47,.47,.45),[(['*Blue*, yeah'],61.48),(['without question','of a doubt'],62.45)]),
  ('e6',200.18,201.44,zc(1.6,.33,.23,.45,.40),[(['I do think blue','are *special*'],200.18)]),
  ('e6',202.10,203.14,zc(2.0,.34,.23,.45,.42),[(["but they're *scary*"],202.1)]),
- ('e1',47.06,48.7,zc(2.1,.50,.735,.5,.47),[(['*Her* eyes'],47.06)])]
+ ('e1',47.06,48.7,zc(2.1,.50,.735,.5,.47),[(['*Her* eyes'],47.06)]),
+ ('e1',95.56,100.66,zc(1.6,.52,.47,.5,.42),[(['This was us filming an ad','for a *mobile app*'],95.56),(['Want the same for yours?','DM *STREET*'],98.1)])]
 out=sys.argv[1]; prev=len(sys.argv)>2; import cv2; TP=[None]
 def hide(fr):  # soften the phone notification so the sender's name can't be read; follows the app icon
     fr=fr.copy()
@@ -30,7 +31,7 @@ for k,a,b,fr,caps in S:
     for i,(l,t) in enumerate(caps):
         T.append((text(l,104,1420),q+round((t-a)*F),q+(round((caps[i+1][1]-a)*F) if i+1<len(caps) else n)))
     q+=n
-last=q-seg[-1][1]; T.append((text(TOP,92,330),0,last)); TOT=q
+last=q-seg[-1][1]-seg[-2][1]; T.append((text(TOP,92,330),0,last)); TOT=q
 sm=lambda f:round(f*SR/F); L=np.zeros(sm(TOT),np.float32); hp=butter(3,95,'hp',fs=SR,output='sos')
 for k,a,st,n in au:
     b=subprocess.run(['ffmpeg','-nostdin','-v','error','-ss',str(a),'-t',str(n/F),'-i',A[k],'-vn','-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout
@@ -55,6 +56,6 @@ for s,n in seg:
     lut=(255*(np.arange(256)/255)**(.78 if s[0]=='e7' else 1)).astype(np.uint8)
     A_=frames(s,n)
     if s[1]==47.06:
-        k=round((13.2-(TOT-n)/F)*F); REF=A_[k][755:815,288:335].copy(); A_=[hide(f) for f in A_]; print(hits)
+        k=27; REF=A_[k][755:815,288:335].copy(); A_=[hide(f) for f in A_]; print(hits)
     for fr in A_: fr=lut[fr]; e.stdin.write(paint(fr,q).tobytes()); q+=1
 e.stdin.close(); assert e.wait()==0; os.remove(wav); print('done',q)
