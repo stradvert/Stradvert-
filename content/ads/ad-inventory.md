@@ -496,9 +496,9 @@ Log the type for every new post. Compare views, skip rate, average watch, shares
 | My name is Ryan 4, "He let a stranger do this" (13s) | DM STREET | Version 2 made 27 Dec. Dropped 27 Dec: Ryan wants a story with an ending. Never queued |
 | My name is Ryan 5, "Your new head of marketing" (13s) | DM STREET | Version 2 made 27 Dec. Dropped 27 Dec: Ryan wants a story with an ending. Never queued |
 | My name is Ryan 6, "This is our 9 to 5" (13s) | DM STREET | Version 2 made 27 Dec. Dropped 27 Dec: Ryan wants a story with an ending. Never queued |
-| Ryan story 4, "Wait for what he says about his dad" (20s) | DM STREET | Made 27 Dec. Waiting for Ryan to watch, not queued |
-| Ryan story 5, "He thinks he's won a prize" (21s) | DM STREET | Made 27 Dec. Waiting for Ryan to watch, not queued |
-| Ryan story 6, "Wait for his last answer" (20s) | DM STREET | Made 27 Dec. Waiting for Ryan to watch, not queued |
+| Ryan story 4, "Wait for what he says about his dad" (20s) | DM STREET | Approved. Queued as a trial reel, 28 Dec 20:05 London (job 642473bbdb624696974e5a67839e2689) |
+| Ryan story 5, "He thinks he's won a prize" (21s) | DM STREET | Approved. Queued as a trial reel, 31 Dec 18:05 London (job 2b3f7d91f7ca45b78da42af7302d50d9) |
+| Ryan story 6, "Wait for his last answer" (20s) | DM STREET | Approved. Queued as a trial reel, 29 Dec 20:05 London (job 3fb533bd601c4b889b66fa1916d5688a) |
 | Chad creatives, cinematic movie crop (18s) | None | Ryan posted a version himself as a trial reel, 26 Dec (most likely reel DharKgjs-uJ, live 15:39 London, going by time and caption) |
 | Shovel, main AI video, Spot the AI, Five years, Job cuts | Link in caption | Queued 26 to 30 Dec |
 
