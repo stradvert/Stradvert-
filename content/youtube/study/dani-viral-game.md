@@ -75,6 +75,25 @@ Ryan's reference for the Going Human series, sent 27 Dec 2026: "the style, the e
 - **He speaks at about 150 words a minute overall**, but it swings from 230 down to under 50. Fast through the steps, then nothing.
 - **62 gaps of more than three seconds without a word, about five and a half minutes in total.** The long ones: putting the armour on (13 s), the cartoon goodbye (16 s), the first time the game works (13 s), pressing release (21 s).
 
+## Misdirection (Ryan's note, 27 Dec: "you think it's over and then things change to add anticipation")
+
+He makes the viewer sure of one thing, holds it, then flips it. From the captions:
+
+| When | They think | Then |
+|---|---|---|
+| 0:35 | He's denying it | The denial is the confession |
+| 14:33 | "They're never going to approve this" | Approved |
+| 20:51 | "We're good to go" | Denied, then accepted seconds later |
+| 21:31 | "50 downloads at most" | 60,000 |
+| 24:47 | They've popped off, job done | "This is not enough" |
+| 28:06 | "That's not going to happen" | "It happened" |
+| 30:01 | 20,000 sales, "perhaps this is my limit" | Front page |
+| 31:43 | "We actually did it. We went viral" | He gets found out |
+| 35:33 | "I sure hope he doesn't screw me over" | He does. The most replayed moment in the video |
+| 40:31 | "I'm going to shut up now" | One more skit |
+
+How Ryan does it: play the wrong version completely straight, let the music lie as well, hold it a second too long, then turn. Fake endings last three or four seconds. The jokes can mislead. A number, a result or a stranger's reaction never does.
+
 ## What people replay
 
 | Moment | What it is | Quiet around it |

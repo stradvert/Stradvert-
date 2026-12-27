@@ -25,6 +25,8 @@ Ryan's call, from Dani's "I Secretly Made a Viral Game" (`content/youtube/study/
 - He wears a hi-vis with HUMAN on the back all series, except when filming the actual ad.
 - Rotate at least five looks: full body cut-out stood inside the thing, straight-on kitchen, a skit set, black screen phone call, cardboard on a table, the street. No look lasts more than about 15 seconds unless a stranger is talking.
 - Take the talking out of the biggest turn in the story: 7 to 15 seconds, nothing said. Two or three of these per episode.
+- Misdirection is the main joke. Four or five turns per episode where the viewer thinks they know what's coming, or that it's over, and it changes. Play the wrong version straight, let the music lie, turn. Fake endings are three or four seconds. Never mislead on a number, a result or a stranger's reaction.
+- Keep the cast tiny and the premise sayable in one breath. Ryan said the first draft "didn't make sense" because it had too many characters and running gags. Show him pictures, not a long script.
 - Captions on other people only, one colour each. One small background detail changes all episode and is never mentioned.
 - The sell is one line at the end. Proof numbers appear once near the start and once near the end.
 - hookscore.py marks story openings as weak. Ignore it for these.
