@@ -4,6 +4,8 @@ P='/tmp/claude-0/s/309832187677/scratchpad/'; R=P+'sam/raw/'; K=P+'nm/k/'
 W,H,F=1080,1920,30; FD='/usr/share/fonts/opentype/inter/'; YE=(249,237,30); WH=(255,255,255)
 T0=2.223; N=391
 A=dict(jps=R+'big_jpstreet.mp4',hty=R+'big_honeytry.mp4',h3=R+'big_honey3.mp4',pan=R+'big_panda.mp4',su1=R+'big_suavs1.mp4',su2=R+'big_suavs2.mp4',lm5=R+'L_m5.mp4',noi=R+'x_noise.mp4',dan=R+'fun_DanceyBroll_miA.mp4',cam=K+'camden.mp4',brd=K+'brum_beard.mp4',br1=K+'ryan_brum1.mp4',br2=K+'ryan_brum2.mp4',br3=K+'ryan_brum3.mp4',shed=K+'ryan_shed.mp4',bh2=P+'bh/2.mp4',e1=P+'la/r/1p.mov',e3=P+'la/r/3p.mov')
+import glob,os
+A.update({os.path.basename(f)[:-4]:f for f in glob.glob(K+'*.mov')})
 # (source, start, zoom, centre x, centre y)
 B=[0,54,109,149,179,209,269]+[269+5*i for i in range(1,12)]+[329,N]
 V={
@@ -12,7 +14,13 @@ V={
 'meeting':dict(hook=['This is what a','*marketing meeting*','looks like'],hy=1290,end=["That's",'*street ads*'],ey=300,seg=[('dan',1.5,1.45,.5,.36),('jps',1198.15,1.25,.5,.62),('pan',20.05),('jps',1042.0,1.3,.6,.62),('e1',1.25),('lm5',31.3,1.2,.55,.4),
   ('cam',6.0),('h3',186.6),('br2',3.0),('su2',62.7),('pan',47.1),('hty',681.5),('bh2',35.6),('shed',29.1),('su1',154.5),('jps',354.1),('cam',17.2),('pan',122.9),('jps',764.4)]),
 'beatbox':dict(hook=["You're about to hire",'*a beatboxer*'],hy=1290,end=['Follow for','*street ads*'],ey=330,seg=[('noi',14.95,1.2,.5,.42),('br3',11.1),('brd',2.6,1.25,.6,.5),('hty',929.8),('e3',2.72),('cam',28.7),
-  ('cam',10.55),('jps',197.7),('su2',37.1),('pan',131.3),('lm5',24.4),('jps',103.85),('hty',333.3),('cam',12.6),('su1',210.5),('bh2',66.7),('h3',95.8),('jps',729.5),('shed',31.3)])}
+  ('cam',10.55),('jps',197.7),('su2',37.1),('pan',131.3),('lm5',24.4),('jps',103.85),('hty',333.3),('cam',12.6),('su1',210.5),('bh2',66.7),('h3',95.8),('jps',729.5),('shed',31.3)]),
+'close':dict(hook=['She let a stranger','*do this*'],hy=420,end=['DM me','*your brand*'],ey=420,seg=[('eyepics_490',76.4),('adforme_506',4.4),('ryanraws_66',2.4),('adforme_198',14.2),('raws2_101',24.5),('ryanraws_1850',60),
+  ('eyepics_52',6.2),('raws2_0',1.2),('honey4_516',8),('ryanraws_1104',8.3),('honey4_962',74.6),('eyepics_340',15.7),('adforme_60',3),('ryanraws_1238',6),('raws2_158',6.2),('honey4_464',6),('ryanraws_1300',55.4),('ryanraws_1464',8),('eyepics_490',89.5)]),
+'head':dict(hook=['Your new','*head of marketing*'],hy=1290,end=["That's",'*street ads*'],ey=1560,seg=[('honey4_464',29.5,1.3,.75,.6),('honey4_276',7.3),('honey4_584',.6),('adforme_198',26.0),('raws2_158',10.6),('eyepics_611',9),
+  ('raws2_101',13),('eyepics_128',15),('ryanraws_66',20),('honey4_962',34.5),('adforme_466',3),('eyepics_340',39.7),('ryanraws_1850',85),('honey4_128',7.6),('ryanraws_854',4),('eyepics_490',75),('ryanraws_1300',92),('raws2_20',3),('ryanraws_1300',122.0)]),
+'nine':dict(hook=['This is my','*9 to 5*'],hy=1290,end=['Follow for','*street ads*'],ey=1500,seg=[('adforme_466',6),('adforme_14',4.1),('honey4_464',1.2),('ryanraws_40',.9),('honey4_128',10.3),('eyepics_128',3),
+  ('ryanraws_1104',12),('ryanraws_1238',20),('eyepics_208',18-14.0),('raws2_66',6),('ryanraws_1850',40),('eyepics_490',45.5),('honey4_962',9.9),('ryanraws_1464',20),('eyepics_340',23.5),('honey4_516',20),('adforme_14',10.5),('ryanraws_854',8),('raws2_158',16.2)])}
 MID=[(['My'],57,64),(['name'],64,72),(['is'],72,84),(['*Ryan*'],84,109),(['I stop *strangers*'],109,149),(['*anywhere*'],149,179),(['this *close*'],179,209)]
 def text(lines,size,cy):
     fn=FD+('InterDisplay-Bold.otf' if __import__('os').path.exists(FD+'InterDisplay-Bold.otf') else 'Inter-Bold.otf')

@@ -493,6 +493,9 @@ Log the type for every new post. Compare views, skip rate, average watch, shares
 | My name is Ryan 1, "Meet your new focus group" (13s) | DM | Approved. Queued as a trial reel, 27 Dec 22:05 London (job b97affc764a2400abb8c0eb2b991b9d6) |
 | My name is Ryan 2, "This is what a marketing meeting looks like" (13s) | None | Approved. Queued as a trial reel, 28 Dec 12:05 London (job 8dfc3a5553f843bfa80cf8c38fcf84a0) |
 | My name is Ryan 3, "You're about to hire a beatboxer" (13s) | Follow | Approved. Queued as a trial reel, 29 Dec 12:05 London (job ec865e2e34154d7aba16d41bcad7cf79) |
+| My name is Ryan 4, "She let a stranger do this" (13s) | DM | Made 27 Dec. Waiting for Ryan to watch, not queued |
+| My name is Ryan 5, "Your new head of marketing" (13s) | None | Made 27 Dec. Waiting for Ryan to watch, not queued |
+| My name is Ryan 6, "This is my 9 to 5" (13s) | Follow | Made 27 Dec. Waiting for Ryan to watch, not queued |
 | Chad creatives, cinematic movie crop (18s) | None | Ryan posted a version himself as a trial reel, 26 Dec (most likely reel DharKgjs-uJ, live 15:39 London, going by time and caption) |
 | Shovel, main AI video, Spot the AI, Five years, Job cuts | Link in caption | Queued 26 to 30 Dec |
 
@@ -514,6 +517,7 @@ Ryan's own format: his sound, quick b-roll, big captions, no voiceover. He wants
 - **Builder:** `tools/reels/my_name_is_ryan.py`. One entry per version: hook line, 19 clips with start times, ending. Needs the clips and sound on disk (both stay out of git). Add `prev` as a third argument for a one-row preview.
 - **Rules:** no full-length shot used twice across versions, new first frame and new hook line every time, rotate the three endings, Ryan clears each one before it is queued.
 - **Footage limit:** Google Drive stops serving a big file after too many downloads, for up to 24 hours. Pull a few raws a day, cut the best seconds, delete the copy.
+- **27 Dec footage:** all six raws that Drive had limited came down. Clips kept on disk from Bali beach, Barcelona harbour, London (two shoots) and Birmingham. The Bali hotel clips are not used yet: check the host with Ryan first. One London raw has a child from about 9:40, so nothing after that was kept. The Birmingham raw is a guess the flag quiz with no client in it: worth its own street reel.
 
 ## Chad creatives, fast cut drop edit (made 26 Dec 2026)
 
