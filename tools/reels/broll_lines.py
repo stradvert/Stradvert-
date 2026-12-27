@@ -7,11 +7,11 @@ J=dict(
  B1=(('koa',19.0),7.6,['Media buyers in *week three*','of the same creative'],'(send help, or a stranger)',470,'175',30),
  B2=(('br2',0.0),6.0,['Me telling the founder the','*ugly ad* is the one winning'],'(it was filmed on a pavement)',345,'166',4),
  B3=(('car',9.0),7.6,['When the creator sends another','*ring light* testimonial'],'(the ad account has seen enough)',280,'299',15),
- C1=(('pan',137.0),7.5,['Some media buyers will','fight for the *weird ad*'],'(send this to yours)',330,'250',10),
+ C1=(('pan',137.0),7.5,['Some media buyers will','fight for the *weird ad*'],'(send this to yours)',330,'175',58),
  C2=(('honey4_962',73.0),7.5,['Some founders let the','*customer* do the talking'],'(they tend to win)',1390,'337',15),
  C3=(('jps',891.6),7.5,['Some clients send','the *dashboard* without','being asked'],'(keep those ones)',385,'262',15),
  D1=(('ryanraws_66',0.2),9.0,["Twenty no's for *one yes*"],'(that one yes is the ad)',1420,'192',15),
- D2=(('hty',728.2),9.0,['*Stranger* by stranger'],"(that's how the account gets built)",330,'229',10),
+ D2=(('hty',728.2),9.0,['*Stranger* by stranger'],"(that's how the account gets built)",330,'192',62),
  D3=(('su2',6.75),7.2,['Ask *better questions*'],'(get better ads)',300,'323',35))
 k,out=sys.argv[1:3]; s,d,l1,l2,cy,mu,ms=J[k]; n=round(d*F)
 S1=92 if len(l1)==1 else 80; h1=int(S1*1.08)*len(l1)
