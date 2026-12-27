@@ -19,8 +19,9 @@ Ryan's call, from Dani's "I Secretly Made a Viral Game" (`content/youtube/study/
 - Running parts: Colin (a laptop in a tie, his lines are what the AI really typed), the client (Ryan in a gilet, in doorways), the wooden spoons (fifty bought in Episode 1, the count never resets), "Right. I'm going outside."
 - All graphics are cardboard and black marker, filmed for real or stop motion. Ryan called the earlier glossy animation "absolutely terrible". Section 7b is for ads and proof reels only.
 - One serious stretch per episode with no jokes and no music.
-- Ryan makes every sound himself: he beatboxes, plays music and does voices and impressions. No stock tracks. His rule is "as long as it isn't cringey": good voice, boring words, ten seconds, never announced. Beatboxing to camera once per episode at most.
-- The wide shot gag, up to three times: something sounds expensive, go wide, it's Ryan doing it.
+- Music is real recorded tracks cleared for YouTube, mostly serious classical under daft things, changing about once a minute. Ryan hears and approves each one first. No beatboxed score: he ruled it out on 27 Dec ("more effort than worth and irrelevant"). An odd mouth-made sound effect is fine.
+- Ryan does the voices. His rule is "as long as it isn't cringey": good voice, boring words, ten seconds, never announced.
+- The wide shot gag, up to three times: something looks or sounds expensive, go wide, it's just Ryan.
 - He wears a hi-vis with HUMAN on the back all series, except when filming the actual ad.
 - Rotate at least five looks: full body cut-out stood inside the thing, straight-on kitchen, a skit set, black screen phone call, cardboard on a table, the street. No look lasts more than about 15 seconds unless a stranger is talking.
 - Take the talking out of the biggest turn in the story: 7 to 15 seconds, nothing said. Two or three of these per episode.

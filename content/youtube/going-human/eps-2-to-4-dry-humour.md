@@ -7,7 +7,7 @@ Same rules as Episode 1: flat face, never laugh, cardboard and marker for every 
 - **Colin.** The laptop in the tie. He comes everywhere. He never helps.
 - **The client.** You, in a gilet, in a doorway.
 - **The hi-vis.** HUMAN on the back. You wear it all series, over the suit if there's a suit. Nobody mentions it.
-- **You make every sound.** All the music is your mouth and the spoons. All the voices are you. The wide shot gag (it sounds expensive, go wide, it's just you) happens up to three times an episode.
+- **Music:** real recorded tracks, mostly serious classical, picked with you before the edit. All the voices are you. The wide shot gag (it looks or sounds expensive, go wide, it's just you) happens up to three times an episode.
 - **Colin's in the background** of every indoor shot, a bit closer each time. Never point it out.
 - **The last line:** "Right. I'm going outside."
 
@@ -34,7 +34,7 @@ Episode 3 films the day before Episode 2, so it's one London trip and one hotel.
 
 ## 0:00 COLD OPEN
 
-*Mayfair pavement. A full royal fanfare. You in the suit and hi-vis, behind a lectern. A wooden spoon on a small velvet cushion. Go wide: you're doing the fanfare. You finish it properly before you speak.*
+*Mayfair pavement. A full royal fanfare. You in the suit and hi-vis, behind a lectern. A wooden spoon on a small velvet cushion. Go wide: it's coming out of your phone, propped on the lectern. You wait for it to finish, then turn it off.*
 
 > Good evening.
 
@@ -167,7 +167,7 @@ Episode 3 films the day before Episode 2, so it's one London trip and one hotel.
 
 > For services to [what they wasted it on], in the amount of [number].
 
-*Hand it over. Shake hands. Hold the photo pose for too long. You do the fanfare again, much quieter, without moving your face.*
+*Hand it over. Shake hands. Hold the photo pose for too long. The fanfare plays off your phone again. An advert comes on halfway through if you're lucky.*
 
 *Then, quietly, the only serious question of the day:*
 
@@ -261,7 +261,7 @@ Episode 3 films the day before Episode 2, so it's one London trip and one hotel.
 
 *Countdown on cardboard: **INTERVIEW IN 25 MINUTES***
 
-*Reception. You sit down. Hold music starts, smooth, a bit crackly. It goes on too long. Go wide: it's you. The person next to you looks up. You stop.*
+*Reception. You sit down with your CV on your knee. Hold for too long.*
 
 > I like to be early.
 
@@ -369,13 +369,11 @@ Episode 3 films the day before Episode 2, so it's one London trip and one hotel.
 
 **In one line:** brands pay thousands to stand in this hall, so I made a stand out of a box, and I'm going to see who gets talked to more.
 
-**Length:** about 17 minutes. **First job:** get the organiser's OK in writing, for the filming **and** the cardboard stand. Ask about the minute of beatboxing in the same email. Shows throw people out for running a stand they haven't booked. If they say yes to filming but no to the stand, set it up on the public path outside and that becomes the joke.
+**Length:** about 17 minutes. **First job:** get the organiser's OK in writing, for the filming **and** the cardboard stand. Shows throw people out for running a stand they haven't booked. If they say yes to filming but no to the stand, set it up on the public path outside and that becomes the joke.
 
 ## 0:00 COLD OPEN
 
 *A huge, glossy trade stand. Lights, screens, staff in matching polo shirts. Slow pan along it. Keep panning. At the end: a cardboard box with **STAND** written on it, and you behind it, in a suit.*
-
-*The big stand has music. You listen to it for a second. Then you do your own, same tune, worse.*
 
 > I've gone for something a bit more minimal.
 
@@ -435,10 +433,6 @@ Episode 3 films the day before Episode 2, so it's one London trip and one hotel.
 3. "Most you've ever wasted on an advert?"
 4. "Would you trust an advert made by him?" *(point at Colin)*
 5. "Who've you actually sold to today?"
-
-**The test, once, at the quietest point of the day:** *the counter on your stand is stuck. You put the marker down, pick up two spoons and beatbox for one full minute, properly. Wide shot, no cutaways. Whatever the counter does, that's the result.*
-
-> [n] more. / Right. No, that's fair.
 
 *Swap a spoon for a mint every time. **SPOONS LEFT** ticks down. A cardboard box fills up with mints.*
 

@@ -94,11 +94,9 @@ The six most replayed moments all have a wordless stretch in or right beside the
 - 25,000 likes on somebody saying they knew the door in the white room had a lock on it. **A small thing changing in the background gave people something to feel clever about.**
 - 24,000 likes on the name spelt backwards. Same thing.
 
-## What Ryan can do that Dani pays for
+## Music and voices for Ryan
 
-Ryan beatboxes, plays music and does voices and impressions (his words, 27 Dec: "as long as it isn't cringey").
-
-- **All the music is his**, mouth and wooden spoons. No stock tracks, no generated music, no copyright problem, and nobody else can copy it.
-- **All the voices are his.** Good voice, boring words, ten seconds, out. Never announced, never repeated in a scene, never aimed at an accent or a stranger.
-- **The wide shot gag:** something sounds expensive, go wide, it's him doing it. Three times an episode at most.
-- Beatboxing to camera happens **once** per episode, as an answer to something, never as a talent show.
+- **Music: copy Dani's approach.** Lots of short bits of proper recorded music, with serious classical under stupid things. That suits dry humour better than comedy music. Cleared for YouTube, approved by Ryan track by track.
+- **No beatboxed score.** Ryan ruled it out on 27 Dec: more effort than it's worth and it wouldn't sound as good. An odd sound effect is fine.
+- **Voices are his.** Good voice, boring words, ten seconds, out. Never announced, never aimed at an accent or a stranger.
+- **The wide shot gag:** something looks or sounds expensive, go wide, it's just him. Three times an episode at most.

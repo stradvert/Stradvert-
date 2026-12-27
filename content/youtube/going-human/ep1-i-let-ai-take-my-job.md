@@ -11,9 +11,9 @@
 - **Colin.** Your laptop. Wears a tie. Sits on a chair with a cushion. His lines are what the AI really types back.
 - **The client.** Also you, in a gilet, holding a coffee. Turns up in doorways. Soft, friendly, slightly posh. Never shouts.
 - **Every other voice.** You. The man at the spoon shop, the wildlife narrator, the darts caller.
-- **The music.** You, with your mouth and two wooden spoons. There isn't one stock track in the video.
+- **The music.** Proper recorded tracks, mostly serious classical. The more serious the music, the dafter the spoon looks.
 
-**The gag that holds it together:** three times, something sounds expensive. Three times the camera goes wide and it's just you doing it. Music, narrator, announcer. Say nothing about it. By the end they've watched one human do everything, which is the point of the video.
+**The gag that holds it together:** three times, something looks or sounds expensive, then the camera goes wide and it's just you. The product shot, the wildlife narrator, the darts caller. Say nothing about it.
 
 **How to play it:** flat face, normal voice, never laugh. Say the joke, hold for one second, carry on. If a line feels like it needs a funny voice, do it quieter.
 
@@ -80,7 +80,7 @@ Anything in [square brackets] gets the real number or the real answer on the day
 
 ## 1:20 GETTING READY
 
-*No talking. Twelve seconds. Close-ups, one per beat: hi-vis zip, velcro, marker lid, Colin's tie being straightened, laptop lid, a spoon going in your top pocket. Every sound is you, beatboxed, and the whole thing builds into a tune.*
+*No talking. Twelve seconds. Close-ups, one per beat: hi-vis zip, velcro, marker lid, Colin's tie being straightened, laptop lid, a spoon going in your top pocket. Big, serious orchestral music, like you're going to war. The zips and clicks land on the beat.*
 
 *Last shot: you and Colin side by side, facing camera. Music stops dead.*
 
@@ -96,7 +96,7 @@ Anything in [square brackets] gets the real number or the real answer on the day
 
 *Product shot. Spoon on a white plate, slow turn, proper lighting. Deep, expensive, perfume-advert music.*
 
-*Hold it for five seconds. Then go wide. You're knelt next to the table in a hi-vis, turning the plate with one finger and doing the music with your mouth. You notice the camera. You stop. The music stops.*
+*Hold it for five seconds. Then go wide. You're knelt next to the table in a hi-vis, turning the plate with one finger and holding a desk lamp in the other hand. You notice the camera. You stop. The music stops.*
 
 > It's a spoon. It's wood. There's no app.
 > There's no founder story. It hasn't been on a journey.
@@ -340,12 +340,6 @@ Anything in [square brackets] gets the real number or the real answer on the day
 > "When did you last buy something off an advert?"
 > "What was wrong with it?"
 
-**The first time somebody asks what it does,** *and only the first time: take a second spoon out of your pocket. Play the pair of them and beatbox over the top. Four bars, properly good. Stop dead.*
-
-> "That's about it, really."
-
-*Then straight into the next question. Don't wait for a reaction. If they join in, let it run.*
-
 *First 40 seconds: rejections, back to back, counter climbing. Then the answers get longer. End on the best one, played in full, no cutaways.*
 
 *To camera, quiet:*
@@ -380,7 +374,7 @@ Anything in [square brackets] gets the real number or the real answer on the day
 > 21 people. They watch both, then put a spoon in the one they'd trust.
 > I swap the order every time, so nobody can say I fixed it.
 
-*Votes come fast. Spoons landing in buckets, each one with a clean knock. The knocks turn into the beat, and you build the tune on top. Live score on cardboard: **A [n] · B [n]***
+*Votes come fast. Spoons landing in buckets, each one with a clean knock. Fast, silly classical over the top. Live score on cardboard: **A [n] · B [n]***
 
 *Over it, a darts caller, massive voice:*
 
@@ -510,16 +504,9 @@ Anything in [square brackets] gets the real number or the real answer on the day
 6. Both versions of the review, and the empty kitchen after dark.
 7. Send me the AI ad, made with a voice but no music on it.
 
-**The music session, one hour, any quiet room.** Phone mic is fine if it's close. Record each one twice, 30 seconds each:
-1. Getting ready: zips, clicks and lids that build into a beat.
-2. The perfume advert.
-3. Colin's tune. Three notes. Plays every time he appears.
-4. The client's tune. Smooth, a bit lift music.
-5. A quick one for the jobs, about 100 beats a minute.
-6. The same one slower, for when it's going badly.
-7. The vote: spoons only first, then add your mouth.
-8. Ten single hits: a stamp, a door, a till, a wrong answer, a clock tick.
-9. The ending. Slow, just humming. This plays under nothing except the last shot of the empty kitchen.
+**Sound effects, only if you fancy it, five minutes:** a door, a till, a wrong answer, a clock tick. If they don't make a joke better, we use normal ones.
+
+**Music:** nothing for you to make. I shortlist proper recorded tracks that are cleared for YouTube, you listen, and nothing goes in until you've said yes to it.
 
 **Wed 30 Dec, city centre, 11:00 to 13:00:** Colin's half hour, then yours. Two cameras on Colin, one wide and one close. Send me your clips and I'll cut your 20 second ad so it's ready for the vote. No music on that one either, so the test's fair.
 
@@ -551,7 +538,7 @@ Taken from going through the reference video, a frame every ten seconds, start t
 - **Three stretches with no talking at all:** getting ready (12 seconds), Colin alone on the pavement (10 seconds), the result (7 seconds). Don't fill them.
 - **All graphics are cardboard and black marker.** Counters, scores, chapter cards, the Bali story. Filmed for real. No glossy motion graphics anywhere.
 - **Captions only on other people.** The client, the spoon shop, the call and the strangers each get their own colour. You don't get any, apart from the odd small lower case note: "colin, day one".
-- **Music changes about once a minute, all of it Ryan's.** Cut it dead on punchlines. None under the Bali story, the strangers' long answers or the result.
+- **Music changes about once a minute.** Real recorded tracks cleared for YouTube, mostly classical, each one approved by Ryan first. Cut it dead on punchlines. None under the Bali story, the strangers' long answers or the result.
 - **Colin's in the back of every indoor shot, a bit closer each time.** Never point it out. People will spot it and tell each other in the comments.
 - **The box of spoons in the hallway gets fuller or emptier to match the counter.** Same reason.
 - No zooms on faces, no meme clips, no laughing sound effects. He's deadpan, so the edit is too.
