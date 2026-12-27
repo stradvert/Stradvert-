@@ -512,8 +512,8 @@ Log the type for every new post. Compare views, skip rate, average watch, shares
 | Pause game, beach walk version (3.7s) | DM (hidden frame) | REJECTED by Ryan 27 Dec: likes the idea, wanted a better clip. Do not queue |
 | Pause game, shove version (4.3s, `tools/reels/pause_game/shove.py`, own sound, no music) | DM (hidden frame) | Approved. Queued as a trial reel, 28 Dec 10:05 London (job 9fb29cf1a38448e2aad34ddacc73092b) |
 | "Some founders never hear that they're doing well / (send this to one)" (7s, `tools/reels/broll_lines.py` key E1) | Send | Approved. Queued as a trial reel, 28 Dec 14:05 London (job 053959dd817846d7a15e790f467cd337) |
-| "Some brands have a winning ad and 10 more ready for when it dies" (7s, `tools/reels/laptop_flex.py lead`) | DM STREET, on screen at the end | Shown to Ryan 27 Dec, not queued |
-| "Some founders have a profitable business and 8 hours of sleep" (7s, `tools/reels/laptop_flex.py reach`) | None | Shown to Ryan 27 Dec, not queued |
+| "Some brands have a winning ad and 10 more ready for when it dies" (7s, `tools/reels/laptop_flex.py lead`) | DM STREET, on screen at the end | Approved. Queued as a trial reel, 28 Dec 16:05 London (job 4ed9f48431184911ac7bf78273c7b49d) |
+| "Some founders have a profitable business and 8 hours of sleep" (7s, `tools/reels/laptop_flex.py reach`) | None | Approved. Queued as a trial reel, 30 Dec 16:05 London (job e89158df78c34e7c905da4dc8f293e59) |
 | Chad creatives, cinematic movie crop (18s) | None | Ryan posted a version himself as a trial reel, 26 Dec (most likely reel DharKgjs-uJ, live 15:39 London, going by time and caption) |
 | Shovel, main AI video, Spot the AI, Five years, Job cuts | Link in caption | Queued 26 to 30 Dec |
 
