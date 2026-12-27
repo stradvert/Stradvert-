@@ -1,3 +1,5 @@
+> **REPLACED 27 Dec 2026.** Don't film from this. Ryan asked for all four episodes to be redone as dry humour quests with skits. New scripts: `ep1-i-let-ai-take-my-job.md` and `eps-2-to-4-dry-humour.md`. Kept for the facts and question lists only.
+
 # GOING HUMAN: EPISODES 1 TO 4
 
 Written 18 December against the new YouTube standard (studies of Iman Gadzhi, School of Hard Knocks, Channel 5 and Brandon Buckingham). This replaces both earlier Episode 1 scripts.

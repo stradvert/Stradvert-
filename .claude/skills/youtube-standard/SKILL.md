@@ -9,6 +9,25 @@ Source studies live in `content/youtube/study/`. Read the one that matches the f
 
 The audience is marketing managers and brand owners. The job is booked calls, not views. Every rule below serves that.
 
+## 0. House style since 27 Dec 2026: dry humour quests (overrides anything below that clashes)
+
+Ryan's call, from Dani's "I Secretly Made a Viral Game" (`content/youtube/study/dani-viral-game.md`, read it before scripting). Every Going Human episode is now a quest with skits, not a lecture or a plain interview reel.
+
+- Start from something real somebody said. One rule, one deadline, one thing Ryan loses. The ending is decided on the day and the script covers both results.
+- Each step is a tiny story: plan, it breaks, daft fix, next. Lessons only appear because the next step needs them.
+- Dry, not loud: flat face, understatement, a one second hold instead of a scream or a zoom. The joke is always on Ryan, never a stranger.
+- Running parts: Colin (a laptop in a tie, his lines are what the AI really typed), the client (Ryan in a gilet, in doorways), the wooden spoons (fifty bought in Episode 1, the count never resets), "Right. I'm going outside."
+- All graphics are cardboard and black marker, filmed for real or stop motion. Ryan called the earlier glossy animation "absolutely terrible". Section 7b is for ads and proof reels only.
+- One serious stretch per episode with no jokes and no music.
+- Ryan makes every sound himself: he beatboxes, plays music and does voices and impressions. No stock tracks. His rule is "as long as it isn't cringey": good voice, boring words, ten seconds, never announced. Beatboxing to camera once per episode at most.
+- The wide shot gag, up to three times: something sounds expensive, go wide, it's Ryan doing it.
+- He wears a hi-vis with HUMAN on the back all series, except when filming the actual ad.
+- Rotate at least five looks: full body cut-out stood inside the thing, straight-on kitchen, a skit set, black screen phone call, cardboard on a table, the street. No look lasts more than about 15 seconds unless a stranger is talking.
+- Take the talking out of the biggest turn in the story: 7 to 15 seconds, nothing said. Two or three of these per episode.
+- Captions on other people only, one colour each. One small background detail changes all episode and is never mentioned.
+- The sell is one line at the end. Proof numbers appear once near the start and once near the end.
+- hookscore.py marks story openings as weak. Ignore it for these.
+
 ## 1. Pick the format first
 
 | Format | Use for | Model |
