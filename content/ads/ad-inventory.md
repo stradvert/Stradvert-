@@ -493,9 +493,12 @@ Log the type for every new post. Compare views, skip rate, average watch, shares
 | My name is Ryan 1, "Meet your new focus group" (13s) | DM | Approved. Queued as a trial reel, 27 Dec 22:05 London (job b97affc764a2400abb8c0eb2b991b9d6) |
 | My name is Ryan 2, "This is what a marketing meeting looks like" (13s) | None | Approved. Queued as a trial reel, 28 Dec 12:05 London (job 8dfc3a5553f843bfa80cf8c38fcf84a0) |
 | My name is Ryan 3, "You're about to hire a beatboxer" (13s) | Follow | Approved. Queued as a trial reel, 29 Dec 12:05 London (job ec865e2e34154d7aba16d41bcad7cf79) |
-| My name is Ryan 4, "He let a stranger do this" (13s) | DM STREET | Version 2 made 27 Dec. Waiting for Ryan to watch, not queued |
-| My name is Ryan 5, "Your new head of marketing" (13s) | DM STREET | Version 2 made 27 Dec. Waiting for Ryan to watch, not queued |
-| My name is Ryan 6, "This is our 9 to 5" (13s) | DM STREET | Version 2 made 27 Dec. Waiting for Ryan to watch, not queued |
+| My name is Ryan 4, "He let a stranger do this" (13s) | DM STREET | Version 2 made 27 Dec. Dropped 27 Dec: Ryan wants a story with an ending. Never queued |
+| My name is Ryan 5, "Your new head of marketing" (13s) | DM STREET | Version 2 made 27 Dec. Dropped 27 Dec: Ryan wants a story with an ending. Never queued |
+| My name is Ryan 6, "This is our 9 to 5" (13s) | DM STREET | Version 2 made 27 Dec. Dropped 27 Dec: Ryan wants a story with an ending. Never queued |
+| Ryan story 4, "Wait for what he says about his dad" (20s) | DM STREET | Made 27 Dec. Waiting for Ryan to watch, not queued |
+| Ryan story 5, "He thinks he's won a prize" (21s) | DM STREET | Made 27 Dec. Waiting for Ryan to watch, not queued |
+| Ryan story 6, "Wait for his last answer" (20s) | DM STREET | Made 27 Dec. Waiting for Ryan to watch, not queued |
 | Chad creatives, cinematic movie crop (18s) | None | Ryan posted a version himself as a trial reel, 26 Dec (most likely reel DharKgjs-uJ, live 15:39 London, going by time and caption) |
 | Shovel, main AI video, Spot the AI, Five years, Job cuts | Link in caption | Queued 26 to 30 Dec |
 
@@ -520,6 +523,7 @@ Ryan's own format: his sound, quick b-roll, big captions, no voiceover. He wants
 - **27 Dec footage:** all six raws that Drive had limited came down. Clips kept on disk from Bali beach, Barcelona harbour, London (two shoots) and Birmingham. The Bali hotel clips are not used yet: check the host with Ryan first. One London raw has a child from about 9:40, so nothing after that was kept. The Birmingham raw is a guess the flag quiz with no client in it: worth its own street reel.
 - **Version 2 rules, 27 Dec (Ryan's call):** say "we", not "I", because it is a team. Different lines in every video. Every video ends "Run a brand? DM STREET for a free concept", so the CTA test does not rotate on this series. Builder: `tools/reels/my_name_is_ryan_v2.py`.
 - **Version 2 timing, measured from the sound:** My 2.24 s, name 2.37, is 2.56, Ryan on the big hit at 2.71. After that every cut sits on a beat, 0.6875 s apart. The first versions had these words up to a third of a second early.
+- **Story version, 27 Dec (Ryan's call):** the montage versions 1 to 3 are approved as they are. New ones need a beginning, a middle and an ending people wait for. Same opening sound and beat, then one real interview with its own audio, the music stops for the last line, and the beat returns for the call to action. Builder: `tools/reels/my_name_is_ryan_story.py`. Rules: skill `viewer-first-video`. The flag graphics were added in the edit, matched to the order of the quiz.
 
 ## Chad creatives, fast cut drop edit (made 26 Dec 2026)
 
