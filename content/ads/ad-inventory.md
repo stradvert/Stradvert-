@@ -499,6 +499,7 @@ Log the type for every new post. Compare views, skip rate, average watch, shares
 | Ryan story 4, "Wait for what he says about his dad" (20s) | DM STREET | Approved. Queued as a trial reel, 28 Dec 20:05 London (job 642473bbdb624696974e5a67839e2689) |
 | Ryan story 5, "He thinks he's won a prize" (21s) | DM STREET | Approved. Queued as a trial reel, 31 Dec 18:05 London (job 2b3f7d91f7ca45b78da42af7302d50d9) |
 | Ryan story 6, "Wait for his last answer" (20s) | DM STREET | Approved. Queued as a trial reel, 29 Dec 20:05 London (job 3fb533bd601c4b889b66fa1916d5688a) |
+| Eye colour debate, "Most attractive eye colour?" (14s, `tools/reels/eye_colour_debate.py`) | None | Built 27 Dec, waiting for approval. Same argue-in-the-comments trigger as the 97,000 view "Do you agree" reel. Eye Pic Birmingham footage: a 60s and a 65s eye colour cut (27 Apr, 14 May) got about 2,740 views each and may share clips |
 | Chad creatives, cinematic movie crop (18s) | None | Ryan posted a version himself as a trial reel, 26 Dec (most likely reel DharKgjs-uJ, live 15:39 London, going by time and caption) |
 | Shovel, main AI video, Spot the AI, Five years, Job cuts | Link in caption | Queued 26 to 30 Dec |
 
