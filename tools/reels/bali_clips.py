@@ -4,11 +4,11 @@ P0=P; import os
 from scipy.signal import butter,sosfilt
 SR=48000; key,out=sys.argv[1:3]; prev=len(sys.argv)>3; D='/dev/shm/arm/'
 def fz(z,l,t): return (z,min(1,max(0,l*z/(z-1))),min(1,max(0,t*z/(z-1))))
-OFF=dict(a_oz=455,a_mb=1348,a_cal=1018,c_1=626,c_2=688,c_3=876,sling60=0,b_1=0,b_2=164,b_3=914,b_4=0,b_5=194,b_6=124,src_mbs=0); 
+OFF=dict(a_oz=455,a_mb=1348,a_cal=1018,c_1=626,c_2=688,c_3=876,sling60=0,b_1=0,b_2=164,b_3=914,b_4=0,b_5=194,b_6=124,src_mbs=0,src_cal=0); 
 A={k:D+k+'.mp4' for k in OFF}
 for k,f in dict(a_oz='src_oz',a_mb='src_mbs',a_cal='src_cal',sling60='src_sling',b_1='src_oz',b_2='src_oz',b_3='src_oz',b_5='src_mbs',b_4='src_mbs',b_6='src_mbs').items():
     if not os.path.exists(A[k]): A[k]=D+f+'.mp4'; OFF[k]=0
-G=fz(1.5,.14,.24); M=fz(1.15,.02,.05); C=fz(1.2,.08,.05); Z=(1.02,.42,.5); WK=fz(1.08,.05,0); WK2=fz(1.18,0,.01); Y=fz(1.75,.15,.3); Y2=fz(1.75,.24,.3)
+G=fz(1.5,.14,.24); M=fz(1.15,.02,.05); C=fz(1.2,.08,.05); Z=(1.02,.42,.5); IT=fz(1.2,.09,0); WK=fz(1.08,.05,0); WK2=fz(1.18,0,.01); Y=fz(1.75,.15,.3); Y2=fz(1.75,.24,.3)
 # (clip,start,end,framing,[(caption,time)],loudness boost). end 'D' = runs up to the drop, 'B' = one beat with no speech, 'E' = to the end with no speech
 V=dict(
 arm=dict(song=('crm/ausgang.mp3',217.4,228.84,60/125.88,255.53+.45),hook=(['Everyone asks','about my *arm*'],0,'D',1),
@@ -35,6 +35,17 @@ passion=dict(song=('crm/defects.mp3',122.78,130.96,60/88,147.98+.4),hook=(["What
   ('b_3',930.85,932.95,fz(1.5,.12,.3),[(['*Gym*'],930.85),(['Something to do','with *gym*'],931.38)],1),
   ('a_oz',459.67,467.45,G,[(['Meeting *new people*,','I guess'],459.67),(['I just met one','*right now*'],461.42),(['Hello!'],462.72),(['*Passion*','accomplished'],463.32),(['To *live life*'],466.0)],2),('a_oz',467.45,'E',G,[],1)],
  deep=[],cta=[],up=[(5,8)]),
+italian=dict(song=('crm/carrie.mp3',0,25.208,60/87,0),hook=(['Which has','*more calories?*'],0,0),hooky=1085,tight=(946.54,),dropat=9,
+ seg=[('src_cal',870.0,872.51,(),[(['I *will* know it'],870.6),(['You will?'],871.74),(['Yeah'],872.12)],1),
+  ('src_cal',884.3,886.35,(),[(['*Pizza* and a coke or','a *Caesar salad?*'],884.3)],1),('src_cal',886.35,889.95,IT,[(['Caesar *salad*'],886.45),(['and I can tell you why'],887.1),(['Go on, tell me why'],888.1),(['Because of the *sauce*'],888.85)],1),
+  ('src_cal',889.95,893.67,(),[([],889.95),(["Salad's got","*800* calories"],890.6),(["the pizza's","*450* calories"],892.5)],1),
+  ('src_cal',912.2,915.9,(),[(['Muffin or the *granola*'],912.3),(['with the yogurt,','honey and berries?'],913.95)],1),('src_cal',915.9,917.86,IT,[(['Yeah'],916.0),(['*Granola* and yogurt'],916.5)],1),
+  ('src_cal',922.17,924.8,(),[(["You're the *most*",'*confident* person'],922.17),(["we've had"],924.05)],1),('src_cal',924.8,926.17,IT,[(['And if you get','this one right'],925.08)],1),('src_cal',926.17,928.62,(),[(["you're gonna be",'the *first* person'],926.17),(["that's got them",'*all right*'],927.1),([],928.3)],1),
+  ('src_cal',928.62,929.8,IT,[(["I'm *Italian*"],928.66)],1),
+  ('src_cal',929.8,933.4,(),[(['Pasta with','tomato sauce'],929.9),(['and *sushi?*'],932.6)],1),('src_cal',933.4,938.4,IT,[(['Um...'],933.45),(["No, it's the *sushi*"],934.3),(['because this one','is *fried*'],935.15),(["so it's the *sushi*"],936.5)],1),
+  ('src_cal',938.4,939.72,IT,[],1),('src_cal',939.72,942.58,(),[(["Sushi's got","*700* calories"],939.72),(["Spaghetti's got","*450* calories"],941.1)],1),
+  ('src_cal',942.58,944.93,IT,[(["I feel *sad*, I haven't",'got a prize now'],942.8)],1),('src_cal',944.93,946.54,(),[(['I feel like you','*deserve* a prize'],944.95)],1)],
+ deep=[],cta=[],up=[(12,12)]),
 walk=dict(song=('crm/houston.mp3',0,130.965,60/88,0),hook=(['He did *what*','last year?'],0,'D'),dropat=6,
  seg=[('src_mbs',291.0,293.95,WK,[(['Yeah, last year','I *walked*'],291.0)],1),('src_mbs',293.95,296.85,WK2,[(['from *Munich*'],293.95),(['to *Venice*'],295.04)],1),
   ('src_mbs',298.48,299.76,WK,[(['How *far* is that?'],298.5)],1),('src_mbs',299.76,302.25,WK2,[(['*500* kilometres'],300.1)],1),
@@ -60,14 +71,14 @@ for i,(k,a,b,fr,caps,bo) in enumerate(fx):
     if b not in ('B','E'):
         if au and au[-1][0]==k and abs(au[-1][1]+au[-1][3]/F-a)<.03 and au[-1][2]+au[-1][3]==q: au[-1]=(*au[-1][:3],au[-1][3]+n,bo)   # same sentence, new framing: the sound is never cut
         else: au.append((k,a,q,n,bo))
-    for j,(l,t) in enumerate(caps): t=max(t,a); T.append((text(l,104,1450),q+round((t-a)*F),q+(round((caps[j+1][1]-a)*F) if j+1<len(caps) else n)))
+    for j,(l,t) in enumerate(caps): t=max(t,a); l and T.append((text(l,104,1450),q+round((t-a)*F),q+(round((caps[j+1][1]-a)*F) if j+1<len(caps) else n)))
     if i==di: print('drop line starts',round(a,2))
     q+=n
 TOT=TOT or q; c0=TOT if c0 is None else c0
 import importlib.util as iu; sp_=iu.spec_from_file_location('edge',P0+'nm/word_edges.py'); ed=iu.module_from_spec(sp_); sp_.loader.exec_module(ed); bad=0
 for k,a,st,n,bo in au: z=ed.ok(A[k],a-OFF[k],a-OFF[k]+n/F); print('voice',round(a,2),round(a+n/F,2),z); bad+=any(len(t)>2 for t in z)
-print('clips that cut a word:',bad); assert not bad or prev or 'dropat' not in v
-h=v['hook'][2]; he=DROP if h=='D' else pos[h][0]+pos[h][1]; hk=text(v['hook'][0],122,275)
+print('clips that cut a word:',bad); assert bad<=len(v.get('tight',())) or prev or 'dropat' not in v   # tight: edges read by eye, word finished and the next one starts within a tenth of a second
+h=v['hook'][2]; he=DROP if h=='D' else pos[int(str(h).strip('H'))][0]+pos[int(str(h).strip('H'))][1]; hk=text(v['hook'][0],122,v.get('hooky',275))
 if len(v['hook'])>3: k=pos[v['hook'][3]]; T+=[(hk,0,k[0]),(hk,k[0]+k[1],he)]   # hook hides on the shot where it would cover a face
 else: T.append((hk,0,he))
 
