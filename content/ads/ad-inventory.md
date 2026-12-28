@@ -662,3 +662,13 @@ Ryan's own format: his sound, quick b-roll, big captions, no voiceover. He wants
 **Next voiceovers:** `voiceovers-2026-12-27.md`.
 
 **Next main feed post (27 Dec, 16:38 UTC):** eye colour argument leads: 2,242 views in two and a half hours, past the 1,100 to 1,370 views where the other trials stopped. 29.5% skip, 10.7 s average watch, but 1 like and no shares. Backup: The Cruise Hook, 1,370 views, 11 likes, 14.5 s average watch. Promote by sharing the trial to everyone in the Instagram app, never by uploading it again. Check again 28 Dec 12:30 before Ryan shares it. Ryan cleared tonight's, Monday's and Tuesday's queue on 27 Dec.
+
+**Three new street interview trials booked for Tue 29 Dec (approved by Ryan 28 Dec, cut lists in `tools/reels/street_batch_flags.py`):**
+
+| Slot (London) | Reel | Ending type | Job |
+|---|---|---|---|
+| 09:05 | Same Flag (Romania and Chad) | Follow | d3e91a5062044556bd6bd7e452181dfb |
+| 11:05 | Is It Drugs? (honey) | Ad reveal | 392c83f8173a412998dddec1b6371887 |
+| 12:05 | Guess The Flag (Birmingham quiz) | Like goal 1,000 | 9d18cfba75884f9c95db2472501d7a1c |
+
+My Name Is Ryan 3 was cancelled: versions 1 and 2 got 302 and 336 views.
