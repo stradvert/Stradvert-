@@ -496,6 +496,16 @@ Live pull 09:52 UTC. The 27 Dec posts are 12 to 21 hours old.
 
 **Next to make (proposed, nothing built or queued):** another question strangers argue about, from unused footage. Watch My name is Ryan 2 before 3 goes out on 29 Dec.
 
+## "My name is" cut into Ryan's own tunes (made 28 Dec 2026, waiting on his OK)
+
+Ryan's idea: same "My name is" opening, then his own beat lands on "Ryan". Builder: `tools/reels/my_name_is_own_beats.py`. Every cut after the drop sits on a beat.
+
+- **One arm** (16 seconds, key `arm`). No borrowed sound at all: he says "My name is Ryan" himself on the beach. Broke my collarbone, in four places, so I took some time off, I lasted two weeks, turns out the mic only needs one arm. Augmented Defects from 0:11. CTA: none. Keep four days clear of the arm video (28 Dec).
+- **Your ads sound like ads** (19 seconds, key `ads`). We find a stranger, we sit down, and let them do the talking, that's your ad. Funky (No Vocal) from 1:19. CTA: DM STREET.
+- **Meeting number six about one video** (18 seconds, key `six`). Laptop, then: we just go outside, one day of filming, 20 to 40 ad variants. Ausgang Park from 1:47. CTA: DM STREET.
+- **He walked to Venice** (28 seconds, `tools/reels/bali_clips.py walk`). A man who walked 500 km from Munich in 16 days. Hardest part: a tent every day with his best friend. Funky (No Vocal), drop at 0:18 lands on "16 days". CTA: none.
+- The opening sound on `ads` and `six` is the borrowed "My name is" vocal, as in the earlier versions. `arm` is the fully owned one.
+
 ## Nobody in Bali wants money (made 28 Dec 2026, approved for the main feed)
 
 - Replaces "Asking strangers for $20", which Ryan rejected: weak part of the song, music stopped and restarted, and the funniest footage was missed. Do not post that one.

@@ -4,9 +4,9 @@ P0=P; import os
 from scipy.signal import butter,sosfilt
 SR=48000; key,out=sys.argv[1:3]; prev=len(sys.argv)>3; D='/dev/shm/arm/'
 def fz(z,l,t): return (z,min(1,max(0,l*z/(z-1))),min(1,max(0,t*z/(z-1))))
-OFF=dict(a_oz=455,a_mb=1348,a_cal=1018,c_1=626,c_2=688,c_3=876,sling60=0,b_1=0,b_2=164,b_3=914,b_4=0,b_5=194,b_6=124)
+OFF=dict(a_oz=455,a_mb=1348,a_cal=1018,c_1=626,c_2=688,c_3=876,sling60=0,b_1=0,b_2=164,b_3=914,b_4=0,b_5=194,b_6=124,src_mbs=0); 
 A={k:D+k+'.mp4' for k in OFF}
-G=fz(1.5,.14,.24); M=fz(1.15,.02,.05); C=fz(1.2,.08,.05); Z=(1.02,.42,.5); Y=fz(1.75,.15,.3); Y2=fz(1.75,.24,.3)
+G=fz(1.5,.14,.24); M=fz(1.15,.02,.05); C=fz(1.2,.08,.05); Z=(1.02,.42,.5); WK=fz(1.08,.05,0); WK2=fz(1.18,0,.01); Y=fz(1.75,.15,.3); Y2=fz(1.75,.24,.3)
 # (clip,start,end,framing,[(caption,time)],loudness boost). end 'D' = runs up to the drop, 'B' = one beat with no speech, 'E' = to the end with no speech
 V=dict(
 arm=dict(song=('crm/ausgang.mp3',217.4,228.84,60/125.88,255.53+.45),hook=(['Everyone asks','about my *arm*'],0,'D',1),
@@ -32,7 +32,17 @@ passion=dict(song=('crm/defects.mp3',122.78,130.96,60/88,147.98+.4),hook=(["What
   ('b_3',923.03,923.98,fz(1.5,.25,.3),[(['My passion?'],923.03)],1),('b_3',925.5,928.56,fz(1.5,.2,.3),[(['What do *you* think?'],925.5),(["I don't know, how","would *I* know?"],927.12)],1),
   ('b_3',930.85,932.95,fz(1.5,.12,.3),[(['*Gym*'],930.85),(['Something to do','with *gym*'],931.38)],1),
   ('a_oz',459.52,467.38,G,[(['Meeting *new people*,','I guess'],459.52),(['I just met one','*right now*'],461.42),(['Hello!'],462.72),(['*Passion*','accomplished'],463.32),(['To *live life*'],466.0)],2),('a_oz',467.38,'E',G,[],1)],
- deep=[],cta=[],up=[(5,8)]))
+ deep=[],cta=[],up=[(5,8)]),
+walk=dict(song=('crm/funky.mp3',17.782-9.9,17.782,60/110,17.782+60/110*32.4),hook=(['He did *what*','last year?'],0,'D'),
+ seg=[('src_mbs',291.33,293.74,WK,[(['Last year I *walked*'],291.33)],1),('src_mbs',294.02,295.2,WK2,[(['from *Munich*'],294.02)],1),('src_mbs',295.24,296.52,WK,[(['to *Venice*'],295.24)],1),
+  ('src_mbs',298.66,299.58,WK2,[(['How *far* is that?'],298.66)],1),('src_mbs',300.02,301.4,WK2,[(['*500* kilometres'],300.02)],1),
+  ('src_mbs',302.3,303.24,WK,[(['How *long* did it take?'],302.3)],1),('src_mbs','D',305.12,WK2,[(['*16 days*'],0)],1),
+  ('src_mbs',232.2,'B',WK,[],1),('src_mbs',251.4,'B',WK2,[],1),('src_mbs',299.3,'B',WK,[],1),('src_mbs',318.4,'B',WK2,[],1),
+  ('src_mbs',306.2,308.75,WK2,[(['I was *really* fast'],306.2)],1),
+  ('src_mbs',336.95,337.78,WK,[(['What was the','*hardest?*'],336.95)],1),
+  ('src_mbs',341.85,343.45,WK2,[(['I go with my','*best friend*'],341.85)],1),('src_mbs',343.55,344.42,WK,[(['and we *sleep*'],343.55)],1),('src_mbs',345.8,348.0,WK2,[(['every day','in a *tent*'],345.88)],1),
+  ('src_mbs',354.92,355.62,WK,[(['One *night*'],354.92)],1),('src_mbs',356.58,359.02,WK,[(['was *so* blowing'],356.58)],1),('src_mbs',360.0,362.45,WK2,[(['and this was','*not so nice*'],360.0)],1),('src_mbs',366.0,'E',WK,[],1)],
+ deep=[],cta=[],up=[(7,10)]))
 v=V[key]; mf,m0,md,bt,me=v['song']; DROP=round((md-m0)*F); TOT=round((me-m0)*F)
 seg=[];T=[];au=[];q=0;pos=[];nb=0; fx=[s for s in v['seg']]; di=[i for i,s in enumerate(fx) if s[1]=='D'][0]
 for i,(k,a,b,fr,caps,bo) in enumerate(fx):
