@@ -506,7 +506,7 @@ What changed: one unbroken piece of his song per video, its own build under the 
 - **Two weeks off** (14 seconds, IQ, drop at 2:18 lands on "I lasted two weeks"). Broken collarbone story. `tools/reels/broll_own_beats.py arm`. CTA: none.
 - **Your ads sound like ads** (20 seconds, Love Me, drop at 1:33 lands on "We find a stranger"). Key `ads`. CTA: DM STREET.
 - **Meeting number six** (22 seconds, Blue, drop at 1:44 lands on "We just go outside"). Key `six`. CTA: DM STREET.
-- **Pizza or salad** (42 seconds, Carrie, first beat at 0:25 lands on "I'm Italian"). She says she will get every calorie question right, and does. `tools/reels/bali_clips.py italian`. CTA: none. Shot on a client's shoot day: Ryan decides if the client needs to OK it.
+- **Pizza or salad** (42 seconds, Carrie, first beat at 0:25 lands on "I'm Italian"). She says she will get every calorie question right, and does. Version 2 shows a picture of each food as it is said, her pick outlined in yellow, calories landing on the picture (Ryan asked for this: when things are named on camera, show them). `tools/reels/bali_clips.py italian`. CTA: none. Shot on a client's shoot day: Ryan decides if the client needs to OK it.
 - **Fixed copies of two queued videos**: arm (three clipped words, "driving", "moment", "I've") and passion (two stray half sounds). Queued versions stay as they are until Ryan says swap.
 
 ### Rule: never cut a word

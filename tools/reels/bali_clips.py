@@ -1,3 +1,11 @@
+# food pictures for the calorie quiz (Pexels, free licence, square crops saved as food/<name>.png)
+#   salad: https://images.pexels.com/photos/1277481/pexels-photo-1277481.jpeg
+#   pizza: https://images.pexels.com/photos/2918532/pexels-photo-2918532.jpeg
+#   cola: https://images.pexels.com/photos/104509/pexels-photo-104509.jpeg
+#   granola: https://images.pexels.com/photos/2920928/pexels-photo-2920928.jpeg
+#   muffin: https://images.pexels.com/photos/90607/pexels-photo-90607.png
+#   pasta: https://images.pexels.com/photos/41320/beef-cheese-cuisine-delicious-41320.jpeg
+#   sushi: https://images.pexels.com/photos/1199987/pexels-photo-1199987.jpeg
 # Short joke reels from the sling-era beach raws and one call. One continuous stretch of Ryan's own tune per reel, drop placed on a punchline
 src=open(__file__.replace('bali_clips.py','mk2.py')).read(); exec(src[:src.index('# beat grid')]); exec(src[src.index('def text('):src.index('key,out=')])
 P0=P; import os
@@ -35,7 +43,8 @@ passion=dict(song=('crm/defects.mp3',122.78,130.96,60/88,147.98+.4),hook=(["What
   ('b_3',930.85,932.95,fz(1.5,.12,.3),[(['*Gym*'],930.85),(['Something to do','with *gym*'],931.38)],1),
   ('a_oz',459.67,467.45,G,[(['Meeting *new people*,','I guess'],459.67),(['I just met one','*right now*'],461.42),(['Hello!'],462.72),(['*Passion*','accomplished'],463.32),(['To *live life*'],466.0)],2),('a_oz',467.45,'E',G,[],1)],
  deep=[],cta=[],up=[(5,8)]),
-italian=dict(song=('crm/carrie.mp3',0,25.208,60/87,0),hook=(['Which has','*more calories?*'],0,0),hooky=1085,tight=(946.54,),dropat=9,
+italian=dict(song=('crm/carrie.mp3',0,25.208,60/87,0),hook=(['Which has','*more calories?*'],0,0),hooky=1085,
+ pics=[('pizza',0,884.44,893.67,None,'450',893.02),('cola',2,885.08,893.67,None,'',0),('salad',1,885.76,893.67,886.5,'800',891.88),('muffin',0,912.36,917.86,None,'',0),('granola',1,913.28,917.86,916.7,'',0),('pasta',0,929.92,942.58,None,'450',941.74),('sushi',1,932.7,942.58,934.6,'700',940.3)],tight=(946.54,),dropat=9,
  seg=[('src_cal',870.0,872.51,(),[(['I *will* know it'],870.6),(['You will?'],871.74),(['Yeah'],872.12)],1),
   ('src_cal',884.3,886.35,(),[(['*Pizza* and a coke or','a *Caesar salad?*'],884.3)],1),('src_cal',886.35,889.95,IT,[(['Caesar *salad*'],886.45),(['and I can tell you why'],887.1),(['Go on, tell me why'],888.1),(['Because of the *sauce*'],888.85)],1),
   ('src_cal',889.95,893.67,(),[([],889.95),(["Salad's got","*800* calories"],890.6),(["the pizza's","*450* calories"],892.5)],1),
@@ -101,8 +110,26 @@ lv=np.full(sm(TOT),.38,np.float32); lv[:sm(DROP)]=.55
 for a,b in [(DROP-4,DROP+6)]+[(pos[i][0]-2,pos[j][0]+pos[j][1]) for i,j in v['up']]+([(c0-6,TOT)] if c0<TOT else []): lv[sm(a):sm(b)]=1
 k=7200; lv=np.convolve(np.pad(lv,k//2,'edge'),np.ones(k)/k,'valid')[:len(lv)]; m*=lv[:,None]; m[-int(.45*SR):]*=np.linspace(1,0,int(.45*SR))[:,None]
 L=np.clip(m+sp[:,None],-.98,.98); wav=out+'.f32'; L.astype(np.float32).tofile(wav)
+PC=[]
+def at(t):   # source time to output frame
+    for (k,a,b,*_),(p,n) in zip(fx,pos):
+        if a-.001<=t<=b+.001: return p+round((t-a)*F)
+def card(n,w,edge,num):   # rounded photo with a border, the number sits on the picture
+    from PIL import ImageDraw,ImageFont
+    k=2; B=(9 if edge else 7)*k; W_=w*k; I=Image.new('RGBA',(W_,W_),(0,0,0,0)); d=ImageDraw.Draw(I); d.rounded_rectangle((0,0,W_-1,W_-1),44*k,fill=(255,224,20,255) if edge else (255,255,255,255))
+    f=Image.open(P0+f'food/{n}.png').convert('RGB').resize((W_-2*B,W_-2*B),3); m=Image.new('L',f.size,0); ImageDraw.Draw(m).rounded_rectangle((0,0,f.size[0]-1,f.size[1]-1),36*k,fill=255)
+    if num: g=np.array(f,np.float32); y=np.linspace(0,1,len(g))[:,None,None]; g*=1-.8*np.clip((y-.45)/.4,0,1); f=Image.fromarray(g.astype(np.uint8)); ImageDraw.Draw(f).text((f.size[0]//2,f.size[1]-20*k),num,font=ImageFont.truetype('/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf',138*k),fill=(255,224,20) if edge else (255,255,255),anchor='ms')
+    I.paste(f,(B,B),m); return I.resize((w,w),3)
+for n,sl,a,b,h,num,tn in v.get('pics',()):
+    w,x,y=[(440,80,880),(440,560,880),(188,346,818)][sl]; a,b=at(a),at(b); h=at(h) if h else 10**9; tn=at(tn) if num else 10**9
+    PC.append((a,b,h,tn,x,y,w,{(e_,z):card(n,w,e_,num if z else '') for e_ in (0,1) for z in (0,1)}))
+PC.sort(key=lambda c:c[6]<300)
 def paint(fr,q):
     fr=np.array(fr,np.uint8)
+    for a,b,h,tn,x,y,w,cs in PC:
+        if a<=q<b:
+            c=cs[(int(q>=h),int(q>=tn))]; u=min(1,(q-a+1)/5); u=1-(1-u)**3; z=max(8,round(w*(.55+.45*u))); c=c if z==w else c.resize((z,z),2); X,Y=x+(w-z)//2,y+(w-z)//2
+            p=fr[Y:Y+z,X:X+z]; c=np.asarray(c,np.float32); al=c[...,3:]/255*min(1,u*1.3); p[:]=(p*(1-al)+c[...,:3]*al).astype(np.uint8)
     for (y0,c,ia),a,b in T:
         if a<=q<b: p=fr[y0:y0+c.shape[0]]; p[:]=np.clip(p.astype(np.float32)*ia+c,0,255).astype(np.uint8)
     return fr
