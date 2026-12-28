@@ -496,12 +496,14 @@ Live pull 09:52 UTC. The 27 Dec posts are 12 to 21 hours old.
 
 **Next to make (proposed, nothing built or queued):** another question strangers argue about, from unused footage. Watch My name is Ryan 2 before 3 goes out on 29 Dec.
 
-## Asking strangers for $20 (made 28 Dec 2026, waiting on Ryan's OK for the main feed)
+## Nobody in Bali wants money (made 28 Dec 2026, waiting on Ryan's OK for the main feed)
 
-- 25 seconds, unused beach raw. Three asks: a dog, a man whose English is shaky, a man who answers in Italian. Builder: `tools/reels/asking_for_20.py`.
+- Replaces "Asking strangers for $20", which Ryan rejected: weak part of the song, music stopped and restarted, and the funniest footage was missed. Do not post that one.
+- About 45 seconds, unused beach raw. Every person asked turns money down until the last one checks it is free. Builder: `tools/reels/nobody_in_bali.py`.
 - CTA type: DM STREET ("This was us filming an ad for a mobile app. Want one for your brand?").
-- Music: Ausgang Park by CRMPTS (Ryan's own tune), from 1:01, where there is no speech in the track. First reel to use his own music.
-- Cut: one line that two transcripts disagreed on.
+- Two versions of the same edit: Gimme That Funky Stuff (No Vocal) from 2:02 with the drop at 2:11 (cleared), and Clouds from the start with the beat in at 0:10 (sample check still open).
+- Ryan's favourites of his own tunes: Clouds (possible theme tune), Houston, IQ.
+- Music rule: one continuous stretch, start on the build, land the drop on a joke, never cut the tune out.
 
 ## CTA test, started 26 Dec 2026 (Ryan's call)
 
