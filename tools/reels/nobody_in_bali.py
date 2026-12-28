@@ -6,7 +6,7 @@ from scipy.signal import butter,sosfilt
 SR=48000; J='jps'; key,out=sys.argv[1:3]; prev=len(sys.argv)>3
 def fz(z,l,t): return (z,min(1,max(0,l*z/(z-1))),min(1,max(0,t*z/(z-1))))
 # tune: file, start of the build, drop, beat length, end of video in the track
-TR=dict(funky=('crm/funky.mp3',122.51,131.24,60/110,166.15+.55),clouds=('crm/clouds.mp3',.06,10.165,60/95,45.53+.1))
+TR=dict(funky=('crm/funky.mp3',122.51,131.24,60/110,174.45+.3),clouds=('crm/clouds.mp3',.06,10.165,60/95,48.05+.1))
 mf,m0,md,bt,me=TR[key]; DROP=round((md-m0)*F); TOT=round((me-m0)*F); LG=key=='clouds'
 rb=631.64; 
 S=[(201.02,203.03,fz(1.6,.16,.27),[(["You don't like *money?*"],201.02),(['No'],202.42)]),
@@ -18,17 +18,20 @@ if LG: S[4][3][0]=(["If I told you there's",'a mobile game'],0)
 B4=[(5.35,()),(88.55,()),(95.0,()),(229.95,())]
 PP=[(633.2,635.62,fz(1.15,.02,.08),[(['I came to Bali,'],633.2),(["everyone's *too rich*",'here already'],634.36)]),
  (598.6,599.8,fz(1.3,.06,.14),[(["I don't need",'the money either'],598.6)]),
- (607.75,608.8,fz(1.3,.1,.14),[]),
+ (607.95,608.8,fz(1.3,.1,.14),[]),
  (610.05,612.32,(),[(["She has got",'*too much money*'],610.1),(['That was a *firm*','handshake'],611.3)]),
- (613.22,616.35,(),[(["That's how she's been",'making the *money*'],613.22),(["She's been doing",'some *deals*'],614.8),(['with that','handshake'],615.56)]),
- (234.02,236.1,(),[(['Play the game where','you can earn *money*'],234.02)]),
- (236.1,237.56,fz(1.45,.3,.22),[(["Listen, I don't",'speak *English*'],236.15)]),
- (242.9,'H2',(),[(['Well, it *sounded*','like it, mate'],242.95)]),
+ (613.22,614.82,(),[(["That's how she's been",'making the *money*'],613.22)]),
+ (228.3,229.95,fz(1.25,.1,.14),[(["I'm not trying to *sell*",'you anything, by the way'],228.3)]),
+ (231.85,233.63,(),[(['I *was* trying to','sell something'],231.85)]),
+ (236.08,'H2',fz(1.45,.3,.22),[(['Listen, *wallahi*,',"I don't speak English"],236.1),(['*Wallahi, wallahi*'],237.5),([],238.45)]),
+ (240.85,244.05,(),[(["*Wallahi*, I don't",'speak English'],240.95),(['Well, it *sounded*','like it, mate'],242.95)]),
  (795.1,797.46,fz(1.5,.04,.28),[(['Why not?'],795.1),(["I don't know"],795.72),(['No *time* for it'],796.68)]),
  (808.45,810.86,(),[(["Everyone's got",'*no time*, bruv'],808.45),(["You're walking on",'the f###ing beach'],809.6)]),
  (812.2,814.1,(),[(['Doing f### all, mate'],812.2),(["Of course you've",'got *time*'],813.14)]),
  (986.35,988.95,fz(1.2,.1,.1),[(['Can I have *$20?*'],986.35),(["I don't have money"],987.9)]),
- (1013.98,1017.5,fz(1.35,.15,.22),[(['I need to pay?'],1013.98),(['No'],1014.9),(["It's *free?*"],1015.5),(["It's free"],1016.24),(['*OK*'],1016.78)]),
+ (999.9,1003.62,fz(1.4,.16,.24),[(["There's a game where",'you play mobile games'],999.9),(['and you can earn','*real money*'],1002.12)]),
+ (1100.62,1101.92,fz(1.45,.12,.26),[(['You gonna *post*','this one?'],1100.62)]),
+ (1102.85,1105.75,fz(1.45,.12,.26),[(["It's an *advert*",'for the company'],1102.82),(['Is that OK?'],1103.94),(["Yeah, it's *OK*"],1105.08)]),
  (1136.5,None,fz(1.35,.15,.22),[])]
 MUTE=[(810.21,810.37),(812.5,812.68)]; QUIET=(1136.5,)
 def star(s): return s.replace('f###','f•••')
@@ -47,11 +50,11 @@ for i,(a,fr) in enumerate(B4):
     n=DROP+round((i+1)*bt*F)-q; seg.append((J,a,*fr)); pos.append((q,n)); q+=n
 H2=DROP+round(32*bt*F) if key=='funky' else None
 for a,b,fr,caps in PP:
-    if b=='H2': n=H2-q if H2 and 1.3<=(H2-q)/F<2.2 else round(1.4*F)
+    if b=='H2': n=H2-q if H2 and 3.3<=(H2-q)/F<3.6 else round(3.38*F); HS=q+n
     elif b is None: n=TOT-q; c0=q
     else: n=round((b-a)*F)
     seg.append((J,a,*fr)); pos.append((q,n)); au.append((a,q,n)); cap(caps,a,q,n); q+=n
-c1=c0+round((TOT-c0)*.47); T+=[(text(['This was us filming','an ad for a *mobile app*'],96,1450),c0,c1),(text(['Want one for your brand?','DM *STREET*'],96,1450),c1,TOT)]
+T+=[(text(["There's a *reason*","I'm asking"],112,1450),DROP,DROP+round(4*bt*F)),(text(["So *that's* why",'I was asking'],112,1450),c0,c0+round((TOT-c0)*.45)),(text(['Want one for your brand?','DM *STREET*'],96,1450),c0+round((TOT-c0)*.45),TOT)]
 print(key,'total',round(TOT/F,2),'drop',round(DROP/F,2),'second hook',H2 and round(H2/F,2),'cta',round(c0/F,2),'cta len',round((TOT-c0)/F,2)); print([round(p/F,2) for p,_ in pos])
 def dec(f,a,d,ch):
     x=np.frombuffer(subprocess.run(['ffmpeg','-nostdin','-v','error','-ss',str(a),'-t',str(d+.05),'-i',f,'-vn','-ac',str(ch),'-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).reshape(-1,ch); n=round(d*SR); return np.pad(x,((0,max(0,n-len(x))),(0,0)))[:n].copy()
@@ -67,7 +70,7 @@ sp=np.tanh(sp*1.3)/1.3
 m=dec(P0+mf,m0,TOT/F,2); ref=np.sqrt((m[sm(DROP):sm(DROP)+SR*8]**2).mean()); m*=.17/ref
 # music sits under speech and comes up on the drop, the second hook and the end; it never stops
 lv=np.full(sm(TOT),.40,np.float32); lv[:sm(DROP)]=.62
-for a,b in [(DROP-6,DROP+round(4*bt*F)),(pos[11][0]-2,pos[11][0]+pos[11][1]),(c0-8,TOT)]: lv[sm(a):sm(b)]=1
+for a,b in [(DROP-6,DROP+round(4*bt*F)),(HS-2,HS+round(2*bt*F)),(c0-8,TOT)]: lv[sm(a):sm(b)]=1
 k=7200; lv=np.convolve(np.pad(lv,k//2,'edge'),np.ones(k)/k,'valid')[:len(lv)]; m*=lv[:,None]; m[-int(.5*SR):]*=np.linspace(1,0,int(.5*SR))[:,None]
 L=np.clip(m+sp[:,None],-.98,.98); wav=out+'.f32'; L.astype(np.float32).tofile(wav)
 def paint(fr,q):
