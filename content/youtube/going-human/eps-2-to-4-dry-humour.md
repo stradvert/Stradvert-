@@ -4,14 +4,12 @@ Same rules as Episode 1: flat face, never laugh, cardboard and marker for every 
 
 **What runs through all four**
 - **The spoons.** You bought fifty in Episode 1. The counter never resets. The series ends when they're gone.
-- **Colin.** The laptop in the tie. He comes everywhere. He never helps.
-- **The client.** You, in a gilet, in a doorway.
+- **Claude.** The laptop in the tie from Episode 1. He comes everywhere. He never helps.
+- **Who's in it:** you, Claude and the people you meet. No other characters.
 - **The hi-vis.** HUMAN on the back. You wear it all series, over the suit if there's a suit. Nobody mentions it.
-- **Music:** real recorded tracks, mostly serious classical, picked with you before the edit. All the voices are you. The wide shot gag (it looks or sounds expensive, go wide, it's just you) happens up to three times an episode.
-- **Colin's in the background** of every indoor shot, a bit closer each time. Never point it out.
+- **Music:** real recorded tracks, mostly serious classical, picked with you before the edit, plus your own tunes where they fit. The wide shot gag (it looks or sounds expensive, go wide, it's just you) happens up to three times an episode.
+- **Claude's in the background** of every indoor shot, a bit closer each time. Never point it out.
 - **The last line:** "Right. I'm going outside."
-
-**Voices:** good voice, boring words, ten seconds, out. Never announce one. Swap in any you do better.
 
 | Ep | Title | Film | Live |
 |---|---|---|---|
@@ -55,7 +53,7 @@ Episode 3 films the day before Episode 2, so it's one London trip and one hotel.
 
 *Walking. Cardboard signs again.*
 
-> In Britain, if you come last, you win a wooden spoon. I don't know why. I've got [44].
+> In Britain, if you come last, you win a wooden spoon. I don't know why. I've got [29].
 > So today I'm finding the worst advert in Mayfair, and this is going to whoever paid for it.
 > You need to have paid for it yourself, and you need to say the number out loud.
 > It gets dark at [twenty past four]. That's the deadline, because I've not brought a light.
@@ -101,12 +99,6 @@ Episode 3 films the day before Episode 2, so it's one London trip and one hotel.
 
 > That's [name]. [Number], on [what]. [The best thing they said, said back flat.]
 
-**Skit, once, at about 4:30.** *The client, on a bench, on the phone:*
-
-> **CLIENT:** Yeah. No. I think we just make the logo bigger.
-
-*You walk past, stop, write something on the board. We never see what.*
-
 **The spoon offer, all day:** everyone who takes part gets offered a runner-up spoon.
 
 > "Would you like one for taking part?"
@@ -115,13 +107,13 @@ Episode 3 films the day before Episode 2, so it's one London trip and one hotel.
 
 ## 7:00 THE AI ROUND
 
-*Prop Colin up on the wall next to you.*
+*Prop Claude up on the wall next to you.*
 
 > "Would you trust an advert made by him?"
 
 *Eight people, one line each, back to back. End on the strangest one.*
 
-> **YOU (to Colin):** Don't take that personally.
+> **YOU (to Claude):** Don't take that personally.
 
 ## 8:15 THE BIG ONE
 
@@ -181,13 +173,13 @@ Episode 3 films the day before Episode 2, so it's one London trip and one hotel.
 > And the best one any of them ever ran was [what they said], and it cost [number].
 
 > If you'd like to not win one of these, it's stradvert dot org, slash proof.
-> And tell me the worst advert you ever paid for. I've got [31] left. I'll post you one.
+> And tell me the worst advert you ever paid for. I've got [n] left. I'll post you one.
 
 > Right. I'm going outside.
 
 *You're already outside. Look around. Walk off.*
 
-**Kit:** cardboard leaderboard, marker, small cushion, folding lectern or music stand, suit, spoons, Colin.
+**Kit:** cardboard leaderboard, marker, small cushion, folding lectern or music stand, suit, spoons, Claude.
 **Thumbnail:** you, solemn, presenting a wooden spoon to a founder like it's a trophy. Two faces. No text.
 **Honest bits:** only numbers they say themselves. Count every person you ask. Stay on the public pavement. Release for everyone, and take their details so you can send them their clip.
 **Only offer to post spoons if you actually will.**
@@ -212,7 +204,7 @@ Episode 3 films the day before Episode 2, so it's one London trip and one hotel.
 
 ## 0:15 THE SETUP
 
-*Outside the building. Colin under your arm.*
+*Outside the building. Claude under your arm.*
 
 > This is Marblism. They make AI employees. One does your emails, one does your social media, one does your marketing.
 > They never sleep, they never moan, and they've never broken a collarbone.
@@ -231,19 +223,15 @@ Episode 3 films the day before Episode 2, so it's one London trip and one hotel.
 
 > **SKILLS:** Standing. Being outside. Asking why.
 > **EXPERIENCE:** Ignored in [six] countries.
-> **REFERENCES:** *(photo of Colin)*
+> **REFERENCES:** *(photo of Claude)*
 
-*The client, doorway.*
-
-> **CLIENT:** Put "passionate".
-
-*Pack your lunch. One sandwich for you. One charger for Colin.*
+*Pack your lunch. One sandwich for you. One charger for Claude.*
 
 ## 1:40 ACT ONE: A DAY'S WORK
 
 *The real Marblism street shoot. Cardboard counter: **ASKED [n] · YES [n]***
 
-*Colin sits on a wall and "supervises".*
+*Claude sits on a wall and "supervises".*
 
 **Narration, recorded after, flat:**
 
@@ -269,7 +257,7 @@ Episode 3 films the day before Episode 2, so it's one London trip and one hotel.
 
 > This is Jesus. He runs their marketing. He's the one who hired me, so this is his fault.
 
-*Put Colin on a desk among the other laptops. Step back. Look at him with his own kind.*
+*Put Claude on a desk among the other laptops. Step back. Look at him with his own kind.*
 
 > I'll give him a minute.
 
@@ -310,9 +298,9 @@ Episode 3 films the day before Episode 2, so it's one London trip and one hotel.
 
 > The man who built the AI employees. First day on the job.
 
-*You sit on the wall with Colin. Same bench shots as Episode 1.*
+*You sit on the wall with Claude. Same bench shots as Episode 1.*
 
-> **YOU (to Colin):** He's better than you.
+> **YOU (to Claude):** He's better than you.
 
 *Film every rejection and the first yes in full. Afterwards, you interview him:*
 
@@ -342,7 +330,7 @@ Episode 3 films the day before Episode 2, so it's one London trip and one hotel.
 
 ## 14:45 CLOSE
 
-*Outside. Dusk. Colin under your arm. You open an envelope: the interview result, written by Ulric, for real. Read it once to yourself. Then turn it round.*
+*Outside. Dusk. Claude under your arm. You open an envelope: the interview result, written by Ulric, for real. Read it once to yourself. Then turn it round.*
 
 > I came here thinking the answer would be [cheaper]. It was [what he actually said].
 
@@ -353,9 +341,9 @@ Episode 3 films the day before Episode 2, so it's one London trip and one hotel.
 
 > Right. I'm going outside.
 
-*Walk off. Come back. You've left Colin inside.*
+*Walk off. Come back. You've left Claude inside.*
 
-**Kit:** printed CV, suit, the hi-vis, four question cards, second mic for Ulric, envelope, Colin.
+**Kit:** printed CV, suit, the hi-vis, four question cards, second mic for Ulric, envelope, Claude.
 **Thumbnail:** you in a suit holding your CV, looking worried. Ulric across the table reading it, not convinced. No text.
 **Before the day:** they need to know it's a comedy interview and like the idea. They sign off the cut. Only numbers Ulric says or shows himself. Never say what they pay you.
 
@@ -395,15 +383,9 @@ Episode 3 films the day before Episode 2, so it's one London trip and one hotel.
 
 ## 0:55 BUILDING IT
 
-*Night before, kitchen. Stop motion. The client in the doorway.*
+*Night before, in the shed. Stop motion. Draw a QR code on the box by hand, badly. Hold your phone up to it. Nothing. Try again, a bit closer.*
 
-> **CLIENT:** Where's the QR code?
-
-*Draw one on by hand, badly.*
-
-> **CLIENT:** Does it scan?
-> **YOU:** No.
-> **CLIENT:** They never do.
+> They never do.
 
 ## 1:25 TO 6:30 THE FLOOR
 
@@ -422,7 +404,7 @@ Episode 3 films the day before Episode 2, so it's one London trip and one hotel.
 
 *After each big number, cut to your cardboard box, on its own, in silence.*
 
-*Colin's on reception, on the box, in his tie. A sign: **PLEASE WAIT TO BE SEEN**. There's one chair.*
+*Claude's on reception, on the box, in his tie. A sign: **PLEASE WAIT TO BE SEEN**. There's one chair.*
 
 ## 6:30 THE PROPER ONES
 
@@ -431,7 +413,7 @@ Episode 3 films the day before Episode 2, so it's one London trip and one hotel.
 1. "What's the stand cost, all in? Staff, hotel, everything?"
 2. "Where did your first ten customers come from?"
 3. "Most you've ever wasted on an advert?"
-4. "Would you trust an advert made by him?" *(point at Colin)*
+4. "Would you trust an advert made by him?" *(point at Claude)*
 5. "Who've you actually sold to today?"
 
 *Swap a spoon for a mint every time. **SPOONS LEFT** ticks down. A cardboard box fills up with mints.*
@@ -487,6 +469,6 @@ Episode 3 films the day before Episode 2, so it's one London trip and one hotel.
 
 > Right. I'm going outside.
 
-**Kit:** cardboard, tape, marker, receipts, suit, Colin, spoons, one folding chair.
+**Kit:** cardboard, tape, marker, receipts, suit, Claude, spoons, one folding chair.
 **Thumbnail:** you, proud, behind a rubbish cardboard stand, with a massive glossy stand towering over it. No text.
 **Honest bits:** the total is only what people say on camera. Never mock a small business's stand. The joke is always yours.
