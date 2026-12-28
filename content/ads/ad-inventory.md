@@ -496,22 +496,22 @@ Live pull 09:52 UTC. The 27 Dec posts are 12 to 21 hours old.
 
 **Next to make (proposed, nothing built or queued):** another question strangers argue about, from unused footage. Watch My name is Ryan 2 before 3 goes out on 29 Dec.
 
-## Nobody in Bali wants money (made 28 Dec 2026, waiting on Ryan's OK for the main feed)
+## Nobody in Bali wants money (made 28 Dec 2026, approved for the main feed)
 
 - Replaces "Asking strangers for $20", which Ryan rejected: weak part of the song, music stopped and restarted, and the funniest footage was missed. Do not post that one.
-- **Current version (WHY cut, 52 seconds):** Ryan loved the first cut and asked for the reason to be held back to the end. The game is never mentioned until the last man; "There's a reason I'm asking" sits on the drop; the last man asks if it will be posted and Ryan tells him it is an advert. Status: sent, waiting on his OK. Builder: `tools/reels/nobody_in_bali.py`.
+- **Current version (WHY cut, 52 seconds):** Ryan loved the first cut and asked for the reason to be held back to the end. The game is never mentioned until the last man; "There's a reason I'm asking" sits on the drop; the last man asks if it will be posted and Ryan tells him it is an advert. Status: approved, main feed Mon 28 Dec 13:00 (job fa5654cd2fbd42ecbb5ac011c42349a4). Builder: `tools/reels/nobody_in_bali.py`.
 - The runner says "wallahi", keep it in the caption: Ryan says that is the joke.
 - CTA type: DM STREET ("So that's why I was asking. Want one for your brand?").
 - Music: Gimme That Funky Stuff (No Vocal) from 2:02, drop at 2:11 (cleared). An earlier cut on Clouds exists, sample check still open.
 - Ryan's favourites of his own tunes: Clouds (possible theme tune), Houston, IQ.
 - Music rule: one continuous stretch, start on the build, land the drop on a joke, never cut the tune out.
 
-## More clips from the Bali raws (made 28 Dec 2026, waiting on Ryan's OK)
+## More clips from the Bali raws (made 28 Dec 2026)
 
 Builder for both: `tools/reels/bali_clips.py`.
 
-- **Everyone asks about my arm** (39 seconds). Everyone asks first with no answer, then the joke answers, then the truth. Ausgang Park from 3:37, drop at 3:49. CTA type: DM STREET. Ryan's notes: include the woman in gym clothes, do not repeat an answer, drag the question out before the first answer. Caller's voice lowered on the call clip.
-- **What's your passion in life?** (24 seconds). Ends on "Passion accomplished". Augmented Defects from 2:03, drop at 2:11. CTA type: none.
+- **Everyone asks about my arm** (39 seconds). Approved, main feed Mon 28 Dec 19:00 (job d47d00f96bed487182f604e4b1e5f36d). Everyone asks first with no answer, then the joke answers, then the truth. Ausgang Park from 3:37, drop at 3:49. CTA type: DM STREET. Ryan's notes: include the woman in gym clothes, do not repeat an answer, drag the question out before the first answer. Caller's voice lowered on the call clip.
+- **What's your passion in life?** (26 seconds). Version 2 sent, waiting on his OK: the first cut lost the sound on the last line, so it now runs on through "Passion accomplished" to "To live life". Augmented Defects from 2:03, drop at 2:11. CTA type: none.
 - **Dropped:** the dating coach clip. Ryan has already posted that footage, do not use it again.
 
 ## CTA test, started 26 Dec 2026 (Ryan's call)

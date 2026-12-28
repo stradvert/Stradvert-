@@ -25,13 +25,13 @@ arm=dict(song=('crm/ausgang.mp3',217.4,228.84,60/125.88,255.53+.45),hook=(['Ever
   ('a_cal',1039.35,1042.9,C,[(['What time is it?'],1039.35),(['I need to go to','*hospital* at 7'],1040.25),(["OK, we've got *time*"],1042.05)],1),
   ('a_mb',1409.2,'E',M,[],1)],
  deep=[('sling60',21.76,23.3)],label=(['The *truth*:'],13,17,1235),cta=[(['3 shoots','*One arm*'],.42),(['Run a brand?','DM *STREET*'],1)],up=[(5,8)]),
-passion=dict(song=('crm/defects.mp3',122.78,130.96,60/88,145.96+.45),hook=(["What's your",'*passion* in life?'],0,'D'),
+passion=dict(song=('crm/defects.mp3',122.78,130.96,60/88,147.98+.4),hook=(["What's your",'*passion* in life?'],0,'D'),
  seg=[('b_1',1.62,2.78,(1.2,.5,.8),[],1),('b_1',5.6,6.62,(1.2,.5,.8),[(['Having *freedom*'],5.6)],1),('b_4',8.05,9.86,fz(1.2,.1,.2),[(['I want to *travel*','everywhere'],8.05)],1),
   ('b_2',171.05,172.8,fz(1.45,.37,.24),[(['To make a *difference*'],171.05),(['I know that sounds','pretty *cheesy*'],171.68)],3),('b_6','D',129.45,fz(1.3,.28,.17),[(["What's your passion?"],0),(["I'm *selling*",'something'],128.15)],4),
   ('b_6',131,'B',fz(1.4,.25,.27),[],1),('b_4',14,'B',fz(1.2,.1,.2),[],1),('b_3',931.5,'B',fz(1.5,.12,.3),[],1),('b_5',200.5,'B',fz(1.5,.3,.3),[],1),
   ('b_3',923.03,923.98,fz(1.5,.25,.3),[(['My passion?'],923.03)],1),('b_3',925.5,928.56,fz(1.5,.2,.3),[(['What do *you* think?'],925.5),(["I don't know, how","would *I* know?"],927.12)],1),
   ('b_3',930.85,932.95,fz(1.5,.12,.3),[(['*Gym*'],930.85),(['Something to do','with *gym*'],931.38)],1),
-  ('a_oz',459.52,464.4,G,[(['Meeting *new people*,','I guess'],459.52),(['I just met one','*right now*'],461.42),(['Hello!'],462.72),(['*Passion*','accomplished'],463.32)],2),('a_oz',464.4,'E',G,[],1)],
+  ('a_oz',459.52,467.38,G,[(['Meeting *new people*,','I guess'],459.52),(['I just met one','*right now*'],461.42),(['Hello!'],462.72),(['*Passion*','accomplished'],463.32),(['To *live life*'],466.0)],2),('a_oz',467.38,'E',G,[],1)],
  deep=[],cta=[],up=[(5,8)]))
 v=V[key]; mf,m0,md,bt,me=v['song']; DROP=round((md-m0)*F); TOT=round((me-m0)*F)
 seg=[];T=[];au=[];q=0;pos=[];nb=0; fx=[s for s in v['seg']]; di=[i for i,s in enumerate(fx) if s[1]=='D'][0]
