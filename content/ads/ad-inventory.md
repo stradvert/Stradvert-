@@ -502,8 +502,8 @@ Round one ("My name is" cut into his beats) was REJECTED: the join between the o
 
 What changed: one unbroken piece of his song per video, its own build under the setup and its own drop on the turn. A different track in each. Every voice clip is tested against the raw sound at both ends (`tools/reels/word_edges.py`) before it can render.
 
-- **He walked to Venice v2** (35 seconds, Houston, drop at 2:11 lands on "16 days"). Whole sentences, pauses left in. `tools/reels/bali_clips.py walk`. CTA: none.
-- **Two weeks off** (14 seconds, IQ, drop at 2:18 lands on "I lasted two weeks"). Broken collarbone story. `tools/reels/broll_own_beats.py arm`. CTA: none.
+- **He walked to Venice v2** (35 seconds, Houston, drop at 2:11 lands on "16 days"). Whole sentences, pauses left in. `tools/reels/bali_clips.py walk`. CTA: follow.
+- **Two weeks off** (14 seconds, IQ, drop at 2:18 lands on "I lasted two weeks"). Broken collarbone story. `tools/reels/broll_own_beats.py arm`. CTA: like goal.
 - **Your ads sound like ads** (20 seconds, Love Me, drop at 1:33 lands on "We find a stranger"). Key `ads`. CTA: DM STREET.
 - **Meeting number six** (22 seconds, Blue, drop at 1:44 lands on "We just go outside"). Key `six`. CTA: DM STREET.
 - **Pizza or salad** (42 seconds, Carrie, first beat at 0:25 lands on "I'm Italian"). She says she will get every calorie question right, and does. Version 2 shows a picture of each food as it is said, her pick outlined in yellow, calories landing on the picture (Ryan asked for this: when things are named on camera, show them). `tools/reels/bali_clips.py italian`. CTA: none. Shot on a client's shoot day: Ryan decides if the client needs to OK it.
@@ -533,9 +533,10 @@ Builder: `tools/reels/street_batch.py <key>`. No footage here has been posted be
 
 ### Queued as trial reels on 28 Dec (already watched by Ryan)
 
-- He walked to Venice v2: Mon 28 Dec 22:05 (job 4838c8cfb1f14921a760938662c2ce8d). CTA: none.
+- He walked to Venice, ending added: Mon 28 Dec 22:05 (job b545d05454064d718eb3ddd703fbb97d). CTA: follow ("It's easier than walking").
 - Meeting number six: Tue 29 Dec 16:05 (job 5fe06f11ecff458c8396463c968cda70). CTA: DM STREET.
-- Two weeks off: Tue 29 Dec 22:05 (job 98d1b7037bef4e76a0761bc9a8d4d95e). CTA: none.
+- Two weeks off, ending added: Tue 29 Dec 22:05 (job c9f2866a7e7a48aca187192d66a4e9aa). CTA: like goal 1,400 (100 for every day he lasted).
+- Both endings added with `tools/reels/add_ending.py`: the approved part stays untouched and the song carries on underneath.
 - Your ads sound like ads: Wed 30 Dec 12:05 (job 9d1c21d10ade4132b03b779d0754c629). CTA: DM STREET.
 
 ## Nobody in Bali wants money (made 28 Dec 2026, approved for the main feed)
