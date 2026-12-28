@@ -468,6 +468,34 @@ Live pull 09:52 UTC. The 26 Dec posts are 12 to 24 hours old.
 
 **Going out today (London):** 10:05 Eye Pic backflip, 13:05 AI then and now (main page), 16:05 girls with eyelashes, 18:05 never looked, 20:05 four attempts, 22:05 My name is Ryan 1.
 
+## Daily loop, 28 Dec 2026
+
+Live pull 09:52 UTC. The 27 Dec posts are 12 to 21 hours old.
+
+| 27 Dec, London | Reel | CTA | Views | Skip | Avg watch | Likes | Saves | Shares |
+|---|---|---|---|---|---|---|---|---|
+| 10:05 | Eye Pic backflip | None | 1,243 | 36.5% | 6.4 s | 3 | 0 | 0 |
+| 13:05 | AI then and now (main feed) | Link | 1,587 | 39.7% | 17.1 s | 17 | 3 | 1 |
+| 14:05 | Eye colour argument | DM, soft ending | 4,673 | 33.1% | 11.9 s | 3 | 6 | 5 |
+| 16:05 | Girls with eyelashes | Follow | Deleted by Ryan | | | | | |
+| 18:05 | Never looked | DM | 1,443 | 29.9% | 11.3 s | 7 | 1 | 0 |
+| 20:05 | Four attempts | None | 972 | 52.1% | 6.1 s | 3 | 1 | 0 |
+| 22:05 | My name is Ryan 1 | DM | 302 | 63.4% | 3.0 s | 0 | 0 | 0 |
+
+**Against target:** over 1,000: eye colour argument, AI then and now, never looked, backflip. Just short: four attempts. Missed: My name is Ryan 1. No street interview has reached 10,000. The eye colour argument is the closest at 4,673.
+
+**What the numbers show:** every post with a skip rate under 42% passed 1,000 views, and every post over 50% missed it. The eye colour argument is the only one with real shares and saves, and it doubled from 2,242 overnight while the others stopped. It asks a question people argue about. My name is Ryan 1 lost 63% of people at the opening, in line with the 60 to 66% on Ryan's own two posts that open the same way.
+
+**26 Dec posts, second day:** The Cruise Hook 1,372, Eye Pic 1 1,241, Spot the AI 1,189, the shovel 892, My Edits or Their Team 505. All have stopped.
+
+**Under 10 views:** none from 26 or 27 Dec.
+
+**Going out today (London):** 10:05 pause game, 12:05 My name is Ryan 2, 14:05 founder line, 16:05 laptop lead version, 18:05 Five years, 20:05 Ryan story 4. 22:05 is free.
+
+**Main feed pick:** eye colour argument, shared to everyone from the Instagram app about 13:00.
+
+**Next to make (proposed, nothing built or queued):** another question strangers argue about, from unused footage. Watch My name is Ryan 2 before 3 goes out on 29 Dec.
+
 ## CTA test, started 26 Dec 2026 (Ryan's call)
 
 STREET in every video may hurt engagement, so rotate three types and never put the same one on every post:
