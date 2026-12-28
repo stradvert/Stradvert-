@@ -672,3 +672,5 @@ Ryan's own format: his sound, quick b-roll, big captions, no voiceover. He wants
 | 12:05 | Guess The Flag (Birmingham quiz) | Like goal 1,000 | 9d18cfba75884f9c95db2472501d7a1c |
 
 My Name Is Ryan 3 was cancelled: versions 1 and 2 got 302 and 336 views.
+
+**Main feed rule (Ryan, 28 Dec):** everything on Instagram goes out as a trial reel. Only What's Your Passion In Life is on the main feed (Tue 29 Dec, 13:00). The three AI song posts were moved from main feed to trials at the same times.
