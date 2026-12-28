@@ -511,7 +511,7 @@ Live pull 09:52 UTC. The 27 Dec posts are 12 to 21 hours old.
 Builder for both: `tools/reels/bali_clips.py`.
 
 - **Everyone asks about my arm** (39 seconds). Approved, main feed Mon 28 Dec 19:00 (job d47d00f96bed487182f604e4b1e5f36d). Everyone asks first with no answer, then the joke answers, then the truth. Ausgang Park from 3:37, drop at 3:49. CTA type: DM STREET. Ryan's notes: include the woman in gym clothes, do not repeat an answer, drag the question out before the first answer. Caller's voice lowered on the call clip.
-- **What's your passion in life?** (26 seconds). Version 2 sent, waiting on his OK: the first cut lost the sound on the last line, so it now runs on through "Passion accomplished" to "To live life". Augmented Defects from 2:03, drop at 2:11. CTA type: none.
+- **What's your passion in life?** (26 seconds). Approved, main feed Tue 29 Dec 13:00 (job 2444ac9b7105437eb16e35d3a7bfa449). The first cut lost the sound on the last line, so it now runs on through "Passion accomplished" to "To live life". Augmented Defects from 2:03, drop at 2:11. CTA type: none.
 - **Dropped:** the dating coach clip. Ryan has already posted that footage, do not use it again.
 
 ## CTA test, started 26 Dec 2026 (Ryan's call)
