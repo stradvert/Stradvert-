@@ -507,11 +507,35 @@ What changed: one unbroken piece of his song per video, its own build under the 
 - **Your ads sound like ads** (20 seconds, Love Me, drop at 1:33 lands on "We find a stranger"). Key `ads`. CTA: DM STREET.
 - **Meeting number six** (22 seconds, Blue, drop at 1:44 lands on "We just go outside"). Key `six`. CTA: DM STREET.
 - **Pizza or salad** (42 seconds, Carrie, first beat at 0:25 lands on "I'm Italian"). She says she will get every calorie question right, and does. Version 2 shows a picture of each food as it is said, her pick outlined in yellow, calories landing on the picture (Ryan asked for this: when things are named on camera, show them). `tools/reels/bali_clips.py italian`. CTA: none. Shot on a client's shoot day: Ryan decides if the client needs to OK it.
-- **Fixed copies of two queued videos**: arm (three clipped words, "driving", "moment", "I've") and passion (two stray half sounds). Queued versions stay as they are until Ryan says swap.
+- **Fixed copies of two queued videos**: arm (three clipped words, "driving", "moment", "I've") and passion (two stray half sounds). Ryan approved the queued versions as they are: no swap.
 
 ### Rule: never cut a word
 
 Ryan has had to ask for this too many times. Take whole sentences, leave the speaker's pauses in, change framing without touching the sound, and run `word_edges.py` on every clip. A flag means look at the waveform, not ignore it.
+
+## Volume batch: seven new trial reels (made 28 Dec 2026, sent to Ryan, waiting on his OK)
+
+Ryan asked for more trial reels a day. Builder: `tools/reels/street_batch.py <key>`. No footage here has been posted before (checked against 720 past reels).
+
+| Clip | Key | Length | His tune | Proposed slot | CTA in caption |
+|---|---|---|---|---|---|
+| She didn't press record | record | 21 s | Slappa | Tue 29 Dec 14:05 | DM STREET |
+| He doesn't like honey | honey | 28 s | Glass | Tue 29 Dec 21:05 | none |
+| We got out early (1707) | early | 16 s | Clouds | Wed 30 Dec 10:05 | follow |
+| Weirdest way to relax | relax | 36 s | Funky | Wed 30 Dec 14:05 | none |
+| How many takes | takes | 28 s | Carrie | Wed 30 Dec 22:05 | DM STREET |
+| The easiest yes | easy | 14 s | Sigrah | Thu 31 Dec 12:05 | follow |
+| He asked one question | forgot | 19 s | Balkan | Thu 31 Dec 16:05 | DM STREET |
+
+- Held back: a free shoes clip, until Ryan clears who is in it.
+- Edge check lesson: the loudness check misses quiet last words. Also listen back to the finished file and compare every cut with the word timings.
+
+### Queued as trial reels on 28 Dec (already watched by Ryan)
+
+- He walked to Venice v2: Mon 28 Dec 22:05 (job 4838c8cfb1f14921a760938662c2ce8d). CTA: none.
+- Meeting number six: Tue 29 Dec 16:05 (job 5fe06f11ecff458c8396463c968cda70). CTA: DM STREET.
+- Two weeks off: Tue 29 Dec 22:05 (job 98d1b7037bef4e76a0761bc9a8d4d95e). CTA: none.
+- Your ads sound like ads: Wed 30 Dec 12:05 (job 9d1c21d10ade4132b03b779d0754c629). CTA: DM STREET.
 
 ## Nobody in Bali wants money (made 28 Dec 2026, approved for the main feed)
 
