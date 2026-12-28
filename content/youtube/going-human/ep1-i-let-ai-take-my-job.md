@@ -371,4 +371,5 @@ Anything in [square brackets] gets the real number or answer on the day.
 - Captions on Claude and the strangers, not on you.
 - **Claude's character:** made in Blender, moves in small jerky steps like stop motion. The camera never moves in his office. The first shot is only ever his face, so the wide shot (a monitor on a pile of books on an office chair) is a surprise.
 - Real recorded music cleared for YouTube, mostly classical, each track OK'd by Ryan first. None under the serious bit, the long answers or the count.
+- **Ryan's own tunes (CRMPTS) go in where they fit.** Suggested, not agreed yet: Ausgang Park at 0:50 THE CHALLENGE and quietly under 2:55 CLAUDE MAKES THE AD (from 1:47 in the track), and on the walk at 4:45 CLAUDE GOES OUTSIDE. Gimme That Funky Stuff (No Vocal) for 6:50 MY GO, cut dead when the first person keeps walking, only once the guitarist has said yes. Augmented Defects (Instrumental) for the fake ending before 10:10 and for 11:50 GOODBYE. The orchestral, perfume-advert and silly classical jokes stay as they are.
 - No zooms on faces, no meme clips.

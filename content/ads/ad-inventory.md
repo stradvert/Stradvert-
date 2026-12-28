@@ -496,6 +496,13 @@ Live pull 09:52 UTC. The 27 Dec posts are 12 to 21 hours old.
 
 **Next to make (proposed, nothing built or queued):** another question strangers argue about, from unused footage. Watch My name is Ryan 2 before 3 goes out on 29 Dec.
 
+## Asking strangers for $20 (made 28 Dec 2026, waiting on Ryan's OK for the main feed)
+
+- 25 seconds, unused beach raw. Three asks: a dog, a man whose English is shaky, a man who answers in Italian. Builder: `tools/reels/asking_for_20.py`.
+- CTA type: DM STREET ("This was us filming an ad for a mobile app. Want one for your brand?").
+- Music: Ausgang Park by CRMPTS (Ryan's own tune), from 1:01, where there is no speech in the track. First reel to use his own music.
+- Cut: one line that two transcripts disagreed on.
+
 ## CTA test, started 26 Dec 2026 (Ryan's call)
 
 STREET in every video may hurt engagement, so rotate three types and never put the same one on every post:
