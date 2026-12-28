@@ -1,4 +1,4 @@
-# Uses the helpers in my_name_is_ryan_v2.py (copy it next to this file as mk2.py)
+# Adds a call to action ending to a finished reel. Uses the helpers in my_name_is_ryan_v2.py (copy it next to this file as mk2.py)
 # Add a call to action ending to a finished reel without touching what is already there.
 # The song is found inside the finished mix, its fade-out is filled back in, and it carries on under the new shots.
 import sys,os; key,out=sys.argv[1:3]; prev=len(sys.argv)>3
@@ -10,7 +10,7 @@ SR=48000
 def fz(z,l,t): return (z,min(1,max(0,l*z/(z-1))),min(1,max(0,t*z/(z-1))))
 J=dict(
  walk=('He_Walked_To_Venice_v2.mp4','crm/houston.mp3',130.965,88,.45,(16.3,18.6),[('nm/k/adforme_198.mov',.9,3.6,fz(1.25,.02,.16))],[(['*Follow along*',"It's easier than *walking*"],0)]),
- arm=('Two_Weeks_Off_IQ.mp4','crm/iq.mp3',137.563,84,.6,(9,13.4),[('nm/k/adforme_506.mov',2.65,2.8,fz(1.12,.1,.02)),('nm/k/adforme_506.mov',8.1,.7,fz(1.05,.0,.02))],[(['Like goal: *1,400*','100 for every day I lasted'],0)]))
+ arm=('../../../../../dev/shm/e/two.mov','crm/iq.mp3',137.563,84,.001,(9,13.4),[('../../../../../dev/shm/e/thumb.mp4',0,2.857,(1,.5,.5))],[(['So does the','*follow button*'],0)]))
 f,song,md,bpm,fd,ref,vis,txt=J[key]; bt=60/bpm
 def au(p,ch=2,*a): return np.frombuffer(subprocess.run(['ffmpeg','-nostdin','-v','error',*a,'-i',p,'-vn','-ac',str(ch),'-ar',str(SR),'-f','f32le','-'],capture_output=True,check=True).stdout,np.float32).reshape(-1,ch).copy()
 N0=int(subprocess.run(['ffprobe','-v','error','-count_packets','-select_streams','v','-show_entries','stream=nb_read_packets','-of','csv=p=0',f],capture_output=True,text=True).stdout.strip().strip(','))
@@ -25,7 +25,7 @@ G=np.full(n1,gl,np.float32); u=int(.25*SR); G[n0-u:n0]=np.linspace(gl,max(g,gl),
 y+=m*(fade*gl)[:,None]; y+=m*(G-gl)[:,None]; z=int(.6*SR); y[-z:]*=np.linspace(1,0,z)[:,None]; pk=np.abs(y).max(); y=np.clip(y,-.86,.86); print('peak',round(float(pk),2),'new length',round((N0+N)/F,2),'ending',round(N/F,2))
 P0=P; seg=[]; left=N
 for i,(c_,a,L_,fr) in enumerate(vis): n=left if i==len(vis)-1 else round(L_*F); seg.append((c_,a,n,fr)); left-=n
-T=[(text(l,112,1180),0,N) for l,_ in txt]; frs=[]
+T=[(text(l,*((128,1440) if key=='arm' else (112,1180))),0,N) for l,_ in txt]; frs=[]
 A=globals().get('A',{}); 
 for c_,*_ in vis: A[c_]=P+c_
 def paint(fr):

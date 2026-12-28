@@ -39,3 +39,9 @@ Rotate three kinds and write the line to suit the joke in that video. Text over 
 - **Follow:** a reason to follow ("Follow along until someone gets weird").
 
 Never end on an empty frame. Never cover a face. Log which kind was used in `content/ads/ad-inventory.md`.
+
+## Making the ending land (Ryan rejected one for this)
+
+- The ending finishes the video's own joke. "Turns out the mic only needs one arm" leads to "So does the follow button".
+- Same outfit, same place, same story as the shot before it. Never cut to a different shoot.
+- Read once and got. No sums, no explaining ("100 for every day I lasted" was rejected).
