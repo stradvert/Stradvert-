@@ -1814,6 +1814,7 @@ constantly push content especially my work for brands and ads for my own service
 - First in line: his work for brands (finished ads, client or spec) and ads for his own service. Client work goes in on his word; the
   client's name stays in the caption only where it is already on screen.
 - The hooks of one video may share a day. Spread them where the queue allows, so the test still compares like with like.
+- At least ten trial reels a day, every day (his word, 28 Dec 2026: "Non negotiable is at least 10 trial reels a day"). When the stock runs short, say so in the first line with the count missing for each day, and ask for raws.
 - Still true: a failure or a warning from Instagram stops new bookings and opens the next reply. Never a reel already posted, never the
   same file twice, every file checked before it is queued.
 
