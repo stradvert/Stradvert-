@@ -6,19 +6,21 @@ SR=48000; key,out=sys.argv[1:3]; prev=len(sys.argv)>3; D='/dev/shm/arm/'
 def fz(z,l,t): return (z,min(1,max(0,l*z/(z-1))),min(1,max(0,t*z/(z-1))))
 OFF=dict(a_oz=455,a_mb=1348,a_cal=1018,c_1=626,c_2=688,c_3=876,sling60=0,b_1=0,b_2=164,b_3=914,b_4=0,b_5=194,b_6=124,src_mbs=0); 
 A={k:D+k+'.mp4' for k in OFF}
+for k,f in dict(a_oz='src_oz',a_mb='src_mbs',a_cal='src_cal',sling60='src_sling',b_1='src_oz',b_2='src_oz',b_3='src_oz',b_5='src_mbs',b_4='src_mbs',b_6='src_mbs').items():
+    if not os.path.exists(A[k]): A[k]=D+f+'.mp4'; OFF[k]=0
 G=fz(1.5,.14,.24); M=fz(1.15,.02,.05); C=fz(1.2,.08,.05); Z=(1.02,.42,.5); WK=fz(1.08,.05,0); WK2=fz(1.18,0,.01); Y=fz(1.75,.15,.3); Y2=fz(1.75,.24,.3)
 # (clip,start,end,framing,[(caption,time)],loudness boost). end 'D' = runs up to the drop, 'B' = one beat with no speech, 'E' = to the end with no speech
 V=dict(
 arm=dict(song=('crm/ausgang.mp3',217.4,228.84,60/125.88,255.53+.45),hook=(['Everyone asks','about my *arm*'],0,'D',1),
- seg=[('a_oz',480.5,481.78,G,[(['What happened','to your hand?'],480.5)],1),('a_mb',1353.5,1355.45,M,[(['What was happening','to your arm?'],1353.5)],4),
-  ('sling60',21.76,23.3,Z,[(['What have you *done?*'],21.76)],1),
-  ('sling60',10.55,13.75,Z,[(['I have got','*two arms*'],10.55),(["but I'm in a sling"],11.62)],1),
-  ('a_oz','D',486.35,G,[(['Fighting for',"*women's rights*"],0),(['Oh, I like that'],484.6)],1),
+ seg=[('a_oz',480.5,481.78,G,[(['What happened','to your hand?'],480.5)],1),('a_mb',1353.48,1355.6,M,[(['What was happening','to your arm?'],1353.5)],4),
+  ('sling60',21.76,23.42,Z,[(['What have you *done?*'],21.76)],1),
+  ('sling60',10.73,13.7,Z,[(['I have got','*two arms*'],10.73),(["but I'm in a sling"],11.62)],1),
+  ('a_oz','D',486.55,G,[(['Fighting for',"*women's rights*"],0),(['Oh, I like that'],484.6)],1),
   ('a_mb',1381,'B',fz(1.35,.26,.04),[],1),('a_oz',474,'B',fz(1.9,.1,.32),[],1),('a_cal',1018.6,'B',fz(1.3,.0,.06),[],1),('sling60',37,'B',Z,[],1),
   ('sling60',24.3,25.97,Z,[(['Just a little *scrape*'],24.3)],1),
   ('a_cal',1021.76,1025.75,C,[(['Oh my *god*'],1021.76),(["You've been",'*deadlifting?*'],1022.6),(["That's *proper*"],1025)],1),
-  ('a_cal',1027.28,1028.4,C,[(["I've got nothing",'at the moment'],1027.28)],1),('a_cal',1029.4,1030.45,C,[(["I'm *blaming*",'the injury'],1029.4)],1),
-  ('a_mb',1365.92,1367.8,M,[(['Driving a *scooter*,','unfortunately'],1365.92)],1),
+  ('a_cal',1027.17,1028.57,C,[(["I've got nothing",'at the moment'],1027.28)],1),('a_cal',1029.46,1030.5,C,[(["I'm *blaming*",'the injury'],1029.4)],1),
+  ('a_mb',1365.5,1367.8,M,[(['Driving a *scooter*,','unfortunately'],1365.58)],1),
   ('a_cal',1031.55,1032.93,C,[(['I broke my','*collarbone*'],1031.55)],1),
   ('a_mb',1393.66,1395.7,M,[(['It snapped in','*four* different places'],1393.66)],1),
   ('a_mb',1402.42,1404.78,M,[(["So I've got like *screws*",'in it to hold it together'],1402.42)],1),('a_mb',1406.15,1408.28,M,[(["I'm gonna get a",'pretty cool *scar*'],1406.15)],1),
@@ -26,35 +28,45 @@ arm=dict(song=('crm/ausgang.mp3',217.4,228.84,60/125.88,255.53+.45),hook=(['Ever
   ('a_mb',1409.2,'E',M,[],1)],
  deep=[('sling60',21.76,23.3)],label=(['The *truth*:'],13,17,1235),cta=[(['3 shoots','*One arm*'],.42),(['Run a brand?','DM *STREET*'],1)],up=[(5,8)]),
 passion=dict(song=('crm/defects.mp3',122.78,130.96,60/88,147.98+.4),hook=(["What's your",'*passion* in life?'],0,'D'),
- seg=[('b_1',1.62,2.78,(1.2,.5,.8),[],1),('b_1',5.6,6.62,(1.2,.5,.8),[(['Having *freedom*'],5.6)],1),('b_4',8.05,9.86,fz(1.2,.1,.2),[(['I want to *travel*','everywhere'],8.05)],1),
-  ('b_2',171.05,172.8,fz(1.45,.37,.24),[(['To make a *difference*'],171.05),(['I know that sounds','pretty *cheesy*'],171.68)],3),('b_6','D',129.45,fz(1.3,.28,.17),[(["What's your passion?"],0),(["I'm *selling*",'something'],128.15)],4),
+ seg=[('b_1',1.62,2.78,(1.2,.5,.8),[],1),('b_1',5.6,6.62,(1.2,.5,.8),[(['Having *freedom*'],5.6)],1),('b_4',8.05,9.83,fz(1.2,.1,.2),[(['I want to *travel*','everywhere'],8.05)],1),
+  ('b_2',171.03,172.78,fz(1.45,.37,.24),[(['To make a *difference*'],171.05),(['I know that sounds','pretty *cheesy*'],171.68)],3),('b_6','D',129.45,fz(1.3,.28,.17),[(["What's your passion?"],0),(["I'm *selling*",'something'],128.15)],4),
   ('b_6',131,'B',fz(1.4,.25,.27),[],1),('b_4',14,'B',fz(1.2,.1,.2),[],1),('b_3',931.5,'B',fz(1.5,.12,.3),[],1),('b_5',200.5,'B',fz(1.5,.3,.3),[],1),
   ('b_3',923.03,923.98,fz(1.5,.25,.3),[(['My passion?'],923.03)],1),('b_3',925.5,928.56,fz(1.5,.2,.3),[(['What do *you* think?'],925.5),(["I don't know, how","would *I* know?"],927.12)],1),
   ('b_3',930.85,932.95,fz(1.5,.12,.3),[(['*Gym*'],930.85),(['Something to do','with *gym*'],931.38)],1),
-  ('a_oz',459.52,467.38,G,[(['Meeting *new people*,','I guess'],459.52),(['I just met one','*right now*'],461.42),(['Hello!'],462.72),(['*Passion*','accomplished'],463.32),(['To *live life*'],466.0)],2),('a_oz',467.38,'E',G,[],1)],
+  ('a_oz',459.67,467.45,G,[(['Meeting *new people*,','I guess'],459.67),(['I just met one','*right now*'],461.42),(['Hello!'],462.72),(['*Passion*','accomplished'],463.32),(['To *live life*'],466.0)],2),('a_oz',467.45,'E',G,[],1)],
  deep=[],cta=[],up=[(5,8)]),
-walk=dict(song=('crm/funky.mp3',17.782-9.9,17.782,60/110,17.782+60/110*32.4),hook=(['He did *what*','last year?'],0,'D'),
- seg=[('src_mbs',291.33,293.74,WK,[(['Last year I *walked*'],291.33)],1),('src_mbs',294.02,295.2,WK2,[(['from *Munich*'],294.02)],1),('src_mbs',295.24,296.52,WK,[(['to *Venice*'],295.24)],1),
-  ('src_mbs',298.66,299.58,WK2,[(['How *far* is that?'],298.66)],1),('src_mbs',300.02,301.4,WK2,[(['*500* kilometres'],300.02)],1),
-  ('src_mbs',302.3,303.24,WK,[(['How *long* did it take?'],302.3)],1),('src_mbs','D',305.12,WK2,[(['*16 days*'],0)],1),
-  ('src_mbs',232.2,'B',WK,[],1),('src_mbs',251.4,'B',WK2,[],1),('src_mbs',299.3,'B',WK,[],1),('src_mbs',318.4,'B',WK2,[],1),
-  ('src_mbs',306.2,308.75,WK2,[(['I was *really* fast'],306.2)],1),
-  ('src_mbs',336.95,337.78,WK,[(['What was the','*hardest?*'],336.95)],1),
-  ('src_mbs',341.85,343.45,WK2,[(['I go with my','*best friend*'],341.85)],1),('src_mbs',343.55,344.42,WK,[(['and we *sleep*'],343.55)],1),('src_mbs',345.8,348.0,WK2,[(['every day','in a *tent*'],345.88)],1),
-  ('src_mbs',354.92,355.62,WK,[(['One *night*'],354.92)],1),('src_mbs',356.58,359.02,WK,[(['was *so* blowing'],356.58)],1),('src_mbs',360.0,362.45,WK2,[(['and this was','*not so nice*'],360.0)],1),('src_mbs',366.0,'E',WK,[],1)],
- deep=[],cta=[],up=[(7,10)]))
-v=V[key]; mf,m0,md,bt,me=v['song']; DROP=round((md-m0)*F); TOT=round((me-m0)*F)
-seg=[];T=[];au=[];q=0;pos=[];nb=0; fx=[s for s in v['seg']]; di=[i for i,s in enumerate(fx) if s[1]=='D'][0]
+walk=dict(song=('crm/houston.mp3',0,130.965,60/88,0),hook=(['He did *what*','last year?'],0,'D'),dropat=6,
+ seg=[('src_mbs',291.0,293.95,WK,[(['Yeah, last year','I *walked*'],291.0)],1),('src_mbs',293.95,296.85,WK2,[(['from *Munich*'],293.95),(['to *Venice*'],295.04)],1),
+  ('src_mbs',298.48,299.76,WK,[(['How *far* is that?'],298.5)],1),('src_mbs',299.76,302.25,WK2,[(['*500* kilometres'],300.1)],1),
+  ('src_mbs',302.25,303.3,WK,[(['How *long* did it take?'],302.35)],1),('src_mbs',303.3,304.44,WK2,[(['Um...'],303.35)],1),
+  ('src_mbs',304.44,305.26,WK2,[(['*16 days*'],304.44)],1),('src_mbs',305.26,306.1,WK,[(['*16 days?*'],305.3)],1),('src_mbs',306.1,308.95,WK2,[(['Yeah, I was','*really* fast'],306.2)],1),
+  ('src_mbs',232.2,'B',WK,[],1),('src_mbs',251.4,'B',WK2,[],1),('src_mbs',318.4,'B',WK,[],1),
+  ('src_mbs',336.85,337.95,WK,[(['What was the','*hardest?*'],336.95)],1),
+  ('src_mbs',341.72,343.3,WK2,[(['I go with my','*best friend*'],341.75)],1),('src_mbs',343.3,345.6,WK,[(['and we *sleep*'],343.3)],1),('src_mbs',345.6,347.4,WK2,[(['every day','in a *tent*'],345.85)],1),
+  ('src_mbs',356.5,359.58,WK,[(['One night was','*so* blowing'],356.7)],1),('src_mbs',359.58,362.49,WK2,[(['and this was','*not so nice*'],359.9)],1),
+  ('src_mbs',365.1,368.6,WK,[(['Thank you very much'],365.45)],1)],
+ deep=[],cta=[],up=[(9,11)]))
+v=V[key]; mf,m0,md,bt,me=v['song']; c0=None
+if 'dropat' in v:   # the drop lands on the start of this clip, the song runs up to it from wherever that puts it
+    DROP=sum(round((s[2]-s[1])*F) for s in v['seg'][:v['dropat']]); m0=md-DROP/F; TOT=None
+else: DROP=round((md-m0)*F); TOT=round((me-m0)*F)
+seg=[];T=[];au=[];q=0;pos=[];nb=0; fx=[s for s in v['seg']]; di=v.get('dropat',next((i for i,s in enumerate(fx) if s[1]=='D'),0))
 for i,(k,a,b,fr,caps,bo) in enumerate(fx):
     if a=='D': n=DROP-q; a=b-n/F
-    elif b=='B': nb+=1; n=DROP+round(nb*bt*F)-q
+    elif b=='B': nb=int(np.ceil((q-DROP)/F/bt+.55)) if 'dropat' in v else nb+1; n=DROP+round(nb*bt*F)-q
     elif b=='E': n=TOT-q; c0=q
     else: n=round((b-a)*F)
     seg.append((k,a-OFF[k],*fr)); pos.append((q,n))
-    if b not in ('B','E'): au.append((k,a,q,n,bo))
+    if b not in ('B','E'):
+        if au and au[-1][0]==k and abs(au[-1][1]+au[-1][3]/F-a)<.03 and au[-1][2]+au[-1][3]==q: au[-1]=(*au[-1][:3],au[-1][3]+n,bo)   # same sentence, new framing: the sound is never cut
+        else: au.append((k,a,q,n,bo))
     for j,(l,t) in enumerate(caps): t=max(t,a); T.append((text(l,104,1450),q+round((t-a)*F),q+(round((caps[j+1][1]-a)*F) if j+1<len(caps) else n)))
     if i==di: print('drop line starts',round(a,2))
     q+=n
+TOT=TOT or q; c0=TOT if c0 is None else c0
+import importlib.util as iu; sp_=iu.spec_from_file_location('edge',P0+'nm/word_edges.py'); ed=iu.module_from_spec(sp_); sp_.loader.exec_module(ed); bad=0
+for k,a,st,n,bo in au: z=ed.ok(A[k],a-OFF[k],a-OFF[k]+n/F); print('voice',round(a,2),round(a+n/F,2),z); bad+=any(len(t)>2 for t in z)
+print('clips that cut a word:',bad); assert not bad or prev or 'dropat' not in v
 h=v['hook'][2]; he=DROP if h=='D' else pos[h][0]+pos[h][1]; hk=text(v['hook'][0],122,275)
 if len(v['hook'])>3: k=pos[v['hook'][3]]; T+=[(hk,0,k[0]),(hk,k[0]+k[1],he)]   # hook hides on the shot where it would cover a face
 else: T.append((hk,0,he))
@@ -75,7 +87,7 @@ for k,a,st,n,bo in au:
 sp=np.tanh(sp*1.3)/1.3
 m=dec(P0+mf,m0,TOT/F,2); ref=np.sqrt((m[sm(DROP):sm(DROP)+SR*8]**2).mean()); m*=.17/ref
 lv=np.full(sm(TOT),.38,np.float32); lv[:sm(DROP)]=.55
-for a,b in [(DROP-4,DROP+6)]+[(pos[i][0]-2,pos[j][0]+pos[j][1]) for i,j in v['up']]+[(c0-6,TOT)]: lv[sm(a):sm(b)]=1
+for a,b in [(DROP-4,DROP+6)]+[(pos[i][0]-2,pos[j][0]+pos[j][1]) for i,j in v['up']]+([(c0-6,TOT)] if c0<TOT else []): lv[sm(a):sm(b)]=1
 k=7200; lv=np.convolve(np.pad(lv,k//2,'edge'),np.ones(k)/k,'valid')[:len(lv)]; m*=lv[:,None]; m[-int(.45*SR):]*=np.linspace(1,0,int(.45*SR))[:,None]
 L=np.clip(m+sp[:,None],-.98,.98); wav=out+'.f32'; L.astype(np.float32).tofile(wav)
 def paint(fr,q):
