@@ -513,22 +513,23 @@ What changed: one unbroken piece of his song per video, its own build under the 
 
 Ryan has had to ask for this too many times. Take whole sentences, leave the speaker's pauses in, change framing without touching the sound, and run `word_edges.py` on every clip. A flag means look at the waveform, not ignore it.
 
-## Volume batch: seven new trial reels (made 28 Dec 2026, sent to Ryan, waiting on his OK)
+## Volume batch: six new trial reels (made and queued 28 Dec 2026, approved by Ryan)
 
-Ryan asked for more trial reels a day. Builder: `tools/reels/street_batch.py <key>`. No footage here has been posted before (checked against 720 past reels).
+Builder: `tools/reels/street_batch.py <key>`. No footage here has been posted before (checked against 720 past reels). All six recut so every line is a full sentence, and all end on a call to action.
 
-| Clip | Key | Length | His tune | Proposed slot | CTA in caption |
-|---|---|---|---|---|---|
-| She didn't press record | record | 21 s | Slappa | Tue 29 Dec 14:05 | DM STREET |
-| He doesn't like honey | honey | 28 s | Glass | Tue 29 Dec 21:05 | none |
-| We got out early (1707) | early | 16 s | Clouds | Wed 30 Dec 10:05 | follow |
-| Weirdest way to relax | relax | 36 s | Funky | Wed 30 Dec 14:05 | none |
-| How many takes | takes | 28 s | Carrie | Wed 30 Dec 22:05 | DM STREET |
-| The easiest yes | easy | 14 s | Sigrah | Thu 31 Dec 12:05 | follow |
-| He asked one question | forgot | 19 s | Balkan | Thu 31 Dec 16:05 | DM STREET |
+| Clip | Key | Length | His tune | Goes out | Ending | Job |
+|---|---|---|---|---|---|---|
+| She didn't press record | record | 28 s | Slappa | Tue 29 Dec 14:05 | Ad reveal, stradvert.org | 155118a38abe4be9bccc18c4f1c55527 |
+| He doesn't like honey | honey | 37 s | Glass | Tue 29 Dec 21:05 | Ad reveal, stradvert.org | 8e49a7d8fe64491e994c3a58fdb1195e |
+| We got out early (1707) | early | 21 s | Clouds | Wed 30 Dec 10:05 | Like goal 1,707 | 15cdf2ef22c54aee981ed276e1658603 |
+| Weirdest way to relax | relax | 44 s | Funky | Wed 30 Dec 14:05 | Follow | 71e1f74665b74d1d9f7055bfb7dbc4cd |
+| How many takes | takes | 31 s | Carrie | Wed 30 Dec 22:05 | Like goal 500 | ae60f55bc7814ac4ad356610cb110991 |
+| The easiest yes | easy | 18 s | Sigrah | Thu 31 Dec 12:05 | Follow | 1d69ac567daf436bb99cfe7a4a24f8dc |
 
+- Dropped by Ryan: He asked one question. Do not queue it.
 - Held back: a free shoes clip, until Ryan clears who is in it.
-- Edge check lesson: the loudness check misses quiet last words. Also listen back to the finished file and compare every cut with the word timings.
+- **Endings (Ryan, 28 Dec):** every reel needs one. Rotate ad reveal, like goal and follow. This replaces the "no ask" posts in the CTA test for new reels.
+- **Cuts:** follow `.claude/skills/clean-cuts/SKILL.md` every time.
 
 ### Queued as trial reels on 28 Dec (already watched by Ryan)
 

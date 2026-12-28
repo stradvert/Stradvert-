@@ -1,0 +1,41 @@
+---
+name: clean-cuts
+description: Never cut off a word or a sentence in any video of Ryan's. Use EVERY time you cut, trim, re-edit, render or queue any video with a voice in it (reels, street interviews, b-roll with voice, proof videos, YouTube, client ads), and before sending any video to Ryan. Also sets the closing call to action every reel must have.
+---
+
+# Clean cuts
+
+Ryan has asked for this many times. A video with a cut-off sentence does not get sent, and never gets queued.
+
+## The rule
+
+1. Every voice clip starts at the start of a sentence and ends at the end of one. Whole thoughts, not just whole words.
+2. "What part of England are" is a fail, even though no word is clipped. So is "I understand how".
+3. If a sentence is too long, choose a different sentence. Never trim the middle or the end off.
+4. A dangling extra is a fail too: "you know," or "and then" left hanging at the end.
+5. If the next person answers, keep enough of the answer to finish it.
+6. Change framing as often as you like, but never touch the sound inside a sentence.
+7. The caption must match what is actually said in that moment.
+8. The only exceptions: outtakes where the speaker stops, or where Ryan asks for the cut.
+
+## The three checks, all of them, every time
+
+1. **Sentence check on the raw** (the one that was missing):
+   `python3 .claude/skills/clean-cuts/sentence_check.py raw.mp4:START:END ...`
+   It prints what is said BEFORE, INSIDE and AFTER each cut. Read all three together. If BEFORE holds the start of the sentence, or AFTER holds the end of it, move the cut.
+2. **Word check:** `tools/reels/word_edges.py`. Place the cut in a real quiet gap. A flag means look at the waveform. This check alone is not enough: it passes half sentences, and it misses quiet last words.
+3. **Listen back to the finished file:** `python3 .claude/skills/clean-cuts/sentence_check.py --final video.mp4`. Read it top to bottom as a stranger would. Every line must make sense on its own.
+
+Word timings stretch across pauses, so a first word shown in BEFORE may really be inside the clip. The finished file settles it.
+
+Changed one cut? Run all three again on that clip.
+
+## Every reel ends on a call to action
+
+Rotate three kinds and write the line to suit the joke in that video. Text over fresh footage from the same shoot, music up, at least 3 seconds:
+
+- **Ad reveal:** "This was for an ad. Didn't look like one." then "That's street interview adverts", with stradvert.org underneath the whole time. Only when the footage really was shot for an ad.
+- **Like goal:** a number that belongs to the joke ("Like goal: 1,707. Get it there early").
+- **Follow:** a reason to follow ("Follow along until someone gets weird").
+
+Never end on an empty frame. Never cover a face. Log which kind was used in `content/ads/ad-inventory.md`.

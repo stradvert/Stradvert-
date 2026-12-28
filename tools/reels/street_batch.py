@@ -1,4 +1,5 @@
-# Second batch of joke reels: seven clips cut from raws already on disk. Keys: early, record, honey, easy, relax, forgot, takes
+# Street reels from raws already on disk, each ending on a call to action. Keys: early, record, honey, easy, relax, takes
+# Every cut checked with .claude/skills/clean-cuts
 # Short joke reels from the sling-era beach raws and one call. One continuous stretch of Ryan's own tune per reel, drop placed on a punchline
 src=open(__file__.replace('street_batch.py','my_name_is_ryan_v2.py')).read(); exec(src[:src.index('# beat grid')]); exec(src[src.index('def text('):src.index('key,out=')])
 P0=P; import os
@@ -62,43 +63,51 @@ walk=dict(song=('crm/houston.mp3',0,130.965,60/88,0),hook=(['He did *what*','las
 for k_ in ('panda','honeytry','honey3','suavs2','koala'): A[k_]=P0+f'sam/raw/big_{k_}.mp4'; OFF[k_]=0
 B1=fz(1.2,.12,.12); B2=fz(1.12,0,.1); S0=(1.02,.5,.5); S1=fz(1.2,.12,.1); PB=(1.02,.5,.5); PC1=fz(1.15,.06,.1); RA=fz(1.35,.2,.09); RR=fz(1.12,.08,.06); RE=fz(1.2,.12,.08); ED=fz(1.5,.33,.3); BC=fz(1.7,0,.32); HS=fz(1.5,.27,.3); RB=fz(1.25,.1,.2); HA=fz(1.2,.02,.15); HB=fz(1.35,.14,.22); EA=fz(1.4,.27,.25); FA=fz(1.1,.09,.05); FB=fz(1.22,.16,.09); K0=(1.02,.5,.5); K1=fz(1.2,.08,.12)
 V.update(
-early=dict(song=('crm/clouds.mp3',0,131.421,60/95,0),hook=(['When did her family','*leave England?*'],0,6),dropat=8,
- seg=[('panda',337.0,338.5,B1,[(['Pardon?'],337.0),(['What part of *England*','are you from?'],337.4)],1),('panda',341.45,342.3,B1,[(['Do you want to','try *guess?*'],341.45)],1),('panda',343.85,344.75,B1,[(['*Birmingham*'],343.95)],1),
+early=dict(song=('crm/clouds.mp3',0,131.421,60/95,0),hook=(['When did her family','*leave England?*'],0,7),dropat=9,
+ seg=[('panda',337.0,339.52,B1,[(['Pardon?'],337.0),(['What part of *England*','are you from?'],337.5),(['What part of *England?*'],338.76)],1),('panda',340.8,342.4,B1,[(['Do you want to','try *guess?*'],341.15)],1),('panda',342.4,343.7,B1,[(['I have *no idea*'],342.55)],1),('panda',343.7,344.6,B1,[(['*Birmingham*'],343.95)],1),
   ('panda',347.0,349.15,B2,[(['*Boots*'],347.1),(['Pharmaceuticals'],348.52)],1),('panda',349.15,350.25,B2,[(['Oh, you like *boots?*'],349.3)],1),('panda',350.43,353.6,B2,[(['No, our family','were *Boots*'],350.9),(['OK'],352.96)],1),
-  ('panda',353.6,355.5,B2,[(["and they're here"],353.62),(['Oh, nice'],354.64)],1),('panda',355.5,357.2,B2,[(['*1707*'],355.7),(['We got out *early*'],356.42)],1),('panda',357.2,358.33,B2,[(['*1707?*'],357.3)],1),('panda',354.75,'B',BC,[],1),('panda',355.2,'B',BC,[],1)],deep=[],cta=[],up=[(8,10)]),
-record=dict(song=('crm/slappa.mp3',0,22.758,60/95,0),hook=(['The *worst* thing you','can hear on a shoot'],0,0),tight=(12.817,),dropat=5,
+  ('panda',353.6,355.5,B2,[(["and they're here"],353.62),(['Oh, nice'],354.64)],1),('panda',355.5,357.2,B2,[(['*1707*'],355.7),(['We got out *early*'],356.42)],1),('panda',357.2,358.33,B2,[(['*1707?*'],357.3)],1),('panda',354.75,'B',BC,[],1),('panda',355.2,'B',BC,[],1)],deep=[],cta=[],up=[(9,11)]),
+record=dict(song=('crm/slappa.mp3',0,22.758,60/95,0),hook=(['The *worst* thing you','can hear on a shoot'],0,0),tight=(14.76,),dropat=6,
  seg=[('panda',1.12,2.75,PB,[(["That wasn't *recording*",'by the way'],1.2)],1),('panda',2.75,5.72,PB,[(['Are you *serious?*'],2.9),(["She didn't press *record*"],3.4),(["I didn't know,","you didn't *tell* me"],4.45)],1),
-  ('panda',8.68,10.35,PB,[(["Doesn't matter"],8.85),(["Doesn't matter"],9.32),(["Doesn't *matter*"],9.86)],1),('panda',10.35,12.817,PB,[(["Look, it's *fine*"],10.4),(['Is it OK we do it','*again?* I\'m so sorry'],11.1)],1),
+  ('panda',8.68,10.35,PB,[(["Doesn't matter"],8.85),(["Doesn't matter"],9.32),(["Doesn't *matter*"],9.86)],1),('panda',10.35,12.6,PB,[(["Look, it's *fine*"],10.4),(['Is it OK we do it','*again?* I\'m so sorry'],11.1)],1),('panda',12.6,14.76,PB,[(["Don't *worry*"],12.72),(["I'll still do *yours*",'obviously'],13.2)],1),
   ('panda',17.1,19.76,PC1,[(["It'd be better the",'*second time* anyway'],17.4),(['Now I know','*everything*'],18.62)],1),('panda',33.0,36.6,PC1,[(['How do you *feel?*'],33.3),([],34.5),(["She's *soft*"],35.15)],1),('panda',37.0,'B',PC1,[],1),('panda',42.6,'B',PC1,[],1),
-  ('panda',58.35,62.25,PC1,[(['Thank you so much'],58.95),(['That was *way*','better anyway'],60.02),(['We *smashed* that one'],61.1)],1),('panda',40.3,'B',PC1,[],1)],deep=[],cta=[],up=[(5,7),(9,9)]),
-honey=dict(song=('crm/glass.mp3',0,22.926,60/86,0),hook=(["He doesn't",'*like* honey'],0,1),hooky=1085,tight=(176.667,),dropat=8,
- seg=[('honeytry',109.72,112.3,HA,[(["What's your name?"],110.0),(['(name)'],110.75),(['(name)?'],111.6)],1),('honeytry',112.3,114.12,HA,[(['(name), like','*Barack Obama*'],112.45)],1),
+  ('panda',58.35,62.25,PC1,[(['Thank you so much'],58.95),(['That was *way*','better anyway'],60.02),(['We *smashed* that one'],61.1)],1),('panda',40.3,'B',PC1,[],1)],deep=[],cta=[],up=[(6,8),(9,9)]),
+honey=dict(song=('crm/glass.mp3',0,22.926,60/86,0),hook=(["He doesn't",'*like* honey'],0,2),hooky=1085,tight=(176.9,),dropat=10,
+ seg=[('honeytry',108.62,109.95,HA,[(['Nice to *meet* you'],108.7)],1),('honeytry',109.95,112.3,HA,[(["What's your name?"],110.0),(['(name)'],110.75),(['(name)?'],111.6)],1),('honeytry',112.3,114.12,HA,[(['(name), like','*Barack Obama*'],112.45)],1),
   ('honeytry',136.1,138.1,HA,[(["You've heard it",'*does not* taste good?'],136.3)],1),('honeytry',138.1,140.0,HB,[(["Because *Turkish* honey","doesn't taste good"],138.3)],1),('honeytry',140.0,142.8,HA,[(["OK, well this one's",'from *Nepal*'],140.15)],1),
-  ('honeytry',161.0,163.4,HB,[(['Let me *taste* it'],161.0)],1),('honeytry',163.8,165.6,HB,[(["It's not like",'*Turkish* honey'],163.95)],1),('honeytry',165.6,166.5,HB,[],1),
-  ('honeytry',166.5,168.0,HB,[(["Wow, brother, that's",'*delicious*'],166.55)],1),('honeytry',168.0,170.32,HA,[(['You *like* it, no?'],168.0),(["It's *really* good"],168.9)],1),('honeytry',171.5,174.0,HA,[(["Normally I don't",'even *like* honey'],171.8)],1),('honeytry',174.0,176.667,HA,[(["I swear I don't",'like honey'],174.05),(['but *this one*','is *good*'],175.2),(['Really?'],176.15)],1),
-  ('honeytry',224.1,226.45,HS,[(['He wants a *spoon*','for the journey'],224.2)],1),('honeytry',228.5,'B',HS,[],1)],deep=[],cta=[],up=[(8,8),(13,13)]),
+  ('honeytry',158.95,161.2,HA,[(['Let me *taste* it'],159.35)],1),('honeytry',161.2,163.6,HB,[(['Go for it'],161.25),(['The *taste* is very good'],161.85)],1),('honeytry',163.6,165.6,HB,[(["It's not like",'*Turkish* honey'],163.95)],1),('honeytry',165.6,166.5,HB,[],1),
+  ('honeytry',166.5,168.0,HB,[(["Wow, brother, that's",'*delicious*'],166.55)],1),('honeytry',168.0,170.28,HA,[(['You *like* it, no?'],168.0),(["It's *really* good"],168.9)],1),('honeytry',171.5,174.0,HA,[(["Normally I don't",'even *like* honey'],171.8)],1),('honeytry',174.0,176.9,HA,[(["I swear I don't",'like honey'],174.05),(['but *this one*','is *good*'],175.2),(['Really?'],176.15)],1),
+  ('honeytry',224.1,226.45,HS,[(['He wants a *spoon*','for the journey'],224.2)],1),('honeytry',228.5,'B',HS,[],1)],deep=[],cta=[],up=[(10,10)]),
 easy=dict(song=('crm/sigrah.mp3',0,120.243,60/128.01,0),hook=(['The *easiest yes*','we ever got'],0,1),dropat=6,
- seg=[('honeytry',404.03,405.13,ED,[(['Where are you from?'],404.1),(['*France*'],404.5)],1),('honeytry',405.42,408.6,EA,[(['Would you be down','to try some *honey*'],405.96)],1),('honeytry',408.6,409.6,EA,[(['that gave you','a *buzz?*'],408.6)],1),
+ seg=[('honeytry',404.03,405.42,ED,[(['Where are you from?'],404.1),(['*France*'],404.5)],1),('honeytry',405.42,408.6,EA,[(['Would you be down','to try some *honey*'],405.96)],1),('honeytry',408.6,409.6,EA,[(['that gave you','a *buzz?*'],408.6)],1),
   ('honeytry',409.6,410.45,EA,[],1),('honeytry',410.45,411.0,EA,[(['*Yes*'],410.45)],1),('honeytry',411.0,411.75,EA,[],1),('honeytry',411.75,413.65,EA,[(['That was *too easy*'],411.85)],1),('honeytry',441.3,442.9,EA,[(['It smells *very* good'],441.5)],1),
-  ('honeytry',464.3,466.85,EA,[(["That's *good*, that's good"],464.4),(['I like that, bro'],466.0)],1),('honeytry',470.0,'B',EA,[],1)],deep=[],cta=[],up=[(6,6),(9,9)]),
+  ('honeytry',464.3,466.8,EA,[(["That's *good*, that's good"],464.4),(['I like that, bro'],466.0)],1),('honeytry',470.0,'B',EA,[],1)],deep=[],cta=[],up=[(6,6),(9,9)]),
 relax=dict(song=('crm/funky.mp3',0,78.872,60/110,0),hook=(["What's the *weirdest* thing",'you do to relax?'],0,2),dropat=9,
- seg=[('honey3',108.0,109.72,RA,[],1),('honey3',111.32,114.95,RA,[(["Honestly, I *don't know*"],112.2),(["You don't *relax?*"],113.8)],1),('honey3',114.95,118.0,RA,[(['I relax, but I don\'t','do anything *weird*'],115.1),(['I guess'],117.5)],1),
+ seg=[('honey3',105.1,107.2,RA,[],1),('honey3',111.32,114.95,RA,[(["Honestly, I *don't know*"],112.2),(["You don't *relax?*"],113.8)],1),('honey3',114.95,118.0,RA,[(['I relax, but I don\'t','do anything *weird*'],115.1),(['I guess'],117.5)],1),
   ('honey3',118.0,124.5,RA,[(["You're a *normal* guy"],118.2),(["I'm a normal guy"],119.0),(['*Boring* guy'],119.72),(['Exactly'],120.6),(['I like to chill','at the *beach*'],121.1),(['drink a few *beers*'],122.68)],1),
   ('honey3',249.8,250.9,RB,[(['Play *volleyball*'],249.95)],1),('honey3',254.7,256.4,RB,[(['Ever *lick spoons*','or anything?'],254.75)],1),('honey3',256.8,259.92,RB,[(['Like licking a','*frozen* spoon?'],256.85),(['Frozen spoon? *No*'],258.65)],1),
   ('honey3',267.7,270.2,RB,[(['Put your legs','*on the wall*'],267.8),(['Is that weird?'],269.6)],1),('honey3',270.6,272.0,RB,[(['You put your legs','*on the wall?*'],270.9)],1),('honey3',272.0,274.04,RB,[(['Like, lay down and','your legs *up*'],272.05)],1),
-  ('honey3',501.6,504.02,RR,[(['I have no idea','actually'],501.7),(['but I do *a lot*','of weird stuff'],502.6)],1),('honey3',504.75,506.35,RR,[(["What's a weird thing",'that you *do?*'],504.95)],1),('honey3',510.2,512.5,RR,[(['I have *no idea*'],510.4),(['What *do* I do?'],511.3)],1),
-  ('honey3',131.0,132.95,RE,[(['I thought you guys','were *weird*'],131.1)],1),('honey3',133.3,'B',RE,[],1)],deep=[],cta=[],up=[(9,9),(14,14)]),
-forgot=dict(song=('crm/balkan.mp3',0,156.827,60/124,0),hook=(['He asked *one question*','about the product'],0,1),hooky=1085,dropat=6,
- seg=[('honey3',546.1,547.05,FA,[(["What's in it?"],546.3)],1),('honey3',547.05,551.15,FA,[(["It's called",'something else'],547.4),(['I *forgot* the word for it'],548.6),(['I forgot the','*proper word* for it'],549.6)],1),
-  ('honey3',554.88,555.92,FB,[(["I can't *remember*"],554.95)],1),('honey3',555.92,557.75,FB,[(['I *should* know it'],556.0),(["I should know it,","you're right"],556.75)],1),('honey3',557.75,559.9,FA,[(["But I'm doing about",'*seven different ads*'],557.8),(['at once'],559.45)],1),('honey3',559.9,561.2,FA,[(["so it's a little",'bit *hard*'],560.05)],1),
-  ('honey3',561.2,562.3,FA,[(['*Yeah, man*'],561.6)],1),('honey3',565.03,566.35,FB,[(["It's a *Dutch* brand"],565.3)],1),('honey3',566.35,567.4,FB,[(['Oh, *seriously?*'],566.45)],1),('honey3',567.4,568.75,FB,[(['Gotta be *patriotic*'],567.5)],1),('honey3',568.75,570.7,FA,[(["OK, I'll check it out"],568.9),(['*Good luck*'],569.85)],1),('honey3',574.0,'B',FA,[],1)],deep=[],cta=[],up=[(6,6),(11,11)]),
+  ('honey3',501.6,504.02,RR,[(['I have no idea','actually'],501.7),(['but I do *a lot*','of weird stuff'],502.6)],1),('honey3',504.75,507.9,RR,[(["What's a weird thing",'that you *do?*'],504.95),(['Just a *little* weird thing','you can think of'],506.2)],1),('honey3',510.2,512.75,RR,[(['I have *no idea*'],510.4),(['What *do* I do?'],511.3)],1),('honey3',512.75,515.05,RR,[(['Go to the beach','by *myself*'],513.3)],1),
+  ('honey3',131.0,132.95,RE,[(['I thought you guys','were *weird*'],131.1)],1),('honey3',133.3,'B',RE,[],1)],deep=[],cta=[],up=[(9,9),(15,15)]),
 takes=dict(song=('crm/carrie.mp3',0,121.786,60/87,0),hook=(['How many takes','for *one line?*'],0,2),dropat=7,
  seg=[('koala',5.05,8.7,K0,[(['I think I owe everyone','an *explanation*'],5.75)],1),('koala',21.15,22.75,K1,[(['*Remorseful*, straight','into the lens'],21.25)],1),('koala',24.62,27.65,K0,[(['I think I owe everyone','an *apology*'],25.05)],1),
   ('koala',58.72,60.4,K0,[(['I was just trying','to do *laundry*'],58.8)],1),('koala',60.5,62.6,K1,[(['I was just trying to','kill a bit of *time*'],60.8)],1),('koala',63.05,64.3,K0,[(['I was just trying to...'],63.2)],1),('koala',64.3,65.4,K1,[(['*F...*'],64.3)],1),
   ('koala',66.0,'B',K0,[],1),('koala',67.0,'B',K1,[],1),('koala',87.75,90.3,K0,[(['And then...'],87.9),(['yeah, things','*escalated*'],89.0)],1),('koala',92.1,95.5,K1,[(['and then things','*escalated*'],92.2),(['all... all of','*November*'],93.4)],1),
-  ('koala',95.6,99.15,K0,[(['And then *all of November*'],95.75),(['things *escalated*'],97.3)],1),('koala',107.05,108.5,K1,[(['*Yeah, I understand*'],107.3)],1),('koala',0,'B',K0,[],1)],deep=[],cta=[],up=[(7,8),(13,13)]))
+  ('koala',95.6,99.15,K0,[(['And then *all of November*'],95.75),(['things *escalated*'],97.3)],1),('koala',107.05,109.4,K1,[(['Yeah, I understand','*how this looks*'],107.3)],1),('koala',0,'B',K0,[],1)],deep=[],cta=[],up=[(7,8),(13,13)]))
 VO={('honeytry',224.1):226.05}
-v=V[key]; mf,m0,md,bt,me=v['song']; c0=None
+# closing call to action, laid over fresh footage. Three kinds: ad (it was for an ad, link at the bottom), like (like goal), follow
+W1=fz(1.04,.02,.02); LK='stradvert.org'
+END=dict(
+ record=('ad',[('panda',45.3,2.4,PC1),('panda',51.2,2.6,W1)],[(['This was for an *ad*',"Didn't *look like one*"],0),(["That's *street*",'*interview adverts*'],1)]),
+ honey=('ad',[('honeytry',233.6,2.4,HA),('honeytry',237.6,2.6,W1)],[(['That was for an *ad*',"Didn't *look like one*"],0),(["That's *street*",'*interview adverts*'],1)]),
+ early=('like',[('panda',345.2,1.5,BC),('panda',351.3,1.7,BC)],[(['Like goal: *1,707*','Get it there *early*'],0)]),
+ takes=('like',[('koala',112.6,3.2,K0)],[(['Like goal: *500*','It *felt* like 500 takes'],0)]),
+ relax=('follow',[('honey3',139.2,1.6,W1),('honey3',141,1.7,RE)],[(['*Follow along* until','someone gets *weird*'],0)]),
+ easy=('follow',[('honeytry',472.3,1.6,EA),('honeytry',477.4,1.7,ED)],[(['*Follow along*',"They're *not all* this easy"],0)]))
+v=V[key]; EK,EV,ET=END[key]
+while v['seg'][-1][2]=='B' and key!='x': v['seg'].pop()   # the old silent tail makes way for the ending
+NS=len(v['seg']); v['up']=[(a,min(b,NS-1)) for a,b in v['up'] if a<NS]
+v['seg']+=[(k,a,'C%g'%d,f,[],1) for k,a,d,f in EV]; mf,m0,md,bt,me=v['song']; c0=None
 if 'dropat' in v:   # the drop lands on the start of this clip, the song runs up to it from wherever that puts it
     DROP=sum(round((s[2]-s[1])*F) for s in v['seg'][:v['dropat']]); m0=md-DROP/F; TOT=None
 else: DROP=round((md-m0)*F); TOT=round((me-m0)*F)
@@ -106,10 +115,11 @@ seg=[];T=[];au=[];q=0;pos=[];nb=0; fx=[s for s in v['seg']]; di=v.get('dropat',n
 for i,(k,a,b,fr,caps,bo) in enumerate(fx):
     if a=='D': n=DROP-q; a=b-n/F
     elif b=='B': nb=int(np.ceil((q-DROP)/F/bt+.55)) if 'dropat' in v else nb+1; n=DROP+round(nb*bt*F)-q
+    elif b[0:1]=='C' if isinstance(b,str) else 0: n=DROP+round(np.ceil((q/F+float(b[1:])-DROP/F)/bt-.1)*bt*F)-q; c0=q if c0 is None else c0   # closing shots end on a beat
     elif b=='E': n=TOT-q; c0=q
     else: n=round((b-a)*F)
     seg.append((k,VO.get((k,round(a,2)),a)-OFF[k],*fr)); pos.append((q,n))
-    if b not in ('B','E'):
+    if not isinstance(b,str):
         if au and au[-1][0]==k and abs(au[-1][1]+au[-1][3]/F-a)<.03 and au[-1][2]+au[-1][3]==q: au[-1]=(*au[-1][:3],au[-1][3]+n,bo)   # same sentence, new framing: the sound is never cut
         else: au.append((k,a,q,n,bo))
     for j,(l,t) in enumerate(caps): t=max(t,a); l and T.append((text(l,104,1450),q+round((t-a)*F),q+(round((caps[j+1][1]-a)*F) if j+1<len(caps) else n)))
@@ -124,6 +134,8 @@ if len(v['hook'])>3: k=pos[v['hook'][3]]; T+=[(hk,0,k[0]),(hk,k[0]+k[1],he)]   #
 else: T.append((hk,0,he))
 
 if 'label' in v: l,i,j,cy=v['label']; T.append((text(l,112,cy),pos[i][0],pos[j][0]+pos[j][1]))
+for (l,i),nx in zip(ET,ET[1:]+[(0,len(EV))]): T.append((text(l,112,1420 if key=='takes' else 1180),pos[NS+i][0],TOT if nx[1]==len(EV) else pos[NS+nx[1]][0]))
+if EK=='ad': T.append((text([LK],124,1468),c0,TOT))
 x=c0
 for l,p in v['cta']: e=c0+round((TOT-c0)*p); T.append((text(l,112,1450),x,e)); x=e
 print(key,'total',round(TOT/F,2),'drop',round(DROP/F,2),'cta',round(c0/F,2),'cta len',round((TOT-c0)/F,2),[round(p/F,2) for p,_ in pos])
@@ -145,7 +157,7 @@ L=np.clip(m+sp[:,None],-.98,.98); wav=out+'.f32'; L.astype(np.float32).tofile(wa
 PC=[]
 def at(t):   # source time to output frame
     for (k,a,b,*_),(p,n) in zip(fx,pos):
-        if a-.001<=t<=b+.001: return p+round((t-a)*F)
+        if not isinstance(b,str) and a-.001<=t<=b+.001: return p+round((t-a)*F)
 def card(n,w,edge,num):   # rounded photo with a border, the number sits on the picture
     from PIL import ImageDraw,ImageFont
     k=2; B=(9 if edge else 7)*k; W_=w*k; I=Image.new('RGBA',(W_,W_),(0,0,0,0)); d=ImageDraw.Draw(I); d.rounded_rectangle((0,0,W_-1,W_-1),44*k,fill=(255,224,20,255) if edge else (255,255,255,255))
