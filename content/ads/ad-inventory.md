@@ -699,3 +699,12 @@ Targets: brand video 1,000 views, street interview 10,000. Nothing readable is u
 | 29 Dec 09:05 | Same Flag (repeat footage) | 723 after 47 minutes | 9.9% | 9.4 s | Early. Only 127 accounts reached, so mostly replays |
 
 **Pattern:** every readable reel with a skip rate under 42% passed 1,000 views (Same Flag is too new to count). Every one over 50% stayed under 450. The misses are text over b-roll, POV clips and the AI song. The ones that passed mostly have somebody talking.
+
+## Giga Chad drop (made 29 Dec 2026, waiting for Ryan's yes)
+
+- **Idea (Ryan's):** the 912,836 view eye reel. He says he is from Chad, the beat drops and he becomes the Giga Chad meme.
+- **Shape (21.8 s):** interview 0 to 2.7, drop on "Chad", black and white montage to 9.5, hard cut back to "Chad? What's that?", second drop on "Yes. Chad." at 13.6, follow ending from 18.4.
+- **Look:** his real footage, black and white, background darkened to a studio black, slow motion, cuts on the beat. No generated face.
+- **Music:** Houston from 62.78 s (drop 65.51 s, 88 BPM), a section not used before. A no-music version exists for adding the meme's own song in the app.
+- **Repeat warning:** the interview lines were in the May reel and in Same Flag (29 Dec 09:05). The montage is new. A recut of the same reel is booked Fri 1 Jan 12:05.
+- **Ending type:** Follow. Builder: `tools/reels/giga_chad.py`.
