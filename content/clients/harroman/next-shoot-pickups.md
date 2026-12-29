@@ -1,5 +1,7 @@
 # Harroman: pickups for the next shoot
 
+**Delivery rule (Ryan, 29 Dec 2026): this client gets no raws.** Finished videos and CTA end cards only. Never put raw footage in a folder they can open.
+
 From the client's message of 22 Dec. Two things to film. Budget 45 minutes on the street, 15 minutes solo.
 
 ## 1. Closing CTAs, said by the interviewees
