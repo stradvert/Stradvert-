@@ -674,3 +674,28 @@ Ryan's own format: his sound, quick b-roll, big captions, no voiceover. He wants
 My Name Is Ryan 3 was cancelled: versions 1 and 2 got 302 and 336 views.
 
 **Main feed rule (Ryan, 28 Dec):** everything on Instagram goes out as a trial reel. Only What's Your Passion In Life is on the main feed (Tue 29 Dec, 13:00). The three AI song posts were moved from main feed to trials at the same times.
+
+## Daily loop, 29 Dec 2026 (read 09:52 UTC)
+
+Targets: brand video 1,000 views, street interview 10,000. Nothing readable is under 10 views.
+
+| Posted (UTC) | Reel | Views | Skip | Avg watch | Result |
+|---|---|---|---|---|---|
+| 27 Dec 14:05 | Eye colour argument (street) | 5,992 | 32.7% | 12.4 s | Best of the week, short of 10,000. 5 shares, 8 saves |
+| 28 Dec 10:06 | How many tries (pause game) | 1,206 | 38.0% | 4.5 s | Hit |
+| 28 Dec 12:05 | Marketing meeting (b-roll) | 439 | 67.9% | 3.5 s | Miss |
+| 28 Dec 13:01 | Nobody in Bali wants money (main feed, street) | 1,493 | 34.5% | 15.5 s | Past 1,000, short of 10,000. 15 likes |
+| 28 Dec 14:05 | Send this to a founder (b-roll) | 364 | 78.4% | 2.3 s | Miss |
+| 28 Dec 16:05 | Must be nice (b-roll) | 362 | 77.7% | 2.2 s | Miss |
+| 28 Dec 17:01 | Short song clip | not readable | | | Instagram returned an error, may have been deleted |
+| 28 Dec 18:05 | Five years, nine months (AI) | 1,263 | 32.0% | 10.2 s | Hit |
+| 28 Dec 19:01 | Everyone asks about my arm (main feed) | 1,747 | 30.5% | 11.0 s | Past 1,000, short of 10,000 |
+| 28 Dec 19:35 | Only 2 lines in this ad | 1,090 | 41.9% | 6.0 s | Hit |
+| 28 Dec 20:05 | Asked him about football (brand) | 1,219 | 32.5% | 5.8 s | Hit |
+| 28 Dec 21:06 | Free perfume POV 1 | 277 | 74.5% | 2.6 s | Miss |
+| 28 Dec 22:00 | AI song 1 | 194 | 50.3% | 3.9 s | Miss |
+| 28 Dec 22:05 | He Walked To Venice (street) | 1,132 | 27.7% | 9.9 s | Past 1,000, short of 10,000 |
+| 28 Dec 23:06 | Free perfume POV 2 | 237 | 70.5% | 2.7 s | Miss |
+| 29 Dec 09:05 | Same Flag (repeat footage) | 723 after 47 minutes | 9.9% | 9.4 s | Early. Only 127 accounts reached, so mostly replays |
+
+**Pattern:** every readable reel with a skip rate under 42% passed 1,000 views (Same Flag is too new to count). Every one over 50% stayed under 450. The misses are text over b-roll, POV clips and the AI song. The ones that passed mostly have somebody talking.
