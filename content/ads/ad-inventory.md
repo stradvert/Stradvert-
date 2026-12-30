@@ -791,4 +791,12 @@ Format: "What country's got the best looking ...?", the answer lands in the sile
 - 25.2 s. Seven people say their country over the organ (Scotland, France, Sweden, Italy, England, half Swiss half Turkish, Spain), then his L'Amour Toujours drop with four kicks per country, a new picture on all 32.
 - Hook: "You're English?" "Scotland." "Close enough." in quote marks above the picture. Clean raws only, no captions in shot.
 - Two moments were in older reels (the Spanish girl 7,394 views, the Swedish girl 4,169). The rest is new.
-- Status: shown to Ryan, not booked. Built by `tools/reels/europe_compilation.py`.
+- Ryan: hook isn't great, run it as a test. Booked as a trial for Sat 2 Jan 21:05 (job ea166d9e). Built by `tools/reels/europe_compilation.py`.
+
+### 30 December 2026: Best looking, walk up hook
+- 27.4 s. Walk up: "Who's got the most attractive women? What country?" "Sweden, of course." "It's f***ing Sweden." Then the best looking men: "I think Spain." "England." "Unfortunately not England." Drop at 14.0 s, new picture on all 32 kicks.
+- Ryan's note behind it: a walk up hook is always great, and the answers should be who has the best looking people, not where they are from.
+- Every answer has been in an older reel (Spain 4,054 views, Swedish girl 4,169, the lads 17,262 and 84,755). Spain, Sweden girl and England use clean raws here.
+- Same walk up opening as the Nordic Walk Up trial (Mon 4 Jan), so keep them well apart.
+- Left out: Italy (only a 360p copy with a caption burned in).
+- Status: shown to Ryan, not booked. Built by `tools/reels/best_looking_walk_up.py`.
