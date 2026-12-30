@@ -1,4 +1,4 @@
-"""Giga Chad, two different drops (version 5, current). Split on the ===== markers into separate files in one folder.
+"""Giga Chad, two different drops (version 6, current): street background until the music comes back, then the flag. Split on the ===== markers into separate files in one folder.
 look.py and build4.py: mask, crop, key and text helpers. flag.py: waving Chad flag and cut-out. hero.py: black and white him over the flag or over a background plate.
 strips.py <names>: renders each speed-ramped shot (name_e = epic black and white plate, no flag). plan.py: the timeline. mk.py hook|edit|edit2|end1|end2: frames. aud5.py: sound.
 Plates: Mixkit 47947 lightning, 4396 snow mountains, 50951 and 1962 smoke. Song (from the reference Ryan sent) and footage stay out of git."""
@@ -267,16 +267,17 @@ if __name__=='__main__':
     for n in sys.argv[1:]: run(n)
 
 # ===== plan.py =====
-"""Giga Chad v4: eye hook, one drop, flag only after the drop. Song drop at 8.61 s in the recording."""
+"""Giga Chad v6: eye hook, two drops, flag only when the music comes back in. Song drop at 8.61 s in the recording."""
 B=.3889; FPS=30
 # talk: (source in, seconds, zoom, cx, cy, sound in or None = same as picture)
 HOOK=[(125.45,.72,1.75,.60,.52,'cont'),(99.32,1.05,1.35,.60,.36,None),(121.98,1.13,1.0,.5,.5,101.42),(55.84,.42,2.0,.24,.17,None),(56.76,.68,1.75,.62,.17,None),(57.44,.50,2.25,.24,.16,None)]
 BEATS=[('salute_e',2),('eye_e',1),('profile_e',2),('look_e',1),('collar_e',1),('mouth_e',.5),('talk_e',.5),('brow_e',.5),('laugh_e+8',.5),('stare_e',3)]
 BEATS2=[('STACK',4),('last+20',2)]
+FLAG=[(64.467,2*B,2.25,.24,.16,15)]                    # same stare carries on: the street turns into the flag on the drop
 STACK=[('down',0),('chin',1),('laugh',2)]            # widescreen strips landing one per beat, then all three swap on beat 4
 STACK2=['profile','salute','stare']
-END=[(58.84,.41,1.75,.62,.17,11),(59.88,.44,1.75,.62,.17,12),(60.66,1.27,2.0,.24,.17,13),(62.92,1.78,2.25,.24,.16,15)]
-DROP=sum(h[1] for h in HOOK); BACK=DROP+sum(q for _,q in BEATS)*B; DROP2=BACK+sum(e[1] for e in END); STOP=DROP2+sum(q for _,q in BEATS2)*B
+END=[(58.84,.41,1.75,.62,.17,11),(59.88,.44,1.75,.62,.17,12),(60.66,1.27,2.0,.24,.17,13),(62.92,1.54,2.25,.24,.16,15)]
+DROP=sum(h[1] for h in HOOK); BACK=DROP+sum(q for _,q in BEATS)*B; DROP2=BACK+sum(e[1] for e in END); D3=DROP2+2*B; STOP=D3+sum(q for _,q in BEATS2)*B
 if __name__=='__main__': print('drop %.2f back %.2f drop2 %.2f end %.2f'%(DROP,BACK,DROP2,STOP))
 
 # ===== mk.py =====
@@ -287,24 +288,34 @@ def tx(l,s,y): return b.text(l,s,y)
 o=[0]; [o.append(o[-1]+q[1]) for q in HOOK]; e=[BACK]; [e.append(e[-1]+q[1]) for q in END]
 TX=[(0,o[2],tx(['All I asked was','*his eye colour*'],98,1180)),(.02,o[2],tx(['"Mate, oh my days"'],74,1450)),(o[2],o[3],tx(['"That is *crazy*"'],98,1240)),
  (o[3],o[5]+.27,tx(["Guess *where he's from*"],84,1150)),(o[3]+.02,o[4],tx(['Mixed'],84,1330)),(o[4],o[5]+.05,tx(['Mixed with?'],84,1330)),(o[5]+.27,DROP,tx(['*CHAD*'],190,1300)),
- (e[0],e[1],tx(['*Chad?*'],100,1280)),(e[1],e[2],tx(["What's *that?*"],100,1280)),(e[2],e[3],tx(["It's in the *middle of Africa*"],72,1300)),(e[3],e[3]+.62,tx(['"Oh, *Chad*"'],84,1300)),(e[3]+.86,e[3]+1.6,tx(['*Yes. Chad.*'],110,1280))]
+ (e[0],e[1],tx(['*Chad?*'],100,1280)),(e[1],e[2],tx(["What's *that?*"],100,1280)),(e[2],e[3],tx(["It's in the *middle of Africa*"],72,1300)),(e[3],e[3]+.62,tx(['"Oh, *Chad*"'],84,1300)),(e[3]+.86,e[4],tx(['*Yes. Chad.*'],110,1280))]
 def caps(f,T):
     for a,z,im in TX:
         if a-.017<=T<z-.017: al=im[...,3:]/255.; f=(f*(1-al)+im[...,:3]*al).astype('uint8')
     return f
 def save(n,f): cv2.imwrite(f'F/{n:04d}.jpg',np.ascontiguousarray(f[...,::-1]),[cv2.IMWRITE_JPEG_QUALITY,96])
+def slowmo(C,v):
+    d=cv2.DISOpticalFlow_create(2); gy,gx=np.mgrid[0:H,0:W].astype('float32'); g=[cv2.cvtColor(cv2.resize(np.ascontiguousarray(c),(W//2,H//2)),cv2.COLOR_RGB2GRAY) for c in C[:int(len(C)*v)+3]]; fl={}; R=[]
+    wp=lambda im,f,k: cv2.remap(np.ascontiguousarray(im),gx-f[...,0]*float(k),gy-f[...,1]*float(k),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE).astype('float32')
+    for i in range(len(C)):
+        p=i*v; j=int(p); q=p-j
+        if q<.04: R.append(C[j]); continue
+        if j not in fl: fl[j]=[cv2.resize(d.calc(g[a],g[b_],None),(W,H))*2 for a,b_ in ((j,j+1),(j+1,j))]
+        R.append((wp(C[j],fl[j][0],q)*(1-q)+wp(C[j+1],fl[j][1],1-q)*q).clip(0,255).astype('uint8'))
+    return R
 def talk(L,t0,end):
     c=cv2.VideoCapture(b.SRC); t=t0
     for q in L:
         n0,n1=rd(t),rd(t+q[1]); c.set(cv2.CAP_PROP_POS_FRAMES,int(round(q[0]*FPS))); C=[b.crop(c.read()[1][...,::-1],*q[2:5]) for _ in range(n1-n0)]
         if end:
+            C=slowmo(C,.4)
             import flag as fg; i=q[5]; A=[fg.tidy(f,fg.alpha(f,b.mask(f),i),i) for f in C]
             if i in (13,15): C=[np.clip((f.astype('float32')-30)*1.12,0,255).astype('uint8') for f in C]      # takes the haze off his hair
             if i==15:
                 for a in A: a[:int(.36*H),int(.735*W):]=0
         for k,f in enumerate(C):
             if end:
-                al=A[k] if i>=14 else .5*A[k]+.25*A[max(k-1,0)]+.25*A[min(k+1,len(C)-1)]; f=fg.comp(f,al,(n0+k)/FPS,(1.6,.55,.37) if i==14 else None)
+                al=A[k] if i>=14 else .5*A[k]+.25*A[max(k-1,0)]+.25*A[min(k+1,len(C)-1)]; f=fg.comp(f,al,(n0+k)/FPS,(1.6,.55,.37) if i==14 else None); w=[.85,.45,.2,.07][k] if k<4 else 0; f=(f*(1-w)+255*w).astype('uint8')
             save(n0+k,caps(f,(n0+k)/FPS))
         t+=q[1]
 def st(n,k):
@@ -338,7 +349,7 @@ def edit(BEATS=BEATS,t=DROP):
             save(n,f)
         t+=bt*B
 for a in sys.argv[1:]:
-    {'hook':lambda:talk(HOOK,0,0),'edit':edit,'edit2':lambda:edit(BEATS2,DROP2),'end1':lambda:talk(END[:3],BACK,1),'end2':lambda:talk(END[3:],e[3],1)}[a]()
+    {'hook':lambda:talk(HOOK,0,0),'edit':edit,'edit2':lambda:edit(BEATS2,D3),'end1':lambda:talk(END,BACK,0),'end2':lambda:talk(FLAG,DROP2,1)}[a]()
 
 # ===== aud5.py =====
 import numpy as np,soundfile as sf,subprocess
@@ -363,8 +374,9 @@ def ramp(p): return np.interp(t,[a for a,_ in p],[b for _,b in p])[:,None]
 lo=sosfiltfilt(butter(3,280,'lp',fs=sr,output='sos'),m,axis=0)      # after the edit the beat goes on behind a wall, never drops again
 o1=2.90; S=1.77                                                              # nothing under his reaction, the build comes in with the eye
 g=ramp([(0,0),(S-.05,0),(S+.2,.2),(o1,.22),(o1+.3,.4),(DROP-.42,.5),(DROP-.33,.05),(DROP-.03,.05),(DROP-.015,1),(BACK-.015,1),(BACK+.01,0),(STOP,0)])
-gl=ramp([(0,0),(BACK+.75,0),(BACK+1.1,.33),(DROP2-.30,.33),(DROP2-.22,0),(STOP,0)])
+gl=ramp([(0,0),(BACK+.75,0),(BACK+1.1,0),(DROP2-.30,0),(DROP2-.22,0),(STOP,0)])
 g2=ramp([(0,0),(DROP2-.015,0),(DROP2,1),(STOP-.3,1),(STOP,0)])
 k=(t>=DROP)&(t<BACK); m0=10**(-12/20)/np.sqrt((m[k]**2).mean()); x=vo+(m*g+lo*gl+m2*g2)*m0; print('peak',np.abs(x).max(),'raw drop at',T0,'i',i/sr)
 sf.write('mix5.wav',x*.5,sr)
 subprocess.run('ffmpeg -v error -y -i mix5.wav -af "loudnorm=I=-14.5:TP=-1.2:LRA=11" -ar 48000 mix5_n.wav',shell=True)
+

@@ -1,4 +1,4 @@
-"""Old school country edit (Nordic answer on Ryan's own remix). 4:3 on pure black, near-still black and white shots, archive photos, every hit on the beat grid.
+"""Old school country edit (Nordic answer on Ryan's own remix). 4:3 on pure black, near-still black and white shots, archive photos, a new picture on every kick of the drop. sync.py proves it kick by kick.
 Split on the ===== markers into one folder. lib.py: picture, grade, slow motion, captions. mk.py VERSION aud|plan|parts: timeline and frames. hist.py: versions with archive photos.
 Photos: Library of Congress, Detroit Publishing / Keystone / Bain, 1890s to 1912. Song, reel and photos stay out of git."""
 
@@ -8,7 +8,7 @@ import subprocess,numpy as np,cv2
 from PIL import Image,ImageDraw,ImageFont
 cv2.setNumThreads(1)
 V='/dev/shm/euro/v/'; a_,b_,w_=V+'DghTJOth-vS.mp4',V+'DgsXwhhMCSI.mp4',V+'Dgek2qYBrlw.mp4'
-FPS=30; W,H=1080,1920; PW,PH=1080,810; PY=(H-PH)//2; B=.4287; DROP=13.74; FN='/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf'
+FPS=30; W,H=1080,1920; PW,PH=1080,810; PY=(H-PH)//2; B=.4; DROP=15.651; FN='/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf'
 # name: file, in, focus x, focus y, width (720p pixels), speed
 SH={'cam':(a_,20.0,385,415,430,.3),'cam2':(a_,20.2,385,395,300,.25),'point':(a_,16.4,360,440,520,.45),'open':(a_,21.4,430,420,420,.35),'look':(a_,22.9,420,400,330,.3),'say':(a_,24.6,420,410,420,.35),
  'drink':(a_,32.9,385,440,400,.4),'drink2':(a_,33.3,390,470,560,.4),'hand':(b_,11.2,410,410,360,.35),'smoke':(b_,12.3,410,420,420,.35),'chin':(b_,15.0,370,410,430,.35),'trio':(b_,9.5,360,470,700,.4),'laugh':(b_,17.7,330,460,640,.4),'grin':(a_,19.3,250,430,560,.4),
@@ -55,11 +55,14 @@ E={'2':[(0,3,'full',['cam']),(3,1,'full',['look']),(4,1,'full',['drink']),(5,1,'
  (8,4,'cols',['turn','look','drink','cam2'],(1,1.5,2)),(12,1,'full',['chin']),(13,1,'full',['buck']),(14,2,'swap',['walk','wait','hand','open'],(.5,1,1.5)),
  (16,4,'grid',['trio','drink','say','smoke','look','cam'],(.5,1,1.5,2,2.5)),(20,.5,'full',['point']),(20.5,.5,'full',['down']),(21,1,'full',['drink2']),(22,4.5,'end',['grin'])]}
 if os.path.exists('hist.py'): exec(open('hist.py').read())
+SONG='/dev/shm/m/drop2four.mp3'; ORG='/dev/shm/m/organold.mp3'; DROPS=15.651; RATE=150/149.489
 ENDT=['Comment your country.','Next edit is yours.']
+TXT={}
 def parts(v):
     D,vo=C[v]; o=[('t',s,T,T+s[2]-s[1]) for s,T in vo]
     if v=='3' and 'LAND' in globals(): o+=[('l',LAND[i],T+s[2]-s[1],vo[i+1][1] if i+1<len(vo) else D-.5*B) for i,(s,T) in enumerate(vo) if i]
     o+=[('e',e,D+e[0]*B,D+(e[0]+e[1])*B) for e in E.get(v,[])]
+    TXT[v]=round((D+26*B)*FPS)
     return [(k,x,round(a*FPS),round(b*FPS)) for k,x,a,b in o],D+max(e[0]+e[1] for e in E.get(v,[(0,1)]))*B
 def pic(p,N,ow,oh,colour=False):
     q,fx,fy=(p.split('@')+['.5','.5'])[:3]; im=cv2.imread(q)[...,::-1]; h,w=im.shape[:2]; k=max(ow/w,oh/h); im=cv2.resize(im,(max(ow,round(w*k)),max(oh,round(h*k))),interpolation=3 if k<1 else 4); h,w=im.shape[:2]; x=int((w-ow)*float(fx)); y=int((h-oh)*float(fy)); im=im[y:y+oh,x:x+ow]
@@ -95,7 +98,7 @@ def run(v,K):
             if k=='t' and f==w_: fr=words(fr,["Yes lads, who's got",'the most attractive women?'] if i<96 else ['What country?'],54,PY+PH+50)
             elif k=='t' and x[3]:
                 tt=i/FPS; ls=["What country's got","the most attractive women?"] if x is Q else [x[3]] if x[3]!='*' else ['But then Dutch.'] if tt<.80 else ['All Nordic.']; fr=words(fr,ls,54,H//2-60 if v=='2' and x is Q else PY+PH+50)
-            if k=='e' and x[2]=='end': fr=words(fr,ENDT,50)
+            if k=='e' and a+i>=TXT[v]: fr=words(fr,ENDT,50)
             cv2.imwrite(f'F{v}/{a+i:04d}.jpg',fr[...,::-1],[1,97])
         print(v,q,k,a,b,flush=True)
 def aud(v):
@@ -108,8 +111,12 @@ def aud(v):
     g=np.random.default_rng(1); t=np.arange(int(2.4*R))/R; ir=g.normal(0,1,(len(t),2))*np.exp(-t*3.0)[:,None]; ir=sosfilt(butter(2,[250,3800],'band',fs=R,output='sos'),ir,axis=0); ir/=np.sqrt((ir**2).sum(0)); pre=int(.028*R)
     wet=np.stack([fftconvolve(SP[:,c],ir[:,c])[:n] for c in (0,1)],1); wet=np.vstack([np.zeros((pre,2)),wet])[:n]; tt=np.arange(n)/R; wet*=np.interp(tt,[0,D-.10,D-.02],[1,1,0])[:,None]
     X=np.tanh((X+SP+wet*.42)*1.1)/1.1
-    mu=dec('/dev/shm/euro/dr/realorgan.mp3',DROP-.012-D,EN+.1)[:n]; mu=np.pad(mu,((0,n-len(mu)),(0,0)))
-    env=np.interp(tt,[0,.15,vo[1][1]-.1,vo[1][1]+.1,vo[-1][1]+VL-.02,vo[-1][1]+VL+.05,D-.012,D-.010,EN-1.4,EN],[.45,.62,.62,.50,.50,.0,.0,.9,.9,0]); sf.write(f'mix{v}.wav',X+mu*env[:,None],R)
+    x=dec(SONG,0,60,f'aresample=48000,asetrate={round(48000*RATE)},aresample=48000'); i0=int(DROPS/RATE*R); dr=x[i0:i0+int(12.86*R)].copy(); k=int(.35*R); dr[-k:]*=np.linspace(1,0,k)[:,None]**2   # the drop, starting dead on its first kick
+    o=dec(ORG,0,13.3,'atempo=1.07175'); od=13.74/1.07175; j=int(round((od-D)*R)); o=o[j:] if j>=0 else np.vstack([np.zeros((-j,2),'f4'),o]); o=np.pad(o,((0,max(0,n-len(o))),(0,0)))[:n]      # organ alone, its own drop time lined up with ours
+    G=.42/np.sqrt((dr**2).mean()); Go=.13/np.sqrt((o[int(1*R):int((D-1)*R)]**2).mean()); ow=np.stack([fftconvolve(o[:,c],ir[:,c])[:n] for c in (0,1)],1)*.55; o=(o+ow)*Go
+    ve=vo[-1][1]+VL; env=np.interp(tt,[0,.1,vo[1][1]-.1,vo[1][1]+.15,ve-.1,ve+.12,D-.05,D-.005,EN],[.7,1.05,1.05,.62,.62,1.15,1.15,0,0]); mu=o*env[:,None]; q=int(round(D*R)); m=min(len(dr),n-q); mu[q:q+m]+=dr[:m]*G
+    tl=np.stack([fftconvolve(dr[:,c],ir[:,c])[:n-q] for c in (0,1)],1); w=np.interp(np.arange(len(tl))/R,[0,12.4,12.8,14],[0,0,1,.6]); mu[q:]+=tl*w[:,None]*G*.5
+    sf.write(f'mix{v}.wav',np.clip((X*.72+mu)*.62,-1,1),R,subtype='FLOAT')
 if __name__=='__main__':
     v,k=sys.argv[1:3]
     if k=='aud': aud(v)
@@ -122,11 +129,46 @@ def talk(first,segs,lead):
     D=lead+sum(g for _,g in segs)*B; o=[(first,0.)]; T=lead
     for s,g in segs: o.append((s,T)); T+=g*B
     return D,o
-C={'1':talk(WK,((S1,3),(S2,3),(S3,3),(S4,4),(S5,6)),4.0),'2':talk(Q,((S1,4),(S2,4),(S3,3),(S4,4),(S5,7)),2.2),'3':talk(Q,((S1,5),(S2,5),(S3,4),(S4,4),(S5a,4)),2.2)}
-LAND=[None,P('expo'),P('sisters'),P('square'),None,None]
-E['1']=[(0,2,'full',['cam']),(2,2,'swap',[P('sisters'),P('window')+'@.7@.3'],(1,)),(4,1,'full',[P('ship')]),(5,.5,'full',['look']),(5.5,.5,'full',[P('stave')]),(6,1,'full',['drink']),
- (7,4,'cols',[P('fish'),'cam2',P('well')+'@.25@.5','look'],(1,1.5,2)),(11,1,'full',[P('hurdle')]),(12,4,'grid',[P('merok'),P('window')+'@.7@.3','drink',P('pony')+'@.1@.3','say','cam'],(.5,1,1.5,2,2.5)),
- (16,.5,'full',[P('cape')]),(16.5,.5,'full',['smoke']),(17,1.5,'swap',[P('opening'),P('hard')+'@.5@.05','open',P('feast')],(0,.5,1)),(18.5,.5,'full',['chin']),(19,3.5,'end',['laugh'])]
-E['3']=[(0,1,'full',[P('ship')]),(1,2,'full',['cam']),(3,1,'full',[P('cape')]),(4,2,'swap',[P('kung'),P('hard')+'@.5@.05'],(1,)),(6,.5,'full',[P('fish')]),(6.5,.5,'full',['smoke']),(7,1,'full',['drink']),
- (8,4,'cols',[P('pulpit'),P('well')+'@.25@.5','look',P('pony')+'@.13@.5'],(1,1.5,2)),(12,1,'full',[P('hurdle')]),(13,1,'full',['cam2']),(14,4,'grid',[P('tivoli'),P('stave'),'say',P('feast'),'open',P('window')+'@.75@.3'],(.5,1,1.5,2,2.5)),
- (18,.5,'full',[P('bergen2')]),(18.5,.5,'full',['down']),(19,1.5,'swap',[P('opening'),P('window')+'@.7@.3','look',P('cph')],(0,.5,1)),(20.5,.5,'full',['turn']),(21,3.5,'end',['drink2'])]
+C={'1':talk(WK,((S1,4),(S2,4),(S3,3),(S5,7)),10*B),'3':talk(Q,((S1,5),(S2,5),(S3,4),(S5a,4)),6*B)}
+C['2']=talk(Q,((S1,5),(S2,5),(S3,4),(S5,7)),6*B)
+LAND=[None,P('expo'),P('sisters'),P('square'),None]
+f1=lambda b,x: (b,1,'full',[x])
+def grid(b,I): return (b,6,'grid',I,(1,2,3,4,5))
+def cols(b,I): return (b,4,'cols',I,(1,2,3))
+def swap(b,I): return (b,4,'swap',I,(1,2,3))
+# every beat of the drop changes the picture: a new shot, a new column, a new tile or a new centre photo
+E={'1':[f1(0,'cam'),f1(1,P('ship')),f1(2,'look'),f1(3,P('window')+'@.7@.3'),f1(4,'drink'),f1(5,P('stave')),f1(6,'smoke'),f1(7,P('sisters')),cols(8,[P('fish'),'cam2',P('well')+'@.25@.5','say']),
+ f1(12,P('hurdle')),f1(13,'open'),f1(14,P('pony')+'@.1@.3'),f1(15,'laugh'),grid(16,[P('merok'),P('hard')+'@.5@.05','drink2',P('feast'),'turn','cam']),f1(22,P('cape')),f1(23,'chin'),swap(24,[P('opening'),P('tivoli'),'hand',P('bergen2')]),
+ f1(28,'trio'),f1(29,P('kung')),f1(30,'point'),(31,2.5,'full',['grin'])],
+ '3':[f1(0,P('ship')),f1(1,'cam'),f1(2,P('cape')),f1(3,'drink'),f1(4,P('hard')+'@.5@.05'),f1(5,'smoke'),f1(6,P('hurdle')),f1(7,'look'),swap(8,[P('fish'),'cam2',P('window')+'@.7@.3','open']),
+ f1(12,P('stave')),f1(13,'say'),f1(14,P('pulpit')),f1(15,'laugh'),cols(16,[P('merok'),P('well')+'@.25@.5','cam',P('pony')+'@.13@.5']),f1(20,P('cph')),f1(21,'chin'),grid(22,[P('tivoli'),P('stave'),'drink2',P('feast'),'turn',P('window')+'@.75@.3']),
+ f1(28,'hand'),f1(29,P('opening')),f1(30,'point'),(31,2.5,'full',['trio'])]}
+E['2']=[f1(0,'cam'),f1(1,'look'),f1(2,'drink'),f1(3,'open'),f1(4,'smoke'),f1(5,'say'),f1(6,'cam2'),f1(7,'laugh'),cols(8,['turn','look','drink','cam2']),
+ f1(12,'chin'),f1(13,'buck'),f1(14,'hand'),f1(15,'drink2'),swap(16,['walk','wait','hand','open']),f1(20,'point'),f1(21,'down'),grid(22,['trio','drink','say','smoke','look','cam']),
+ f1(28,'chin'),f1(29,'point'),f1(30,'laugh'),(31,2.5,'full',['grin'])]
+
+# ===== sync.py =====
+import sys,subprocess,numpy as np
+sys.path.insert(0,'/dev/shm/m'); from kick import kicks
+f,D=sys.argv[1],float(sys.argv[2])
+v=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-vf','crop=1080:810:0:555,scale=96:72,format=gray','-f','rawvideo','-'],capture_output=True).stdout,'u1').reshape(-1,72,96).astype('f4')
+d=np.r_[0,np.abs(np.diff(v,axis=0)).mean((1,2))]; K=[t for t,_ in kicks(f,D-.05,len(v)/30)]
+print(f,'frames',len(v),'kicks',len(K),'first',K[0]); bad=[];off=[]
+for t in K:
+    w=[i for i in range(max(0,round(t*30)-3),min(len(v),round(t*30)+4))]; b=max(w,key=lambda i:d[i]); near=np.median(d[max(0,b-6):b+7])
+    ok=d[b]>max(4,3*near); off.append((b/30-t)*1000 if ok else 0)
+    if not ok: bad.append((round(t,2),round(float(d[b]),1)))
+print('kicks with no picture change',bad); print('offset ms',[round(o) for o in off])
+
+# ===== kick.py =====
+import sys,subprocess,numpy as np
+from scipy.signal import butter,sosfiltfilt,find_peaks
+def kicks(f,a,b,sr=44100):
+    x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(sr),'-f','f32le','-'],capture_output=True).stdout,'f4')[int(a*sr):int(b*sr)]
+    # attack of the kick: click energy 1.5k to 6k together with low end rising
+    lo=sosfiltfilt(butter(3,[40,160],'bp',fs=sr,output='sos'),x); h=44
+    e=np.array([np.sqrt(np.mean(lo[i:i+220]**2)) for i in range(0,len(lo)-220,h)]); e=np.log(e+.01); d=np.convolve(e,np.r_[np.ones(12),-np.ones(12)]/12,'same')
+    p,_=find_peaks(d,height=.35,distance=int(.22*sr/h)); return [(a+q*h/sr,round(d[q],2)) for q in p]
+if __name__=='__main__':
+    f,a,b=sys.argv[1],float(sys.argv[2]),float(sys.argv[3]); K=kicks(f,a,b); t=np.array([k[0] for k in K]); print(f,len(K)); print(' '.join('%.3f'%v for v in t)); d=np.diff(t); print('gap median %.4f = %.2f BPM'%(np.median(d),60/np.median(d))); print('gaps',' '.join('%d'%(v*1e3) for v in d))
+
