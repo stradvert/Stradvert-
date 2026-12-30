@@ -114,7 +114,7 @@ def aud(v):
     x=dec(SONG,0,60,f'aresample=48000,asetrate={round(48000*RATE)},aresample=48000'); i0=int(DROPS/RATE*R); dr=x[i0:i0+int(12.86*R)].copy(); k=int(.35*R); dr[-k:]*=np.linspace(1,0,k)[:,None]**2   # the drop, starting dead on its first kick
     o=dec(ORG,0,13.3,'atempo=1.07175'); od=13.74/1.07175; j=int(round((od-D)*R)); o=o[j:] if j>=0 else np.vstack([np.zeros((-j,2),'f4'),o]); o=np.pad(o,((0,max(0,n-len(o))),(0,0)))[:n]      # organ alone, its own drop time lined up with ours
     G=.42/np.sqrt((dr**2).mean()); Go=.13/np.sqrt((o[int(1*R):int((D-1)*R)]**2).mean()); ow=np.stack([fftconvolve(o[:,c],ir[:,c])[:n] for c in (0,1)],1)*.55; o=(o+ow)*Go
-    ve=vo[-1][1]+VL; env=np.interp(tt,[0,.1,vo[1][1]-.1,vo[1][1]+.15,ve-.1,ve+.12,D-.05,D-.005,EN],[.7,1.05,1.05,.62,.62,1.15,1.15,0,0]); mu=o*env[:,None]; q=int(round(D*R)); m=min(len(dr),n-q); mu[q:q+m]+=dr[:m]*G
+    ve=vo[-1][1]+VL; env=np.interp(tt,[0,.1,vo[1][1]-.1,vo[1][1]+.15,ve-.1,ve+.12,D-.05,D-.005,EN],[.7,1.05,1.05,.62,.62,1.15,1.15,0,0] if v!='4' else [.5,.62,.62,.62,.62,1.15,1.15,0,0]); mu=o*env[:,None]; q=int(round(D*R)); m=min(len(dr),n-q); mu[q:q+m]+=dr[:m]*G
     tl=np.stack([fftconvolve(dr[:,c],ir[:,c])[:n-q] for c in (0,1)],1); w=np.interp(np.arange(len(tl))/R,[0,12.4,12.8,14],[0,0,1,.6]); mu[q:]+=tl*w[:,None]*G*.5
     sf.write(f'mix{v}.wav',np.clip((X*.72+mu)*.62,-1,1),R,subtype='FLOAT')
 if __name__=='__main__':
@@ -131,6 +131,7 @@ def talk(first,segs,lead):
     return D,o
 C={'1':talk(WK,((S1,4),(S2,4),(S3,3),(S5,7)),10*B),'3':talk(Q,((S1,5),(S2,5),(S3,4),(S5a,4)),6*B)}
 C['2']=talk(Q,((S1,5),(S2,5),(S3,4),(S5,7)),6*B)
+C['4']=talk(S1,((S2,4),(S3,3),(S5,7)),4*B)      # no question: straight in on his answer, the hook is the text above him
 LAND=[None,P('expo'),P('sisters'),P('square'),None]
 f1=lambda b,x: (b,1,'full',[x])
 def grid(b,I): return (b,6,'grid',I,(1,2,3,4,5))
@@ -146,6 +147,9 @@ E={'1':[f1(0,'cam'),f1(1,P('ship')),f1(2,'look'),f1(3,P('window')+'@.7@.3'),f1(4
 E['2']=[f1(0,'cam'),f1(1,'look'),f1(2,'drink'),f1(3,'open'),f1(4,'smoke'),f1(5,'say'),f1(6,'cam2'),f1(7,'laugh'),cols(8,['turn','look','drink','cam2']),
  f1(12,'chin'),f1(13,'buck'),f1(14,'hand'),f1(15,'drink2'),swap(16,['walk','wait','hand','open']),f1(20,'point'),f1(21,'down'),grid(22,['trio','drink','say','smoke','look','cam']),
  f1(28,'chin'),f1(29,'point'),f1(30,'laugh'),(31,2.5,'full',['grin'])]
+E['4']=[f1(0,'cam2'),f1(1,P('skansen')),f1(2,'laugh'),f1(3,P('kung')),f1(4,'open'),f1(5,P('cape')),f1(6,'drink2'),f1(7,P('window')+'@.7@.3'),swap(8,[P('bergen'),'say',P('hard')+'@.5@.05','look']),
+ f1(12,P('pony')+'@.1@.3'),f1(13,'smoke'),f1(14,P('ship')),f1(15,'chin'),cols(16,[P('cph'),'cam',P('well')+'@.25@.5','drink']),f1(20,P('pulpit')),f1(21,'hand'),f1(22,P('hurdle')),f1(23,'trio'),
+ grid(24,[P('tivoli'),P('feast'),'open',P('stave'),'turn','look']),f1(30,P('opening')),(31,2.5,'full',['grin'])]
 
 # ===== sync.py =====
 import sys,subprocess,numpy as np
@@ -171,4 +175,20 @@ def kicks(f,a,b,sr=44100):
     p,_=find_peaks(d,height=.35,distance=int(.22*sr/h)); return [(a+q*h/sr,round(d[q],2)) for q in p]
 if __name__=='__main__':
     f,a,b=sys.argv[1],float(sys.argv[2]),float(sys.argv[3]); K=kicks(f,a,b); t=np.array([k[0] for k in K]); print(f,len(K)); print(' '.join('%.3f'%v for v in t)); d=np.diff(t); print('gap median %.4f = %.2f BPM'%(np.median(d),60/np.median(d))); print('gaps',' '.join('%d'%(v*1e3) for v in d))
+
+# ===== enc.sh =====
+v=$1; o=$2; cd /dev/shm/old; OV=''; VF='-vf'; PRE=''; [ -f top$v.png ] && { OV="-i top$v.png"; VF='-filter_complex'; PRE='[0][2]overlay=format=auto,'; }
+python3 - $v <<'P'
+import sys,cv2,numpy as np,os; sys.argv=['x']+sys.argv[1:]; sys.path.insert(0,'.'); from mk import parts
+v=sys.argv[1]; L,e=parts(v); cov=set()
+for _,_,a,b in L: cov|=set(range(a,b))
+n=round(e*30); z=np.zeros((1920,1080,3),'u1'); g=[i for i in range(n) if i not in cov]
+for i in g: cv2.imwrite(f'F{v}/{i:04d}.jpg',z)
+m=[i for i in range(n) if not os.path.exists(f'F{v}/{i:04d}.jpg')]; print('frames',n,'black',len(g),'missing',len(m),m[:5])
+for f in os.listdir(f'F{v}'):
+    if int(f[:4])>=n: os.remove(f'F{v}/'+f)
+P
+ffmpeg -v error -y -i mix$v.wav -af 'alimiter=limit=0.84:attack=2:release=60:level=disabled' -ar 48000 mn$v.wav
+ffmpeg -v error -y -framerate 30 -i F$v/%04d.jpg -i mn$v.wav $OV -c:v libx264 -preset fast -threads 4 -crf 17 -maxrate 13M -bufsize 20M -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 $VF "${PRE}scale=out_color_matrix=bt709:out_range=tv" -c:a aac -b:a 256k -shortest -movflags +faststart $o
+ffmpeg -v info -i $o -af ebur128=peak=true -vn -f null - 2>&1 | grep -E "I:|Peak:" | tail -2; ffprobe -v error -show_entries stream=width,height,duration -of csv=p=0 $o
 
