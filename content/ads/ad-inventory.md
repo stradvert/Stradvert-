@@ -786,3 +786,9 @@ Format: "What country's got the best looking ...?", the answer lands in the sile
 - Finland line removed. Walk up 24.6 s, history 23.0 s, just him 24.2 s. **Ryan loves all three. Booked as trials, four days apart so they do not eat each other:** Walk Up Mon 4 Jan 21:05 (23da2d1b), History Fri 8 Jan 21:05 (1eaec761), Just Him Tue 12 Jan 21:05 (83eb5689). CTA: comment your country.
 - Lesson: check every kick has a cut, not only that every cut is on a beat. Check the sample rate before changing song speed (44.1k played as 48k ran 9% fast).
 - **Fourth version, his idea:** "All Nordic." in quote marks as a text hook in the black above the picture, aimed at Nordic viewers. Opens straight on "Sweden, of course" (no question asked out loud, it sits small above the hook). New shot order. 20.6 s, all 32 kicks checked. **Approved, goes first: trial Thu 31 Dec 21:05** (264d9844).
+
+### 30 December 2026: Europe compilation, "Close enough"
+- 25.2 s. Seven people say their country over the organ (Scotland, France, Sweden, Italy, England, half Swiss half Turkish, Spain), then his L'Amour Toujours drop with four kicks per country, a new picture on all 32.
+- Hook: "You're English?" "Scotland." "Close enough." in quote marks above the picture. Clean raws only, no captions in shot.
+- Two moments were in older reels (the Spanish girl 7,394 views, the Swedish girl 4,169). The rest is new.
+- Status: shown to Ryan, not booked. Built by `tools/reels/europe_compilation.py`.
