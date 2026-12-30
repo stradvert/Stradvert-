@@ -708,3 +708,33 @@ Targets: brand video 1,000 views, street interview 10,000. Nothing readable is u
 - **Music:** Houston from 62.78 s (drop 65.51 s, 88 BPM), a section not used before. A no-music version exists for adding the meme's own song in the app.
 - **Repeat warning:** the interview lines were in the May reel and in Same Flag (29 Dec 09:05). The montage is new. A recut of the same reel is booked Fri 1 Jan 12:05.
 - **Ending type:** Follow. Builder: `tools/reels/giga_chad.py`.
+
+## Daily loop, 30 Dec 2026 (read 09:52 UTC)
+
+Targets: brand video 1,000 views, street interview 10,000. Nothing checked is under 10 views. No street interview reached 10,000.
+
+| Posted (UTC) | Reel | Views | Skip | Avg watch | Result |
+|---|---|---|---|---|---|
+| 27 Dec 14:05 | Eye colour argument (street) | 6,262 | 32.7% | 12.4 s | Best of the week, up 270 since yesterday |
+| 28 Dec 13:01 | Nobody in Bali wants money (main feed, street) | 1,572 | 34.8% | 15.3 s | Short of 10,000. 18 likes |
+| 28 Dec 19:01 | Everyone asks about my arm (main feed) | 1,966 | 31.8% | 10.9 s | Short of 10,000 |
+| 28 Dec 22:05 | He Walked To Venice (street) | 1,136 | 27.7% | 9.9 s | Stopped growing |
+| 29 Dec 09:05 | Same Flag (Romania and Chad, street) | 2,938 | 33.1% | 14.9 s | Best of 29 Dec, on footage already used in May |
+| 29 Dec 10:05 | "The question does most of the work" (7 s) | 403 | 64.6% | 3.3 s | Miss |
+| 29 Dec 11:05 | Is It Drugs? (honey) | 1,012 | 40.2% | 7.3 s | Past 1,000 |
+| 29 Dec 12:05 | Guess The Flag (street) | 1,302 | 29.3% | 16.9 s | Past 1,000, short of 10,000 |
+| 29 Dec 13:00 | What's Your Passion In Life (main feed) | 512 | 63.7% | 4.7 s | Miss. The opening loses people |
+| 29 Dec 14:00 | AI song 2 | 216 | 57.4% | 3.1 s | Miss |
+| 29 Dec 14:05 | She Didn't Press Record | 1,149 | 35.3% | 7.0 s | Hit |
+| 29 Dec 16:05 | Meeting Number Six | 291 | 66.7% | 2.8 s | Miss |
+| 29 Dec 17:01 | AI song 3 | 177 | 57.5% | 4.5 s | Miss. All three AI song posts are under 220 |
+| 29 Dec 18:05 | I Got Banned (boat) | 1,236 | 24.8% | 11.3 s | Hit. Lowest skip of the day, 11 likes |
+| 29 Dec 20:05 | Ryan Story 6 | 593 | 46.9% | 4.8 s | Miss after 14 hours |
+| 29 Dec 21:05 | He Doesn't Like Honey | 1,329 | 33.8% | 14.8 s | Hit |
+| 29 Dec 22:05 | Two Weeks Off | 190 | 66.1% | 3.1 s | Miss after 12 hours |
+
+**Pattern holds for a second day:** every 29 Dec reel under 42% skip passed 1,000, every one over 46% stayed under 600.
+
+**Guess The Flag against Ryan Story 6 (shared jokes):** 1,302 to 593. The straight street cut beat the "My name is Ryan" opening, though it had eight more hours. Ryan Story 5 (Thu 31 Dec 18:05) has the same opening.
+
+**For Giga Chad:** Same Flag opens on the same chat and was the day's best, so repeat footage did not sink it. One result, not proof.
