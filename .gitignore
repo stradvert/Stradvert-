@@ -77,3 +77,27 @@ video/call_clips/cache/
 video/call_clips/clips.py
 video/call_clips/setups.py
 video/call_clips/finalize.py
+
+# Ads (collage and painted): angle folders, takes, renders, the narrator's reference wav and music files carry client
+# figures or media, and the repo is public. Only the engine, the shared code, the docs and music/CREDITS.md are kept.
+ads/*/
+!ads/engine/
+!ads/music/
+ads/music/*
+!ads/music/CREDITS.md
+ads/**/*.mp4
+ads/**/*.mp3
+ads/**/*.wav
+ads/**/*.flac
+ads/**/*.ogg
+ads/**/*.jpg
+ads/**/*.png
+
+# Pictogram engine: frames, footage frames, fonts, narration lines (they carry client figures), tts, mixes and renders
+tools/motion/pictogram/*
+!tools/motion/pictogram/README.md
+!tools/motion/pictogram/audio.py
+!tools/motion/pictogram/drive.js
+!tools/motion/pictogram/index.html
+!tools/motion/pictogram/main.js
+!tools/motion/pictogram/say.py
