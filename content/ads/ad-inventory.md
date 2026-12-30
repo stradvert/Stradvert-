@@ -820,3 +820,4 @@ Built by `tools/reels/best_looking_fast.py` (VER=a, d, b, c).
 - Built by `tools/reels/best_looking_compilation.py`.
 - Ryan on the first pair: "I'm from" takes you out of it, and the drop was bad. Second pair made: the country word only, rapid fire, and the clean 8 bar drop from the Nordic edits (no distortion, one picture a kick). Men 20.8 s, women 22.6 s. Shown, not booked.
 - Ryan: words were cut off and the music in the build was too quiet. Women version redone with each word cut in the silence around it, five clips, louder organ, 23.8 s. Shown, not booked. Men version still needs redoing from the original raws. Do not use the first montage pair.
+- 30 December, Ryan: "just queue them all up". Booked as trial reels: women version with full words, Sun 10 Jan 21:05 (job 42520e05); men version (first montage, some words clipped), Mon 18 Jan 21:05 (job 1bb081ce).
