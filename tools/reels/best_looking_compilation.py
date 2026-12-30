@@ -13,13 +13,12 @@ if VER=='w':
        'i':('look_eng',9.2,300,500,520,.45),'j':('look_swe',17.3,570,440,860,.45),'k':('look_spain',22.6,360,440,520,.45),'l':('look_eng',12.6,520,440,940,.5)}
 else:
     HD='Best looking women in the world?'
-    Q_=[('walk',0.,1.28,3.5,(540,435,1080),''),('walk',1.82,3.88,5.5,(540,435,1080),'')]
-    W_=[('walk',11.40,12.08,'(500,210,900)','Sweden'),('fram',2.90,3.28,'(420,270,760)','France'),('walk',25.00,25.38,'(500,330,900)','England'),
-        ('ita',8.84,9.56,'(680,300,700)','Italiano'),('swi',8.70,9.14,'(760,430,700)','Switzerland'),('mia',5.50,5.86,'(780,310,640)','England'),
-        ('nord',4.60,5.12,'(597,428,640)','Sweden'),('nord',6.02,6.50,'(570,428,560)','Norway'),('nord',7.02,7.40,'(597,428,640)','Denmark')]
-    P={'a':('nord',5.7,597,430,640,.5),'b':('walk',11.6,480,240,680,.45),'c':('fram',3.3,420,270,760,.45),'d':('ita',10.2,680,300,700,.45),
+    Q_=[('walk',0.,1.42,4.0,(540,435,1080),''),('walk',1.80,3.94,6.0,(540,435,1080),'')]
+    W_=[('walk',10.60,12.25,'(500,210,900)','It’s f***ing Sweden!'),('honey',4.10,4.84,'(590,560,900)','England'),
+        ('nord',4.44,5.62,'(597,428,640)','Sweden, of course'),('nord',5.62,7.64,'(585,428,600)','Norway. Denmark'),('mia',5.47,5.94,'(780,310,640)','England')]
+    P={'a':('nord',5.7,597,430,640,.5),'b':('walk',11.6,480,240,680,.45),'c':('honey',4.6,590,560,900,.45),'d':('nord',4.6,597,428,640,.4),
        'e':('swi',9.3,760,430,700,.45),'f':('mia',5.9,780,310,640,.45),'g':('walk',25.4,500,330,900,.4),'h':('nord',7.0,597,428,640,.4),
-       'i':('walk',3.0,540,435,1000,.4),'j':('swi',13.0,760,430,620,.45),'k':('nord',6.3,570,428,560,.4),'l':('fram',5.0,420,270,760,.45)}
+       'i':('walk',3.0,540,435,1000,.4),'j':('swi',13.0,760,430,620,.45),'k':('nord',6.3,570,428,560,.4),'l':('walk',19.0,540,435,900,.4)}
 import math
 V_=Q_+[(f,a,b,max(1.5,math.ceil((b-a+.08)/.2)/2),eval(c),'“'+n+'.”' if n[-1]!='!' else '“'+n+'”') for f,a,b,c,n in W_]
 VO=[v[:5] for v in V_]; TX=[v[5] for v in V_]; PRE=0; CTA=''
@@ -87,8 +86,8 @@ def aud():
     x=dec(mk.SONG,0,60,f'aresample=48000,asetrate={round(48000*mk.RATE)},aresample=48000'); i0=int(mk.DROPS/mk.RATE*R); dr=x[i0:i0+int(12.86*R)].copy(); k=int(.35*R); dr[-k:]*=np.linspace(1,0,k)[:,None]**2
     o=dec(mk.ORG,0,13.3,'atempo=1.07175'); od=13.74/1.07175; j=int(round((od-D)*R)); o=o[j:] if j>=0 else np.vstack([np.zeros((-j,2),'f4'),o]); o=np.pad(o.astype('f4'),((0,max(0,n-len(o))),(0,0)))[:n]
     A=.42/np.sqrt((dr**2).mean()); Go=.13/np.sqrt((o[int(1*R):int((D-1)*R)]**2).mean()); ow=np.stack([fftconvolve(o[:,c],ir[:,c])[:n] for c in (0,1)],1)*.55; o=(o+ow)*Go
-    ev=np.convolve(np.abs(SP[::48,0]),np.ones(120)/120,'same'); ev=np.clip(ev/.05,0,1); ev=np.interp(np.arange(n),np.arange(len(ev))*48,ev); lp=sosfilt(butter(2,900,'low',fs=R,output='sos'),o,axis=0); o=o*(1-ev)[:,None]+(lp*.8+o*.12)*(.62*ev)[:,None]      # organ steps back under each word
-    mu=o*np.interp(tt,[0,PRE*B,PRE*B+.05,D*.6,D-1.2,D-.35,D-.16,D-.14,END],[0 if PRE else .26,0 if PRE else .26,.28,.30,.32,.36,.8,0,0])[:,None]; q=int(round(D*R)); m=min(len(dr),n-q); mu[q:q+m]+=dr[:m]*A      # organ climbs under the voices
+    ev=np.convolve(np.abs(SP[::48,0]),np.ones(120)/120,'same'); ev=np.clip(ev/.05,0,1); ev=np.interp(np.arange(n),np.arange(len(ev))*48,ev); lp=sosfilt(butter(2,900,'low',fs=R,output='sos'),o,axis=0); o=o*(1-ev)[:,None]+(lp*.8+o*.12)*(.78*ev)[:,None]      # organ steps back under each word
+    mu=o*np.interp(tt,[0,PRE*B,PRE*B+.05,D*.6,D-1.2,D-.35,D-.16,D-.14,END],[0 if PRE else .75,0 if PRE else .75,.78,.90,1.05,1.3,1.7,0,0])[:,None]; q=int(round(D*R)); m=min(len(dr),n-q); mu[q:q+m]+=dr[:m]*A      # organ climbs under the voices
     if PRE: j=int((PRE*B-.02)*R); mu[:j]=dr[:j]*A*np.minimum(1,(j-np.arange(j))/(.01*R))[:,None]
     tl=np.stack([fftconvolve(dr[:,c],ir[:,c])[:n-q] for c in (0,1)],1); w=np.interp(np.arange(len(tl))/R,[0,12.4,12.8,14],[0,0,1,.6]); mu[q:]+=tl*w[:,None]*A*.5
     sf.write(X+'mix.wav',np.clip((V*.74+mu)*.62,-1,1),R,subtype='FLOAT'); sf.write(X+'dry.wav',V[:int(D*R)],R); print('drop',D,'end',END,'organ starts',od-D)
