@@ -1,5 +1,5 @@
-"""Giga Chad drop, widescreen version (current). Part 1: mask and grade (look.py). Part 2: cut list and picture (build4.py). Part 3: sound (aud4.py).
-On the drop the picture shuts to a 16:9 strip on black: black and white, slow motion, hazy backlight, no text. The face is only graded, never altered.
+"""Giga Chad drop, widescreen plus Chad flag version (current). Part 1: mask and grade (look.py). Part 2: cut list and picture (build4.py). Part 3: green screen style flag for the second chat (flag.py). Part 4: sound (aud4.py).
+On the drop the picture shuts to a 16:9 strip on black: black and white, slow motion, no text. Faces are only graded or cut out, never altered.
 154 BPM song from the reference Ryan sent (kept out of git). Run each segment group as its own process."""
 import sys; sys.path.insert(0,'/tmp/claude-0/s/309832187677/scratchpad/nm/stub')
 import cv2,numpy as np,mediapipe as mp
@@ -31,6 +31,7 @@ if __name__=='__main__':
     for t,z,x,y in T:
         c.set(cv2.CAP_PROP_POS_MSEC,t*1000); fr=c.read()[1][...,::-1]; f=crop(fr,z,x,y); R.append(cv2.resize(grade(f,mask(f)),(400,711),interpolation=cv2.INTER_AREA))
     cv2.imwrite('/dev/shm/gc/look.jpg',np.vstack([np.hstack(R[:5]),np.hstack(R[5:])]))
+
 
 
 # ===== build4.py =====
@@ -83,7 +84,7 @@ TX=[(0,2.1,text(["Asked him","*where he's from*"],96,1150)),(.48,1.38,text(['Mix
 def sub(s,off,l): return (s,s+off,text([l],78,1300))
 o=BK
 for a,b,l in ((0,.41,'*Chad?*'),(.41,.99,"What's *that?*"),(.99,2.47,"It's in the *middle of Africa*"),(2.47,3.17,'Oh, *Chad*'),(3.17,4.085,'Yes. *Chad.*')): TX.append((o+a,o+b,text([l],78 if len(l)<24 else 70,1300)))
-TX.append((END-6*B,END,text(['*Follow* for more','*Chads*'],104,1255,'\U0001F5FF')))
+# no follow line (Ryan, 30 Dec): the ask goes in the caption
 LOW={4:.55,5:2,6:.44,7:0,8:.70,9:.72,10:.52,16:.62,17:.62,18:.55,19:2,20:.6,21:.6,22:.72}   # below this the key is off (clothes)
 RECT={4:(0,.44,.28,1),8:(.43,.83,.40,.74)}      # face / sleeve areas the key must not touch
 TOP={6:(.13,60),10:(.16,60),17:(.36,60),18:(.235,60)}      # building behind the hair: brightness key above this line, feathered
@@ -119,9 +120,13 @@ def job(i):
             if abs(a-DR1)<.01 or abs(a-DR2)<.01: h=int(SH+(1920-SH)*[.75,.38,.14,.04][k]) if k<4 else SH      # the bars slam shut on the drop
             o=np.zeros((1920,1080),'uint8'); u=max(-h//2,-OC,-CY[i]); w2=min(h//2,1920-OC,1920-CY[i]); o[OC+u:OC+w2]=g[CY[i]+u:CY[i]+w2]; f=np.dstack([o]*3)
         T=(n0+k)/FPS
+        if 9<=i<=13:                      # second chat: green screen style, waving Chad flag behind them
+            import flag as fg
+            if k==0: AL=[fg.tidy(q,fg.alpha(q,mask(q),i+2),i+2) for q in C[:N]]
+            al=AL[k] if i>=12 else .5*AL[k]+.25*AL[max(k-1,0)]+.25*AL[min(k+1,N-1)]; f=fg.comp(f,al,T,(1.6,.55,.37) if i==12 else None)
         if bw and (abs(a-DR1)<.01 or abs(a-DR2)<.01) and k<3: q=[.8,.4,.15][k]; f[OC+u:OC+w2]=(f[OC+u:OC+w2]*(1-q)+255*q).astype('uint8')
         for ta,tb,im in TX:
-            if ta-.001<=T<tb-.001 and not (bw and abs(a-DR2)<.01): al=im[...,3:]/255.; f=(f*(1-al)+im[...,:3]*al).astype('uint8')
+            if ta-.02<=T<tb-.02 and not (bw and abs(a-DR2)<.01): al=im[...,3:]/255.; f=(f*(1-al)+im[...,:3]*al).astype('uint8')
         cv2.imwrite(f'{O}/{n0+k:04d}.jpg',np.ascontiguousarray(f[...,::-1]),[cv2.IMWRITE_JPEG_QUALITY,96])
     return i,n0,n1
 if __name__=='__main__':
@@ -129,6 +134,79 @@ if __name__=='__main__':
     for r in map(job,[int(q) for q in sys.argv[1:]] or range(len(segs))): pass
     print(len(os.listdir(O)),rd(END))
 
+
+
+# ===== flag.py =====
+"""second chat: cut them out in colour and put a waving Chad flag behind (green screen style)"""
+from look import *
+W,H=1080,1920
+def flag(T):
+    y,x=np.mgrid[0:H:2,0:W:2].astype('float32')
+    ph=x/W*7.5+y/H*1.6-T*3.2; ph2=x/W*3.1-y/H*2.6-T*2.1
+    d=16*np.sin(ph)+22*np.sin(ph2); u=(x+d)/W; sh=1+.13*np.cos(ph)+.12*np.cos(ph2)+.05*np.cos(x/W*17-T*4+y/H*3)
+    cols=np.array([[0,38,120],[254,203,0],[206,16,44]],'float32')      # blue, yellow, red
+    e=.0025; a=np.clip((u-1/3)/e*.5+.5,0,1)[...,None]; b=np.clip((u-2/3)/e*.5+.5,0,1)[...,None]
+    c=cols[0]*(1-a)+cols[1]*a*(1-b)+cols[2]*b
+    return cv2.resize(np.clip(c*sh[...,None]*.93,0,255),(W,H),interpolation=cv2.INTER_LINEAR)
+NECK={11:.235,12:.235,13:.36,14:.235,15:.42}
+yy1=np.arange(H,dtype='float32')[:,None]
+def alpha(f,m,i):
+    L=f.astype('float32').mean(2); sky=np.clip((L-105)/60,0,1)*np.clip((f[...,2].astype('float32')-f[...,0]+22)/18,0,1)*np.clip((NECK[i]*H-yy1)/70,0,1)
+    core=cv2.erode((m>.6).astype('uint8'),cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(91,91)),borderValue=1).astype('float32'); core=cv2.GaussianBlur(core,(0,0),10)
+    m=np.clip((m-.3)/.55,0,1); return np.clip(m*(1-cv2.GaussianBlur(sky,(0,0),.8)*(1-core)),0,1).astype('float32')
+def runs(b,mn):
+    """first start and last end of a run of at least mn true pixels, per row"""
+    k=cv2.erode(b.astype('uint8'),np.ones((1,mn)),anchor=(0,0),borderValue=0); any_=k.any(1); return np.where(any_,k.argmax(1),-1),np.where(any_,k.shape[1]-1-k[:,::-1].argmax(1)+mn,-1)
+def smooth(v,n=61,p=50):
+    ok=v>=0
+    if ok.sum()<5: return None
+    r=np.arange(len(v)); v=np.interp(r,r[ok],v[ok]).astype('float32'); from scipy.ndimage import percentile_filter,gaussian_filter1d; return gaussian_filter1d(percentile_filter(v,p,n,mode='nearest'),6,mode='nearest')
+xg=np.arange(W,dtype='float32')[None]
+def tidy(f,a,i):
+    """take out passers-by and plants that came along with the cut-out"""
+    F=cv2.GaussianBlur(f,(0,0),1.5).astype('float32'); r,g,b=F[...,0],F[...,1],F[...,2]; L=F.mean(2); a=a.copy()
+    grass=cv2.dilate(((g>r+6)&(g>b+14)).astype('uint8'),np.ones((9,9))).astype('float32'); a*=1-cv2.GaussianBlur(grass,(0,0),2)
+    if i in (11,12,14):          # Ryan: nothing left of his jumper or neck counts
+        y0,y1,y2=int(.392*H),int(.455*H),int(.655*H); x0=np.full(H,-1.)
+        x0[y1:y2]=runs(((r-b)>48)&(r>85)&(a>.5),28)[0][y1:y2]
+        v2=smooth(x0[y1:y2],71,22); e=int(v2[-1]) if v2 is not None else int(.33*W); moved=e>.37*W; y0=int(.383*H) if moved else y0
+        x0[y0:y1]=runs(((r-b)>(14 if moved else 7))&(L>(62 if moved else 50))&(a>.5),30)[0][y0:y1]; v1=smooth(x0[y0:y1],25,30)
+        for v,p,q in ((v1,y0,y1),(v2,y1,y2)):
+            if v is not None: a[p:q]*=np.clip((xg-v[:,None]+3)/4,0,1)
+        z=np.zeros_like(a); z[int(.63*H):int(.72*H),int((.30 if moved else .2)*W):(e-4 if moved else int(.335*W))]=1
+        skin=((r-b)>36)&((r-g)>16); navy=(L<64)&(b>=r-4); X=np.arange(W)[None]
+        bad=((z>0)&~skin&~navy)|(((r-g)>7)&((b-g)>(14 if moved else 5))&(X<.33*W)&(np.arange(H)[:,None]>.6*H)&(np.arange(H)[:,None]<.73*H)); q=np.zeros_like(bad); q[int(.57*H):int(.66*H)]=True; bad|=q&(X<.1*W)&(L<115); a*=1-cv2.GaussianBlur(cv2.dilate(bad.astype('uint8'),np.ones((5,5))).astype('float32'),(0,0),1.5)
+        if i==14: a[int(.60*H):int(.75*H)]*=np.clip((xg-(e-10))/5,0,1)      # this shot is punched in, so hands stay out of it
+        y=int(.955*H); on=a[y-8]>.5
+        if on.any(): l,rr=np.where(on)[0][[0,-1]]; a[y:,l+4:rr-4]=1
+        if on.any(): a[int(.88*H):y,int((.445 if moved else .37)*W):rr-14]=1
+        hole=np.pad((a<.5).astype('uint8'),((1,0),(1,1)),constant_values=1); n,lb,st,_=cv2.connectedComponentsWithStats(hole,connectivity=4); inn=(hole>0)&(lb!=lb[0,0]); inn=inn[1:,1:-1]; inn[:int(.70*H)]=False; a[cv2.dilate(inn.astype('uint8'),np.ones((9,9)))>0]=1
+    else:                        # him: nothing right of his pink sleeve counts
+        y0=int(.635*H) if i==13 else int(.70*H); xr=np.full(H,-1.); xr[y0:]=runs(((r-g)>16)&((b-g)>3)&(a>.4),18)[1][y0:]; v=smooth(xr[y0:],161,30)
+        if v is not None: a[y0:]*=np.clip((v[:,None]+5-xg)/4,0,1)
+    if i in (11,12,14):          # close small bites in the face and chin outline
+        p,q=int(.24*H),int(.44*H); c=cv2.morphologyEx((a[p-60:q+60]>.5).astype('uint8'),cv2.MORPH_CLOSE,cv2.getStructuringElement(cv2.MORPH_ELLIPSE,(41,41)))[60:-60].astype('float32')
+        warm=((r-b)[p:q]>10)&(L[p:q]>45); a[p:q]=np.maximum(a[p:q],cv2.GaussianBlur(c*warm,(0,0),1.5))
+    n,l,st,_=cv2.connectedComponentsWithStats((a>.35).astype('uint8'))
+    if n>2:
+        for q in range(1,n):
+            if st[q,4]<9000: a[l==q]*=0
+    return a
+def comp(f,a,T,punch=None):
+    f=f.astype('float32'); k=(a>.96).astype('float32'); k=cv2.erode(k,np.ones((5,5)))     # edge pixels take their colour from just inside him, so no sky halo
+    n=cv2.GaussianBlur(f*k[...,None],(0,0),9); w=cv2.GaussianBlur(k,(0,0),9)[...,None]; ins=n/np.maximum(w,1e-3); q=np.clip((1-a)*1.6,0,1)[...,None]*(w>.02)
+    fg=f*(1-q)+np.minimum(ins,f+12)*q
+    if punch:                    # tighter on head and shoulders
+        z,cx,cy=punch; M=np.float32([[z,0,W/2-z*cx*W],[0,z,H/2-z*cy*H]]); fg=cv2.warpAffine(fg.astype('float32'),M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE); a=np.clip(cv2.warpAffine(a,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE),0,1)
+    A=a[...,None]; return (fg*A+flag(T)*(1-A)).clip(0,255).astype('uint8')
+if __name__=='__main__':
+    import build4 as b
+    c=cv2.VideoCapture(b.SRC); R=[]
+    for i in range(9,14):
+        a,e,s,sp,z,x,y,bw=b.segs[i]
+        for q in (.1,.85):
+            c.set(cv2.CAP_PROP_POS_MSEC,(s+(e-a)*q)*1000); f=crop(c.read()[1][...,::-1],z,x,y); al=tidy(f,alpha(f,mask(f),i+2),i+2); g=comp(f,al,s); R.append(cv2.resize(g,(432,768),interpolation=cv2.INTER_AREA)[...,::-1])
+    cv2.imwrite('/dev/shm/gc/f.jpg',np.vstack([np.hstack(R[:5]),np.hstack(R[5:])]))
 
 # ===== aud4.py =====
 import numpy as np,soundfile as sf,subprocess

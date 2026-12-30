@@ -709,6 +709,7 @@ Targets: brand video 1,000 views, street interview 10,000. Nothing readable is u
 - **Repeat warning:** the interview lines were in the May reel and in Same Flag (29 Dec 09:05). The montage is new. A recut of the same reel is booked Fri 1 Jan 12:05.
 - **Ending type:** Follow. Builder: `tools/reels/giga_chad.py`.
 - **Version 2 (30 Dec, Ryan's notes, waiting for his yes):** no "Also a Chad" and no text at all over the montage. The Chad part is widescreen on black, in the style of the meme edits he sent. Music is the song from his first reference (154 BPM, quiet build, then the drop on "Chad"), not Houston. 20.8 s, drops at 2.73 and 13.04, longer shots (about 0.8 to 2.3 s).
+- **Version 3 (30 Dec, Ryan's notes, waiting for his yes):** no "Follow for more Chads", so there is no ask on screen. The second chat is cut out over a waving Chad flag, green screen style. Any ask goes in the caption.
 
 ## Daily loop, 30 Dec 2026 (read 09:52 UTC)
 
