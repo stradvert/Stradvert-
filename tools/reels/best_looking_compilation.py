@@ -5,32 +5,25 @@ SR='/dev/shm/src/'; X='/dev/shm/ft/'+os.environ.get('VER','a')+'/'; os.makedirs(
 VER=os.environ.get('VER','w')
 if VER=='w':
     HD='Best looking men in the world?'
-    V_=[('look_spain',18.66,21.60,7.5,(540,400,900),''),
-      ('look_spain',24.66,25.85,3,(380,440,600),'“Spain.”'),
-      ('fr',3.60,4.72,3,(330,500,760),'“French.”'),
-      ('sww',1.24,1.86,1.75,(440,505,500),'“Sweden.”'),
-      ('look_eng',10.62,11.60,2.5,(330,500,600),'“England.”'),
-      ('ro',3.23,3.90,1.75,(380,640,620),'“Romania.”'),
-      ('hola',0.55,2.20,4.25,(560,80,900),'“¡España!”'),
-      ('eng2',6.96,7.66,2,(560,410,680),'“England.”')]
+    Q_=[('look_spain',18.66,21.60,7.5,(540,400,900),'')]
+    W_=[('look_spain',25.22,25.96,'(380,440,600)','Spain'),('fr',3.74,4.04,'(330,500,760)','French'),('sww',1.03,1.51,'(440,505,500)','Sweden'),
+        ('look_eng',10.70,11.06,'(330,500,600)','England'),('ro',3.40,3.82,'(380,640,620)','Romania'),('hola',1.05,1.82,'(560,80,900)','¡España!'),('eng2',7.32,7.74,'(560,410,680)','England')]
     P={'a':('look_spain',25.4,360,440,520,.45),'b':('fr',4.9,330,500,700,.5),'c':('sww',1.9,440,505,500,.5),'d':('look_eng',11.2,330,500,520,.45),
-       'e':('ro',3.9,380,640,620,.5),'f':('hola',2.0,560,80,800,.4),'g':('eng2',7.4,560,410,680,.4),'h':('look_spain',27.2,540,400,900,.5)}
+       'e':('ro',3.9,380,640,620,.5),'f':('hola',2.0,560,80,800,.4),'g':('eng2',7.4,560,410,680,.4),'h':('look_spain',27.2,540,400,900,.5),
+       'i':('look_eng',9.2,300,500,520,.45),'j':('look_swe',17.3,570,440,860,.45),'k':('look_spain',22.6,360,440,520,.45),'l':('look_eng',12.6,520,440,940,.5)}
 else:
     HD='Best looking women in the world?'
-    V_=[('walk',0.,1.28,3.5,(540,435,1080),''),('walk',1.82,3.88,5.5,(540,435,1080),''),
-      ('walk',10.60,12.27,4.5,(500,210,900),'“Sweden.”'),
-      ('fram',2.45,3.32,2.25,(420,270,760),'“France.”'),
-      ('walk',24.92,25.80,2.25,(500,330,900),'“England.”'),
-      ('ita',8.70,9.58,2.5,(680,300,700),'“Italiano.”'),
-      ('swi',8.30,9.14,2.25,(760,430,700),'“Switzerland.”'),
-      ('mia',5.14,5.86,2.25,(780,310,640),'“England.”'),
-      ('nord',4.44,5.62,3,(597,428,640),'“Sweden, of course.”'),
-      ('nord',5.63,6.84,3,(570,428,560),'“Norway.”'),
-      ('nord',6.84,7.66,2.5,(597,428,640),'“Denmark.”')]
+    Q_=[('walk',0.,1.28,3.5,(540,435,1080),''),('walk',1.82,3.88,5.5,(540,435,1080),'')]
+    W_=[('walk',11.40,12.08,'(500,210,900)','Sweden'),('fram',2.90,3.28,'(420,270,760)','France'),('walk',25.00,25.38,'(500,330,900)','England'),
+        ('ita',8.84,9.56,'(680,300,700)','Italiano'),('swi',8.70,9.14,'(760,430,700)','Switzerland'),('mia',5.50,5.86,'(780,310,640)','England'),
+        ('nord',4.60,5.12,'(597,428,640)','Sweden'),('nord',6.02,6.50,'(570,428,560)','Norway'),('nord',7.02,7.40,'(597,428,640)','Denmark')]
     P={'a':('nord',5.7,597,430,640,.5),'b':('walk',11.6,480,240,680,.45),'c':('fram',3.3,420,270,760,.45),'d':('ita',10.2,680,300,700,.45),
-       'e':('swi',9.3,760,430,700,.45),'f':('mia',5.9,780,310,640,.45),'g':('walk',25.4,500,330,900,.4),'h':('nord',7.0,597,428,640,.4)}
+       'e':('swi',9.3,760,430,700,.45),'f':('mia',5.9,780,310,640,.45),'g':('walk',25.4,500,330,900,.4),'h':('nord',7.0,597,428,640,.4),
+       'i':('walk',3.0,540,435,1000,.4),'j':('swi',13.0,760,430,620,.45),'k':('nord',6.3,570,428,560,.4),'l':('fram',5.0,420,270,760,.45)}
+import math
+V_=Q_+[(f,a,b,max(1.5,math.ceil((b-a+.08)/.2)/2),eval(c),'“'+n+'.”' if n[-1]!='!' else '“'+n+'”') for f,a,b,c,n in W_]
 VO=[v[:5] for v in V_]; TX=[v[5] for v in V_]; PRE=0; CTA=''
-D=sum(v[3] for v in VO)*B; END=D+7.6
+D=sum(v[3] for v in VO)*B; END=D+13.6
 def cr(cx,ty,w,ow=PW,oh=PH):
     h=w*oh/ow
     if h>1500: h=1500; w=h*ow/oh
@@ -91,13 +84,13 @@ def aud():
     g=np.random.default_rng(1); t=np.arange(int(2.4*R))/R; ir=g.normal(0,1,(len(t),2))*np.exp(-t*3.0)[:,None]; ir=sosfilt(butter(2,[250,3800],'band',fs=R,output='sos'),ir,axis=0); ir/=np.sqrt((ir**2).sum(0)); pre=int(.028*R); tt=np.arange(n)/R
     wet=np.stack([fftconvolve(SP[:,c],ir[:,c])[:n] for c in (0,1)],1); wet=np.vstack([np.zeros((pre,2)),wet])[:n]; wet*=np.interp(tt,[0,D-.05,D],[1,1,0])[:,None]
     V=np.tanh((SP+wet*.08)*2.0)/1.25
-    x=dec(mk.SONG,0,60,f'aresample=48000,asetrate={round(48000*mk.RATE)},aresample=48000'); i0=int(mk.DROPS/mk.RATE*R); dr=x[i0:i0+int(6.72*R)].copy(); lo=sosfilt(butter(2,110,'low',fs=R,output='sos'),dr,axis=0); dr=np.tanh((dr+lo*.45)*1.5)/1.5; k=int(.22*R); dr[-k:]*=np.linspace(1,0,k)[:,None]**2
+    x=dec(mk.SONG,0,60,f'aresample=48000,asetrate={round(48000*mk.RATE)},aresample=48000'); i0=int(mk.DROPS/mk.RATE*R); dr=x[i0:i0+int(12.86*R)].copy(); k=int(.35*R); dr[-k:]*=np.linspace(1,0,k)[:,None]**2
     o=dec(mk.ORG,0,13.3,'atempo=1.07175'); od=13.74/1.07175; j=int(round((od-D)*R)); o=o[j:] if j>=0 else np.vstack([np.zeros((-j,2),'f4'),o]); o=np.pad(o.astype('f4'),((0,max(0,n-len(o))),(0,0)))[:n]
-    A=.50/np.sqrt((dr**2).mean()); Go=.13/np.sqrt((o[int(1*R):int((D-1)*R)]**2).mean()); ow=np.stack([fftconvolve(o[:,c],ir[:,c])[:n] for c in (0,1)],1)*.55; o=(o+ow)*Go
+    A=.42/np.sqrt((dr**2).mean()); Go=.13/np.sqrt((o[int(1*R):int((D-1)*R)]**2).mean()); ow=np.stack([fftconvolve(o[:,c],ir[:,c])[:n] for c in (0,1)],1)*.55; o=(o+ow)*Go
     ev=np.convolve(np.abs(SP[::48,0]),np.ones(120)/120,'same'); ev=np.clip(ev/.05,0,1); ev=np.interp(np.arange(n),np.arange(len(ev))*48,ev); lp=sosfilt(butter(2,900,'low',fs=R,output='sos'),o,axis=0); o=o*(1-ev)[:,None]+(lp*.8+o*.12)*(.62*ev)[:,None]      # organ steps back under each word
     mu=o*np.interp(tt,[0,PRE*B,PRE*B+.05,D*.6,D-1.2,D-.35,D-.16,D-.14,END],[0 if PRE else .26,0 if PRE else .26,.28,.30,.32,.36,.8,0,0])[:,None]; q=int(round(D*R)); m=min(len(dr),n-q); mu[q:q+m]+=dr[:m]*A      # organ climbs under the voices
     if PRE: j=int((PRE*B-.02)*R); mu[:j]=dr[:j]*A*np.minimum(1,(j-np.arange(j))/(.01*R))[:,None]
-    tl=np.stack([fftconvolve(dr[:,c],ir[:,c])[:n-q] for c in (0,1)],1); w=np.interp(np.arange(len(tl))/R,[0,6.35,6.6,7.6],[0,0,1,.7]); mu[q:]+=tl*w[:,None]*A*.5
+    tl=np.stack([fftconvolve(dr[:,c],ir[:,c])[:n-q] for c in (0,1)],1); w=np.interp(np.arange(len(tl))/R,[0,12.4,12.8,14],[0,0,1,.6]); mu[q:]+=tl*w[:,None]*A*.5
     sf.write(X+'mix.wav',np.clip((V*.74+mu)*.62,-1,1),R,subtype='FLOAT'); sf.write(X+'dry.wav',V[:int(D*R)],R); print('drop',D,'end',END,'organ starts',od-D)
 if __name__=='__main__':
     k=sys.argv[1]
@@ -107,8 +100,12 @@ if __name__=='__main__':
         nm=sys.argv[2].split(','); [cv2.imwrite(X+f'p_{n}.png',cv2.resize(mk.it(n,3)[1],(400,300),interpolation=3)[...,::-1]) for n in nm]
     else: run([int(i) for i in k.split(',')])
 # ---- drop.py: the kicks
-# h=lambda b,x: (b,.5,'full',[x])
-# M_=G('mata')+'@.5@.12'; A_=G('alh')+'@.5@.6'; To=G('toledo')+'@.5@.7'; Ar=G('arch')+'@.5@.4'
-# Q=[M_,A_,G('wes'),G('wind'),P_('pulpit'),P_('opening'),G('lon'),G('pool'),To,Ar,P_('stave'),P_('tivoli'),G('lamb'),G('eton'),P_('cph'),P_('pony')]
-# E=[e for i,(x,y) in enumerate(zip('abcdefgh'[::1],Q)) for e in (f1(i*2,x),h(i*2+1,Q[2*i]),h(i*2+1.5,Q[2*i+1]))]+[(16,3,'full',['a' if VER=='m' else 'd'])]
+# # one picture on every kick, 32 kicks: person, old photo, person, old photo
+# import glob
+# PH_=[G(n) for n in 'mata alh wes wind lon pool toledo arch lamb eton eiffel arc vesu ven mat tur pip swg'.split()]+[P_(n) for n in 'pulpit opening tivoli stave cph pony fish window'.split()]
+# ORD='abcdefghijkl'
+# E=[]; p=0
+# for i in range(30):
+#     E.append(f1(i,ORD[(i//2)%12]) if i%2==0 else f1(i,PH_[(i//2)%len(PH_)]))
+# E.append((30,2,'full',['a']))
 # PE=[]
