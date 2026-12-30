@@ -811,3 +811,10 @@ Drop at 5.4 to 8.8 s instead of 14, four bars, two pictures a kick on the old ph
 | 3 Drop first, 13.2 s | Opens on the drop, then cuts dead | Go on then. Which country? | Mon 18 Jan | 95d7e317 |
 
 Built by `tools/reels/best_looking_fast.py` (VER=a, d, b, c).
+
+### 30 December 2026: Best looking compilations (men and women)
+- Ryan asks the question, then people name European countries back to back, then the drop. No line at the end (his call).
+- Men version 17.9 s (women answering), women version 21.0 s (men answering). Shown to Ryan, not booked yet.
+- Several answers were to other questions, such as where someone is from. Cut as a compilation at Ryan's request.
+- Version 3 (drop first) and version 4 (is she right) of the fast test were cancelled. Versions 1 and 2 stay booked.
+- Built by `tools/reels/best_looking_compilation.py`.
