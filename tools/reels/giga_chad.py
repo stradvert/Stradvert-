@@ -1,5 +1,6 @@
-"""Giga Chad drop, part 1: masks and black and white studio grade (look.py). Part 2 below: cut list (build3.py). Part 3: sound (aud.py).
-Only the grade and the background change. The face is never altered. Run each segment group as its own process: the mask model freezes in a shared pool."""
+"""Giga Chad drop, widescreen version (current). Part 1: mask and grade (look.py). Part 2: cut list and picture (build4.py). Part 3: sound (aud4.py).
+On the drop the picture shuts to a 16:9 strip on black: black and white, slow motion, hazy backlight, no text. The face is only graded, never altered.
+154 BPM song from the reference Ryan sent (kept out of git). Run each segment group as its own process."""
 import sys; sys.path.insert(0,'/tmp/claude-0/s/309832187677/scratchpad/nm/stub')
 import cv2,numpy as np,mediapipe as mp
 from mediapipe.tasks.python import vision,BaseOptions
@@ -31,14 +32,15 @@ if __name__=='__main__':
         c.set(cv2.CAP_PROP_POS_MSEC,t*1000); fr=c.read()[1][...,::-1]; f=crop(fr,z,x,y); R.append(cv2.resize(grade(f,mask(f)),(400,711),interpolation=cv2.INTER_AREA))
     cv2.imwrite('/dev/shm/gc/look.jpg',np.vstack([np.hstack(R[:5]),np.hstack(R[5:])]))
 
-# ===== build3.py =====
-"""Giga Chad drop: colour interview -> black and white studio montage on the drop, twice. Cut to Houston, 88 BPM."""
+
+# ===== build4.py =====
+"""Giga Chad drop: colour interview -> black and white studio montage on the drop, twice. The montage is a 16:9 strip on black, 154 BPM."""
 import sys; sys.path.insert(0,'/dev/shm/gc')
 from look import *
 import subprocess,os
 from PIL import Image,ImageDraw,ImageFont
 from concurrent.futures import ProcessPoolExecutor
-SRC='/tmp/claude-0/s/309832187677/scratchpad/eyesrc/e6.mp4'; B=60/88; FPS=30; O='/dev/shm/gc/fr'; os.makedirs(O,exist_ok=True)
+SRC='/tmp/claude-0/s/309832187677/scratchpad/eyesrc/e6.mp4'; B=.3889; FPS=30; O='/dev/shm/gc/fw'; os.makedirs(O,exist_ok=True)
 F='/usr/share/fonts/opentype/inter/InterDisplay-Bold.otf'
 if not os.path.exists(F):
     import glob; F=glob.glob('/usr/share/fonts/**/InterDisplay-Bold*',recursive=True)[0]
@@ -56,22 +58,34 @@ def text(lines,size,y,emoji=None):
 # source in, length in beats or seconds, speed, zoom, cx, cy, bw
 D1=[(55.36,.48,1,1.32,.42,.24,0),(55.84,.90,1,2.0,.24,.17,0),(56.74,.72,1,1.75,.62,.17,0),(57.46,.6273,1,2.25,.24,.16,0)]
 D2=[(58.84,.41,1,1.75,.62,.17,0),(59.80,.58,1,1.75,.62,.17,0),(60.66,1.48,1,2.0,.24,.17,0),(62.88,.70,1,1.75,.62,.17,0),(63.74,.9209,1,2.25,.24,.16,0)]
-G1=[(28.42,2,.6,1.0,.5,.5,1),(125.45,1,.6,1.0,.5,.5,1),(85.95,2,.6,2.6,.2,.3,1),(174.5,1,.6,2.7,.56,.83,1),(235.72,2,.55,1.75,.3,.33,1),(121.95,1,.65,1.0,.5,.5,1),(88.3,1,.6,2.9,.2,.27,1)]
-G2=[(160.25,1,.6,1.25,.52,.6,1),(151.65,1,.6,2.3,.66,.53,1),(70.65,2,.5,2.9,.22,.25,1),(126.2,1,.6,1.0,.5,.5,1),(175.42,1,.6,1.15,.5,.5,1),(29.0,1,.6,1.35,.6,.4,1),(127.66,5,.16,1.0,.5,.5,1)]
-segs=[]; t=0
+# montage: source in, beats, speed, zoom, cx, cy, bw, id (for the clean-up tables), strip centre in the 1920 frame
+G1=[(28.42,4,.5,1.0,.5,.5,1,4,745),(125.45,2,.5,1.0,.5,.5,1,5,1120),(85.95,4,.5,2.6,.2,.3,1,6,520),(174.5,2,.6,2.7,.62,.83,1,7,1040),(235.72,4,.5,1.75,.34,.33,1,8,965)]
+G2=[(121.95,4,.28,1.0,.5,.5,1,9,960),(126.2,2,.5,1.0,.5,.5,1,19,1040),(70.65,4,.45,2.9,.25,.25,1,18,850),(175.7,2,.7,1.15,.5,.5,1,20,930),(29.1,2,.22,1.35,.6,.4,1,21,780),(127.66,6,.16,1.0,.5,.5,1,22,1235)]
+segs=[]; t=0; ID=[]; CY=[]
 for block,beats in ((D1,0),(G1,1),(D2,0),(G2,1)):
     for s in block:
-        L=s[1]*B if beats else s[1]; segs.append((t,t+L)+(s[0],)+s[2:]); t+=L
-END=t; DR1=4*B; BK=14*B; DR2=20*B
+        L=s[1]*B if beats else s[1]; segs.append((t,t+L)+(s[0],)+s[2:7]); ID.append(s[7] if beats else -1); CY.append(s[8] if beats else 960); t+=L
+    if block is D1: DR1=t
+    if block is G1: BK=t
+    if block is D2: DR2=t
+END=t; SH=608; OC=880      # strip height, strip centre on screen
+rs=np.random.default_rng(7); haze=sum(cv2.resize(rs.random((n,n)).astype('float32'),(1600,1600),interpolation=cv2.INTER_CUBIC)*w for n,w in ((5,.5),(10,.3),(20,.2))); haze=(haze-haze.min())/(haze.max()-haze.min())
+def grade2(rgb,m,cy,T,cx):
+    """previous studio grade, plus a soft hazy backlight behind him so dark hair separates from the black"""
+    f=rgb.astype('float32'); L=(.42*f[...,0]+.42*f[...,1]+.16*f[...,2]).clip(0,255).astype('uint8'); L=(.55*L+.45*clahe.apply(L))/255.
+    x=np.clip((L-.06)/.80,0,1)**1.3; x=x*x*(3-2*x)*.8+x*.2
+    m2=np.clip((m-.35)/.6,0,1); gl=np.exp(-(((xx-cx)/430.)**2+((yy-cy+40)/330.)**2)); hz=np.roll(haze,(int(-T*22),int(T*30)),(0,1))[:1080,:1080]; hz=cv2.resize(hz,(1080,1920))
+    bg=np.clip(L,0,1)**1.6*.05+.012+gl*(.10+.22*hz)
+    v=np.clip(1.1-.55*(((xx-540)/720.)**2+((yy-cy)/520.)**2),.25,1)
+    o=x*m2+bg*(1-m2); o=o*v; h=cv2.GaussianBlur(np.clip(o-.72,0,1).astype('float32'),(0,0),16)*.35; o=o+h+rng.normal(0,.016,o.shape); return (np.clip(o,0,1)*255).astype('uint8')
 def rd(t): return int(round(t*FPS))
-TX=[(0,2.1,text(["Asked him","*where he's from*"],96,1150)),(.48,1.38,text(['Mixed'],78,1440)),(1.38,2.1,text(['Mixed *with?*'],78,1440)),(2.32,DR1,text(['*Chad.*'],150,1300)),
-    (DR1,DR1+5*B,text(['From *Chad*'],150,1430)),(DR1+5*B,BK,text(['Also a *Chad*'],140,1430,'\U0001F5FF'))]
+TX=[(0,2.1,text(["Asked him","*where he's from*"],96,1150)),(.48,1.38,text(['Mixed'],78,1440)),(1.38,2.1,text(['Mixed *with?*'],78,1440)),(2.32,DR1,text(['*Chad.*'],150,1300))]   # montage plays with no text (Ryan, 30 Dec)
 def sub(s,off,l): return (s,s+off,text([l],78,1300))
 o=BK
-for a,b,l in ((0,.41,'*Chad?*'),(.41,.99,"What's *that?*"),(.99,2.47,"It's in the *middle of Africa*"),(2.47,3.17,'Oh, *Chad*'),(3.17,4.09,'Yes. *Chad.*')): TX.append((o+a,o+b,text([l],78 if len(l)<24 else 70,1300)))
-TX.append((END-5*B,END,text(['*Follow* for more','*Chads*'],118,215,'\U0001F5FF')))
+for a,b,l in ((0,.41,'*Chad?*'),(.41,.99,"What's *that?*"),(.99,2.47,"It's in the *middle of Africa*"),(2.47,3.17,'Oh, *Chad*'),(3.17,4.085,'Yes. *Chad.*')): TX.append((o+a,o+b,text([l],78 if len(l)<24 else 70,1300)))
+TX.append((END-6*B,END,text(['*Follow* for more','*Chads*'],104,1255,'\U0001F5FF')))
 LOW={4:.55,5:2,6:.44,7:0,8:.70,9:.72,10:.52,16:.62,17:.62,18:.55,19:2,20:.6,21:.6,22:.72}   # below this the key is off (clothes)
-RECT={4:(0,.44,.28,1),8:(.5,.9,.40,.74)}      # face / sleeve areas the key must not touch
+RECT={4:(0,.44,.28,1),8:(.43,.83,.40,.74)}      # face / sleeve areas the key must not touch
 TOP={6:(.13,60),10:(.16,60),17:(.36,60),18:(.235,60)}      # building behind the hair: brightness key above this line, feathered
 yy1=np.arange(1920,dtype='float32')[:,None]
 def key(rgb,m,i):
@@ -98,11 +112,16 @@ def job(i):
                 q=[cv2.cvtColor(cv2.resize(C[u],(540,960)),cv2.COLOR_RGB2GRAY) for u in (j,j+1)]; fl[j]=[cv2.resize(dis.calc(q[u],q[1-u],None),(1080,1920))*2 for u in (0,1)]
             ab,ba=fl[j]; W=lambda im,fw,s: cv2.remap(im,gx-fw[...,0]*s,gy-fw[...,1]*s,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
             f=(W(C[j],ab,w)*(1-w)+W(C[j+1],ba,1-w)*w).astype('uint8'); m=W(M[j],ab,w)*(1-w)+W(M[j+1],ba,1-w)*w
-        if bw: g=grade(f,key(f,m,i)); f=np.dstack([g]*3)
+        if bw:
+            mk=key(f,m,ID[i]); 
+            if k==0: r=mk[max(CY[i]-300,0):CY[i]+100]; gx0=float((r.sum(0)*np.arange(1080)).sum()/max(r.sum(),1))
+            g=grade2(f,mk,CY[i],n0/FPS+k/FPS,gx0); h=SH
+            if abs(a-DR1)<.01 or abs(a-DR2)<.01: h=int(SH+(1920-SH)*[.75,.38,.14,.04][k]) if k<4 else SH      # the bars slam shut on the drop
+            o=np.zeros((1920,1080),'uint8'); u=max(-h//2,-OC,-CY[i]); w2=min(h//2,1920-OC,1920-CY[i]); o[OC+u:OC+w2]=g[CY[i]+u:CY[i]+w2]; f=np.dstack([o]*3)
         T=(n0+k)/FPS
-        if bw and (abs(a-DR1)<.01 or abs(a-DR2)<.01) and k<3: f=(f*(1-[.85,.5,.2][k])+255*[.85,.5,.2][k]).astype('uint8')
+        if bw and (abs(a-DR1)<.01 or abs(a-DR2)<.01) and k<3: q=[.8,.4,.15][k]; f[OC+u:OC+w2]=(f[OC+u:OC+w2]*(1-q)+255*q).astype('uint8')
         for ta,tb,im in TX:
-            if ta-.001<=T<tb-.001: al=im[...,3:]/255.; f=(f*(1-al)+im[...,:3]*al).astype('uint8')
+            if ta-.001<=T<tb-.001 and not (bw and abs(a-DR2)<.01): al=im[...,3:]/255.; f=(f*(1-al)+im[...,:3]*al).astype('uint8')
         cv2.imwrite(f'{O}/{n0+k:04d}.jpg',np.ascontiguousarray(f[...,::-1]),[cv2.IMWRITE_JPEG_QUALITY,96])
     return i,n0,n1
 if __name__=='__main__':
@@ -110,27 +129,29 @@ if __name__=='__main__':
     for r in map(job,[int(q) for q in sys.argv[1:]] or range(len(segs))): pass
     print(len(os.listdir(O)),rd(END))
 
-# ===== aud.py =====
+
+# ===== aud4.py =====
 import numpy as np,soundfile as sf,subprocess
 from scipy.signal import butter,sosfilt,sosfiltfilt
 sr=48000; G='/dev/shm/gc/'; P='/tmp/claude-0/s/309832187677/scratchpad/'
-subprocess.run(f'ffmpeg -v error -y -i {P}eyesrc/e6.mp4 -t 70 -ar {sr} -ac 2 {G}v.wav; ffmpeg -v error -y -ss 60 -t 30 -i {P}crm/houston.mp3 -ar {sr} -ac 2 {G}h.wav',shell=True)
-v,_=sf.read(G+'v.wav'); h,_=sf.read(G+'h.wav'); B=60/88; DR1,BK,DR2,END=4*B,14*B,20*B,32*B; n=int(END*sr); t=np.arange(n)/sr
+subprocess.run(f'ffmpeg -v error -y -i {P}eyesrc/e6.mp4 -t 70 -ar {sr} -ac 2 {G}v.wav; cp /dev/shm/ref/a1.wav {G}h.wav',shell=True)
+v,_=sf.read(G+'v.wav'); h,_=sf.read(G+'h.wav'); B=.3889; DR1=2.7273; BK=DR1+16*B; DR2=BK+4.0909; END=DR2+20*B; n=int(END*sr); t=np.arange(n)/sr
 import sys; sys.argv=['x']; sys.path.insert(0,G)
 D1=[(55.36,.48),(55.84,.90),(56.74,.72),(57.46,.6273)]; D2=[(58.84,.41),(59.80,.58),(60.66,1.48),(62.88,.70),(63.74,.9209)]
 vo=np.zeros((n,2)); fd=int(.012*sr)
 for D,o in ((D1,0),(D2,BK)):
     for s,l in D:
-        a=v[int(s*sr):int(s*sr)+int(l*sr)].copy(); r=np.linspace(0,1,fd)[:,None]; a[:fd]*=r; a[-fd:]*=r[::-1]; i=int(o*sr); a=a[:n-i]; vo[i:i+len(a)]+=a; o+=l
+        a=v[int(s*sr):int(s*sr)+int(l*sr)].copy(); r=np.linspace(0,1,fd)[:,None]; g=10**(-19/20)/np.sqrt((a.mean(1)**2).mean()); a=np.tanh(a*g*1.2)/1.2; a[:fd]*=r; a[-fd:]*=r[::-1]; i=int(o*sr); a=a[:n-i]; vo[i:i+len(a)]+=a; o+=l
 vo=sosfilt(butter(4,110,'hp',fs=sr,output='sos'),vo,axis=0)
-act=np.abs(vo).max(1); lv=np.sqrt((vo[act>.05]**2).mean()); vo*=10**(-15/20)/lv; vo=np.tanh(vo*1.1)/1.1
-sf.write(G+'voice.wav',vo,sr)
-m=h[int((65.5104-60-DR1)*sr):][:n].copy()      # one continuous stretch, drop lands on DR1
-low=sosfiltfilt(butter(3,420,'lp',fs=sr,output='sos'),m,axis=0)
+act=np.abs(vo).max(1); lv=np.sqrt((vo[act>.05]**2).mean()); vo=np.clip(vo,-.95,.95)
+sf.write(G+'voice4.wav',vo,sr)
+T0=8.61                                             # the drop in the recording
+def at(o): i=int(round(o*sr)); z=np.zeros((n,2)); p=max(-i,0); q=h[max(i,0):][:n-p]; z[p:p+len(q)]=q; return z
+m1=at(T0-DR1); m2=at(T0-DR2); lo=sosfiltfilt(butter(3,350,'lp',fs=sr,output='sos'),m1,axis=0)
 def ramp(pts): return np.interp(t,[p[0] for p in pts],[p[1] for p in pts])[:,None]
-full=ramp([(0,.13),(DR1-.12,.13),(DR1-.02,1),(BK-.02,1),(BK+.05,0),(DR2-.03,0),(DR2,1),(END-.7,1),(END,.0)])
-mf=ramp([(0,0),(BK-.02,0),(BK+.05,.26),(DR2-.03,.26),(DR2,0),(END,0)])
-k=(t>=DR1)&(t<BK); m0=10**(-13.5/20)/np.sqrt((m[k]**2).mean())
-mu=(m*full+low*mf)*m0
+S2=DR2-(T0-5.06)                                    # the quiet build comes round again under the second chat
+g1=ramp([(0,.3),(1.4,.3),(DR1-.3,.42),(DR1-.03,1),(BK-.02,1),(BK+.04,0),(END,0)]); gl=ramp([(0,0),(BK-.02,0),(BK+.04,.2),(S2,.16),(S2+.5,0),(END,0)])
+g2=ramp([(0,0),(S2,0),(S2+.3,.26),(S2+1.2,.28),(DR2-.3,.42),(DR2-.03,1),(END-.6,1),(END,0)])
+k=(t>=DR1)&(t<BK); m0=10**(-13/20)/np.sqrt((m1[k]**2).mean()); mu=(m1*g1+lo*gl+m2*g2)*m0
 x=vo+mu; pk=np.abs(x).max(); 
-sf.write(G+'mix.wav',x*.5,sr); print('peak',pk)
+sf.write(G+'mix4.wav',x*.5,sr); print('peak',pk)
