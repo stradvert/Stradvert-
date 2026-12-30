@@ -799,4 +799,15 @@ Format: "What country's got the best looking ...?", the answer lands in the sile
 - Every answer has been in an older reel (Spain 4,054 views, Swedish girl 4,169, the lads 17,262 and 84,755). Spain, Sweden girl and England use clean raws here.
 - Same walk up opening as the Nordic Walk Up trial (Mon 4 Jan), so keep them well apart.
 - Left out: Italy (only a 360p copy with a caption burned in).
-- Status: shown to Ryan, not booked. Built by `tools/reels/best_looking_walk_up.py`.
+- Ryan: doesn't hit as hard, take off "not England", "Next edit is yours" is cringe, faster, different hook. NOT booked, replaced by the four below. Built by `tools/reels/best_looking_walk_up.py`.
+
+### 30 December 2026: Best looking, four fast versions (hook test)
+Drop at 5.4 to 8.8 s instead of 14, four bars, two pictures a kick on the old photos, heavier low end. Same footage pool, so any gap in views is mostly the hook. All trials at 21:05.
+| Version | Hook | Ending line | Date | Job |
+|---|---|---|---|---|
+| 1 Shout, 15.0 s | "It's f***ing Sweden." | Did your country get robbed? | Wed 6 Jan | c35fd475 |
+| 4 Is she right, 13.0 s | "What country has got the best looking men?" | Is she right? | Sun 10 Jan | 17e86549 |
+| 2 Fast walk up, 16.4 s | Walk up to the lads | Who did they miss? | Thu 14 Jan | 464197e8 |
+| 3 Drop first, 13.2 s | Opens on the drop, then cuts dead | Go on then. Which country? | Mon 18 Jan | 95d7e317 |
+
+Built by `tools/reels/best_looking_fast.py` (VER=a, d, b, c).
