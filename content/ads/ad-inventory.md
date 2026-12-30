@@ -753,3 +753,13 @@ Two sets: 715 past reels (Dec 2024 to 17 Dec 2026), and 27 reels from 27 to 29 D
 - **Skip rate is what tracks with views** (correlation -0.79). Under 45% skip: 14 of 14 passed 1,000. Over 45%: 0 of 13 did.
 - **Use:** strongest street videos between 17:00 and 21:00. Everything else can go anywhere. Fix the first 3 seconds before moving a slot.
 - **Limits:** past data shows a link, not a cause. The 27 recent reels are too few to test hours.
+
+## Country edits on Ryan's own remix (30 Dec 2026, waiting for his yes)
+
+Format: "What country's got the best looking ...?", the answer lands in the silent gap of the song, the drop hits, montage on the beat (149 BPM, drop at 51.384 s of the full version), then one funny line after it.
+
+- **England (18.3 s):** "England", montage of Ryan, then "Maybe I'll take your number after this" to "Who knows?". Istanbul footage, never posted before. Not a stranger, so never caption it as one.
+- **Sweden (15.6 s):** real street answer, "Sweden, of course", then "And then Norway, and then Denmark, and then not Finland". Re-cut from the reel that did 84,755 views, framed so its old captions don't show. Source is 720p.
+- **End line on both:** "Comment your country. Next edit is yours."
+- **Do not make a Germany one with this song:** the song was tied to a far-right chant there in 2024. Keep it fun, several countries, never "patriot".
+- Raw Phi Phi footage would give a sharper Sweden version and an England one.
