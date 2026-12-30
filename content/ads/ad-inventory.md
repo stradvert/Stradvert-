@@ -711,6 +711,7 @@ Targets: brand video 1,000 views, street interview 10,000. Nothing readable is u
 - **Version 2 (30 Dec, Ryan's notes, waiting for his yes):** no "Also a Chad" and no text at all over the montage. The Chad part is widescreen on black, in the style of the meme edits he sent. Music is the song from his first reference (154 BPM, quiet build, then the drop on "Chad"), not Houston. 20.8 s, drops at 2.73 and 13.04, longer shots (about 0.8 to 2.3 s).
 - **Version 3 (30 Dec, Ryan's notes, waiting for his yes):** no "Follow for more Chads", so there is no ask on screen. The second chat is cut out over a waving Chad flag, green screen style. Any ask goes in the caption.
 - **Version 4 (30 Dec, waiting for Ryan's yes):** his notes: it repeated itself, both drops felt the same, the flag only makes sense after the drop, "asked him where he's from" is a weak hook. Now 14.6 s. Opens on his eye with "All I asked was his eye colour", then "Guess where he's from". One drop, at 4.5 s on "Chad". Montage is him in black and white over the flag in colour, speed ramped, building to three strips. Ends on "Chad? What's that?" to "Yes. Chad."
+- **Version 5 (30 Dec, Ryan's notes, waiting for his yes):** 15.4 s. First drop (4.5 s) has no flag: him in black and white with a real lightning strike on the hit, then snow mountains and smoke. The Chad flag only appears the second time, in the second chat and on a short second drop (13.07 s) built from three stacked strips. Backgrounds are Mixkit stock.
 
 ## Daily loop, 30 Dec 2026 (read 09:52 UTC)
 
@@ -754,7 +755,20 @@ Two sets: 715 past reels (Dec 2024 to 17 Dec 2026), and 27 reels from 27 to 29 D
 - **Use:** strongest street videos between 17:00 and 21:00. Everything else can go anywhere. Fix the first 3 seconds before moving a slot.
 - **Limits:** past data shows a link, not a cause. The 27 recent reels are too few to test hours.
 
-## Country edits on Ryan's own remix (30 Dec 2026, waiting for his yes)
+## Country edits on Ryan's own remix (30 Dec 2026)
+
+**Update, same day:** England is scrapped (Ryan's call) and the first Sweden cut below is rejected (too polished, blurred sides). Replaced by three old school versions of the same Nordic answer, waiting for his yes:
+
+- **Walk Up (21.8 s):** opens on the walk-up over the organ, question, he lists the countries out of the dark, drop on "All Nordic", then him in black and white with old Nordic photos.
+- **History (22.1 s):** an old colour picture of each country as he names it, more photos after the drop.
+- **Just Him (23.0 s):** question on black, no archive photos.
+- **Song:** organ version, drop at 13.74 s, 140 BPM. Cuts measured within 10 ms of the drums.
+- **Photos:** Library of Congress, 1890s to 1912 (Bergen, Geiranger, Stockholm, Copenhagen, Viking ship, 1912 Stockholm Olympics). No warriors, wreath flags or war footage. The reference edit's slogan is linked to far-right pages, so only its editing style is used.
+- **Source limit:** the interview is the posted 720p reel. Raw footage would be sharper.
+- **Next if he likes the look:** English guy in Miami, French guys in Barcelona.
+- Builder: `tools/reels/country_old_school.py`.
+
+### First versions (not used)
 
 Format: "What country's got the best looking ...?", the answer lands in the silent gap of the song, the drop hits, montage on the beat (149 BPM, drop at 51.384 s of the full version), then one funny line after it.
 
