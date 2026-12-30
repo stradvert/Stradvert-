@@ -741,7 +741,7 @@ Targets: brand video 1,000 views, street interview 10,000. Nothing checked is un
 
 **Guess The Flag against Ryan Story 6 (shared jokes):** 1,302 to 593. The straight street cut beat the "My name is Ryan" opening, though it had eight more hours. Ryan Story 5 (Thu 31 Dec 18:05) has the same opening.
 
-**Version 6 (30 Dec, his note: the flag came in too early):** the second chat stays on the real street with no flag. The flag lands exactly when the music comes back in, straight after "Yes. Chad.", with him staring at the camera in slow motion. 15.9 s.
+**Version 6 (30 Dec, his note: the flag came in too early):** the second chat stays on the real street with no flag. The flag lands exactly when the music comes back in, straight after "Yes. Chad.", with him staring at the camera in slow motion. 15.9 s. **Ryan loves it. Booked as a trial: Wed 30 Dec 19:05** (be7d7865). No on-screen ask, his instruction.
 
 **For Giga Chad:** Same Flag opens on the same chat and was the day's best, so repeat footage did not sink it. One result, not proof.
 
@@ -783,5 +783,5 @@ Format: "What country's got the best looking ...?", the answer lands in the sile
 **Harder version (30 Dec, his notes: music weak, sync every kick, no Finland):** all three rebuilt.
 - Song: the drop he likes most from his music chat (drop number 2, version 2), about 6 dB more kick than the old mix. Organ alone under the talking, then the drop.
 - Every one of the 32 kicks has a new picture on it, measured within 10 ms.
-- Finland line removed. Walk up 24.6 s, history 23.0 s, just him 24.2 s. Waiting for his yes.
+- Finland line removed. Walk up 24.6 s, history 23.0 s, just him 24.2 s. **Ryan loves all three. Booked as trials, four days apart so they do not eat each other:** Walk Up Thu 31 Dec 21:05 (23da2d1b), History Mon 4 Jan 21:05 (1eaec761), Just Him Fri 8 Jan 21:05 (83eb5689). CTA: comment your country.
 - Lesson: check every kick has a cut, not only that every cut is on a beat. Check the sample rate before changing song speed (44.1k played as 48k ran 9% fast).
