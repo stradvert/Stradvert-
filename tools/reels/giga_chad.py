@@ -1,6 +1,9 @@
-"""Giga Chad drop, widescreen plus Chad flag version (current). Part 1: mask and grade (look.py). Part 2: cut list and picture (build4.py). Part 3: green screen style flag for the second chat (flag.py). Part 4: sound (aud4.py).
-On the drop the picture shuts to a 16:9 strip on black: black and white, slow motion, no text. Faces are only graded or cut out, never altered.
-154 BPM song from the reference Ryan sent (kept out of git). Run each segment group as its own process."""
+"""Giga Chad, one drop version (current). Split on the ===== markers into separate files in one folder.
+look.py and build4.py: mask, crop, key and text helpers. flag.py: waving Chad flag and cut-out. hero.py: black and white him over the colour flag.
+strips.py <names>: renders each speed-ramped shot once. plan.py: the timeline. mk.py hook|edit|end1|end2: frames. aud5.py: sound.
+Song (from the reference Ryan sent) and footage stay out of git."""
+
+# ===== look.py =====
 import sys; sys.path.insert(0,'/tmp/claude-0/s/309832187677/scratchpad/nm/stub')
 import cv2,numpy as np,mediapipe as mp
 from mediapipe.tasks.python import vision,BaseOptions
@@ -36,7 +39,7 @@ if __name__=='__main__':
 
 # ===== build4.py =====
 """Giga Chad drop: colour interview -> black and white studio montage on the drop, twice. The montage is a 16:9 strip on black, 154 BPM."""
-import sys; sys.path.insert(0,'/dev/shm/gc')
+import sys; sys.path.insert(0,'/dev/shm/g5')
 from look import *
 import subprocess,os
 from PIL import Image,ImageDraw,ImageFont
@@ -208,28 +211,143 @@ if __name__=='__main__':
             c.set(cv2.CAP_PROP_POS_MSEC,(s+(e-a)*q)*1000); f=crop(c.read()[1][...,::-1],z,x,y); al=tidy(f,alpha(f,mask(f),i+2),i+2); g=comp(f,al,s); R.append(cv2.resize(g,(432,768),interpolation=cv2.INTER_AREA)[...,::-1])
     cv2.imwrite('/dev/shm/gc/f.jpg',np.vstack([np.hstack(R[:5]),np.hstack(R[5:])]))
 
-# ===== aud4.py =====
+# ===== hero.py =====
+"""hero look: him in black and white, the flag in full colour behind"""
+import build4 as b
+from look import *
+import flag as fg
+def bw(f,k=1.0):
+    f=f.astype('float32'); L=(.42*f[...,0]+.42*f[...,1]+.16*f[...,2]).clip(0,255).astype('uint8'); L=(.55*L+.45*clahe.apply(L))/255.
+    x=np.clip((L-.06)/.80,0,1)**1.3; return x*x*(3-2*x)*.8+x*.2
+def solid(a): return np.clip((a-.35)/.55,0,1)
+def hero(f,a,T,cy):
+    a=solid(a).astype('float32'); g=bw(f).astype('float32'); k=cv2.erode((a>.96).astype('float32'),np.ones((5,5))); n=cv2.GaussianBlur(g*k,(0,0),9); w=cv2.GaussianBlur(k,(0,0),9); ins=n/np.maximum(w,1e-3); q=np.clip((1-a)*1.6,0,1)*(w>.02); g=g*(1-q)+np.minimum(ins,g+.05)*q
+    F=fg.flag(T).astype('float32')/255; sh=cv2.GaussianBlur(a,(0,0),38)[...,None]; F=F*(1-.45*sh)          # soft shadow so he sits off the flag
+    v=np.clip(1.12-.5*(((xx-540)/760.)**2+((yy-cy)/520.)**2),.35,1)[...,None]
+    o=(g[...,None]*a[...,None]*1.04+F*(1-a[...,None]))*v; o+=rng.normal(0,.014,o.shape[:2])[...,None]; return (np.clip(o,0,1)*255).astype('uint8')
+
+# ===== strips.py =====
+"""renders each hero shot once as 1080x608 widescreen strips (black and white him, colour flag). Speed ramps: fast on the cut, then slow."""
+import sys,os; from hero import *
+FPS=30; B=.3889
+# name: source in, beats, fast, slow, zoom, cx, cy, clean-up id, strip centre
+SH={'salute':(28.30,4,1.5,.35,1.0,.5,.5,4,745),'eye':(125.35,2,1.6,.45,1.0,.5,.5,5,1120),'profile':(235.62,2,1.6,.45,1.75,.34,.33,8,965),
+ 'stare':(121.95,3,1.5,.3,1.0,.5,.5,9,960),'collar':(85.85,2,1.6,.5,2.6,.2,.3,6,520),'look':(70.55,2,1.6,.5,2.9,.25,.25,18,850),
+ 'mouth':(175.6,2,1.5,.5,1.15,.5,.5,20,930),'laugh':(193.55,2,1.4,.5,2.9,.2,.24,31,900),'talk':(200.0,2,1.5,.5,2.6,.27,.25,33,900),
+ 'down':(228.1,2,1.4,.5,1.6,.28,.32,37,850),'brow':(126.1,2,1.4,.4,1.0,.5,.5,19,1040),'last':(127.62,7,.9,.12,1.0,.5,.5,22,1235),'chin':(161.1,2,1.4,.5,1.1,.45,.5,35,1000)}
+def run(n):
+    s,bt,fa,sl,z,x,y,i,cy=SH[n]; N=int(round(bt*B*FPS)); os.makedirs(f'S/{n}',exist_ok=True); k=np.arange(N); v=sl+(fa-sl)*np.exp(-k/3.2); p=np.concatenate([[0],np.cumsum(v)[:-1]]); need=int(p[-1])+3
+    c=cv2.VideoCapture(b.SRC); c.set(cv2.CAP_PROP_POS_FRAMES,int(round(s*FPS))); C=[b.crop(c.read()[1][...,::-1],z,x,y) for _ in range(need)]; M=[b.key(f,mask(f),i) for f in C]
+    dis=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); gy,gx=np.mgrid[0:1920,0:1080].astype('float32'); fl={}; u=int(np.clip(cy-304,0,1312)); T0=s%7
+    W=lambda im,fw,s: cv2.remap(im,gx-fw[...,0]*s,gy-fw[...,1]*s,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+    for q in range(N):
+        j=int(p[q]); w=float(p[q]-j)
+        if w<.03: f,m=C[j],M[j]
+        else:
+            if j not in fl:
+                g=[cv2.cvtColor(cv2.resize(C[r],(540,960)),cv2.COLOR_RGB2GRAY) for r in (j,j+1)]; fl[j]=[cv2.resize(dis.calc(g[r],g[1-r],None),(1080,1920))*2 for r in (0,1)]
+            ab,ba=fl[j]; w=float(w); f=(W(C[j],ab,w)*(1-w)+W(C[j+1],ba,1-w)*w).astype('uint8'); m=W(M[j],ab,w)*(1-w)+W(M[j+1],ba,1-w)*w
+        h=hero(f,m,T0+q/FPS*1.5,cy)[u:u+608]; cv2.imwrite(f'S/{n}/{q:03d}.png',h[...,::-1],[cv2.IMWRITE_PNG_COMPRESSION,1])
+    print(n,N,flush=True)
+if __name__=='__main__':
+    cv2.setNumThreads(1)
+    for n in sys.argv[1:]: run(n)
+
+# ===== plan.py =====
+"""Giga Chad v4: eye hook, one drop, flag only after the drop. Song drop at 8.61 s in the recording."""
+B=.3889; FPS=30
+# talk: (source in, seconds, zoom, cx, cy, sound in or None = same as picture)
+HOOK=[(125.45,.72,1.75,.60,.52,'cont'),(99.32,1.05,1.35,.60,.36,None),(121.98,1.13,1.0,.5,.5,101.42),(55.84,.42,2.0,.24,.17,None),(56.76,.68,1.75,.62,.17,None),(57.44,.50,2.25,.24,.16,None)]
+BEATS=[('salute',2),('eye',1),('profile',1),('look',1),('collar',1),('stare',2),('mouth',.5),('talk',.5),('brow',.5),('laugh+8',.5),('last+20',2),('STACK',4)]
+STACK=[('down',0),('chin',1),('laugh',2)]            # widescreen strips landing one per beat, then all three swap on beat 4
+STACK2=['profile','salute','stare']
+END=[(58.84,.41,1.75,.62,.17,11),(59.88,.44,1.75,.62,.17,12),(60.66,1.27,2.0,.24,.17,13),(62.92,1.78,2.25,.24,.16,15)]
+DROP=sum(h[1] for h in HOOK); BACK=DROP+sum(q for _,q in BEATS)*B; STOP=BACK+sum(e[1] for e in END)
+if __name__=='__main__': print('drop %.2f back %.2f end %.2f'%(DROP,BACK,STOP))
+
+# ===== mk.py =====
+import sys,os; import build4 as b; from plan import *; import cv2,numpy as np
+W,H=1080,1920; OC=880; rd=lambda t:int(round(t*FPS)); os.makedirs('F',exist_ok=True)
+def tx(l,s,y): return b.text(l,s,y)
+# captions: start, end, picture
+o=[0]; [o.append(o[-1]+q[1]) for q in HOOK]; e=[BACK]; [e.append(e[-1]+q[1]) for q in END]
+TX=[(0,o[2],tx(['All I asked was','*his eye colour*'],98,1180)),(.02,o[2],tx(['"Mate, oh my days"'],74,1450)),(o[2],o[3],tx(['"That is *crazy*"'],98,1240)),
+ (o[3],o[5]+.27,tx(["Guess *where he's from*"],84,1150)),(o[3]+.02,o[4],tx(['Mixed'],84,1330)),(o[4],o[5]+.05,tx(['Mixed with?'],84,1330)),(o[5]+.27,DROP,tx(['*CHAD*'],190,1300)),
+ (e[0],e[1],tx(['*Chad?*'],100,1280)),(e[1],e[2],tx(["What's *that?*"],100,1280)),(e[2],e[3],tx(["It's in the *middle of Africa*"],72,1300)),(e[3],e[3]+.62,tx(['"Oh, *Chad*"'],84,1300)),(e[3]+.86,e[3]+1.6,tx(['*Yes. Chad.*'],110,1280))]
+def caps(f,T):
+    for a,z,im in TX:
+        if a-.017<=T<z-.017: al=im[...,3:]/255.; f=(f*(1-al)+im[...,:3]*al).astype('uint8')
+    return f
+def save(n,f): cv2.imwrite(f'F/{n:04d}.jpg',np.ascontiguousarray(f[...,::-1]),[cv2.IMWRITE_JPEG_QUALITY,96])
+def talk(L,t0,end):
+    c=cv2.VideoCapture(b.SRC); t=t0
+    for q in L:
+        n0,n1=rd(t),rd(t+q[1]); c.set(cv2.CAP_PROP_POS_FRAMES,int(round(q[0]*FPS))); C=[b.crop(c.read()[1][...,::-1],*q[2:5]) for _ in range(n1-n0)]
+        if end:
+            import flag as fg; i=q[5]; A=[fg.tidy(f,fg.alpha(f,b.mask(f),i),i) for f in C]
+            if i in (13,15): C=[np.clip((f.astype('float32')-30)*1.12,0,255).astype('uint8') for f in C]      # takes the haze off his hair
+            if i==15:
+                for a in A: a[:int(.36*H),int(.735*W):]=0
+        for k,f in enumerate(C):
+            if end:
+                al=A[k] if i>=14 else .5*A[k]+.25*A[max(k-1,0)]+.25*A[min(k+1,len(C)-1)]; f=fg.comp(f,al,(n0+k)/FPS,(1.6,.55,.37) if i==14 else None)
+            save(n0+k,caps(f,(n0+k)/FPS))
+        t+=q[1]
+def st(n,k):
+    n,_,a=n.partition('+'); k+=int(a or 0)
+    s=cv2.imread(f'S/{n}/{min(k,len(os.listdir("S/"+n))-1):03d}.png')[...,::-1]
+    return cv2.resize(s[60:548,212:],(W,608),interpolation=cv2.INTER_LANCZOS4)[:, :] if n in('eye','brow') else s
+def edit():
+    t=DROP
+    for nm,bt in BEATS:
+        n0,n1=rd(t),rd(t+bt*B)
+        for n in range(n0,n1):
+            k=n-n0; f=np.zeros((H,W,3),'uint8')
+            if nm!='STACK':
+                s=st(nm,k)
+                if n0==rd(DROP) and k<4:                         # the bars slam shut on the drop, white hit
+                    h=[1500,980,720,630][k]; s=cv2.resize(s,(int(W*h/608),h),interpolation=cv2.INTER_CUBIC); x=(s.shape[1]-W)//2; s=s[:,x:x+W]; w=[.85,.45,.2,.07][k]; s=(s*(1-w)+255*w).astype('uint8')
+                    y=max(OC-h//2,0); f[y:y+h]=s[:H-y]
+                else: f[OC-304:OC+304]=s
+            else:
+                bk=k/(B*FPS)
+                for r in range(3):
+                    if bk<3:
+                        nm2,at=STACK[r]
+                        if bk<at: continue
+                        q=int(k-round(at*B*FPS)); s=st(nm2,q)
+                    else: q=int(k-round(3*B*FPS)); s=st(STACK2[r],q)
+                    w=[.6,.25,.08][q] if 0<=q<3 else 0
+                    if w: s=(s*(1-w)+255*w).astype('uint8')
+                    y=48+r*612; f[y:y+608]=s
+            save(n,f)
+        t+=bt*B
+for a in sys.argv[1:]:
+    {'hook':lambda:talk(HOOK,0,0),'edit':edit,'end1':lambda:talk(END[:3],BACK,1),'end2':lambda:talk(END[3:],e[3],1)}[a]()
+
+# ===== aud5.py =====
 import numpy as np,soundfile as sf,subprocess
-from scipy.signal import butter,sosfilt,sosfiltfilt
-sr=48000; G='/dev/shm/gc/'; P='/tmp/claude-0/s/309832187677/scratchpad/'
-subprocess.run(f'ffmpeg -v error -y -i {P}eyesrc/e6.mp4 -t 70 -ar {sr} -ac 2 {G}v.wav; cp /dev/shm/ref/a1.wav {G}h.wav',shell=True)
-v,_=sf.read(G+'v.wav'); h,_=sf.read(G+'h.wav'); B=.3889; DR1=2.7273; BK=DR1+16*B; DR2=BK+4.0909; END=DR2+20*B; n=int(END*sr); t=np.arange(n)/sr
-import sys; sys.argv=['x']; sys.path.insert(0,G)
-D1=[(55.36,.48),(55.84,.90),(56.74,.72),(57.46,.6273)]; D2=[(58.84,.41),(59.80,.58),(60.66,1.48),(62.88,.70),(63.74,.9209)]
-vo=np.zeros((n,2)); fd=int(.012*sr)
-for D,o in ((D1,0),(D2,BK)):
-    for s,l in D:
-        a=v[int(s*sr):int(s*sr)+int(l*sr)].copy(); r=np.linspace(0,1,fd)[:,None]; g=10**(-19/20)/np.sqrt((a.mean(1)**2).mean()); a=np.tanh(a*g*1.2)/1.2; a[:fd]*=r; a[-fd:]*=r[::-1]; i=int(o*sr); a=a[:n-i]; vo[i:i+len(a)]+=a; o+=l
-vo=sosfilt(butter(4,110,'hp',fs=sr,output='sos'),vo,axis=0)
-act=np.abs(vo).max(1); lv=np.sqrt((vo[act>.05]**2).mean()); vo=np.clip(vo,-.95,.95)
-sf.write(G+'voice4.wav',vo,sr)
-T0=8.61                                             # the drop in the recording
-def at(o): i=int(round(o*sr)); z=np.zeros((n,2)); p=max(-i,0); q=h[max(i,0):][:n-p]; z[p:p+len(q)]=q; return z
-m1=at(T0-DR1); m2=at(T0-DR2); lo=sosfiltfilt(butter(3,350,'lp',fs=sr,output='sos'),m1,axis=0)
-def ramp(pts): return np.interp(t,[p[0] for p in pts],[p[1] for p in pts])[:,None]
-S2=DR2-(T0-5.06)                                    # the quiet build comes round again under the second chat
-g1=ramp([(0,.3),(1.4,.3),(DR1-.3,.42),(DR1-.03,1),(BK-.02,1),(BK+.04,0),(END,0)]); gl=ramp([(0,0),(BK-.02,0),(BK+.04,.2),(S2,.16),(S2+.5,0),(END,0)])
-g2=ramp([(0,0),(S2,0),(S2+.3,.26),(S2+1.2,.28),(DR2-.3,.42),(DR2-.03,1),(END-.6,1),(END,0)])
-k=(t>=DR1)&(t<BK); m0=10**(-13/20)/np.sqrt((m1[k]**2).mean()); mu=(m1*g1+lo*gl+m2*g2)*m0
-x=vo+mu; pk=np.abs(x).max(); 
-sf.write(G+'mix4.wav',x*.5,sr); print('peak',pk)
+from scipy.signal import butter,sosfiltfilt,sosfilt
+from plan import *
+sr=48000; P='/tmp/claude-0/s/309832187677/scratchpad/'
+subprocess.run(f'ffmpeg -v error -y -i {P}eyesrc/e6.mp4 -t 110 -ar {sr} -ac 2 v.wav',shell=True)
+v,_=sf.read('v.wav'); h,_=sf.read('/dev/shm/ref/a1.wav'); n=int(STOP*sr); t=np.arange(n)/sr; vo=np.zeros((n,2)); fd=int(.012*sr)
+def put(s,l,o,db=-18):
+    a=v[int(s*sr):int(s*sr)+int(l*sr)].copy(); r=np.linspace(0,1,fd)[:,None]; e=a.mean(1); w=np.abs(e)>np.abs(e).max()*.12; g=10**(db/20)/np.sqrt((e[w]**2).mean()); a=np.tanh(a*min(g,14))
+    a[:fd]*=r; a[-fd:]*=r[::-1]; i=int(o*sr); a=a[:n-i]; vo[i:i+len(a)]+=a
+o=0
+put(98.60,1.77,0,-15); o=1.77                                    # his reaction runs over the eye, then his face, in sync
+put(101.42,.86,o+.04,-13); o+=1.13
+for q in HOOK[3:]: put(q[0],q[1],o,{57.44:-11}.get(q[0],-14)); o+=q[1]
+o=BACK
+for q in END: put(q[0],q[1],o,-16); o+=q[1]       # stops before the next word starts
+vo=sosfilt(butter(4,110,'hp',fs=sr,output='sos'),vo,axis=0); vo=np.clip(vo,-.95,.95); sf.write('voice5.wav',vo,sr)
+T0=8.61; i=int(round((T0-DROP)*sr)); m=np.zeros((n,2)); q=h[max(i,0):][:n]; m[:len(q)]=q
+def ramp(p): return np.interp(t,[a for a,_ in p],[b for _,b in p])[:,None]
+lo=sosfiltfilt(butter(3,280,'lp',fs=sr,output='sos'),m,axis=0)      # after the edit the beat goes on behind a wall, never drops again
+o1=2.90; S=1.77                                                              # nothing under his reaction, the build comes in with the eye
+g=ramp([(0,0),(S-.05,0),(S+.2,.2),(o1,.22),(o1+.3,.4),(DROP-.42,.5),(DROP-.33,.05),(DROP-.03,.05),(DROP-.015,1),(BACK-.015,1),(BACK+.01,0),(STOP,0)])
+gl=ramp([(0,0),(BACK+.75,0),(BACK+1.1,.33),(STOP-.25,.33),(STOP-.02,0),(STOP,0)])
+k=(t>=DROP)&(t<BACK); m0=10**(-12/20)/np.sqrt((m[k]**2).mean()); x=vo+(m*g+lo*gl)*m0; print('peak',np.abs(x).max(),'raw drop at',T0,'i',i/sr)
+sf.write('mix5.wav',x*.5,sr)
+subprocess.run('ffmpeg -v error -y -i mix5.wav -af "loudnorm=I=-14.5:TP=-1.2:LRA=11" -ar 48000 mix5_n.wav',shell=True)

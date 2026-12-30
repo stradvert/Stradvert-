@@ -710,6 +710,7 @@ Targets: brand video 1,000 views, street interview 10,000. Nothing readable is u
 - **Ending type:** Follow. Builder: `tools/reels/giga_chad.py`.
 - **Version 2 (30 Dec, Ryan's notes, waiting for his yes):** no "Also a Chad" and no text at all over the montage. The Chad part is widescreen on black, in the style of the meme edits he sent. Music is the song from his first reference (154 BPM, quiet build, then the drop on "Chad"), not Houston. 20.8 s, drops at 2.73 and 13.04, longer shots (about 0.8 to 2.3 s).
 - **Version 3 (30 Dec, Ryan's notes, waiting for his yes):** no "Follow for more Chads", so there is no ask on screen. The second chat is cut out over a waving Chad flag, green screen style. Any ask goes in the caption.
+- **Version 4 (30 Dec, waiting for Ryan's yes):** his notes: it repeated itself, both drops felt the same, the flag only makes sense after the drop, "asked him where he's from" is a weak hook. Now 14.6 s. Opens on his eye with "All I asked was his eye colour", then "Guess where he's from". One drop, at 4.5 s on "Chad". Montage is him in black and white over the flag in colour, speed ramped, building to three strips. Ends on "Chad? What's that?" to "Yes. Chad."
 
 ## Daily loop, 30 Dec 2026 (read 09:52 UTC)
 
@@ -740,3 +741,15 @@ Targets: brand video 1,000 views, street interview 10,000. Nothing checked is un
 **Guess The Flag against Ryan Story 6 (shared jokes):** 1,302 to 593. The straight street cut beat the "My name is Ryan" opening, though it had eight more hours. Ryan Story 5 (Thu 31 Dec 18:05) has the same opening.
 
 **For Giga Chad:** Same Flag opens on the same chat and was the day's best, so repeat footage did not sink it. One result, not proof.
+
+## Does posting time matter? (checked 30 Dec 2026)
+
+Two sets: 715 past reels (Dec 2024 to 17 Dec 2026), and 27 reels from 27 to 29 Dec with skip rates.
+
+- **Typical views:** no link with hour (p = 0.84) or weekday (p = 0.95) once each reel is compared with the 30 posted around it.
+- **Reels over 10,000:** 17 of 128 posted from 17:00 (13%) against 19 of 587 earlier (3%). Most of that is February, when evening posting and the hot spell overlapped. Allowing for the month: 17 hits against 11 expected (p = 0.01). A small lean, not proof.
+- **Followers online:** flat from 15:00 to 21:00 London, top at 20:00, lowest at 04:00.
+- **Posting often:** no clear harm. 8 or more posts in the previous 24 hours did as well as normal.
+- **Skip rate is what tracks with views** (correlation -0.79). Under 45% skip: 14 of 14 passed 1,000. Over 45%: 0 of 13 did.
+- **Use:** strongest street videos between 17:00 and 21:00. Everything else can go anywhere. Fix the first 3 seconds before moving a slot.
+- **Limits:** past data shows a link, not a cause. The 27 recent reels are too few to test hours.
