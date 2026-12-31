@@ -821,3 +821,20 @@ Built by `tools/reels/best_looking_fast.py` (VER=a, d, b, c).
 - Ryan on the first pair: "I'm from" takes you out of it, and the drop was bad. Second pair made: the country word only, rapid fire, and the clean 8 bar drop from the Nordic edits (no distortion, one picture a kick). Men 20.8 s, women 22.6 s. Shown, not booked.
 - Ryan: words were cut off and the music in the build was too quiet. Women version redone with each word cut in the silence around it, five clips, louder organ, 23.8 s. Shown, not booked. Men version still needs redoing from the original raws. Do not use the first montage pair.
 - 30 December, Ryan: "just queue them all up". Booked as trial reels: women version with full words, Sun 10 Jan 21:05 (job 42520e05); men version (first montage, some words clipped), Mon 18 Jan 21:05 (job 1bb081ce).
+
+## Daily loop, 31 Dec 2026 (read 09:53 UTC)
+
+| Posted (UTC) | Reel | Views | Skip | Result |
+|---|---|---|---|---|
+| 30 Dec 10:05 | We got out early | 1,327 | 28.1% | Past 1,000 |
+| 30 Dec 12:05 | Does your ad sound like an ad? | 111 | 83.8% | Miss, ad talk opening |
+| 30 Dec 14:05 | Weirdest way to relax | 1,131 | 39.6% | Past 1,000, short of 10,000 |
+| 30 Dec 16:05 | Tag a founder | 309 | 76.7% | Miss |
+| 30 Dec 18:05 | Every little person is 1,000 jobs (AI) | 262 | 51.8% | Miss |
+| 30 Dec 19:05 | Giga Chad | 1,271 | 30.3% | Past 1,000 |
+| 30 Dec 20:05 | What colour is your eye | 1,496 | 24.5% | Past 1,000 |
+| 30 Dec 21:05 | Most attractive eye colour (debate) | 0 | 0 | Under 10: same footage as the 27 Dec 14:05 trial (6,262) |
+| 30 Dec 22:00 | For every answer, a lot of this | 1,577 | 35.1% | Past 1,000 |
+| 30 Dec 22:05 | How many takes | 115 | 72.1% | Miss |
+
+**Flagged, not touched:** today's queue repeats footage already posted: ship run 10:05 (same boat run as earlier boat posts), free perfume 14:05 (told twice on 28 Dec, 277 and 237), never looked 16:05 (posted 27 Dec, 1,443). Proposed to Ryan: cancel the three.
