@@ -857,3 +857,18 @@ Ryan, same day: the eye reveal is the payoff and goes at the END, never in the h
 If cleared, post as trials at least four days apart (they share footage). Builder: `python3 eye_unique_one.py out.mp4 a|b|c`.
 
 Cleared by Ryan 31 Dec and queued as trial reels (UK times): A 1 Jan 12:05 (job da0ba50a), B 5 Jan 12:05 (job 71a15ddc), C 9 Jan 12:05 (job f0ed840d). Compare views and watch time 48 hours after each.
+
+## Ramp-up batch: six eye reels from interviews never posted (31 Dec)
+
+Builder: `tools/reels/eye_batch.py <key>`. Sent to Ryan, not queued until he says yes. All end on the reaction (no eye picture shown, so the tag says "Wait for the reaction") and DM STREET. Listened back: whole sentences.
+
+| File | Key | Proposed trial slot (London) |
+|---|---|---|
+| Trial_1_Rainbow | rainbow | 1 Jan 15:05 |
+| Trial_2_His_Own_Eye | genuine | 1 Jan 19:05 |
+| Trial_3_Stealing_His_Identity | identity | 2 Jan 12:05 |
+| Trial_4_Not_Blue | blue | 2 Jan 16:05 |
+| Trial_5_Really_Blue | colours | 3 Jan 10:05 |
+| Trial_6_Personality | coasters | 3 Jan 17:05 |
+
+Left out: the Birmingham fountain group (ages not clear, a mum is there), the LA group interview (too messy).
