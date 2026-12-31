@@ -855,3 +855,5 @@ Ryan, same day: the eye reveal is the payoff and goes at the END, never in the h
 - `Eye_B_Watch_His_Eye.mp4` (21.8 s): opens on the eye scan, "Watch what happens to his brown eye".
 - `Eye_C_Biggest_Transformation.mp4` (24.4 s): opens on their reaction, "The biggest transformation I've ever seen".
 If cleared, post as trials at least four days apart (they share footage). Builder: `python3 eye_unique_one.py out.mp4 a|b|c`.
+
+Cleared by Ryan 31 Dec and queued as trial reels (UK times): A 1 Jan 12:05 (job da0ba50a), B 5 Jan 12:05 (job 71a15ddc), C 9 Jan 12:05 (job f0ed840d). Compare views and watch time 48 hours after each.
