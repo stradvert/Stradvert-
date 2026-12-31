@@ -841,3 +841,9 @@ Built by `tools/reels/best_looking_fast.py` (VER=a, d, b, c).
 
 - 31 December, Ryan: "Have no repeats only variations". Cancelled seven queued repeats after comparing the videos: both free perfume cuts (31 Dec 14:05, 1 Jan 14:05: same shot and words as posted ones), eye colour debate (2 Jan 14:05, identical to 27 Dec), and four old top reels with only an end card added (revisit 31 Dec 20:05, first time 1 Jan 12:05, took me out 1 Jan 18:05, bloated 2 Jan 18:05). Kept as variations: never looked (31 Dec 16:05 and 3 Jan, new openings), ship remixes, country cuts. Rule from now: same video with a new caption or end card counts as a repeat.
 - 31 December, Ryan: "Make sure we always making new videos". The daily loop now has to make at least one finished new video from unused footage each run, for him to confirm, and check the next 3 days of the queue for repeats.
+
+## Winners and the first variation, 31 Dec 2026
+
+Ryan: check what is doing well and repeat or vary more of that. Top posts in December by views: ship run remake (21 Dec) 99,096; eye colour argument (27 Dec) 6,262; same flag chat (29 Dec) 2,938; cheering crowd ship cut (22 Dec) 2,727; arm question (28 Dec) 2,094. The original boat reel stays far ahead at 2.58m.
+
+**New, waiting for Ryan's yes, not queued:** `Eye_Most_Unique_One.mp4` (24.6 s). Copies the eye colour winners with a person never posted (Birmingham interview 4) and the matching eye picture from Drive. Opens on his reaction, then question, close-up, reveal, DM STREET. Builder: `tools/reels/eye_unique_one.py`.
