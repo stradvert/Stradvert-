@@ -322,6 +322,8 @@ is being very awkward and not like having high energy. Surely there's better tak
 - Plan every client shoot and pickup for more ads than the client paid for, at the same quality (31 Dec 2026): "It's better to have
   15 for them to choose from rather than 13, which is the amount that they're paid for", as he did with the 23 for 20 on the shaving
   brand. A pickup list is sized to the paid count plus a margin of about 15%, never to the paid count, and never padded with weak ads.
+- Pace on the street (his word, 31 Dec 2026): "we can probably speak to about 10 people per hour". Never tell a host a shoot will
+  take hours longer than that. For the reshoot of that two-brand set he chose 10 people per brand, a walk-up on each.
 - When usage runs out mid-build, say so to him at once. Two hours passed with the agents refused before he heard.
 
 ## Long form (a vlog from a trip raw)
