@@ -302,6 +302,28 @@ The same client sent a new brand page (17 Dec 2026, "just brand is off", "this i
 - "Give drive link when finished": the folder link, with the files sent in chat for him to drop in, because the connector cannot
   carry a video. Check the folder's link sharing first and say what it is.
 
+His note on the first ad of a client set shot by a hired host (30 Dec 2026): "you've left a lot of awkward moments where the host
+is being very awkward and not like having high energy. Surely there's better takes." To repeat on every client ad:
+
+- The strangers carry the ad. The host is heard only for the opening question (when his delivery is bright, otherwise the hook
+  pill carries it) and the line that names the app. Repeated questions, "yeah", "okay", praise of the answer, stumbles and echoes come out.
+- No dead air: no shot of two people standing in silence, no thinking pause. A wordless stretch under the phone is the phone alone.
+- When one take is thin, a compilation of two or three strangers answering the same question, each asked it on camera.
+- Minutes later, on the same ad: "We need way more context. And in the middle, it just sort of goes out of nowhere." Cutting the host
+  is not the fix on its own. The ad is a story a stranger follows: the pain point question, several people answering it, a follow-up
+  in their own words that bridges to the app (asked about cash back, they say no), then the app. 21 seconds of clips was not an ad.
+  The Marblism app ads (about 45 s, the process as the proof) are the bar he named.
+- A brief or pickup list for a hired host (31 Dec 2026) is one complete shot list, rules first: walk-up hooks on every person, "at
+  least 4 walk ups a project usually" (at least 4 clean walk-ups for each concept: both faces in frame from the first second, the
+  question first, no filler), high energy, the app lines word for word with the brand said clearly, the phone in the stranger's hand
+  and a real reaction, banned words, adults only, releases, screen recordings and delivery. Four separate emails had to be pulled
+  into one before it was clear.
+- Every brief for a hired host names the mic and the energy (31 Dec 2026). The first shoot of that set was on camera sound with a flat host and flat strangers, and he saw it on a reel of the best moments: "his energy is low and the people's energy is low", "he's just done direct audio". A lav on the host and one on the stranger, a ten second sound check played back before the first walk-up, a loud and quick host, lively people picked, a flat take thanked and dropped. Camera sound can be saved in part with a voice cleanup: send him a before and after first.
+- Plan every client shoot and pickup for more ads than the client paid for, at the same quality (31 Dec 2026): "It's better to have
+  15 for them to choose from rather than 13, which is the amount that they're paid for", as he did with the 23 for 20 on the shaving
+  brand. A pickup list is sized to the paid count plus a margin of about 15%, never to the paid count, and never padded with weak ads.
+- When usage runs out mid-build, say so to him at once. Two hours passed with the agents refused before he heard.
+
 ## Long form (a vlog from a trip raw)
 
 His brief for the first one (28 Nov 2026, a two hour raw of a filming trip): "Don't go straight into anything", "think
