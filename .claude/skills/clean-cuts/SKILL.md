@@ -30,6 +30,19 @@ Word timings stretch across pauses, so a first word shown in BEFORE may really b
 
 Changed one cut? Run all three again on that clip.
 
+## Client street ads: the benchmark (Ryan, 31 December 2026)
+
+He rejected a set of client edits as the worst yet. The cause: 16 to 19 tiny slices per video, some 0.3 seconds, spliced inside sentences, with a phone floating over faces. Build client ads this way instead:
+
+1. **6 to 9 voice clips in 20 to 30 seconds.** Question, full answer, next. Change framing inside a long take, never the sound.
+2. **Never use a line Ryan fed to the person** ("say, I need to give this a go or something like that"). Use the person's own take that follows it, and check the feed line is not in the clip.
+3. **Nothing covers a face, ever.** App or product goes on the bottom half of a split screen, people on the top half. Titles and captions sit on the chest or lower.
+4. **The app plays in real time with the reaction.** Find the offset between the camera and the screen recording once, then use it for every shot.
+5. **The host says less.** If a line of the host's is not a question, the setup or the joke, cut the whole line.
+6. **Say numbers in full.** Check the seconds before every price: "six thousand" was once clipped off "six thousand seven hundred and fifty" and the caption hid it.
+7. Captions: condensed capitals in a dark box, the spoken word in a yellow box. End on a proper end card.
+8. Compare a contact sheet with the last client edit he liked before sending.
+
 ## Every reel ends on a call to action
 
 Rotate three kinds and write the line to suit the joke in that video. Text over fresh footage from the same shoot, music up, at least 3 seconds:
