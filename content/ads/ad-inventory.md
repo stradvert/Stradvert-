@@ -849,3 +849,9 @@ Ryan: check what is doing well and repeat or vary more of that. Top posts in Dec
 **New, waiting for Ryan's yes, not queued:** `Eye_Most_Unique_One.mp4` (24.6 s). Copies the eye colour winners with a person never posted (Birmingham interview 4) and the matching eye picture from Drive. Opens on his reaction, then question, close-up, reveal, DM STREET. Builder: `tools/reels/eye_unique_one.py`.
 
 Ryan's note on the first cut: hook was weak; open on the transformation ("the biggest transformation I've seen", boring to interesting). **Current version:** `Eye_Biggest_Transformation.mp4` (24.2 s): dull close-up "Just brown?", wipe to the detail, then the question. Replaces Eye_Most_Unique_One. Not queued. Rule for eye videos: the before and after is the hook.
+
+Ryan, same day: the eye reveal is the payoff and goes at the END, never in the hook. Three hook versions on one interview, each with a different open and running order, none queued:
+- `Eye_A_Change_In_Light.mp4` (23.1 s): opens on "I feel like they change in certain lights" (Ryan's pick of line).
+- `Eye_B_Watch_His_Eye.mp4` (21.8 s): opens on the eye scan, "Watch what happens to his brown eye".
+- `Eye_C_Biggest_Transformation.mp4` (24.4 s): opens on their reaction, "The biggest transformation I've ever seen".
+If cleared, post as trials at least four days apart (they share footage). Builder: `python3 eye_unique_one.py out.mp4 a|b|c`.

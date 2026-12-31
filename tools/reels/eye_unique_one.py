@@ -1,4 +1,4 @@
-# Eye colour variation from unused footage. Run in the scratchpad: python3 eye_unique_one.py out.mp4
+# Eye colour variation from unused footage. Run in the scratchpad: python3 eye_unique_one.py out.mp4 a|b|c
 # Needs eyesrc/e4.mp4 (Drive "eyepic 4 final"), e4v/phone.mov and e4v/app.mp4 ("Eyepic 4 phone" and "app video").
 import sys, subprocess, numpy as np
 from PIL import Image, ImageDraw, ImageFont
@@ -32,22 +32,31 @@ def snd(src,a,d,n):
         r=np.abs(x); g=min(6,.16/(np.sqrt((x[r>r.max()*.1]**2).mean())+1e-9)); x*=(1.6 if a==69.20 else g)
         w=int(.012*SR); x[:w]*=np.linspace(0,1,w); x[-w:]*=np.linspace(1,0,w); out[:len(x)]=x
     return out
-top=card('What colour are\n*his* eyes?',250,80); HOOK=card('The biggest transformation\nI\'ve ever seen',230,72); HIS=card('*His* eye',230,96); BEF=card('Just *brown?*',230,96)
 APP=S+'e4v/app.mp4'; SQ=f'scale={W}:{W}:flags=lanczos,pad={W}:{H}:0:420:black'
-# video source, start, length, filter, sounds [(start,length)], captions (time in the segment, caption y), title
+ver=sys.argv[2]
+def tagged(t):
+    a=card(t,230,72); g=card('*Eye reveal at the end*',430,54)
+    return (a[0]*(1-g[1])+g[0]*g[1], np.maximum(a[1],g[1]))
+top=card({'a':'What colour are\n*his* eyes?','b':'Guess his\n*eye colour*','c':'Is it just\n*brown?*'}[ver],250,80)
+HIS=card('*His* eye',230,96)
 def at(t0,l): return [(s-t0,e-t0,t,1370) for s,e,t in l]
-SEG=[
- (APP,1.25,0.70,SQ,[(131.40,0.70)],[(0,0.7,"That's actually *really mad*",1520)],BEF),
- (APP,2.10,1.90,'setpts=(PTS-STARTPTS)/1.35,'+SQ,[(132.10,0.52),(128.36,1.38)],[(0,0.5,"That's actually *really mad*",1520),(0.55,1.9,"That's *so cool*",1520)],HOOK),
- (E,44.60,1.60,crop(1.22,.55,.55),[(44.60,1.60)],at(44.60,[(44.62,46.20,'What colour would you\nsay your eyes are?')]),top),
- (E,46.73,2.82,crop(1.22,.45,.55),[(46.73,2.82)],at(46.73,[(46.73,49.30,'I feel like they *change*\nin certain lights')]),top),
- (E,49.55,2.50,crop(1.70,.39,.40),[(49.55,2.50)],at(49.55,[(49.80,52.05,'Like a very *light brown*')]),top),
- (E,67.15,1.87,crop(1.40,.55,.57),[(67.15,1.87)],at(67.15,[(67.15,68.15,'Proper *wide*, mate'),(68.15,69.02,'just look at me')]),top),
- (S+'e4v/phone.mov',0,1.20,f'scale={W}:{H}',[(69.20,1.20)],[],top),
- (APP,1.20,3.65,SQ,[(120.22,2.95)],[(0,1.55,'This is your *epic eye pick*',1520),(2.05,2.95,"Oh, that's *cool*",1520)],HIS),
- (E,123.30,3.86,crop(1.28,.50,.54),[(123.30,3.86)],at(123.30,[(123.34,125.80,'You got some *orange* in there'),(125.80,127.16,"I don't think I've ever\nseen *that one* before")]),None),
- (E,139.74,4.00,crop(1.36,.55,.60),[(139.74,1.34)],[(0,1.34,'That might be the *most\nunique one* I\'ve got',1370),(1.34,2.6,'This was us filming an ad\nfor a *mobile app*',1370),(2.6,4.0,'Want the same for yours?\nDM *STREET*',1370)],None),
-]
+def talk(a,d,fr,caps,title=None): return (E,a,d,fr,[(a,d)],at(a,caps),title or top)
+def Q(fr=crop(1.22,.55,.55)): return talk(44.60,2.12,fr,[(44.62,46.18,'What colour would you\nsay your eyes are?'),(46.20,46.72,"I don't know")])
+F_=talk(46.73,2.82,crop(1.22,.45,.55),[(46.73,49.30,'I feel like they *change*\nin certain lights')])
+def B(fr=crop(1.70,.39,.40)): return talk(49.55,2.50,fr,[(49.80,52.05,'Like a very *light brown*')])
+def Wd(fr=crop(1.40,.55,.57),title=None): return talk(67.15,1.87,fr,[(67.15,68.15,'Proper *wide*, mate'),(68.15,69.02,'just look at me')],title)
+P=(S+'e4v/phone.mov',0,1.20,f'scale={W}:{H}',[(69.20,1.20)],[],top)
+def O(fr=crop(1.28,.50,.54)): return (E,123.30,3.86,fr,[(123.30,3.86)],at(123.30,[(123.34,125.80,'You got some *orange* in there'),(125.80,127.16,"I don't think I've ever\nseen *that one* before")]),top)
+M=(E,131.40,1.25,crop(1.36,.62,.61),[(131.40,1.25)],[(0,1.25,"That's actually *really mad*",1370)],top)
+V=(APP,1.20,7.40,SQ,[(119.00,4.15),(69.20,1.70),(69.20,1.55)],[(1.22,2.75,'This is your *epic eye pick*',1520),(3.30,3.95,"Oh, that's *cool*",1520),(3.95,5.7,'We filmed this as an ad\nfor a *mobile app*',1520),(5.7,7.4,'Want the same for yours?\nDM *STREET*',1520)],HIS)
+if ver=='a':
+    hook=talk(46.73,2.82,crop(1.50,.30,.45),[(46.73,49.30,'I feel like they *change*\nin certain lights')],tagged('Do your eyes *change*\nin different light?'))
+    SEG=[hook,Q(),B(crop(1.35,.45,.50)),Wd(),P,M,O(),V]
+elif ver=='b':
+    SEG=[Wd(crop(1.15,.50,.52),card('Watch what happens\nto his *brown eye*',230,72)),P,Q(crop(1.45,.45,.48)),F_,B(),O(crop(1.50,.55,.56)),V]
+else:
+    hook=(E,139.74,1.34,crop(1.55,.55,.56),[(139.74,1.34)],[(0,1.34,'That might be the *most\nunique one* I\'ve got',1370)],tagged('The biggest transformation\nI\'ve ever seen'))
+    SEG=[hook,Q(crop(1.05,.50,.52)),F_,B(),Wd(),P,O(),M,V]
 out=sys.argv[1]; au=[]; enc=None
 enc=subprocess.Popen(['ffmpeg','-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(F),'-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','16','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',out+'.v.mp4'],stdin=subprocess.PIPE)
 for src,a,d,vf,sounds,caps,title in SEG:
