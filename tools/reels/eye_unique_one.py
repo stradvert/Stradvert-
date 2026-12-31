@@ -32,25 +32,31 @@ def snd(src,a,d,n):
         r=np.abs(x); g=min(6,.16/(np.sqrt((x[r>r.max()*.1]**2).mean())+1e-9)); x*=(1.6 if a==69.20 else g)
         w=int(.012*SR); x[:w]*=np.linspace(0,1,w); x[-w:]*=np.linspace(1,0,w); out[:len(x)]=x
     return out
-top=card('What colour are\n*his* eyes?',250,80)
-# source, start, length, picture filter, sound (src,start,length), captions in source time, top text on
+top=card('What colour are\n*his* eyes?',250,80); HOOK=card('The biggest transformation\nI\'ve ever seen',230,72); HIS=card('*His* eye',230,96); BEF=card('Just *brown?*',230,96)
+APP=S+'e4v/app.mp4'; SQ=f'scale={W}:{W}:flags=lanczos,pad={W}:{H}:0:420:black'
+# video source, start, length, filter, sounds [(start,length)], captions (time in the segment, caption y), title
+def at(t0,l): return [(s-t0,e-t0,t,1370) for s,e,t in l]
 SEG=[
- (E,123.30,3.86,crop(1.28,.50,.54),(E,123.30,3.86),[(123.34,125.80,'You got some *orange* in there'),(125.80,127.16,"I don't think I've ever\nseen *that one* before")],True),
- (E,44.60,7.45,crop(1.22,.55,.55),(E,44.60,7.45),[(44.62,46.15,'What colour would you\nsay your eyes are?'),(46.18,46.72,"I don't know"),(46.74,49.30,'I feel like they *change*\nin certain lights'),(49.80,52.05,'Like a very *light brown*')],True),
- (E,67.15,1.87,crop(1.40,.55,.57),(E,67.15,1.87),[(67.15,68.15,'Proper *wide*, mate'),(68.15,69.02,'just look at me')],True),
- (S+'e4v/phone.mov',0,1.35,f'scale={W}:{H}',(E,69.20,1.35),[],True),
- (S+'e4v/app.mp4',0,4.85,f'scale={W}:{W}:flags=lanczos,pad={W}:{H}:0:420:black',(E,119.00,4.15),[(120.25,121.75,'This is your *epic eye pick*'),(122.30,123.15,"Oh, that's *cool*")],False),
- (E,131.40,5.20,crop(1.36,.62,.61),(E,131.40,1.25),[(131.42,132.65,"That's actually *really mad*"),(132.70,134.60,'This was us filming an ad\nfor a *mobile app*'),(134.60,137.0,'Want the same for yours?\nDM *STREET*')],False),
+ (APP,1.25,0.70,SQ,[(131.40,0.70)],[(0,0.7,"That's actually *really mad*",1520)],BEF),
+ (APP,2.10,1.90,'setpts=(PTS-STARTPTS)/1.35,'+SQ,[(132.10,0.52),(128.36,1.38)],[(0,0.5,"That's actually *really mad*",1520),(0.55,1.9,"That's *so cool*",1520)],HOOK),
+ (E,44.60,1.60,crop(1.22,.55,.55),[(44.60,1.60)],at(44.60,[(44.62,46.20,'What colour would you\nsay your eyes are?')]),top),
+ (E,46.73,2.82,crop(1.22,.45,.55),[(46.73,2.82)],at(46.73,[(46.73,49.30,'I feel like they *change*\nin certain lights')]),top),
+ (E,49.55,2.50,crop(1.70,.39,.40),[(49.55,2.50)],at(49.55,[(49.80,52.05,'Like a very *light brown*')]),top),
+ (E,67.15,1.87,crop(1.40,.55,.57),[(67.15,1.87)],at(67.15,[(67.15,68.15,'Proper *wide*, mate'),(68.15,69.02,'just look at me')]),top),
+ (S+'e4v/phone.mov',0,1.20,f'scale={W}:{H}',[(69.20,1.20)],[],top),
+ (APP,1.20,3.65,SQ,[(120.22,2.95)],[(0,1.55,'This is your *epic eye pick*',1520),(2.05,2.95,"Oh, that's *cool*",1520)],HIS),
+ (E,123.30,3.86,crop(1.28,.50,.54),[(123.30,3.86)],at(123.30,[(123.34,125.80,'You got some *orange* in there'),(125.80,127.16,"I don't think I've ever\nseen *that one* before")]),None),
+ (E,139.74,4.00,crop(1.36,.55,.60),[(139.74,1.34)],[(0,1.34,'That might be the *most\nunique one* I\'ve got',1370),(1.34,2.6,'This was us filming an ad\nfor a *mobile app*',1370),(2.6,4.0,'Want the same for yours?\nDM *STREET*',1370)],None),
 ]
 out=sys.argv[1]; au=[]; enc=None
 enc=subprocess.Popen(['ffmpeg','-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(F),'-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-preset','veryfast','-crf','16','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',out+'.v.mp4'],stdin=subprocess.PIPE)
-for src,a,d,vf,(asrc,aa,ad),caps,showtop in SEG:
-    n=round(d*F); au.append(snd(asrc,aa,ad,n))
-    base=aa if asrc else a
-    cc=[(s,e,card(t,1370 if src!=S+'e4v/app.mp4' else 1520,66)) for s,e,t in caps]
+for src,a,d,vf,sounds,caps,title in SEG:
+    n=round(d*F); parts=[snd(E,aa,ad,round(ad*F)) for aa,ad in sounds]; x=np.concatenate(parts); buf=np.zeros(round(n*SR/F),np.float32); m=min(len(x),len(buf)); buf[:m]=x[:m]
+    if src.endswith('phone.mov'): buf*=.25
+    au.append(buf)
+    cc=[(s,e,card(t,y,66)) for s,e,t,y in caps]
     for i,fr in enumerate(vid(src,a,n,vf)):
-        t=base+i/F; layers=[c for s,e,c in cc if s<=t<e]+([top] if showtop else [])
-        if src.endswith('app.mp4'): layers.append(card('*His* eye',230,96))
+        t=i/F; layers=[c for s,e,c in cc if s<=t<e]+([title] if title else [])
         if layers:
             g=fr.astype(np.float32)
             for rgb,al in layers: g=g*(1-al)+rgb*al

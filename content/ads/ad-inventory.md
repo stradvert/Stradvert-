@@ -847,3 +847,5 @@ Built by `tools/reels/best_looking_fast.py` (VER=a, d, b, c).
 Ryan: check what is doing well and repeat or vary more of that. Top posts in December by views: ship run remake (21 Dec) 99,096; eye colour argument (27 Dec) 6,262; same flag chat (29 Dec) 2,938; cheering crowd ship cut (22 Dec) 2,727; arm question (28 Dec) 2,094. The original boat reel stays far ahead at 2.58m.
 
 **New, waiting for Ryan's yes, not queued:** `Eye_Most_Unique_One.mp4` (24.6 s). Copies the eye colour winners with a person never posted (Birmingham interview 4) and the matching eye picture from Drive. Opens on his reaction, then question, close-up, reveal, DM STREET. Builder: `tools/reels/eye_unique_one.py`.
+
+Ryan's note on the first cut: hook was weak; open on the transformation ("the biggest transformation I've seen", boring to interesting). **Current version:** `Eye_Biggest_Transformation.mp4` (24.2 s): dull close-up "Just brown?", wipe to the detail, then the question. Replaces Eye_Most_Unique_One. Not queued. Rule for eye videos: the before and after is the hook.
