@@ -872,3 +872,26 @@ Builder: `tools/reels/eye_batch.py <key>`. Sent to Ryan, not queued until he say
 | Trial_6_Personality | coasters | 3 Jan 17:05 |
 
 Left out: the Birmingham fountain group (ages not clear, a mum is there), the LA group interview (too messy).
+
+## Daily loop, 1 January 2027 (read 10:32 UTC)
+
+**Top 5, last 30 days:** ship run remake 21 Dec 99,096 (20.5% skip); eye colour argument 27 Dec 6,262 (32.7%); "Did you know this one?" flag chat 29 Dec 3,246 (35.1%); cheering crowd ship cut 22 Dec 2,727 (22.4%); "Time really isn't infinite" 31 Dec 2,241 (46.2%). Pattern: a race, an argument or a question in the first seconds, no ad talk.
+
+| 31 Dec post | Views | Skip | Read |
+|---|---|---|---|
+| Last ones back on the ship | 1,847 | 28.5% | Past 1,000, 13.6 s average watch |
+| Easiest yes | 1,219 | 34.6% | Past 1,000 |
+| Pub, 22 years | 846 | 57.3% | Just short |
+| Flags | 700 | 43.2% | Short |
+| Life lesson | 604 | 57.3% | Miss |
+| Never looked at his eyes | 516 | 48.5% | Miss, third time on that footage |
+| Side hustle | 447 | 51.5% | Miss |
+| Nordics | 123 | 31.3% | Miss |
+
+**Under 10 views:** mostly ad talk openings and repeats of the same footage (eye colour debate 30 Dec on 0, ship door cut 23 Dec on 3).
+
+**Delivery:** three 31 Dec posts failed first time (16:05, 17:00, 18:05) and all went out together around 19:10. Today's ship post returned an Instagram error but is live. Instagram said it may be limiting the account, so the app needs checking for a review prompt.
+
+**Flagged in the queue, not touched:** 2 Jan 10:05 ship remix is the third cut of that run in three days. 3 Jan 12:05 never looked shares footage with 27 Dec and 31 Dec posts. Four captions still say "Next edit is yours" (2, 4, 8 and 12 Jan), a line Ryan called cringe.
+
+**New, waiting for Ryan's yes, not queued:** `Eye_Green_Or_Blue.mp4` (21.8 s). Varies the eye colour argument (6,262) with a Santa Monica interview never posted. Opens on the green or blue argument, then the question, the close-up, and the matching eye picture at the end, which shows brown. Ends on DM STREET. Listened back: whole sentences. Builder: `tools/reels/eye_green_or_blue.py`. Keep it at least a day from Eye A (1 Jan 12:05). Proposed slot: 2 Jan 16:05 trial.
