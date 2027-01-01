@@ -4,8 +4,12 @@ These override older skills, memory files and profile text where they disagree.
 
 ## Brand facts (corrected by Ryan, 1 January 2027)
 
-- **The business is Stradvert.** Ryan rebranded. Treat Stradvert as the only business brand.
-- **CRMPTS is NOT a business, platform or coaching brand.** It is Ryan's beatboxing name and his TikTok page. Nothing else. Do not describe it as "a platform around content, scripts and coaching", and do not build offers, pages or funnels under the CRMPTS name.
+- **The business is Stradvert.** Treat Stradvert as the only business brand.
+- **Personal brand:**
+  - Instagram: **Trev Scale** (Ryan's new rebranded Instagram; confirm the exact handle before quoting it)
+  - YouTube: under Ryan's own name, **Ryan Trevis**
+- **CRMPTS means nothing as a brand.** It is Ryan's beatboxing name and his TikTok page. Nothing else. Do not describe it as "a platform around content, scripts and coaching", and do not build offers, pages or funnels under the CRMPTS name.
+- **team@crmpts.com stays.** It is just the team inbox Ryan has always used and it is still the sales mailbox. The domain carries no brand meaning, so never treat it as a sign that CRMPTS is a business.
 - Older notes that say "I also run CRMPTS, a platform around content, scripts, and coaching for creators and agency owners" are out of date.
 
 ## Ideas already tried, do not pitch them as new
