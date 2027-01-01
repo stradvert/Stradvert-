@@ -54,6 +54,20 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000;font-family
 .pw .pl{width:0;height:0;border-left:28px solid #2a2a2a;border-top:17px solid transparent;border-bottom:17px solid transparent}
 .pw .ctl .pb{flex:1;height:18px}
 .stk{position:absolute;font-family:'Noto Color Emoji';font-size:150px;line-height:1;opacity:0;z-index:24;filter:drop-shadow(0 12px 22px rgba(0,0,0,.45))}
+
+/* look "top": the edit of his best performing reels (1 Jan 2027): one word at a time at chest height, thick outline, no plate, the stranger in yellow, a plain hook box, nothing else on the picture */
+body.top #vig,body.top #topshade,body.top #red{display:none}
+body.top #cap{background:none;box-shadow:none;padding:0;border-radius:0;top:880px;font-size:96px;font-weight:800;letter-spacing:0}
+body.top #cap span{display:none;position:relative;padding:0;margin:0;border-radius:0;color:#fff;z-index:0}
+body.top #cap span.on{display:inline-block;background:none;color:#fff}
+body.top #cap.g span.on{color:#FCEF00}
+body.top #cap span::before{content:attr(data-w);position:absolute;left:0;top:0;-webkit-text-stroke:18px #000;color:#000;z-index:-1;text-shadow:0 8px 18px rgba(0,0,0,.45)}
+body.top .pill{font-size:46px;font-weight:700;border-radius:24px;padding:16px 32px 18px;box-shadow:none;letter-spacing:0}
+body.top .pill{line-height:1.2}
+body.top .pill.cta{font-size:60px;padding:20px 40px 22px;border-radius:28px}
+body.top .sub{font-size:44px}
+body.top .hl i{display:none}
+body.top .sub{background:none;box-shadow:none;font-weight:700;font-size:42px;padding:0;text-shadow:0 2px 4px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.7)}
 </style></head><body>
 <div id="vid"><img id="im"><div id="vig"></div><div id="topshade"></div><div id="red"></div></div>
 <div id="pills"></div><div id="link"></div>
@@ -200,11 +214,11 @@ window.render=async function(f){
  {const ct=(D.capTop||[]).find(c=>t>=c[0]&&t<c[1]);cap.style.top=ct?ct[2]+'px':'';}   // a stretch with its own caption height (a split screen)
  let show=gi>=0;if(show&&D.capEnd[gi]!==null&&t>D.capEnd[gi])show=false;
  if(show&&D.capEnd[gi]===null&&gi<D.caps.length-1){const nx=D.caps[gi+1][0][1],lw=D.caps[gi][D.caps[gi].length-1][1];if(nx-lw>1.3&&t>lw+0.9)show=false;}
- if(!show){cap.style.opacity=0;}else{const gg=D.caps[gi];if(cap.dataset.g!=gi){cap.dataset.g=gi;cap.innerHTML=gg.map(w=>`<span>${w[0]}</span>`).join('');cap.dataset.fit=Math.min(1,920/cap.offsetWidth);}
+ if(!show){cap.style.opacity=0;}else{const gg=D.caps[gi];if(cap.dataset.g!=gi){cap.dataset.g=gi;cap.innerHTML=gg.map(w=>`<span data-w="${w[0]}">${w[0]}</span>`).join('');if(D.look==='top')cap.className=(D.who&&D.who[gi]==='G')?'g':'';cap.dataset.fit=Math.min(1,920/cap.offsetWidth);}
   let wi=0;gg.forEach((w,i)=>{if(t>=w[1]-0.05)wi=i});[...cap.children].forEach((s,i)=>{s.className=i==wi?'on':'';s.style.transform=i==wi?`scale(${(1+0.1*(1-eo((t-gg[i][1]+0.05)/0.12))).toFixed(4)})`:'none'});
   const q=prog(t,gg[0][1]-0.05,0.14);cap.style.opacity=q;cap.style.transform=`translate(-50%,${((1-q)*14).toFixed(2)}px) scale(${((0.94+0.06*q)*(+cap.dataset.fit||1)).toFixed(4)})`;}
 };
-window.ready=(async()=>{D=await (await fetch('data.json')).json();
+window.ready=(async()=>{D=await (await fetch('data.json')).json();if(D.look==='top')document.body.classList.add('top');
  $('pills').innerHTML=D.pills.map(p=>{const tp=p.top?` style="top:${p.top}px"`:'';return p.sub?`<div class="sub"${tp}>${p.text}</div>`:`<div class="pill${p.cta?' cta':''}"${tp}>${hl(p.text)}</div>`}).join('');
  $('link').textContent=D.link;
  if(D.badge)$('badge').textContent=D.badge.text;if(D.card){$('ctitle').textContent=D.card.title;$('csub').textContent=D.card.sub||'';if(!D.card.sub)$('csub').style.display='none';}

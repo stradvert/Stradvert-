@@ -53,6 +53,33 @@ no plate). That is what he means.
 - **Not in this look:** glass, panels, rows of boxes, loading bars, pixel teases, "coming up" tags, chips, black and
   white drains, a logo, a link or an end card on an organic reel.
 
+## The top reels look (`look: "top"`, a sample waiting on his yes, 1 Jan 2027)
+
+His word on 1 Jan 2027: "look at best performing videos and copy that editing style maybe the brand facing stuff that performs
+well". Nine of his all-time top reels were read on frame sheets (street interviews, two client street ads, two brand facing
+videos for his own service). Every one shares the same edit, and none of them wears the fixed look above:
+
+- Full frame, real footage, original sound. No plate, panel, vignette, stamp, edge flash, sticker, location tag or end card.
+- Captions are one word at a time (two or three at most), at chest height in the middle of the frame (about 45 to 50% down),
+  bold rounded type, white or yellow with a thick black outline. Never a two line caption on a dark plate at the bottom.
+- The hook text is the app's own look (a plain white box with black type, or white type with a shadow), two lines, up for the
+  first 3 to 5 seconds only.
+- They open cold on a real moment (the payoff, a reaction, a walk-up), and the picture jumps between the wide pair and a
+  punch-in on whoever speaks every 1 to 3 seconds.
+- The thing being talked about is shown as an inset in the lower middle (the photo, the screenshot), with a tick or a red
+  circle drawn on it.
+- The brand facing ones: a street clip with a POV hook box for about 4 seconds, a flash cut, then him tight to camera with a
+  mic, punch-ins, street b-roll, a real screenshot as the proof, one ask at the end.
+
+How to build it: set `look: "top"` in `data.json` (`video/counter_reel/comp.html`). It draws one outlined word at a time at
+880 px, the stranger in yellow and him in white (from `who`, Claude's choice so two voices read apart), a plain hook box, no
+vignette. Leave `xs`, `stickers` and `cues` empty, and mix with `SG=-90` so no stamp sound plays. The hook-only rule for the
+headline and the CTA in the lower third still hold. Check every caption still for a word on a face, and use `capTop` for a
+close-up.
+
+Status: a sample of one reel was sent beside the fixed look for him to judge. The fixed look stays the default until he says
+to switch. When he does, rewrite the section above the same day.
+
 ## Sound
 
 - Voice and natural sound on top, about -14 LUFS.

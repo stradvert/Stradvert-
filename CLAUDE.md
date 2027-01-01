@@ -167,6 +167,16 @@ head is (the lower third on a freeze of two people standing). Claude's reading: 
 the running video. The rule is written into `street-interview-edit`, which already said the pill leaves when the hook ends: Claude
 had not followed its own skill.
 
+Copy the edit of what performed best (1 Jan 2027). His words: "look at best performing videos and copy that editing style maybe
+the brand facing stuff that performs well". Claude read nine of his all-time top reels on frame sheets (street interviews, two
+client street ads, two brand facing videos for his own service). They share one edit and none wears his fixed look: full frame
+with original sound, one caption word at a time at chest height with a thick outline and no plate, a plain hook box for the first
+3 to 5 seconds, cold open on a real moment, punch-ins every 1 to 3 seconds, the thing talked about shown as an inset, nothing else
+on the picture. It is built as `look: "top"` in `video/counter_reel/comp.html` and written up in `street-interview-edit`. One
+reel was sent in that look beside the fixed look. Claude's reading: his 10 Dec word ("Don't keep Changing it") still stands until
+he says which look wins, so the default does not flip on a sample. Rank his reels from lists already saved in the session before
+spending a research credit, and look at the files: a caption or a view count says nothing about the edit.
+
 No blurs on his own feed unless he asks (12 Dec 2026). On the same reel he said "nothing needs blurring i dont care" about a
 seat screen with a wifi code, a flyer on a table and a laptop screen. Claude's reading: screens, flyers, signs and the like
 stay as filmed on his own feed. His own words about his address still stand, and client work keeps its own notes.
