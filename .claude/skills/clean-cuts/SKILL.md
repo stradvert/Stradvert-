@@ -40,8 +40,9 @@ He rejected a set of client edits as the worst yet. The cause: 16 to 19 tiny sli
 4. **The app plays in real time with the reaction.** Find the offset between the camera and the screen recording once, then use it for every shot.
 5. **The host says less.** If a line of the host's is not a question, the setup or the joke, cut the whole line.
 6. **Say numbers in full.** Check the seconds before every price: "six thousand" was once clipped off "six thousand seven hundred and fifty" and the caption hid it.
-7. Captions: condensed capitals in a dark box, the spoken word in a yellow box. End on a proper end card.
-8. Compare a contact sheet with the last client edit he liked before sending.
+7. **Copy the cutting, never the branding.** Each client gets their own look. One client's caption style, colours or end card never goes on another client's ad. Default captions: white Inter capitals, black outline, one yellow word per phrase. End card in the client's own colours and logo.
+8. **Every reveal gets shown.** If someone reacts to a result on a screen, the viewer sees that result. No recording of it? Say so and ask for it. Never mock one up, and never pass off a different result as that one.
+9. Compare a contact sheet with the last client edit he liked before sending.
 
 ## Every reel ends on a call to action
 
