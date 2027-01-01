@@ -6,7 +6,7 @@ These override older skills, memory files and profile text where they disagree.
 
 - **The business is Stradvert.** Treat Stradvert as the only business brand.
 - **Personal brand:**
-  - Instagram: **Trev Scale** (Ryan's new rebranded Instagram; confirm the exact handle before quoting it)
+  - Instagram: **Trev Scaled**, handle **trevscaled** (Ryan's new rebranded Instagram)
   - YouTube: **Ryan Trevis**, spelled with an E (confirmed by Ryan, 1 January 2027). Voice dictation often writes it as "Travis". That is wrong, always use Trevis.
   - The booking link stays **calendly.com/ryantrevis/30min**.
 - **CRMPTS means nothing as a brand.** It is Ryan's beatboxing name and his TikTok page. Nothing else. Do not describe it as "a platform around content, scripts and coaching", and do not build offers, pages or funnels under the CRMPTS name.
