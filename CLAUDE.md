@@ -2055,6 +2055,10 @@ What the build taught (HyperFrames CLI 0.10.58 on this server):
 - Copy a template into the session scratch folder and work there. Do not render inside the repo.
 - Look at stills of every scene before a full render. Check the finished file, not the working files.
 - Commit code only, to the session branch. No pull request unless asked.
+- Source frames stay on disk until the file is final. On 1 Jan 2027 the extracted frames were cleared to save disk, then one second of
+  captions was re-rendered: those frames came out with no picture, and the file had to be built again from the cut. It was caught before sending.
+- Never pipe a build step into `head`: the script dies on the closed pipe before it writes its file, and the next step runs on the old one.
+  Send its output to a log and read the log.
 - Keep the task list current. The app shows the in-progress task's label while Claude works, so a stale label reads as
   working on the wrong job. Claude's reading of 28 Nov 2026: he sent a bare "no" while the label named a clip he had not
   asked for, then "sorry yes". A side job he did not ask for is offered in one line, not started.
