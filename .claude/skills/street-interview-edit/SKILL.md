@@ -31,6 +31,15 @@ no plate). That is what he means.
 - **Bracket line:** under the pill (top 340 px), 600 at 38 px, white on the dark plate, lowercase in brackets. It lands
   about half a second after the pill and teases the turn of the story ("(then a stranger asked for the owner)").
   Pill and bracket line leave together when the hook ends.
+- **Hook only, never longer (his word, 1 Jan 2027):** "take off the text overlay because it's cutting people's heads off.
+  Only have that in the hook and then take it off." The hook is the first exchange (the first ask and its answer, about
+  3 to 5 seconds). The pill and the bracket line both end on the last frame of that first shot (`e` = the first shot's
+  `t1` minus 0.03). After that the top of the frame is empty: no headline, no bracket line, nothing parked over the
+  street. A free Bitcoin reel had gone out with the pill held for 17 seconds, and it sat on heads in the wide shots.
+  Claude's reading: this covers every reel of his with a headline over the running video, not only this look.
+- **End CTA off heads:** the closing freeze carries "Run a **brand**?" and "(DM STREET for a free concept)". Where a head
+  sits under the top position, give both pills a `top` in the lower third (1230 and 1420 worked) so they land on bodies,
+  and set their `e` past the last frame so the CTA holds to the end.
 - **Location tag:** the bracket line's plate with a pin and the place ("📍 Times Square"), at the top (about 160 px),
   for a second and a half when the place first shows or just after the pill goes. Only a place said in the video.
 - **X on each no:** a red X with a white outline stamped in (`noTiles: true`, `xScale` 0.8), a red edge flash and a
@@ -74,7 +83,8 @@ sound with metadata stripped (`-map_metadata -1`). `snd_cues.py` imports `synth`
 The street interview README's checks on the finished file: picture against sound length, a sheet of frames, the frames
 either side of every cut (`cutpairs.py`), the two-model readback with the private word search. In this look also: the
 pill, the bracket line, every X and every sticker off faces; each caption phrase matches what is heard; the first frame
-has the pill on it.
+has the pill on it; no frame after the first shot has a headline or bracket line on it (read `data.json`: every pill but
+the CTA ends at or before the first shot's `t1`), and the CTA covers no head.
 
 What the first reel in this look taught (10 Dec 2026):
 

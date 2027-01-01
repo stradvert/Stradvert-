@@ -159,6 +159,14 @@ No progress bar, ever (12 Dec 2026). On the travelling reel he said "the yellow 
 again". He had already said "no yellow line" on the origin reel, and the next edit still carried one. No style has a
 progress bar now, the minimal style and his street interview look included: the templates hide it (`display:none`).
 
+The headline sits over the hook only (1 Jan 2027). On a street reel in his fixed look the white headline pill and its bracket
+line had been held for 17 seconds. His words: "take off the text overlay because it's cutting people's heads off. Only have that in
+the hook and then take it off", "save this as a skill and remember it across all of our chats". The pill and bracket line end with
+the first exchange (about 3 to 5 seconds), and nothing is parked at the top of the frame after it. The closing CTA goes where no
+head is (the lower third on a freeze of two people standing). Claude's reading: this covers every reel of his with a headline over
+the running video. The rule is written into `street-interview-edit`, which already said the pill leaves when the hook ends: Claude
+had not followed its own skill.
+
 No blurs on his own feed unless he asks (12 Dec 2026). On the same reel he said "nothing needs blurring i dont care" about a
 seat screen with a wifi code, a flyer on a table and a laptop screen. Claude's reading: screens, flyers, signs and the like
 stay as filmed on his own feed. His own words about his address still stand, and client work keeps its own notes.
