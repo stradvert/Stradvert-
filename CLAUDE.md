@@ -1845,6 +1845,9 @@ constantly push content especially my work for brands and ads for my own service
   client's name stays in the caption only where it is already on screen.
 - The hooks of one video may share a day. Spread them where the queue allows, so the test still compares like with like.
 - At least ten trial reels a day, every day (his word, 28 Dec 2026: "Non negotiable is at least 10 trial reels a day"). When the stock runs short, say so in the first line with the count missing for each day, and ask for raws.
+- Everything goes out as a trial first (his word, 1 Jan 2027: "everything goes to trial reels now and only goes main feed if it gets over 1-2k"). Nothing is booked to the main feed unless his own words ask for that post. He had queued feed reels by mistake twice ("they all need to go as trial reels, not on the main feed"): a feed reel found in the queue is rebooked as a trial at the same time with the same caption from its own media link, checked in the queue, and only then is the feed original cancelled. The scheduler cannot change a post's share mode in place.
+- After a worker restart in the middle of queue changes, read each job back by its id before repeating a call: a cancel had not run, and a second booking would have doubled a post.
+- HyperFrames clips written with a start and a duration at four decimals can round past the next clip's start: one frame showed two captions. End every clip 2 ms early, and look at the first frame of each caption on the finished file.
 - Still true: a failure or a warning from Instagram stops new bookings and opens the next reply. Never a reel already posted, never the
   same file twice, every file checked before it is queued.
 
