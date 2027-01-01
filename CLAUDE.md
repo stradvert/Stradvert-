@@ -102,6 +102,16 @@ out, and he answered in the strongest terms: do not disobey, and never do this a
   claims and prices are untouched: they still come from the proof file or his own screenshot. Nothing on screen or in a
   caption argues about how a take was made: it simply plays.
 
+A scripted ad is not recut as an organic interview (1 Jan 2027). Claude cut the bench take of a scripted client ad into a new reel
+for his feed ("asking strangers how much money they make", a pill with the salary). His words: "it's scripted street ad first one is
+just a worse copy of the ad and it's not true cuz he's playing character in it". Both trials were cancelled before they posted.
+Claude's readings, to repeat:
+
+- The directed takes rule is about using a take inside its own production. It does not make an actor's lines a stranger's facts. A new
+  reel for his feed never presents a character's scripted salary, job or opinion as a real person's answer, in a pill or a caption.
+- A second cut of a finished ad's own takes is a weaker copy of the ad. The ad itself, or the story of how it was made, is the post.
+- Before cutting a reel from a raw, check whether the take is a genuine ask or a scripted one, and build organic reels from genuine asks only.
+
 Counter edits (Ryan's idea, 27 Nov 2026: "a bunch of no's and a counter til we get someone who does"): count only
 asks with an answer on camera, keep them in the real order, and the number on screen matches the asks shown. Template
 and the shape that worked: `video/counter_reel/`. On 27 Nov 2026 he asked for this one "somewhere halfway between"
