@@ -9,8 +9,10 @@ RAW,A48,ADN,EDL=sys.argv[1:5]
 E=json.load(open(EDL))
 GR={'ts':"eq=contrast=1.05:saturation=1.14:gamma=0.98,unsharp=5:5:0.35",
     'cp':"eq=contrast=1.06:saturation=1.12:gamma=0.99,unsharp=5:5:0.35",
-    'dark':"hqdn3d=2:2:4:4,eq=gamma=1.42:contrast=1.04:saturation=1.10:brightness=0.015,unsharp=5:5:0.25"}
-DNMIX={'ts':0.55,'cp':0.35,'dark':0.6}
+    'dark':"hqdn3d=2:2:4:4,eq=gamma=1.42:contrast=1.04:saturation=1.10:brightness=0.015,unsharp=5:5:0.25",
+    # film grade for the cinematic layer (`cine: true` in data.json): cool shadows, warm highlights, a soft S curve
+    'cine':"eq=contrast=1.07:saturation=1.06:gamma=0.98,colorbalance=rs=-0.035:bs=0.045:rm=0.01:bm=-0.01:rh=0.035:bh=-0.05,curves=m='0/0.015 0.22/0.19 0.5/0.5 0.78/0.81 1/0.985',unsharp=5:5:0.4"}
+DNMIX={'ts':0.55,'cp':0.35,'dark':0.6,'cine':0.35}
 def rd(p):
     w=wave.open(p);return np.frombuffer(w.readframes(w.getnframes()),dtype=np.int16).astype(np.float32)/32768
 O=rd(A48);Dn=rd(ADN)[480:];n=min(len(O),len(Dn));O=O[:n];Dn=Dn[:n]   # arnndn output runs 10 ms late: line it up before blending

@@ -68,8 +68,20 @@ body.top .pill.cta{font-size:60px;padding:20px 40px 22px;border-radius:28px}
 body.top .sub{font-size:44px}
 body.top .hl i{display:none}
 body.top .sub{background:none;box-shadow:none;font-weight:700;font-size:42px;padding:0;text-shadow:0 2px 4px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.7)}
+/* cine: his fixed look with a film finish (2 Jan 2027). Same plate captions, yellow word, hook pill, X and stickers; adds a glass plate, a yellow block that glides
+   from word to word, eased push-ins, a blur push on jump cuts, a blur dissolve with a warm light leak on time jumps, a deeper vignette. Grade and grain are done on the frames. */
+#im2{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;display:block;opacity:0}
+#leak{position:absolute;inset:0;opacity:0;mix-blend-mode:screen;background:radial-gradient(ellipse 55% 90% at var(--lx,50%) 45%,rgba(255,176,96,.75),rgba(255,120,60,0) 72%)}
+body.cine #vig{background:radial-gradient(ellipse 78% 64% at 50% 44%,rgba(0,0,0,0) 46%,rgba(0,0,0,.46) 100%)}
+body.cine #cap{background:rgba(14,14,17,.66);backdrop-filter:blur(22px) saturate(1.25);-webkit-backdrop-filter:blur(22px) saturate(1.25);border-radius:30px;padding:14px 18px;box-shadow:0 22px 60px rgba(0,0,0,.42),inset 0 0 0 1.5px rgba(255,255,255,.11),inset 0 1.5px 0 rgba(255,255,255,.16)}
+body.cine #cap span{position:relative}
+body.cine #cap span.on{background:none;color:#111}
+#hlb{position:absolute;background:#FCEF00;border-radius:14px;z-index:-1;box-shadow:0 6px 22px rgba(252,239,0,.28)}
+body.cine .pill{box-shadow:0 24px 64px rgba(0,0,0,.42),inset 0 -3px 0 rgba(0,0,0,.06)}
+body.cine .sub{background:rgba(14,14,17,.66);backdrop-filter:blur(18px) saturate(1.2);box-shadow:0 14px 40px rgba(0,0,0,.34),inset 0 0 0 1.5px rgba(255,255,255,.11)}
+body.fin.top #vig{display:block;background:radial-gradient(ellipse 82% 68% at 50% 44%,rgba(0,0,0,0) 52%,rgba(0,0,0,.36) 100%)}
 </style></head><body>
-<div id="vid"><img id="im"><div id="vig"></div><div id="topshade"></div><div id="red"></div></div>
+<div id="vid"><img id="im"><img id="im2"><div id="leak"></div><div id="vig"></div><div id="topshade"></div><div id="red"></div></div>
 <div id="pills"></div><div id="link"></div>
 <div id="plate"></div><div id="tiles"></div>
 <div id="slams"></div><div id="zero"></div>
@@ -82,7 +94,7 @@ body.top .sub{background:none;box-shadow:none;font-weight:700;font-size:42px;pad
 <div id="flash"></div>
 <div id="bar"></div>
 <script>
-const FPS=30,W=1080,H=1920;let D;
+const FPS=30,W=1080,H=1920;let D,CINE=false,PLATE=false;
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const eo=x=>{x=cl(x);return 1-Math.pow(1-x,3)};
 const eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
@@ -115,7 +127,7 @@ function drawViz(c,v,pk){const g=c.getContext('2d'),w=c.width,h=c.height,nb=v.le
 window.render=async function(f){
  const t=f/FPS,im=$('im');
  // ---- shot and framing ----
- let sh=D.shots[0];for(const s of D.shots)if(t>=s.t0-1e-4)sh=s;
+ let sh=D.shots[0];for(const s of D.shots)if(s.f0!==undefined?f+1>=s.f0:t>=s.t0-1e-4)sh=s;   // by frame: a t0 rounded up to the millisecond left the first frame of a shot in the last shot's framing
  // steps: a reframe inside one shot, cut on a word ({t, z0, z1, fx, fy, sx, sy, pop})
  let fr={t0:sh.t0,z0:sh.z0,z1:sh.z1,fx:sh.fx,fy:sh.fy,sx:sh.sx,sy:sh.sy,pop:sh.pop};
  for(const s of (sh.steps||[]))if(t>=s.t-1e-4)fr={t0:s.t,z0:s.z0,z1:s.z1,fx:s.fx,fy:s.fy,sx:s.sx,sy:s.sy,pop:s.pop};
@@ -123,14 +135,34 @@ window.render=async function(f){
  if(fr.pop)z*=1+0.06*(1-eo((t-fr.t0)/0.16));
  let wb=0;for(const w of D.whips){const d=Math.abs(t-w);if(d<0.12){const k=1-d/0.12;wb=Math.max(wb,k);}}
  z*=1+0.07*wb;
- let tx=fr.sx*W-fr.fx*W*z,ty=fr.sy*H-fr.fy*H*z;tx=cl(tx,W-W*z,0);ty=cl(ty,H-H*z,0);
+ let FX=fr.fx,FY=fr.fy,SX=fr.sx,SY=fr.sy,cb=0,lk=0,lx=50;const si=D.shots.indexOf(sh);
+ if(CINE){
+  // a reframe inside a shot is an eased push, not a jump
+  const ls=[{t0:sh.t0,z0:sh.z0,z1:sh.z1,fx:sh.fx,fy:sh.fy,sx:sh.sx,sy:sh.sy},...(sh.steps||[]).map(s=>({t0:s.t,z0:s.z0,z1:s.z1,fx:s.fx,fy:s.fy,sx:s.sx,sy:s.sy}))];
+  let i=0;ls.forEach((a,j)=>{if(t>=a.t0-1e-4)i=j});
+  if(i>0&&t-ls[i].t0<0.34){const a=ls[i-1],k=eio((t-ls[i].t0)/0.34),za=a.z0+(a.z1-a.z0)*((ls[i].t0-a.t0)/(sh.t1-a.t0));
+   z=za+(z-za)*k;FX=a.fx+(FX-a.fx)*k;FY=a.fy+(FY-a.fy)*k;SX=a.sx+(SX-a.sx)*k;SY=a.sy+(SY-a.sy)*k;}
+  // into this shot: a blur push on a jump cut, a blur dissolve on a time jump
+  const d=t-sh.t0;
+  if(sh.tr==='push'&&d<0.24){const k=1-eo(d/0.24);z*=1+0.05*k;cb=Math.max(cb,5*k);}
+  if(sh.tr==='dissolve'&&d<0.36){const k=1-eo(d/0.36);z*=1+0.035*k;cb=Math.max(cb,9*k);}
+  // out of this shot: the last frames lean into the move
+  const nx=D.shots[si+1];if(nx&&nx.tr&&sh.t1-t<0.10){const k=eio(1-(sh.t1-t)/0.10);z*=1+0.022*k;cb=Math.max(cb,2.5*k);}
+  // warm light leak across a dissolve
+  for(const s2 of D.shots)if(s2.tr==='dissolve'){const q=(t-(s2.t0-0.10))/0.50;if(q>0&&q<1){lk=Math.sin(Math.PI*q)*0.42;lx=115-130*q;}}
+ }
+ let tx=SX*W-FX*W*z,ty=SY*H-FY*H*z;tx=cl(tx,W-W*z,0);ty=cl(ty,H-H*z,0);
  // shake after each X slam and the check
  let sk=0;for(const x of D.xs){const d=t-x;if(d>=0&&d<0.28)sk=Math.max(sk,1-d/0.28);}
  {const d=t-D.check;if(d>=0&&d<0.3)sk=Math.max(sk,1-d/0.3);}
  const ox=(rnd(f*1.7)-0.5)*2*18*sk,oy=(rnd(f*3.1+7)-0.5)*2*18*sk;
  tx=cl(tx+ox,W-W*z-2,2);ty=cl(ty+oy,H-H*z-2,2);
  im.style.transform=`translate(${tx.toFixed(2)}px,${ty.toFixed(2)}px) scale(${z.toFixed(5)})`;
- let filt='';if(wb>0.01)filt+=`blur(${(wb*9).toFixed(2)}px) `;
+ let filt='';if(wb>0.01)filt+=`blur(${(wb*9).toFixed(2)}px) `;if(cb>0.05)filt+=`blur(${cb.toFixed(2)}px) `;
+ {const lkE=$('leak');lkE.style.opacity=lk.toFixed(3);lkE.style.setProperty('--lx',lx.toFixed(1)+'%');
+  const i2=$('im2');if(CINE&&sh.tr==='dissolve'&&t-sh.t0<0.30&&si>0){const pv=D.shots[si-1],a=(pv.steps&&pv.steps.length)?pv.steps[pv.steps.length-1]:pv,k=eo((t-sh.t0)/0.30),zz=a.z1*(1.022+0.05*k);
+   const x=cl(a.sx*W-a.fx*W*zz,W-W*zz,0),y=cl(a.sy*H-a.fy*H*zz,H-H*zz,0);i2.style.transform=`translate(${x.toFixed(2)}px,${y.toFixed(2)}px) scale(${zz.toFixed(5)})`;
+   i2.style.opacity=(1-k).toFixed(3);i2.style.filter=`blur(${(2.5+12*k).toFixed(2)}px)`;await setImg(i2,'frames/'+pad(sh.f0-1)+'.jpg');}else i2.style.opacity=0;}
  if(sh.grey){const g=eo((t-sh.t0)/0.18);filt+=`grayscale(${(0.85*g).toFixed(3)}) contrast(${(1+0.1*g).toFixed(3)}) brightness(${(1-0.08*g).toFixed(3)})`;}
  if(sh.bright){const g=1-eo((t-sh.t0)/0.5);filt+=`brightness(${(1+0.25*g).toFixed(3)}) saturate(${(1+0.25*g).toFixed(3)})`;}
  for(const n of (D.inserts||[]))if(t>=n.s&&t<n.e){const k=eo((t-n.s)/0.22);filt+=` blur(${(16*k).toFixed(2)}px) brightness(${(1-0.5*k).toFixed(3)})`;}
@@ -143,7 +175,8 @@ window.render=async function(f){
  $('bar').style.width=(W*t/(D.total/FPS))+'px';
  // ---- pills ----
  [...$('pills').children].forEach((el,i)=>{const P=D.pills[i];el.style.opacity=io(t,P.s,P.e);el.style.transform=`translate(-50%,${((1-prog(t,P.s))*(P.sub?18:26)).toFixed(2)}px) scale(${(0.96+0.04*prog(t,P.s,0.3)).toFixed(4)})`;
-  el.querySelectorAll('.hl i').forEach(x=>{x.style.transform=`scaleX(${prog(t,P.wipe===undefined?P.s+0.4:P.wipe,0.4)})`});});
+  el.querySelectorAll('.hl i').forEach(x=>{x.style.transform=`scaleX(${prog(t,P.wipe===undefined?P.s+0.4:P.wipe,0.4)})`});
+  if(CINE){const q=prog(t,P.s,0.42);el.style.filter=q<0.999?`blur(${((1-q)*12).toFixed(2)}px)`:'none';}});
  const cta=D.pills.find(p=>p.cta);if(cta){const q=prog(t,cta.s+0.35,0.35);$('link').style.opacity=q;$('link').style.transform=`translate(-50%,${((1-q)*16).toFixed(2)}px)`;}
  // ---- counter strip ----
  const so=D.stripOn?Math.min(prog(t,D.stripOn[0],0.3),1-prog(t,D.stripOn[1]-0.25,0.25)):0;const n=D.stripOn?tileCount(t):0;
@@ -214,12 +247,15 @@ window.render=async function(f){
  {const ct=(D.capTop||[]).find(c=>t>=c[0]&&t<c[1]);cap.style.top=ct?ct[2]+'px':'';}   // a stretch with its own caption height (a split screen)
  let show=gi>=0;if(show&&D.capEnd[gi]!==null&&t>D.capEnd[gi])show=false;
  if(show&&D.capEnd[gi]===null&&gi<D.caps.length-1){const nx=D.caps[gi+1][0][1],lw=D.caps[gi][D.caps[gi].length-1][1];if(nx-lw>1.3&&t>lw+0.9)show=false;}
- if(!show){cap.style.opacity=0;}else{const gg=D.caps[gi];if(cap.dataset.g!=gi){cap.dataset.g=gi;cap.innerHTML=gg.map(w=>`<span data-w="${w[0]}">${w[0]}</span>`).join('');if(D.look==='top')cap.className=(D.who&&D.who[gi]==='G')?'g':'';cap.dataset.fit=Math.min(1,920/cap.offsetWidth);}
-  let wi=0;gg.forEach((w,i)=>{if(t>=w[1]-0.05)wi=i});[...cap.children].forEach((s,i)=>{s.className=i==wi?'on':'';s.style.transform=i==wi?`scale(${(1+0.1*(1-eo((t-gg[i][1]+0.05)/0.12))).toFixed(4)})`:'none'});
+ if(!show){cap.style.opacity=0;}else{const gg=D.caps[gi];if(cap.dataset.g!=gi){cap.dataset.g=gi;cap.innerHTML=(PLATE?'<i id="hlb"></i>':'')+gg.map(w=>`<span data-w="${w[0]}">${w[0]}</span>`).join('');if(D.look==='top')cap.className=(D.who&&D.who[gi]==='G')?'g':'';cap.dataset.fit=Math.min(1,920/cap.offsetWidth);}
+  let wi=0;gg.forEach((w,i)=>{if(t>=w[1]-0.05)wi=i});const sp=[...cap.querySelectorAll('span')];const kk=eo((t-gg[wi][1]+0.05)/0.15),oi=(PLATE&&wi&&kk<0.5)?wi-1:wi;sp.forEach((s,i)=>{s.className=i==oi?'on':'';s.style.transform=i==wi?`scale(${(1+(PLATE?0.05:0.1)*(1-eo((t-gg[i][1]+0.05)/0.12))).toFixed(4)})`:'none'});
+  if(PLATE){const b=cap.querySelector('#hlb'),R=a=>[a.offsetLeft,a.offsetTop,a.offsetWidth,a.offsetHeight],B=R(sp[wi]),A=wi?R(sp[wi-1]):B,k=eo((t-gg[wi][1]+0.05)/0.15);
+   b.style.left=(A[0]+(B[0]-A[0])*k).toFixed(2)+'px';b.style.top=(A[1]+(B[1]-A[1])*k).toFixed(2)+'px';b.style.width=(A[2]+(B[2]-A[2])*k).toFixed(2)+'px';b.style.height=B[3]+'px';
+   b.style.opacity=wi?1:k;b.style.transform=wi?'none':`scale(${(0.86+0.14*k).toFixed(4)})`;}
   const q=prog(t,gg[0][1]-0.05,0.14);cap.style.opacity=q;cap.style.transform=`translate(-50%,${((1-q)*14).toFixed(2)}px) scale(${((0.94+0.06*q)*(+cap.dataset.fit||1)).toFixed(4)})`;}
 };
-window.ready=(async()=>{D=await (await fetch('data.json')).json();if(D.look==='top')document.body.classList.add('top');
- $('pills').innerHTML=D.pills.map(p=>{const tp=p.top?` style="top:${p.top}px"`:'';return p.sub?`<div class="sub"${tp}>${p.text}</div>`:`<div class="pill${p.cta?' cta':''}"${tp}>${hl(p.text)}</div>`}).join('');
+window.ready=(async()=>{D=await (await fetch('data.json')).json();if(D.look==='top')document.body.classList.add('top');PLATE=D.look==='cine';CINE=PLATE||!!D.cine;if(PLATE)document.body.classList.add('cine');if(CINE)document.body.classList.add('fin');
+ $('pills').innerHTML=D.pills.map(p=>{const tp=(p.top||p.x)?` style="${p.top?`top:${p.top}px;`:''}${p.x?`left:${p.x}px`:''}"`:'';return p.sub?`<div class="sub"${tp}>${p.text}</div>`:`<div class="pill${p.cta?' cta':''}"${tp}>${hl(p.text)}</div>`}).join('');
  $('link').textContent=D.link;
  if(D.badge)$('badge').textContent=D.badge.text;if(D.card){$('ctitle').textContent=D.card.title;$('csub').textContent=D.card.sub||'';if(!D.card.sub)$('csub').style.display='none';}
  $('ovs').innerHTML=(D.overlays||[]).map(o=>`<div class="ov" style="left:${o.x}px;top:${o.y}px;width:${o.w}px"><img src="${o.src}"></div>`).join('');

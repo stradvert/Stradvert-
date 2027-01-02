@@ -53,7 +53,32 @@ no plate). That is what he means.
 - **Not in this look:** glass, panels, rows of boxes, loading bars, pixel teases, "coming up" tags, chips, black and
   white drains, a logo, a link or an end card on an organic reel.
 
-## The top reels look (`look: "top"`, a sample waiting on his yes, 1 Jan 2027)
+## Which look is his (2 Jan 2027: read this first)
+
+He asked to "go back to my og style but make it better and more cinematic and professional", with "subtle motion graphics and
+beautiful transitions". Claude built the example in the plate caption look below with a film finish. His answer: "No, I meant my
+old style as in the one with the viral videos. I didn't mean this style here, but that was cool. But no."
+
+- His "og style", "old style" and "my style" mean the look of his viral videos: `look: "top"` (full frame, one outlined caption
+  word at a time at chest height, a plain hook box for the first 3 to 5 seconds, nothing else on the picture). It is the default
+  for a street interview reel on his own feed now. "Don't keep Changing it" (10 Dec 2026) applies to this look.
+- The plate caption look (dark plate, yellow word block, pill, X, stickers) is not what he means by his style. Build it only when
+  he asks for it by name. Reels already booked in it stay unless he says to rebuild them.
+- The cinematic layer goes on top of the viral look with `cine: true` in `data.json`, and changes no caption or headline:
+  - the film grade is `'cine'` in `cut.py` (`GR`), with light grain in the encode (`noise=c0s=4:c0f=t+u`)
+  - eased push-ins inside a shot (give a shot a second framing step on the key word)
+  - `tr: "push"` on a shot: a short blur push on a jump cut inside one take
+  - `tr: "dissolve"` on a shot: a blur dissolve with a warm light leak, for a jump in time
+  - a soft vignette, and the hook box arrives out of a blur
+  - `look: "cine"` is the plate look with that finish (glass plate, gliding block): the one he said no to
+- A pill takes `x` (the centre, in px) so the hook box can sit off a head.
+- The reveal is the pay-off. On an eye photo reel the photo itself has to be seen ("That video didn't have the photo reveal", the
+  same day). If the raw never shows the photo and the file is not there, ask for the photo before sending the example.
+- Engine bug fixed that day: a shot start rounded to the millisecond left the first frame of a shot in the last shot's framing
+  (one wrong frame at a cut). Shots are now picked by frame. Reels rendered before 2 Jan 2027 may carry it: look at the frame
+  on each cut.
+
+## The top reels look (`look: "top"`: his style since 2 Jan 2027)
 
 His word on 1 Jan 2027: "look at best performing videos and copy that editing style maybe the brand facing stuff that performs
 well". Nine of his all-time top reels were read on frame sheets (street interviews, two client street ads, two brand facing

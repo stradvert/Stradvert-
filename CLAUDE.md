@@ -177,6 +177,18 @@ reel was sent in that look beside the fixed look. Claude's reading: his 10 Dec w
 he says which look wins, so the default does not flip on a sample. Rank his reels from lists already saved in the session before
 spending a research credit, and look at the files: a caption or a view count says nothing about the edit.
 
+His style is the viral look (2 Jan 2027). Asked to "go back to my og style but make it better and more cinematic", Claude built the
+plate caption look with a film finish. His words: "No, I meant my old style as in the one with the viral videos. I didn't mean this
+style here, but that was cool. But no." So `look: "top"` is the default for his street interview reels, his 10 Dec word now protects
+that look, and the plate look is built only when he names it. "More cinematic" is a layer on top (`cine: true`: film grade and grain,
+eased push-ins, a blur push on jump cuts, a blur dissolve with a light leak on time jumps), written up in `street-interview-edit`.
+The same day: "That video didn't have the photo reveal". On an eye photo reel the photo is the pay-off and must be on screen.
+
+A b-roll meme of him at his laptop (2 Jan 2027): the shot is the Istanbul balcony one. His words: "the hotel one is shit stop using
+it". A build from stills of him holding a laptop with the audio's words set on its screen got "No that's cringe" before it was sent.
+Claude's reading: a meme is one good shot of his, the sound and one line of text. No graphics added to make it clever. When the shot
+he names is locked in Drive, say so at once and ask for the clip in chat before building on another shot.
+
 No blurs on his own feed unless he asks (12 Dec 2026). On the same reel he said "nothing needs blurring i dont care" about a
 seat screen with a wifi code, a flyer on a table and a laptop screen. Claude's reading: screens, flyers, signs and the like
 stay as filmed on his own feed. His own words about his address still stand, and client work keeps its own notes.
